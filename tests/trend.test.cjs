@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trendShade, themeTrend, bucket, rebaseYear, chartStart } = require('../site/trend.js');
+const { trendShade, themeTrend, bucket, leaders, rebaseYear, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -39,4 +39,11 @@ test('chartStart: one year back, or the first date all funds share when one is y
   assert.equal(chartStart(['2026-02-02'], '2026-11-19', 'ytd'), '2026-02-02');
   const dates = ['2025-01-02', '2026-03-09', '2026-03-11', '2026-11-19'];
   assert.deepEqual(rebaseYear(dates, [10, 50, 60, 100], '2026-11-19', '2026-03-10'), { dates: dates.slice(1), values: [100, 120, 200] });
+});
+
+test('leaders: best return first for the period, themes without one left out, zero counts as up', () => {
+  const rows = [{ theme: 'A', trend: { '3m': -0.1 } }, { theme: 'B', trend: { '3m': 0.2 } }, { theme: 'C', trend: { '3m': null } }, { theme: 'D', trend: { '3m': 0 } }];
+  const { ranked, up } = leaders(rows, '3m');
+  assert.deepEqual(ranked.map(r => r.theme), ['B', 'D', 'A']);
+  assert.equal(up, 2);
 });
