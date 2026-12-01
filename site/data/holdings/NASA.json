@@ -1,7 +1,7 @@
 {
   "ticker": "NASA",
-  "as_of": "2026-11-27",
-  "fetched_at": "2026-11-28T04:13:28.796148+00:00",
+  "as_of": "2026-11-30",
+  "fetched_at": "2026-12-01T11:12:37.167657+00:00",
   "stale": false,
   "source": "https://temaetfs.com/hubfs/Website/Holdings/NASA-holdings-{mdy}.csv",
   "holdings": [
@@ -9,14 +9,14 @@
       "name": "SPACEX SPV EXPOSURE",
       "ticker": "SPACEX SPV",
       "asset_type": "Equity",
-      "weight": 0.1765,
+      "weight": 0.1737,
       "company": "name:spacex spv exposure"
     },
     {
       "name": "ROCKET LAB CORP",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.1059,
+      "weight": 0.1078,
       "cusip": "773121108",
       "location": "United States",
       "company": "cusip:773121108"
@@ -25,7 +25,7 @@
       "name": "SPACE EXPLORATION TECHNOLOGIES CORP",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0622,
+      "weight": 0.0633,
       "cusip": "84615Q103",
       "location": "United States",
       "company": "cusip:84615Q103"
@@ -34,7 +34,7 @@
       "name": "UNIVERSAL MICROWAVE TECHNOLOGY INC",
       "ticker": "3491 TT",
       "asset_type": "Equity",
-      "weight": 0.0589,
+      "weight": 0.0617,
       "location": "Taiwan",
       "company": "name:universal microwave technology@taiwan"
     },
@@ -42,7 +42,7 @@
       "name": "FILTRONIC PLC",
       "ticker": "FTC LN",
       "asset_type": "Equity",
-      "weight": 0.0507,
+      "weight": 0.0496,
       "location": "United Kingdom",
       "company": "name:filtronic@united kingdom"
     },
@@ -50,34 +50,34 @@
       "name": "VIASAT INC",
       "ticker": "VSAT",
       "asset_type": "Equity",
-      "weight": 0.0461,
+      "weight": 0.0483,
       "cusip": "92552V100",
       "location": "United States",
       "company": "cusip:92552V100"
     },
     {
-      "name": "FIREFLY AEROSPACE INC",
-      "ticker": "FLY",
-      "asset_type": "Equity",
-      "weight": 0.0406,
-      "cusip": "31816X106",
-      "location": "United States",
-      "company": "cusip:31816X106"
-    },
-    {
       "name": "ECHOSTAR CORP",
       "ticker": "ECHO",
       "asset_type": "Equity",
-      "weight": 0.0405,
+      "weight": 0.0399,
       "cusip": "278768106",
       "location": "United States",
       "company": "cusip:278768106"
     },
     {
+      "name": "FIREFLY AEROSPACE INC",
+      "ticker": "FLY",
+      "asset_type": "Equity",
+      "weight": 0.0399,
+      "cusip": "31816X106",
+      "location": "United States",
+      "company": "cusip:31816X106"
+    },
+    {
       "name": "MDA SPACE LTD",
       "ticker": "MDA",
       "asset_type": "Equity",
-      "weight": 0.034,
+      "weight": 0.0331,
       "cusip": "55293N109",
       "location": "Canada",
       "company": "cusip:55293N109"
@@ -86,7 +86,7 @@
       "name": "5N PLUS INC",
       "ticker": "VNP CN",
       "asset_type": "Equity",
-      "weight": 0.0327,
+      "weight": 0.0323,
       "location": "Canada",
       "company": "name:5n plus@canada"
     },
@@ -94,7 +94,7 @@
       "name": "INTUITIVE MACHINES INC",
       "ticker": "LUNR",
       "asset_type": "Equity",
-      "weight": 0.0306,
+      "weight": 0.032,
       "cusip": "46125A100",
       "location": "United States",
       "company": "cusip:46125A100"
@@ -103,7 +103,7 @@
       "name": "AST SPACEMOBILE INC",
       "ticker": "ASTS",
       "asset_type": "Equity",
-      "weight": 0.0257,
+      "weight": 0.0261,
       "cusip": "00217D100",
       "location": "United States",
       "company": "cusip:00217D100"
@@ -112,18 +112,10 @@
       "name": "VOYAGER TECHNOLOGIES INC",
       "ticker": "VOYG",
       "asset_type": "Equity",
-      "weight": 0.0245,
+      "weight": 0.0233,
       "cusip": "92892B103",
       "location": "United States",
       "company": "cusip:92892B103"
-    },
-    {
-      "name": "OHB SE",
-      "ticker": "OHB GR",
-      "asset_type": "Equity",
-      "weight": 0.0237,
-      "location": "Germany",
-      "company": "name:ohb@germany"
     },
     {
       "name": "BLACKSKY TECHNOLOGY INC",
@@ -135,10 +127,18 @@
       "company": "cusip:09263B207"
     },
     {
+      "name": "OHB SE",
+      "ticker": "OHB GR",
+      "asset_type": "Equity",
+      "weight": 0.0232,
+      "location": "Germany",
+      "company": "name:ohb@germany"
+    },
+    {
       "name": "ASTROSCALE HOLDINGS INC",
       "ticker": "186A JP",
       "asset_type": "Equity",
-      "weight": 0.0206,
+      "weight": 0.0198,
       "location": "Japan",
       "company": "name:astroscale holdings@japan"
     },
@@ -146,9 +146,18 @@
       "name": "WIN SEMICONDUCTORS CORP",
       "ticker": "3105 TT",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.0191,
       "location": "Taiwan",
       "company": "name:win semiconductors@taiwan"
+    },
+    {
+      "name": "LUMENTUM HOLDINGS INC",
+      "ticker": "LITE",
+      "asset_type": "Equity",
+      "weight": 0.0165,
+      "cusip": "55024U109",
+      "location": "United States",
+      "company": "cusip:55024U109"
     },
     {
       "name": "SPHERE CORP",
@@ -159,29 +168,12 @@
       "company": "name:sphere@south korea"
     },
     {
-      "name": "LUMENTUM HOLDINGS INC",
-      "ticker": "LITE",
-      "asset_type": "Equity",
-      "weight": 0.0162,
-      "cusip": "55024U109",
-      "location": "United States",
-      "company": "cusip:55024U109"
-    },
-    {
       "name": "AIXTRON SE",
       "ticker": "AIXA GR",
       "asset_type": "Equity",
-      "weight": 0.0139,
+      "weight": 0.0136,
       "location": "Germany",
       "company": "name:aixtron@germany"
-    },
-    {
-      "name": "MDA SPACE LTD",
-      "ticker": "MDA CN",
-      "asset_type": "Equity",
-      "weight": 0.0127,
-      "location": "Canada",
-      "company": "cusip:55293N109"
     },
     {
       "name": "PLANET LABS PBC",
@@ -196,16 +188,24 @@
       "name": "SATELLOGIC INC",
       "ticker": "SATL",
       "asset_type": "Equity",
-      "weight": 0.0124,
+      "weight": 0.0123,
       "cusip": "80401C100",
       "location": "United States",
       "company": "cusip:80401C100"
     },
     {
+      "name": "MDA SPACE LTD",
+      "ticker": "MDA CN",
+      "asset_type": "Equity",
+      "weight": 0.0122,
+      "location": "Canada",
+      "company": "cusip:55293N109"
+    },
+    {
       "name": "VISHAY PRECISION GROUP INC",
       "ticker": "VPG",
       "asset_type": "Equity",
-      "weight": 0.0115,
+      "weight": 0.0119,
       "cusip": "92835K103",
       "location": "United States",
       "company": "cusip:92835K103"
@@ -214,7 +214,7 @@
       "name": "SYNSPECTIVE INC",
       "ticker": "290A JP",
       "asset_type": "Equity",
-      "weight": 0.0104,
+      "weight": 0.0099,
       "location": "Japan",
       "company": "name:synspective@japan"
     },
@@ -222,7 +222,7 @@
       "name": "STMICROELECTRONICS NV",
       "ticker": "STM",
       "asset_type": "Equity",
-      "weight": 0.0101,
+      "weight": 0.0098,
       "cusip": "861012102",
       "location": "Netherlands",
       "company": "cusip:861012102"
@@ -231,26 +231,26 @@
       "name": "CASH & CASH EQUIVALENTS",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0098,
+      "weight": 0.0094,
       "company": null
-    },
-    {
-      "name": "LIGHTPATH TECHNOLOGIES INC",
-      "ticker": "LPTH",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "532257805",
-      "location": "United States",
-      "company": "cusip:532257805"
     },
     {
       "name": "ANTERIX INC",
       "ticker": "ATEX",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0091,
       "cusip": "03676C100",
       "location": "United States",
       "company": "cusip:03676C100"
+    },
+    {
+      "name": "LIGHTPATH TECHNOLOGIES INC",
+      "ticker": "LPTH",
+      "asset_type": "Equity",
+      "weight": 0.0088,
+      "cusip": "532257805",
+      "location": "United States",
+      "company": "cusip:532257805"
     },
     {
       "name": "REDWIRE CORP",
@@ -265,7 +265,7 @@
       "name": "QPS HOLDINGS INC",
       "ticker": "464A JP",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.0067,
       "location": "Japan",
       "company": "name:qps holdings@japan"
     },
@@ -273,7 +273,7 @@
       "name": "CPS TECHNOLOGIES CORP",
       "ticker": "CPSH",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0063,
       "cusip": "12619F104",
       "location": "United States",
       "company": "cusip:12619F104"
@@ -282,7 +282,7 @@
       "name": "CREOTECH INSTRUMENTS SA",
       "ticker": "CRI PW",
       "asset_type": "Equity",
-      "weight": 0.0062,
+      "weight": 0.0058,
       "location": "Poland",
       "company": "name:creotech instruments@poland"
     },
@@ -299,7 +299,7 @@
       "name": "HAWKEYE 360 INC",
       "ticker": "HAWK",
       "asset_type": "Equity",
-      "weight": 0.0048,
+      "weight": 0.0047,
       "cusip": "420201105",
       "location": "United States",
       "company": "cusip:420201105"
@@ -308,7 +308,7 @@
       "name": "SYNTEC OPTICS HOLDINGS INC",
       "ticker": "OPTX",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0035,
       "cusip": "87169M105",
       "location": "United States",
       "company": "cusip:87169M105"
