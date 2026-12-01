@@ -1,7 +1,7 @@
 {
   "ticker": "ARKK",
-  "as_of": "2026-11-25",
-  "fetched_at": "2026-11-26T04:22:16.327363+00:00",
+  "as_of": "2026-12-01",
+  "fetched_at": "2026-12-01T11:12:06.621166+00:00",
   "stale": false,
   "source": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_INNOVATION_ETF_ARKK_HOLDINGS.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.125,
+      "weight": 0.1317,
       "cusip": "88160R101",
       "company": "cusip:88160R101"
     },
@@ -17,7 +17,7 @@
       "name": "SPACE EXPLORATION TECHN-CL A",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0829,
+      "weight": 0.0916,
       "cusip": "84615Q103",
       "company": "cusip:84615Q103"
     },
@@ -25,7 +25,7 @@
       "name": "TEMPUS AI INC-CL A",
       "ticker": "TEM",
       "asset_type": "Equity",
-      "weight": 0.0479,
+      "weight": 0.0518,
       "cusip": "88023B103",
       "company": "cusip:88023B103"
     },
@@ -33,53 +33,53 @@
       "name": "OPENAI GROUP PBC SERIES C",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0436,
-      "company": null
-    },
-    {
-      "name": "GOLDMAN FS TRSY OBLIG INST 468",
-      "ticker": null,
-      "asset_type": "Other",
-      "weight": 0.0428,
+      "weight": 0.0439,
       "company": null
     },
     {
       "name": "CIRCLE INTERNET GROUP INC",
       "ticker": "CRCL",
       "asset_type": "Equity",
-      "weight": 0.0353,
+      "weight": 0.035,
       "cusip": "172573107",
       "company": "cusip:172573107"
-    },
-    {
-      "name": "SHOPIFY INC - CLASS A",
-      "ticker": "SHOP",
-      "asset_type": "Equity",
-      "weight": 0.0326,
-      "cusip": "82509L107",
-      "company": "cusip:82509L107"
     },
     {
       "name": "TWIST BIOSCIENCE CORP",
       "ticker": "TWST",
       "asset_type": "Equity",
-      "weight": 0.0324,
+      "weight": 0.035,
       "cusip": "90184D100",
       "company": "cusip:90184D100"
+    },
+    {
+      "name": "SHOPIFY INC - CLASS A",
+      "ticker": "SHOP",
+      "asset_type": "Equity",
+      "weight": 0.0321,
+      "cusip": "82509L107",
+      "company": "cusip:82509L107"
     },
     {
       "name": "COINBASE GLOBAL INC -CLASS A",
       "ticker": "COIN",
       "asset_type": "Equity",
-      "weight": 0.0319,
+      "weight": 0.0318,
       "cusip": "19260Q107",
       "company": "cusip:19260Q107"
+    },
+    {
+      "name": "ANTHROPIC PBC-CL A",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.0304,
+      "company": null
     },
     {
       "name": "BLOCK INC",
       "ticker": "XYZ",
       "asset_type": "Equity",
-      "weight": 0.0274,
+      "weight": 0.0279,
       "cusip": "852234103",
       "company": "cusip:852234103"
     },
@@ -87,47 +87,31 @@
       "name": "PALANTIR TECHNOLOGIES INC-A",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0259,
+      "weight": 0.0266,
       "cusip": "69608A108",
       "company": "cusip:69608A108"
-    },
-    {
-      "name": "INTELLIA THERAPEUTICS INC",
-      "ticker": "NTLA",
-      "asset_type": "Equity",
-      "weight": 0.0256,
-      "cusip": "45826J105",
-      "company": "cusip:45826J105"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0256,
-      "cusip": "67066G104",
-      "company": "cusip:67066G104"
-    },
-    {
-      "name": "AMAZON.COM INC",
-      "ticker": "AMZN",
-      "asset_type": "Equity",
-      "weight": 0.0254,
-      "cusip": "023135106",
-      "company": "cusip:023135106"
     },
     {
       "name": "ROBINHOOD MARKETS INC - A",
       "ticker": "HOOD",
       "asset_type": "Equity",
-      "weight": 0.0251,
+      "weight": 0.0259,
       "cusip": "770700102",
       "company": "cusip:770700102"
+    },
+    {
+      "name": "AMAZON.COM INC",
+      "ticker": "AMZN",
+      "asset_type": "Equity",
+      "weight": 0.0256,
+      "cusip": "023135106",
+      "company": "cusip:023135106"
     },
     {
       "name": "10X GENOMICS INC-CLASS A",
       "ticker": "TXG",
       "asset_type": "Equity",
-      "weight": 0.0247,
+      "weight": 0.0246,
       "cusip": "88025U109",
       "company": "cusip:88025U109"
     },
@@ -140,18 +124,42 @@
       "company": "cusip:H17182108"
     },
     {
+      "name": "INTELLIA THERAPEUTICS INC",
+      "ticker": "NTLA",
+      "asset_type": "Equity",
+      "weight": 0.0246,
+      "cusip": "45826J105",
+      "company": "cusip:45826J105"
+    },
+    {
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0246,
+      "cusip": "67066G104",
+      "company": "cusip:67066G104"
+    },
+    {
       "name": "COREWEAVE INC-CL A",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0245,
       "cusip": "21873S108",
       "company": "cusip:21873S108"
+    },
+    {
+      "name": "CEREBRAS SYSTEMS INC - A",
+      "ticker": "CBRS",
+      "asset_type": "Equity",
+      "weight": 0.0236,
+      "cusip": "15675D103",
+      "company": "cusip:15675D103"
     },
     {
       "name": "META PLATFORMS INC-CLASS A",
       "ticker": "META",
       "asset_type": "Equity",
-      "weight": 0.0217,
+      "weight": 0.0228,
       "cusip": "30303M102",
       "company": "cusip:30303M102"
     },
@@ -159,71 +167,48 @@
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0214,
+      "weight": 0.0218,
       "cusip": "007903107",
       "company": "cusip:007903107"
-    },
-    {
-      "name": "CEREBRAS SYSTEMS INC - A",
-      "ticker": "CBRS",
-      "asset_type": "Equity",
-      "weight": 0.0214,
-      "cusip": "15675D103",
-      "company": "cusip:15675D103"
-    },
-    {
-      "name": "ANTHROPIC PBC-CL A",
-      "ticker": null,
-      "asset_type": "Other",
-      "weight": 0.0199,
-      "company": null
-    },
-    {
-      "name": "KALSHI INC.",
-      "ticker": null,
-      "asset_type": "Other",
-      "weight": 0.0166,
-      "company": null
     },
     {
       "name": "BEAM THERAPEUTICS INC",
       "ticker": "BEAM",
       "asset_type": "Equity",
-      "weight": 0.0156,
+      "weight": 0.017,
       "cusip": "07373V105",
       "company": "cusip:07373V105"
+    },
+    {
+      "name": "KALSHI INC.",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.0167,
+      "company": null
     },
     {
       "name": "ROCKET LAB CORP",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.0144,
+      "weight": 0.0166,
       "cusip": "773121108",
       "company": "cusip:773121108"
-    },
-    {
-      "name": "ALPHABET INC-CL C",
-      "ticker": "GOOG",
-      "asset_type": "Equity",
-      "weight": 0.0127,
-      "cusip": "02079K107",
-      "company": "cusip:02079K107"
     },
     {
       "name": "CLOUDFLARE INC - CLASS A",
       "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0144,
       "cusip": "18915M107",
       "company": "cusip:18915M107"
     },
     {
-      "name": "BULLISH",
-      "ticker": "BLSH",
+      "name": "ALPHABET INC-CL C",
+      "ticker": "GOOG",
       "asset_type": "Equity",
-      "weight": 0.0126,
-      "cusip": "G16910120",
-      "company": "cusip:G16910120"
+      "weight": 0.0131,
+      "cusip": "02079K107",
+      "company": "cusip:02079K107"
     },
     {
       "name": "BITMINE IMMERSION TECHNOLOGI",
@@ -234,90 +219,90 @@
       "company": "cusip:09175A206"
     },
     {
+      "name": "NATERA INC",
+      "ticker": "NTRA",
+      "asset_type": "Equity",
+      "weight": 0.0122,
+      "cusip": "632307104",
+      "company": "cusip:632307104"
+    },
+    {
       "name": "ARK ACTIVE AUTOCALL INC ETF",
       "ticker": "ARKY",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.0118,
       "cusip": "00214Q724",
       "company": "cusip:00214Q724"
     },
     {
-      "name": "NATERA INC",
-      "ticker": "NTRA",
+      "name": "BULLISH",
+      "ticker": "BLSH",
       "asset_type": "Equity",
-      "weight": 0.0112,
-      "cusip": "632307104",
-      "company": "cusip:632307104"
+      "weight": 0.0118,
+      "cusip": "G16910120",
+      "company": "cusip:G16910120"
     },
     {
       "name": "BWX TECHNOLOGIES INC",
       "ticker": "BWXT",
       "asset_type": "Equity",
-      "weight": 0.0104,
+      "weight": 0.0108,
       "cusip": "05605H100",
       "company": "cusip:05605H100"
-    },
-    {
-      "name": "ILLUMINA INC",
-      "ticker": "ILMN",
-      "asset_type": "Equity",
-      "weight": 0.0102,
-      "cusip": "452327109",
-      "company": "cusip:452327109"
     },
     {
       "name": "KRATOS DEFENSE & SECURITY",
       "ticker": "KTOS",
       "asset_type": "Equity",
-      "weight": 0.0099,
+      "weight": 0.0106,
       "cusip": "50077B207",
       "company": "cusip:50077B207"
-    },
-    {
-      "name": "TAIWAN SEMICONDUCTOR-SP ADR",
-      "ticker": "TSM",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "874039100",
-      "company": "cusip:874039100"
     },
     {
       "name": "GENEDX HOLDINGS CORP",
       "ticker": "WGS",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0105,
       "cusip": "81663L200",
       "company": "cusip:81663L200"
-    },
-    {
-      "name": "VERACYTE INC",
-      "ticker": "VCYT",
-      "asset_type": "Equity",
-      "weight": 0.0092,
-      "cusip": "92337F107",
-      "company": "cusip:92337F107"
     },
     {
       "name": "ARCHER AVIATION INC-A",
       "ticker": "ACHR",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0104,
       "cusip": "03945R102",
       "company": "cusip:03945R102"
+    },
+    {
+      "name": "TAIWAN SEMICONDUCTOR-SP ADR",
+      "ticker": "TSM",
+      "asset_type": "Equity",
+      "weight": 0.0101,
+      "cusip": "874039100",
+      "company": "cusip:874039100"
     },
     {
       "name": "RECURSION PHARMACEUTICALS-A",
       "ticker": "RXRX",
       "asset_type": "Equity",
-      "weight": 0.0085,
+      "weight": 0.0098,
       "cusip": "75629V104",
       "company": "cusip:75629V104"
+    },
+    {
+      "name": "VERACYTE INC",
+      "ticker": "VCYT",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "92337F107",
+      "company": "cusip:92337F107"
     },
     {
       "name": "X-ENERGY INC",
       "ticker": "XE",
       "asset_type": "Equity",
-      "weight": 0.0077,
+      "weight": 0.0076,
       "cusip": "98386P102",
       "company": "cusip:98386P102"
     },
@@ -325,9 +310,16 @@
       "name": "SOFI TECHNOLOGIES INC",
       "ticker": "SOFI",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0063,
       "cusip": "83406F102",
       "company": "cusip:83406F102"
+    },
+    {
+      "name": "GOLDMAN FS TRSY OBLIG INST 468",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.0036,
+      "company": null
     },
     {
       "name": "PACIFIC BIOSCIENCES OF CALIF",
@@ -341,9 +333,17 @@
       "name": "CERUS CORP",
       "ticker": "CERS",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0018,
       "cusip": "157085101",
       "company": "cusip:157085101"
+    },
+    {
+      "name": "ILLUMINA INC",
+      "ticker": "ILMN",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "cusip": "452327109",
+      "company": "cusip:452327109"
     },
     {
       "name": "BRERA HOLDINGS PLC WTS",

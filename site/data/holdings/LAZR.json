@@ -1,57 +1,65 @@
 {
   "ticker": "LAZR",
-  "as_of": "2026-11-24",
-  "fetched_at": "2026-11-26T04:22:40.787331+00:00",
+  "as_of": "2026-11-30",
+  "fetched_at": "2026-12-01T11:12:34.686734+00:00",
   "stale": false,
   "source": "https://temaetfs.com/hubfs/Website/Holdings/LAZR-holdings-{mdy}.csv",
   "holdings": [
     {
+      "name": "ANTHROPIC SPV EXPOSURE",
+      "ticker": "ANTHROPIC SPV",
+      "asset_type": "Equity",
+      "weight": 0.1885,
+      "company": "name:anthropic spv exposure"
+    },
+    {
       "name": "LUMENTUM HOLDINGS INC",
       "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.1815,
+      "weight": 0.1655,
       "cusip": "55024U109",
       "location": "United States",
       "company": "cusip:55024U109"
     },
     {
-      "name": "ANTHROPIC SPV EXPOSURE",
-      "ticker": "ANTHROPIC SPV",
-      "asset_type": "Equity",
-      "weight": 0.1624,
-      "company": "name:anthropic spv exposure"
-    },
-    {
-      "name": "AIXTRON SE",
-      "ticker": "AIXA GR",
-      "asset_type": "Equity",
-      "weight": 0.0728,
-      "location": "Germany",
-      "company": "name:aixtron@germany"
-    },
-    {
       "name": "AXT INC",
       "ticker": "AXTI",
       "asset_type": "Equity",
-      "weight": 0.0681,
+      "weight": 0.0677,
       "cusip": "00246W103",
       "location": "United States",
       "company": "cusip:00246W103"
     },
     {
+      "name": "AIXTRON SE",
+      "ticker": "AIXA GR",
+      "asset_type": "Equity",
+      "weight": 0.0614,
+      "location": "Germany",
+      "company": "name:aixtron@germany"
+    },
+    {
       "name": "SEMTECH CORP",
       "ticker": "SMTC",
       "asset_type": "Equity",
-      "weight": 0.0435,
+      "weight": 0.0403,
       "cusip": "816850101",
       "location": "United States",
       "company": "cusip:816850101"
     },
     {
+      "name": "YUANJIE SEMICONDUCTOR TECHNOLOGY CO LTD",
+      "ticker": "688498 C1",
+      "asset_type": "Equity",
+      "weight": 0.0385,
+      "location": "China",
+      "company": "name:yuanjie semiconductor technology@china"
+    },
+    {
       "name": "LANDMARK OPTOELECTRONICS CORP",
       "ticker": "3081 TT",
       "asset_type": "Equity",
-      "weight": 0.0432,
+      "weight": 0.037,
       "location": "Taiwan",
       "company": "name:landmark optoelectronics@taiwan"
     },
@@ -59,7 +67,7 @@
       "name": "COHERENT CORP",
       "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.0355,
+      "weight": 0.0369,
       "cusip": "19247G107",
       "location": "United States",
       "company": "cusip:19247G107"
@@ -68,32 +76,24 @@
       "name": "TOWER SEMICONDUCTOR LTD",
       "ticker": "TSEM",
       "asset_type": "Equity",
-      "weight": 0.0353,
+      "weight": 0.0324,
       "cusip": "M87915274",
       "location": "Israel",
       "company": "cusip:M87915274"
     },
     {
-      "name": "WIN SEMICONDUCTORS CORP",
-      "ticker": "3105 TT",
+      "name": "FURUKAWA ELECTRIC CO LTD",
+      "ticker": "5801 JP",
       "asset_type": "Equity",
-      "weight": 0.0337,
-      "location": "Taiwan",
-      "company": "name:win semiconductors@taiwan"
-    },
-    {
-      "name": "YUANJIE SEMICONDUCTOR TECHNOLOGY CO LTD",
-      "ticker": "688498 C1",
-      "asset_type": "Equity",
-      "weight": 0.0321,
-      "location": "China",
-      "company": "name:yuanjie semiconductor technology@china"
+      "weight": 0.0306,
+      "location": "Japan",
+      "company": "cusip:J16464117"
     },
     {
       "name": "APPLIED OPTOELECTRONICS INC",
       "ticker": "AAOI",
       "asset_type": "Equity",
-      "weight": 0.0319,
+      "weight": 0.0304,
       "cusip": "03823U102",
       "location": "United States",
       "company": "cusip:03823U102"
@@ -102,24 +102,24 @@
       "name": "AEHR TEST SYSTEMS",
       "ticker": "AEHR",
       "asset_type": "Equity",
-      "weight": 0.031,
+      "weight": 0.0291,
       "cusip": "00760J108",
       "location": "United States",
       "company": "cusip:00760J108"
     },
     {
-      "name": "FURUKAWA ELECTRIC CO LTD",
-      "ticker": "5801 JP",
+      "name": "WIN SEMICONDUCTORS CORP",
+      "ticker": "3105 TT",
       "asset_type": "Equity",
-      "weight": 0.0283,
-      "location": "Japan",
-      "company": "cusip:J16464117"
+      "weight": 0.0291,
+      "location": "Taiwan",
+      "company": "name:win semiconductors@taiwan"
     },
     {
       "name": "SOITEC",
       "ticker": "SOI FP",
       "asset_type": "Equity",
-      "weight": 0.0282,
+      "weight": 0.028,
       "location": "France",
       "company": "name:soitec@france"
     },
@@ -127,7 +127,7 @@
       "name": "YANGTZE OPTICAL FIBRE & CABLE JOINT STOCK LTD CO",
       "ticker": "6869 HK",
       "asset_type": "Equity",
-      "weight": 0.0247,
+      "weight": 0.0271,
       "location": "China",
       "company": "name:yangtze optical fibre cable joint stock@china"
     },
@@ -135,48 +135,55 @@
       "name": "MPI CORP",
       "ticker": "6223 TT",
       "asset_type": "Equity",
-      "weight": 0.0246,
+      "weight": 0.0219,
       "location": "Taiwan",
       "company": "name:mpi@taiwan"
     },
     {
-      "name": "CIENA CORP",
-      "ticker": "CIEN",
-      "asset_type": "Equity",
-      "weight": 0.0189,
-      "cusip": "171779309",
-      "location": "United States",
-      "company": "cusip:171779309"
-    },
-    {
-      "name": "IQE PLC",
-      "ticker": "IQE LN",
-      "asset_type": "Equity",
-      "weight": 0.0173,
-      "location": "United Kingdom",
-      "company": "name:iqe@united kingdom"
+      "name": "CASH & CASH EQUIVALENTS",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0188,
+      "company": null
     },
     {
       "name": "EOPTOLINK TECHNOLOGY INC LTD",
       "ticker": "300502 C2",
       "asset_type": "Equity",
-      "weight": 0.0167,
+      "weight": 0.0186,
       "location": "China",
       "company": "name:eoptolink technology@china"
+    },
+    {
+      "name": "CIENA CORP",
+      "ticker": "CIEN",
+      "asset_type": "Equity",
+      "weight": 0.0181,
+      "cusip": "171779309",
+      "location": "United States",
+      "company": "cusip:171779309"
     },
     {
       "name": "ZHONGJI INNOLIGHT CO LTD",
       "ticker": "300308 C2",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0179,
       "location": "China",
       "company": "cusip:Y7685V101"
+    },
+    {
+      "name": "IQE PLC",
+      "ticker": "IQE LN",
+      "asset_type": "Equity",
+      "weight": 0.0162,
+      "location": "United Kingdom",
+      "company": "name:iqe@united kingdom"
     },
     {
       "name": "INTELLIEPI INC",
       "ticker": "4971 TT",
       "asset_type": "Equity",
-      "weight": 0.0162,
+      "weight": 0.0153,
       "location": "Cayman Islands",
       "company": "name:intelliepi@cayman islands"
     },
@@ -184,7 +191,7 @@
       "name": "CHROMA ATE INC",
       "ticker": "2360 TT",
       "asset_type": "Equity",
-      "weight": 0.0154,
+      "weight": 0.0151,
       "location": "Taiwan",
       "company": "cusip:Y1604M102"
     },
@@ -192,7 +199,7 @@
       "name": "SUZHOU TFC OPTICAL COMMUNICATION CO LTD",
       "ticker": "300394 C2",
       "asset_type": "Equity",
-      "weight": 0.0084,
+      "weight": 0.0088,
       "location": "China",
       "company": "name:suzhou tfc optical communication@china"
     },
@@ -200,16 +207,9 @@
       "name": "SIVERS SEMICONDUCTORS AB",
       "ticker": "SIVE SS",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.0067,
       "location": "Sweden",
       "company": "name:sivers semiconductors@sweden"
-    },
-    {
-      "name": "CASH & CASH EQUIVALENTS",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.006,
-      "company": null
     }
   ]
 }

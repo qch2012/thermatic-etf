@@ -1,7 +1,7 @@
 {
   "ticker": "QCLN",
-  "as_of": "2026-11-24",
-  "fetched_at": "2026-11-26T04:22:47.814950+00:00",
+  "as_of": "2026-11-30",
+  "fetched_at": "2026-12-01T11:12:42.330714+00:00",
   "stale": false,
   "source": "https://www.ftportfolios.com/retail/etf/EtfHoldings.aspx?Ticker=QCLN",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Tesla, Inc.",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.1061,
+      "weight": 0.1051,
       "cusip": "88160R101",
       "company": "cusip:88160R101"
     },
@@ -17,31 +17,31 @@
       "name": "Monolithic Power Systems, Inc.",
       "ticker": "MPWR",
       "asset_type": "Equity",
-      "weight": 0.0952,
+      "weight": 0.097,
       "cusip": "609839105",
       "company": "cusip:609839105"
-    },
-    {
-      "name": "ON Semiconductor Corporation",
-      "ticker": "ON",
-      "asset_type": "Equity",
-      "weight": 0.0842,
-      "cusip": "682189105",
-      "company": "cusip:682189105"
     },
     {
       "name": "Bloom Energy Corporation (Class A)",
       "ticker": "BE",
       "asset_type": "Equity",
-      "weight": 0.0769,
+      "weight": 0.0872,
       "cusip": "093712107",
       "company": "cusip:093712107"
+    },
+    {
+      "name": "ON Semiconductor Corporation",
+      "ticker": "ON",
+      "asset_type": "Equity",
+      "weight": 0.0862,
+      "cusip": "682189105",
+      "company": "cusip:682189105"
     },
     {
       "name": "Rivian Automotive, Inc. (Class A)",
       "ticker": "RIVN",
       "asset_type": "Equity",
-      "weight": 0.0648,
+      "weight": 0.0644,
       "cusip": "76954A103",
       "company": "cusip:76954A103"
     },
@@ -49,17 +49,9 @@
       "name": "Nextpower Inc. (Class A)",
       "ticker": "NXT",
       "asset_type": "Equity",
-      "weight": 0.0407,
+      "weight": 0.0417,
       "cusip": "65290E101",
       "company": "cusip:65290E101"
-    },
-    {
-      "name": "Acuity Inc.",
-      "ticker": "AYI",
-      "asset_type": "Equity",
-      "weight": 0.0406,
-      "cusip": "00508Y102",
-      "company": "cusip:00508Y102"
     },
     {
       "name": "Brookfield Renewable Partners LP",
@@ -70,18 +62,18 @@
       "company": "cusip:G16258108"
     },
     {
-      "name": "First Solar, Inc.",
-      "ticker": "FSLR",
+      "name": "Acuity Inc.",
+      "ticker": "AYI",
       "asset_type": "Equity",
-      "weight": 0.0372,
-      "cusip": "336433107",
-      "company": "cusip:336433107"
+      "weight": 0.0371,
+      "cusip": "00508Y102",
+      "company": "cusip:00508Y102"
     },
     {
       "name": "Enlight Renewable Energy Ltd.",
       "ticker": "ENLT",
       "asset_type": "Equity",
-      "weight": 0.0364,
+      "weight": 0.0363,
       "cusip": "M4056D110",
       "company": "cusip:M4056D110"
     },
@@ -89,15 +81,23 @@
       "name": "Advanced Energy Industries, Inc.",
       "ticker": "AEIS",
       "asset_type": "Equity",
-      "weight": 0.0341,
+      "weight": 0.0345,
       "cusip": "007973100",
       "company": "cusip:007973100"
+    },
+    {
+      "name": "First Solar, Inc.",
+      "ticker": "FSLR",
+      "asset_type": "Equity",
+      "weight": 0.0343,
+      "cusip": "336433107",
+      "company": "cusip:336433107"
     },
     {
       "name": "Albemarle Corporation",
       "ticker": "ALB",
       "asset_type": "Equity",
-      "weight": 0.0303,
+      "weight": 0.0286,
       "cusip": "012653101",
       "company": "cusip:012653101"
     },
@@ -105,31 +105,31 @@
       "name": "MP Materials Corp.",
       "ticker": "MP",
       "asset_type": "Equity",
-      "weight": 0.0273,
+      "weight": 0.026,
       "cusip": "553368101",
       "company": "cusip:553368101"
-    },
-    {
-      "name": "Ormat Technologies, Inc.",
-      "ticker": "ORA",
-      "asset_type": "Equity",
-      "weight": 0.0221,
-      "cusip": "686688102",
-      "company": "cusip:686688102"
     },
     {
       "name": "Allegro Microsystems, Inc.",
       "ticker": "ALGM",
       "asset_type": "Equity",
-      "weight": 0.0213,
+      "weight": 0.0214,
       "cusip": "01749D105",
       "company": "cusip:01749D105"
+    },
+    {
+      "name": "Ormat Technologies, Inc.",
+      "ticker": "ORA",
+      "asset_type": "Equity",
+      "weight": 0.0207,
+      "cusip": "686688102",
+      "company": "cusip:686688102"
     },
     {
       "name": "HA Sustainable Infrastructure Capital, Inc.",
       "ticker": "HASI",
       "asset_type": "Equity",
-      "weight": 0.0205,
+      "weight": 0.0189,
       "cusip": "41068X100",
       "company": "cusip:41068X100"
     },
@@ -137,7 +137,7 @@
       "name": "EnerSys",
       "ticker": "ENS",
       "asset_type": "Equity",
-      "weight": 0.0196,
+      "weight": 0.0188,
       "cusip": "29275Y102",
       "company": "cusip:29275Y102"
     },
@@ -145,7 +145,7 @@
       "name": "Vicor Corporation",
       "ticker": "VICR",
       "asset_type": "Equity",
-      "weight": 0.0184,
+      "weight": 0.0187,
       "cusip": "925815102",
       "company": "cusip:925815102"
     },
@@ -153,31 +153,31 @@
       "name": "Itron, Inc.",
       "ticker": "ITRI",
       "asset_type": "Equity",
-      "weight": 0.0183,
+      "weight": 0.0175,
       "cusip": "465741106",
       "company": "cusip:465741106"
-    },
-    {
-      "name": "Universal Display Corporation",
-      "ticker": "OLED",
-      "asset_type": "Equity",
-      "weight": 0.016,
-      "cusip": "91347P105",
-      "company": "cusip:91347P105"
     },
     {
       "name": "Clearway Energy, Inc. (Class C)",
       "ticker": "CWEN",
       "asset_type": "Equity",
-      "weight": 0.0152,
+      "weight": 0.0149,
       "cusip": "18539C204",
       "company": "cusip:18539C204"
+    },
+    {
+      "name": "Universal Display Corporation",
+      "ticker": "OLED",
+      "asset_type": "Equity",
+      "weight": 0.0149,
+      "cusip": "91347P105",
+      "company": "cusip:91347P105"
     },
     {
       "name": "SOLV Energy, Inc. (Class A)",
       "ticker": "MWH",
       "asset_type": "Equity",
-      "weight": 0.0136,
+      "weight": 0.0134,
       "cusip": "78475V103",
       "company": "cusip:78475V103"
     },
@@ -185,7 +185,7 @@
       "name": "Enphase Energy, Inc.",
       "ticker": "ENPH",
       "asset_type": "Equity",
-      "weight": 0.0115,
+      "weight": 0.0114,
       "cusip": "29355A107",
       "company": "cusip:29355A107"
     },
@@ -193,7 +193,7 @@
       "name": "Power Integrations, Inc.",
       "ticker": "POWI",
       "asset_type": "Equity",
-      "weight": 0.0095,
+      "weight": 0.0096,
       "cusip": "739276103",
       "company": "cusip:739276103"
     },
@@ -201,7 +201,7 @@
       "name": "Sociedad Quimica y Minera de Chile S.A. (ADR)",
       "ticker": "SQM",
       "asset_type": "Equity",
-      "weight": 0.0095,
+      "weight": 0.009,
       "cusip": "833635105",
       "company": "cusip:833635105"
     },
@@ -209,7 +209,7 @@
       "name": "Navitas Semiconductor Corp. (Class A)",
       "ticker": "NVTS",
       "asset_type": "Equity",
-      "weight": 0.0073,
+      "weight": 0.0077,
       "cusip": "63942X106",
       "company": "cusip:63942X106"
     },
@@ -217,7 +217,7 @@
       "name": "Renew Energy Global Plc (Class A)",
       "ticker": "RNW",
       "asset_type": "Equity",
-      "weight": 0.0073,
+      "weight": 0.0067,
       "cusip": "G7500M104",
       "company": "cusip:G7500M104"
     },
@@ -225,7 +225,7 @@
       "name": "Sunrun Inc.",
       "ticker": "RUN",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.0065,
       "cusip": "86771W105",
       "company": "cusip:86771W105"
     },
@@ -233,7 +233,7 @@
       "name": "Plug Power Inc.",
       "ticker": "PLUG",
       "asset_type": "Equity",
-      "weight": 0.0056,
+      "weight": 0.006,
       "cusip": "72919P202",
       "company": "cusip:72919P202"
     },
@@ -241,7 +241,7 @@
       "name": "SolarEdge Technologies, Inc.",
       "ticker": "SEDG",
       "asset_type": "Equity",
-      "weight": 0.0048,
+      "weight": 0.0051,
       "cusip": "83417M104",
       "company": "cusip:83417M104"
     },
@@ -249,15 +249,23 @@
       "name": "Shoals Technologies Group, Inc. (Class A)",
       "ticker": "SHLS",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.005,
       "cusip": "82489W107",
       "company": "cusip:82489W107"
+    },
+    {
+      "name": "American Superconductor Corporation",
+      "ticker": "AMSC",
+      "asset_type": "Equity",
+      "weight": 0.0046,
+      "cusip": "030111207",
+      "company": "cusip:030111207"
     },
     {
       "name": "Lucid Group, Inc. (Class A)",
       "ticker": "LCID",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0043,
       "cusip": "549498202",
       "company": "cusip:549498202"
     },
@@ -268,14 +276,6 @@
       "weight": 0.0043,
       "cusip": "96924N100",
       "company": "cusip:96924N100"
-    },
-    {
-      "name": "American Superconductor Corporation",
-      "ticker": "AMSC",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "cusip": "030111207",
-      "company": "cusip:030111207"
     },
     {
       "name": "Wolfspeed, Inc.",
@@ -289,7 +289,7 @@
       "name": "Amprius Technologies, Inc.",
       "ticker": "AMPX",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.004,
       "cusip": "03214Q108",
       "company": "cusip:03214Q108"
     },
@@ -297,65 +297,65 @@
       "name": "Ameresco, Inc. (Class A)",
       "ticker": "AMRC",
       "asset_type": "Equity",
-      "weight": 0.0032,
+      "weight": 0.003,
       "cusip": "02361E108",
       "company": "cusip:02361E108"
-    },
-    {
-      "name": "XPLR Infrastructure LP",
-      "ticker": "XIFR",
-      "asset_type": "Equity",
-      "weight": 0.0026,
-      "cusip": "65341B106",
-      "company": "cusip:65341B106"
-    },
-    {
-      "name": "Array Technologies, Inc.",
-      "ticker": "ARRY",
-      "asset_type": "Equity",
-      "weight": 0.0025,
-      "cusip": "04271T100",
-      "company": "cusip:04271T100"
     },
     {
       "name": "Fluence Energy, Inc. (Class A)",
       "ticker": "FLNC",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.003,
       "cusip": "34379V103",
       "company": "cusip:34379V103"
+    },
+    {
+      "name": "Array Technologies, Inc.",
+      "ticker": "ARRY",
+      "asset_type": "Equity",
+      "weight": 0.0027,
+      "cusip": "04271T100",
+      "company": "cusip:04271T100"
     },
     {
       "name": "FuelCell Energy, Inc.",
       "ticker": "FCEL",
       "asset_type": "Equity",
-      "weight": 0.0024,
+      "weight": 0.0026,
       "cusip": "35952H700",
       "company": "cusip:35952H700"
+    },
+    {
+      "name": "XPLR Infrastructure LP",
+      "ticker": "XIFR",
+      "asset_type": "Equity",
+      "weight": 0.0025,
+      "cusip": "65341B106",
+      "company": "cusip:65341B106"
     },
     {
       "name": "Energy Vault Holdings, Inc.",
       "ticker": "NRGV",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0024,
       "cusip": "29280W109",
       "company": "cusip:29280W109"
-    },
-    {
-      "name": "LSI Industries Inc.",
-      "ticker": "LYTS",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "cusip": "50216C108",
-      "company": "cusip:50216C108"
     },
     {
       "name": "Eos Energy Enterprises, Inc.",
       "ticker": "EOSE",
       "asset_type": "Equity",
-      "weight": 0.0019,
+      "weight": 0.0023,
       "cusip": "29415C101",
       "company": "cusip:29415C101"
+    },
+    {
+      "name": "LSI Industries Inc.",
+      "ticker": "LYTS",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "cusip": "50216C108",
+      "company": "cusip:50216C108"
     },
     {
       "name": "Sigma Lithium Corporation",
@@ -366,20 +366,20 @@
       "company": "cusip:826599102"
     },
     {
-      "name": "Gevo, Inc.",
-      "ticker": "GEVO",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "cusip": "374396406",
-      "company": "cusip:374396406"
-    },
-    {
       "name": "Aspen Aerogels, Inc.",
       "ticker": "ASPN",
       "asset_type": "Equity",
       "weight": 0.0016,
       "cusip": "04523Y105",
       "company": "cusip:04523Y105"
+    },
+    {
+      "name": "Gevo, Inc.",
+      "ticker": "GEVO",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "cusip": "374396406",
+      "company": "cusip:374396406"
     },
     {
       "name": "Ballard Power Systems Inc.",
@@ -393,7 +393,7 @@
       "name": "T1 Energy Inc.",
       "ticker": "TE",
       "asset_type": "Equity",
-      "weight": 0.0014,
+      "weight": 0.0015,
       "cusip": "35834F104",
       "company": "cusip:35834F104"
     },
@@ -401,7 +401,7 @@
       "name": "Clean Energy Fuels Corp.",
       "ticker": "CLNE",
       "asset_type": "Equity",
-      "weight": 0.0013,
+      "weight": 0.0014,
       "cusip": "184499101",
       "company": "cusip:184499101"
     },
@@ -421,34 +421,26 @@
       "company": "cusip:293594107"
     },
     {
-      "name": "EVgo Inc.",
-      "ticker": "EVGO",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "cusip": "30052F100",
-      "company": "cusip:30052F100"
-    },
-    {
-      "name": "Polestar Automotive Holding UK Plc (Class A) (ADR)",
-      "ticker": "PSNY",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "cusip": "731105409",
-      "company": "cusip:731105409"
-    },
-    {
       "name": "Electrovaya Inc.",
       "ticker": "ELVA",
       "asset_type": "Equity",
-      "weight": 0.0007,
+      "weight": 0.0008,
       "cusip": "28617B606",
       "company": "cusip:28617B606"
+    },
+    {
+      "name": "EVgo Inc.",
+      "ticker": "EVGO",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "cusip": "30052F100",
+      "company": "cusip:30052F100"
     },
     {
       "name": "Montauk Renewables, Inc.",
       "ticker": "MNTK",
       "asset_type": "Equity",
-      "weight": 0.0006,
+      "weight": 0.0005,
       "cusip": "61218C103",
       "company": "cusip:61218C103"
     },
@@ -459,6 +451,14 @@
       "weight": 0.0005,
       "cusip": "640655106",
       "company": "cusip:640655106"
+    },
+    {
+      "name": "Polestar Automotive Holding UK Plc (Class A) (ADR)",
+      "ticker": "PSNY",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "cusip": "731105409",
+      "company": "cusip:731105409"
     },
     {
       "name": "Elevra Lithium Limited (ADR)",
