@@ -58,7 +58,13 @@ function rebaseYear(dates, closes, end, start = periodStart(end, '1y')) {
   return { dates: dates.slice(i, last + 1), values: closes.slice(i, last + 1).map(v => v / closes[i] * 100) };
 }
 
-if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, rebaseYear, chartStart, TREND_PERIODS };
+// Leaders list: themes with a return for the period, best first, plus how many of them are up (zero counts as up).
+function leaders(rows, key) {
+  const ranked = rows.filter(r => r.trend[key] != null).sort((a, b) => b.trend[key] - a.trend[key]);
+  return { ranked, up: ranked.filter(r => r.trend[key] >= 0).length };
+}
+
+if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, leaders, rebaseYear, chartStart, TREND_PERIODS };
 
 if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const el = (tag, text, className) => {
@@ -206,13 +212,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // One clickable tile; `onClick` fills the detail table below the board.
-  const tile = (name, trend, extra, onClick) => {
+  // `key` / `cap`: which return the number and colour show (1M unless the Leaders list picks another period).
+  const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1) => {
     const button = el('button', null, 'tile');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
-    button.style.background = trendShade(trend['1m'], 0.1);
-    button.append(el('span', name, 'name'), el('span', pct(trend['1m']), 'value'));
+    button.style.background = trendShade(trend[key], cap);
+    button.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
     if (extra) button.append(el('span', extra, 'tag'));
     button.addEventListener('click', () => {
       document.querySelectorAll('#trend-body .tile[aria-pressed=true]').forEach(t => t.setAttribute('aria-pressed', 'false'));
@@ -224,6 +231,28 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       if (box.top > innerHeight || box.bottom < 0) detail.scrollIntoView({ block: 'start' });
     });
     return button;
+  };
+
+  // Leaders: every theme in one list, best return first, for the chosen period. The buttons re-sort it in place.
+  let leadersPeriod = '1m';
+  const renderLeaders = (rows, box = el('section', null, 'bucket bucket-leaders')) => {
+    const [, label, cap] = TREND_PERIODS.find(p => p[0] === leadersPeriod);
+    const { ranked, up } = leaders(rows, leadersPeriod);
+    const buttons = el('div', null, 'periods');
+    for (const [key, text] of TREND_PERIODS) {
+      const button = el('button', text);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(key === leadersPeriod));
+      button.addEventListener('click', () => { leadersPeriod = key; renderLeaders(rows, box); });
+      buttons.append(button);
+    }
+    const list = el('div', null, 'tiles');
+    ranked.forEach((r, i) => list.append(tile(`${i + 1}. ${r.theme}`, r.trend, null,
+      () => renderDetail(r.theme, r.all, r.members.length, r.trend), leadersPeriod, cap)));
+    box.replaceChildren(el('h3', `Leaders: ${up} of ${ranked.length} themes up over ${label}`),
+      el('p', 'All themes ranked by their return over the chosen period, best first. Many themes up at once means a broad rise; few means only some are leading.', 'why'),
+      buttons, list);
+    return box;
   };
 
   const render = (allFunds, themes, reference) => {
@@ -261,8 +290,25 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     parts.push(board);
     if (tooNew.length) parts.push(el('p', `Too new to judge: ${tooNew.join(', ')}.`, 'why'));
-    document.getElementById('trend-body').replaceChildren(...parts);
+
+    // Two views of the same themes: Buckets (direction) and Leaders (ranked list), switched by buttons so only one shows.
+    const views = { Buckets: parts, Leaders: [renderLeaders(rows)] };
+    const switcher = el('div', null, 'periods');
+    const body = document.getElementById('trend-body');
+    const show = name => {
+      view = name;
+      switcher.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === name)));
+      body.replaceChildren(switcher, ...views[name]);
+    };
+    for (const name of Object.keys(views)) {
+      const button = el('button', name);
+      button.type = 'button';
+      button.addEventListener('click', () => show(name));
+      switcher.append(button);
+    }
+    show(view);
   };
+  let view = 'Buckets';
 
   fetch('data/screen.json').then(r => r.json()).then(data => {
     benchmark = data.benchmark ?? null;
