@@ -1,7 +1,7 @@
 {
   "ticker": "ARKQ",
-  "as_of": "2026-12-01",
-  "fetched_at": "2026-12-01T11:12:06.923927+00:00",
+  "as_of": "2026-12-03",
+  "fetched_at": "2026-12-03T21:48:52.036383+00:00",
   "stale": false,
   "source": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_AUTONOMOUS_TECH._&_ROBOTICS_ETF_ARKQ_HOLDINGS.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.1443,
+      "weight": 0.1444,
       "cusip": "88160R101",
       "company": "cusip:88160R101"
     },
@@ -17,7 +17,7 @@
       "name": "SPACE EXPLORATION TECHN-CL A",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.1025,
+      "weight": 0.1014,
       "cusip": "84615Q103",
       "company": "cusip:84615Q103"
     },
@@ -25,55 +25,55 @@
       "name": "KRATOS DEFENSE & SECURITY",
       "ticker": "KTOS",
       "asset_type": "Equity",
-      "weight": 0.0478,
+      "weight": 0.0476,
       "cusip": "50077B207",
       "company": "cusip:50077B207"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0465,
-      "cusip": "67066G104",
-      "company": "cusip:67066G104"
     },
     {
       "name": "ROCKET LAB CORP",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.0443,
+      "weight": 0.0466,
       "cusip": "773121108",
       "company": "cusip:773121108"
+    },
+    {
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0451,
+      "cusip": "67066G104",
+      "company": "cusip:67066G104"
     },
     {
       "name": "ALPHABET INC-CL C",
       "ticker": "GOOG",
       "asset_type": "Equity",
-      "weight": 0.042,
+      "weight": 0.0405,
       "cusip": "02079K107",
       "company": "cusip:02079K107"
-    },
-    {
-      "name": "AMAZON.COM INC",
-      "ticker": "AMZN",
-      "asset_type": "Equity",
-      "weight": 0.0392,
-      "cusip": "023135106",
-      "company": "cusip:023135106"
     },
     {
       "name": "PALANTIR TECHNOLOGIES INC-A",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.038,
+      "weight": 0.0404,
       "cusip": "69608A108",
       "company": "cusip:69608A108"
+    },
+    {
+      "name": "AMAZON.COM INC",
+      "ticker": "AMZN",
+      "asset_type": "Equity",
+      "weight": 0.0388,
+      "cusip": "023135106",
+      "company": "cusip:023135106"
     },
     {
       "name": "L3HARRIS TECHNOLOGIES INC",
       "ticker": "LHX",
       "asset_type": "Equity",
-      "weight": 0.0358,
+      "weight": 0.0348,
       "cusip": "502431109",
       "company": "cusip:502431109"
     },
@@ -81,7 +81,7 @@
       "name": "TERADYNE INC",
       "ticker": "TER",
       "asset_type": "Equity",
-      "weight": 0.0341,
+      "weight": 0.0339,
       "cusip": "880770102",
       "company": "cusip:880770102"
     },
@@ -89,47 +89,55 @@
       "name": "AEROVIRONMENT INC",
       "ticker": "AVAV",
       "asset_type": "Equity",
-      "weight": 0.0296,
+      "weight": 0.0299,
       "cusip": "008073108",
       "company": "cusip:008073108"
-    },
-    {
-      "name": "TAIWAN SEMICONDUCTOR-SP ADR",
-      "ticker": "TSM",
-      "asset_type": "Equity",
-      "weight": 0.0277,
-      "cusip": "874039100",
-      "company": "cusip:874039100"
     },
     {
       "name": "ARCHER AVIATION INC-A",
       "ticker": "ACHR",
       "asset_type": "Equity",
-      "weight": 0.0268,
+      "weight": 0.0275,
       "cusip": "03945R102",
       "company": "cusip:03945R102"
     },
     {
-      "name": "DEERE & CO",
-      "ticker": "DE",
+      "name": "TAIWAN SEMICONDUCTOR-SP ADR",
+      "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0262,
-      "cusip": "244199105",
-      "company": "cusip:244199105"
+      "weight": 0.0274,
+      "cusip": "874039100",
+      "company": "cusip:874039100"
     },
     {
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0243,
+      "weight": 0.0253,
       "cusip": "007903107",
       "company": "cusip:007903107"
+    },
+    {
+      "name": "DEERE & CO",
+      "ticker": "DE",
+      "asset_type": "Equity",
+      "weight": 0.025,
+      "cusip": "244199105",
+      "company": "cusip:244199105"
+    },
+    {
+      "name": "SYMBOTIC INC",
+      "ticker": "SYM UQ",
+      "asset_type": "Equity",
+      "weight": 0.0224,
+      "cusip": "87151X101",
+      "company": "cusip:87151X101"
     },
     {
       "name": "TRIMBLE INC",
       "ticker": "TRMB",
       "asset_type": "Equity",
-      "weight": 0.0227,
+      "weight": 0.0223,
       "cusip": "896239100",
       "company": "cusip:896239100"
     },
@@ -142,27 +150,19 @@
       "company": "cusip:46125A100"
     },
     {
-      "name": "SYMBOTIC INC",
-      "ticker": "SYM UQ",
-      "asset_type": "Equity",
-      "weight": 0.0215,
-      "cusip": "87151X101",
-      "company": "cusip:87151X101"
+      "name": "ANTHROPIC PBC-CL A",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.0194,
+      "company": null
     },
     {
       "name": "INTUITIVE SURGICAL INC",
       "ticker": "ISRG",
       "asset_type": "Equity",
-      "weight": 0.0192,
+      "weight": 0.0183,
       "cusip": "46120E602",
       "company": "cusip:46120E602"
-    },
-    {
-      "name": "ANTHROPIC PBC-CL A",
-      "ticker": null,
-      "asset_type": "Other",
-      "weight": 0.019,
-      "company": null
     },
     {
       "name": "KOMATSU LTD -SPONS ADR",
@@ -176,7 +176,7 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0179,
       "cusip": "11135F101",
       "company": "cusip:11135F101"
     },
@@ -184,7 +184,7 @@
       "name": "DOORDASH INC - A",
       "ticker": "DASH",
       "asset_type": "Equity",
-      "weight": 0.0155,
+      "weight": 0.0158,
       "cusip": "25809K105",
       "company": "cusip:25809K105"
     },
@@ -192,17 +192,9 @@
       "name": "BWX TECHNOLOGIES INC",
       "ticker": "BWXT",
       "asset_type": "Equity",
-      "weight": 0.015,
+      "weight": 0.0154,
       "cusip": "05605H100",
       "company": "cusip:05605H100"
-    },
-    {
-      "name": "AURORA INNOVATION INC",
-      "ticker": "AUR",
-      "asset_type": "Equity",
-      "weight": 0.0144,
-      "cusip": "051774107",
-      "company": "cusip:051774107"
     },
     {
       "name": "CAMECO CORP",
@@ -213,10 +205,18 @@
       "company": "cusip:13321L108"
     },
     {
+      "name": "AURORA INNOVATION INC",
+      "ticker": "AUR",
+      "asset_type": "Equity",
+      "weight": 0.0136,
+      "cusip": "051774107",
+      "company": "cusip:051774107"
+    },
+    {
       "name": "JOBY AVIATION INC",
       "ticker": "JOBY",
       "asset_type": "Equity",
-      "weight": 0.0139,
+      "weight": 0.0131,
       "cusip": "G65163100",
       "company": "cusip:G65163100"
     },
@@ -229,6 +229,14 @@
       "company": "cusip:149123101"
     },
     {
+      "name": "X-ENERGY INC",
+      "ticker": "XE",
+      "asset_type": "Equity",
+      "weight": 0.0099,
+      "cusip": "98386P102",
+      "company": "cusip:98386P102"
+    },
+    {
       "name": "ELBIT SYSTEMS LTD",
       "ticker": "ESLT",
       "asset_type": "Equity",
@@ -237,18 +245,18 @@
       "company": "cusip:M3760D101"
     },
     {
-      "name": "X-ENERGY INC",
-      "ticker": "XE",
+      "name": "KODIAK AI INC",
+      "ticker": "KDK",
       "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "98386P102",
-      "company": "cusip:98386P102"
+      "weight": 0.0089,
+      "cusip": "500081104",
+      "company": "cusip:500081104"
     },
     {
       "name": "OKLO INC",
       "ticker": "OKLO",
       "asset_type": "Equity",
-      "weight": 0.0085,
+      "weight": 0.0087,
       "cusip": "02156V109",
       "company": "cusip:02156V109"
     },
@@ -256,17 +264,9 @@
       "name": "SYNOPSYS INC",
       "ticker": "SNPS",
       "asset_type": "Equity",
-      "weight": 0.0082,
+      "weight": 0.008,
       "cusip": "871607107",
       "company": "cusip:871607107"
-    },
-    {
-      "name": "WERIDE INC-ADR",
-      "ticker": "WRD",
-      "asset_type": "Equity",
-      "weight": 0.008,
-      "cusip": "950915108",
-      "company": "cusip:950915108"
     },
     {
       "name": "BAIDU INC - SPON ADR",
@@ -277,18 +277,18 @@
       "company": "cusip:056752108"
     },
     {
-      "name": "KODIAK AI INC",
-      "ticker": "KDK",
+      "name": "WERIDE INC-ADR",
+      "ticker": "WRD",
       "asset_type": "Equity",
       "weight": 0.0078,
-      "cusip": "500081104",
-      "company": "cusip:500081104"
+      "cusip": "950915108",
+      "company": "cusip:950915108"
     },
     {
       "name": "PONY AI INC",
       "ticker": "PONY",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0061,
       "cusip": "732908108",
       "company": "cusip:732908108"
     },
@@ -296,16 +296,8 @@
       "name": "GOLDMAN FS TRSY OBLIG INST 468",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0011,
+      "weight": 0.001,
       "company": null
-    },
-    {
-      "name": "BYD CO LTD-UNSPONSORED ADR",
-      "ticker": "BYDDY",
-      "asset_type": "Equity",
-      "weight": 0.0,
-      "cusip": "05606L100",
-      "company": "cusip:05606L100"
     }
   ]
 }

@@ -1,24 +1,15 @@
 {
   "ticker": "WELD",
-  "as_of": "2026-11-30",
-  "fetched_at": "2026-12-01T11:12:51.492524+00:00",
+  "as_of": "2026-12-02",
+  "fetched_at": "2026-12-03T21:49:31.543956+00:00",
   "stale": false,
   "source": "https://temaetfs.com/hubfs/Website/Holdings/WELD-holdings-{mdy}.csv",
   "holdings": [
     {
-      "name": "GATES INDUSTRIAL CORP LTD",
-      "ticker": "GTES",
-      "asset_type": "Equity",
-      "weight": 0.0734,
-      "cusip": "G39104107",
-      "location": "Bermuda",
-      "company": "cusip:G39104107"
-    },
-    {
       "name": "PARKER-HANNIFIN CORP",
       "ticker": "PH",
       "asset_type": "Equity",
-      "weight": 0.0725,
+      "weight": 0.0723,
       "cusip": "701094104",
       "location": "United States",
       "company": "cusip:701094104"
@@ -33,19 +24,19 @@
       "company": "cusip:887389104"
     },
     {
-      "name": "TEREX CORP",
-      "ticker": "TEX",
+      "name": "GATES INDUSTRIAL CORP LTD",
+      "ticker": "GTES",
       "asset_type": "Equity",
-      "weight": 0.0667,
-      "cusip": "880779103",
-      "location": "United States",
-      "company": "cusip:880779103"
+      "weight": 0.0715,
+      "cusip": "G39104107",
+      "location": "Bermuda",
+      "company": "cusip:G39104107"
     },
     {
       "name": "APPLIED INDUSTRIAL TECHNOLOGIES INC",
       "ticker": "AIT",
       "asset_type": "Equity",
-      "weight": 0.0661,
+      "weight": 0.0664,
       "cusip": "03820C105",
       "location": "United States",
       "company": "cusip:03820C105"
@@ -54,7 +45,7 @@
       "name": "COGNEX CORP",
       "ticker": "CGNX",
       "asset_type": "Equity",
-      "weight": 0.0659,
+      "weight": 0.0657,
       "cusip": "192422103",
       "location": "United States",
       "company": "cusip:192422103"
@@ -63,88 +54,97 @@
       "name": "INGERSOLL RAND INC",
       "ticker": "IR",
       "asset_type": "Equity",
-      "weight": 0.0629,
+      "weight": 0.0628,
       "cusip": "45687V106",
       "location": "United States",
       "company": "cusip:45687V106"
     },
     {
-      "name": "ATI INC",
-      "ticker": "ATI",
+      "name": "TEREX CORP",
+      "ticker": "TEX",
       "asset_type": "Equity",
-      "weight": 0.0485,
-      "cusip": "01741R102",
+      "weight": 0.0618,
+      "cusip": "880779103",
       "location": "United States",
-      "company": "cusip:01741R102"
+      "company": "cusip:880779103"
     },
     {
       "name": "POWELL INDUSTRIES INC",
       "ticker": "POWL",
       "asset_type": "Equity",
-      "weight": 0.0484,
+      "weight": 0.052,
       "cusip": "739128106",
       "location": "United States",
       "company": "cusip:739128106"
     },
     {
-      "name": "AMETEK INC",
-      "ticker": "AME",
-      "asset_type": "Equity",
-      "weight": 0.0476,
-      "cusip": "031100100",
-      "location": "United States",
-      "company": "cusip:031100100"
-    },
-    {
       "name": "ROCKWELL AUTOMATION INC",
       "ticker": "ROK",
       "asset_type": "Equity",
-      "weight": 0.0473,
+      "weight": 0.0501,
       "cusip": "773903109",
       "location": "United States",
       "company": "cusip:773903109"
     },
     {
-      "name": "CATERPILLAR INC",
-      "ticker": "CAT",
+      "name": "ATI INC",
+      "ticker": "ATI",
       "asset_type": "Equity",
-      "weight": 0.0472,
-      "cusip": "149123101",
+      "weight": 0.0499,
+      "cusip": "01741R102",
       "location": "United States",
-      "company": "cusip:149123101"
+      "company": "cusip:01741R102"
     },
     {
-      "name": "LINDE PLC",
-      "ticker": "LIN",
+      "name": "AMETEK INC",
+      "ticker": "AME",
       "asset_type": "Equity",
-      "weight": 0.0465,
-      "cusip": "G54950103",
-      "location": "Ireland",
-      "company": "cusip:G54950103"
+      "weight": 0.0475,
+      "cusip": "031100100",
+      "location": "United States",
+      "company": "cusip:031100100"
     },
     {
       "name": "NOVANTA INC",
       "ticker": "NOVT",
       "asset_type": "Equity",
-      "weight": 0.0454,
+      "weight": 0.047,
       "cusip": "67000B104",
       "location": "Canada",
       "company": "cusip:67000B104"
     },
     {
+      "name": "CATERPILLAR INC",
+      "ticker": "CAT",
+      "asset_type": "Equity",
+      "weight": 0.047,
+      "cusip": "149123101",
+      "location": "United States",
+      "company": "cusip:149123101"
+    },
+    {
       "name": "EATON CORP PLC",
       "ticker": "ETN",
       "asset_type": "Equity",
-      "weight": 0.0447,
+      "weight": 0.0463,
       "cusip": "G29183103",
       "location": "Ireland",
       "company": "cusip:G29183103"
     },
     {
+      "name": "LINDE PLC",
+      "ticker": "LIN",
+      "asset_type": "Equity",
+      "weight": 0.0445,
+      "cusip": "G54950103",
+      "location": "Ireland",
+      "company": "cusip:G54950103"
+    },
+    {
       "name": "ABB LTD",
       "ticker": "ABBN SW",
       "asset_type": "Equity",
-      "weight": 0.0341,
+      "weight": 0.034,
       "location": "Switzerland",
       "company": "cusip:H0010V101"
     },
@@ -152,7 +152,7 @@
       "name": "SPX TECHNOLOGIES INC",
       "ticker": "SPXC",
       "asset_type": "Equity",
-      "weight": 0.0303,
+      "weight": 0.0298,
       "cusip": "78473E103",
       "location": "United States",
       "company": "cusip:78473E103"
@@ -161,10 +161,19 @@
       "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.0266,
       "cusip": "874039100",
       "location": "Taiwan",
       "company": "cusip:874039100"
+    },
+    {
+      "name": "UNITED RENTALS INC",
+      "ticker": "URI",
+      "asset_type": "Equity",
+      "weight": 0.0255,
+      "cusip": "911363109",
+      "location": "United States",
+      "company": "cusip:911363109"
     },
     {
       "name": "API GROUP CORP",
@@ -176,19 +185,10 @@
       "company": "cusip:00187Y100"
     },
     {
-      "name": "UNITED RENTALS INC",
-      "ticker": "URI",
-      "asset_type": "Equity",
-      "weight": 0.0252,
-      "cusip": "911363109",
-      "location": "United States",
-      "company": "cusip:911363109"
-    },
-    {
       "name": "CASH & CASH EQUIVALENTS",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.003,
+      "weight": 0.0021,
       "company": null
     }
   ]

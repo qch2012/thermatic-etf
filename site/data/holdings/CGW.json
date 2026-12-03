@@ -1,15 +1,15 @@
 {
   "ticker": "CGW",
-  "as_of": "2026-11-25",
-  "fetched_at": "2026-11-28T04:13:03.716418+00:00",
-  "stale": true,
+  "as_of": "2026-12-02",
+  "fetched_at": "2026-12-03T21:48:56.796005+00:00",
+  "stale": false,
   "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E263/holdings/fund?idType=cusip&productType=ETF",
   "holdings": [
     {
       "name": "American Water Works Co Inc",
       "ticker": "AWK",
       "asset_type": "Equity",
-      "weight": 0.09315983,
+      "weight": 0.09178695,
       "cusip": "030420103",
       "company": "cusip:030420103"
     },
@@ -17,7 +17,7 @@
       "name": "Xylem Inc/NY",
       "ticker": "XYL",
       "asset_type": "Equity",
-      "weight": 0.07345268,
+      "weight": 0.07381754,
       "cusip": "98419M100",
       "company": "cusip:98419M100"
     },
@@ -25,7 +25,7 @@
       "name": "Veralto Corp",
       "ticker": "VLTO",
       "asset_type": "Equity",
-      "weight": 0.07170212,
+      "weight": 0.07072915,
       "cusip": "92338C103",
       "company": "cusip:92338C103"
     },
@@ -33,7 +33,7 @@
       "name": "United Utilities Group PLC",
       "ticker": "UU/",
       "asset_type": "Equity",
-      "weight": 0.06269582,
+      "weight": 0.06308005,
       "cusip": "G92755100",
       "company": "cusip:G92755100"
     },
@@ -41,7 +41,7 @@
       "name": "Essential Utilities Inc",
       "ticker": "WTRG",
       "asset_type": "Equity",
-      "weight": 0.06000576,
+      "weight": 0.05887746,
       "cusip": "29670G102",
       "company": "cusip:29670G102"
     },
@@ -49,7 +49,7 @@
       "name": "Cia de Saneamento Basico do Estado de Sao Paulo SABESP",
       "ticker": "SBSP3",
       "asset_type": "Equity",
-      "weight": 0.04380047,
+      "weight": 0.04654104,
       "cusip": "P2R268136",
       "company": "cusip:20441A102"
     },
@@ -57,31 +57,31 @@
       "name": "Severn Trent PLC",
       "ticker": "SVT",
       "asset_type": "Equity",
-      "weight": 0.04378968,
+      "weight": 0.04371775,
       "cusip": "G8056D159",
       "company": "cusip:G8056D159"
-    },
-    {
-      "name": "Ecolab Inc",
-      "ticker": "ECL",
-      "asset_type": "Equity",
-      "weight": 0.04294038,
-      "cusip": "278865100",
-      "company": "cusip:278865100"
     },
     {
       "name": "Veolia Environnement SA",
       "ticker": "VIE",
       "asset_type": "Equity",
-      "weight": 0.04246249,
+      "weight": 0.04334222,
       "cusip": "F9686M107",
       "company": "cusip:F9686M107"
+    },
+    {
+      "name": "Ecolab Inc",
+      "ticker": "ECL",
+      "asset_type": "Equity",
+      "weight": 0.04261157,
+      "cusip": "278865100",
+      "company": "cusip:278865100"
     },
     {
       "name": "Geberit AG",
       "ticker": "GEBN",
       "asset_type": "Equity",
-      "weight": 0.04107915,
+      "weight": 0.03879113,
       "cusip": "H2942E124",
       "company": "cusip:H2942E124"
     },
@@ -89,7 +89,7 @@
       "name": "Advanced Drainage Systems Inc",
       "ticker": "WMS",
       "asset_type": "Equity",
-      "weight": 0.02830056,
+      "weight": 0.02753798,
       "cusip": "00790R104",
       "company": "cusip:00790R104"
     },
@@ -97,7 +97,7 @@
       "name": "Watts Water Technologies Inc",
       "ticker": "WTS",
       "asset_type": "Equity",
-      "weight": 0.02534418,
+      "weight": 0.0257041,
       "cusip": "942749102",
       "company": "cusip:942749102"
     },
@@ -105,7 +105,7 @@
       "name": "Zurn Elkay Water Solutions Corp",
       "ticker": "ZWS",
       "asset_type": "Equity",
-      "weight": 0.02306682,
+      "weight": 0.02299948,
       "cusip": "98983L108",
       "company": "cusip:98983L108"
     },
@@ -113,7 +113,7 @@
       "name": "American States Water Co",
       "ticker": "AWR",
       "asset_type": "Equity",
-      "weight": 0.02138131,
+      "weight": 0.02101868,
       "cusip": "029899101",
       "company": "cusip:029899101"
     },
@@ -121,7 +121,7 @@
       "name": "Core & Main Inc",
       "ticker": "CNM",
       "asset_type": "Equity",
-      "weight": 0.02088449,
+      "weight": 0.01993589,
       "cusip": "21874C102",
       "company": "cusip:21874C102"
     },
@@ -129,47 +129,55 @@
       "name": "Pentair PLC",
       "ticker": "PNR",
       "asset_type": "Equity",
-      "weight": 0.01953845,
+      "weight": 0.01857454,
       "cusip": "G7S00T104",
       "company": "cusip:G7S00T104"
     },
     {
-      "name": "California Water Service Group",
+      "name": "Watermark Utilities",
       "ticker": "CWT",
       "asset_type": "Equity",
-      "weight": 0.01871545,
+      "weight": 0.01827678,
       "cusip": "130788102",
       "company": "cusip:130788102"
-    },
-    {
-      "name": "Badger Meter Inc",
-      "ticker": "BMI",
-      "asset_type": "Equity",
-      "weight": 0.01664572,
-      "cusip": "056525108",
-      "company": "cusip:056525108"
     },
     {
       "name": "Pennon Group PLC",
       "ticker": "PNN",
       "asset_type": "Equity",
-      "weight": 0.0159936,
+      "weight": 0.01647847,
       "cusip": "G8295T239",
       "company": "cusip:G8295T239"
+    },
+    {
+      "name": "Badger Meter Inc",
+      "ticker": "BMI",
+      "asset_type": "Equity",
+      "weight": 0.01594468,
+      "cusip": "056525108",
+      "company": "cusip:056525108"
     },
     {
       "name": "Belimo Holding AG",
       "ticker": "BEAN",
       "asset_type": "Equity",
-      "weight": 0.01463132,
+      "weight": 0.01505989,
       "cusip": "H07171129",
       "company": "cusip:H07171129"
+    },
+    {
+      "name": "COPASA",
+      "ticker": "CSMG3",
+      "asset_type": "Equity",
+      "weight": 0.01426027,
+      "cusip": "P28269101",
+      "company": "cusip:P28269101"
     },
     {
       "name": "Franklin Electric Co Inc",
       "ticker": "FELE",
       "asset_type": "Equity",
-      "weight": 0.01343951,
+      "weight": 0.01374405,
       "cusip": "353514102",
       "company": "cusip:353514102"
     },
@@ -177,39 +185,31 @@
       "name": "H2O America",
       "ticker": "HTO",
       "asset_type": "Equity",
-      "weight": 0.01339636,
+      "weight": 0.01316393,
       "cusip": "784305104",
       "company": "cusip:784305104"
-    },
-    {
-      "name": "COPASA",
-      "ticker": "CSMG3",
-      "asset_type": "Equity",
-      "weight": 0.01281263,
-      "cusip": "P28269101",
-      "company": "cusip:P28269101"
-    },
-    {
-      "name": "Mueller Water Products Inc",
-      "ticker": "MWA",
-      "asset_type": "Equity",
-      "weight": 0.01262898,
-      "cusip": "624758108",
-      "company": "cusip:624758108"
     },
     {
       "name": "Select Water Solutions Inc",
       "ticker": "WTTR",
       "asset_type": "Equity",
-      "weight": 0.0113001,
+      "weight": 0.01312101,
       "cusip": "81617J301",
       "company": "cusip:81617J301"
+    },
+    {
+      "name": "Mueller Water Products Inc",
+      "ticker": "MWA",
+      "asset_type": "Equity",
+      "weight": 0.01220658,
+      "cusip": "624758108",
+      "company": "cusip:624758108"
     },
     {
       "name": "Kurita Water Industries Ltd",
       "ticker": "6370",
       "asset_type": "Equity",
-      "weight": 0.01120329,
+      "weight": 0.01140015,
       "cusip": "J37221116",
       "company": "cusip:J37221116"
     },
@@ -217,7 +217,7 @@
       "name": "Georg Fischer AG",
       "ticker": "GF",
       "asset_type": "Equity",
-      "weight": 0.00908829,
+      "weight": 0.009073,
       "cusip": "H26091142",
       "company": "cusip:H26091142"
     },
@@ -225,7 +225,7 @@
       "name": "YTL Power International Bhd",
       "ticker": "YTLP",
       "asset_type": "Equity",
-      "weight": 0.00827911,
+      "weight": 0.00808951,
       "cusip": "Y9861K107",
       "company": "cusip:Y9861K107"
     },
@@ -233,14 +233,14 @@
       "name": "Cia De Saneamento do Parana Sanepar",
       "ticker": "SAPR11",
       "asset_type": "Unit",
-      "weight": 0.00676281,
+      "weight": 0.00714653,
       "company": null
     },
     {
       "name": "Aalberts NV",
       "ticker": "AALB",
       "asset_type": "Equity",
-      "weight": 0.0067012,
+      "weight": 0.00691601,
       "cusip": "N00089271",
       "company": "cusip:N00089271"
     },
@@ -248,39 +248,31 @@
       "name": "Middlesex Water Co",
       "ticker": "MSEX",
       "asset_type": "Equity",
-      "weight": 0.00661019,
+      "weight": 0.00650118,
       "cusip": "596680108",
       "company": "cusip:596680108"
-    },
-    {
-      "name": "Coway Co Ltd",
-      "ticker": "021240",
-      "asset_type": "Equity",
-      "weight": 0.00631719,
-      "cusip": "Y1786S109",
-      "company": "cusip:Y1786S109"
     },
     {
       "name": "Sulzer AG",
       "ticker": "SUN",
       "asset_type": "Equity",
-      "weight": 0.00618424,
+      "weight": 0.00622155,
       "cusip": "H83580284",
       "company": "cusip:H83580284"
     },
     {
-      "name": "VA Tech Wabag Ltd",
-      "ticker": "VATW",
+      "name": "Coway Co Ltd",
+      "ticker": "021240",
       "asset_type": "Equity",
-      "weight": 0.0054018,
-      "cusip": "Y9356W111",
-      "company": "cusip:Y9356W111"
+      "weight": 0.00608999,
+      "cusip": "Y1786S109",
+      "company": "cusip:Y1786S109"
     },
     {
       "name": "Hawkins Inc",
       "ticker": "HWKN",
       "asset_type": "Equity",
-      "weight": 0.00529984,
+      "weight": 0.00536603,
       "cusip": "420261109",
       "company": "cusip:420261109"
     },
@@ -288,23 +280,23 @@
       "name": "Interpump Group SpA",
       "ticker": "IP",
       "asset_type": "Equity",
-      "weight": 0.00527283,
+      "weight": 0.00534015,
       "cusip": "T5513W107",
       "company": "cusip:T5513W107"
     },
     {
-      "name": "Daiei Kankyo Co Ltd",
-      "ticker": "9336",
+      "name": "VA Tech Wabag Ltd",
+      "ticker": "VATW",
       "asset_type": "Equity",
-      "weight": 0.0049236,
-      "cusip": "J08947103",
-      "company": "cusip:J08947103"
+      "weight": 0.00518612,
+      "cusip": "Y9356W111",
+      "company": "cusip:Y9356W111"
     },
     {
       "name": "Gorman-Rupp Co/The",
       "ticker": "GRC",
       "asset_type": "Equity",
-      "weight": 0.0048965,
+      "weight": 0.0050238,
       "cusip": "383082104",
       "company": "cusip:383082104"
     },
@@ -312,71 +304,79 @@
       "name": "ACEA SpA",
       "ticker": "ACE",
       "asset_type": "Equity",
-      "weight": 0.00477542,
+      "weight": 0.00480141,
       "cusip": "T0040K106",
       "company": "cusip:T0040K106"
     },
     {
-      "name": "Astral Ltd",
-      "ticker": "ASTRA",
+      "name": "Daiei Kankyo Co Ltd",
+      "ticker": "9336",
       "asset_type": "Equity",
-      "weight": 0.00391575,
-      "cusip": "Y0433Q169",
-      "company": "cusip:Y0433Q169"
+      "weight": 0.00464943,
+      "cusip": "J08947103",
+      "company": "cusip:J08947103"
     },
     {
       "name": "Organo Corp",
       "ticker": "6368",
       "asset_type": "Equity",
-      "weight": 0.0038919,
+      "weight": 0.00424018,
       "cusip": "J61697108",
       "company": "cusip:J61697108"
+    },
+    {
+      "name": "Astral Ltd",
+      "ticker": "ASTRA",
+      "asset_type": "Equity",
+      "weight": 0.00386513,
+      "cusip": "Y0433Q169",
+      "company": "cusip:Y0433Q169"
     },
     {
       "name": "Supreme Industries Ltd",
       "ticker": "SI",
       "asset_type": "Equity",
-      "weight": 0.0036217,
+      "weight": 0.00362322,
       "cusip": "Y83139140",
       "company": "cusip:Y83139140"
-    },
-    {
-      "name": "Lindsay Corp",
-      "ticker": "LNN",
-      "asset_type": "Equity",
-      "weight": 0.00336622,
-      "cusip": "535555106",
-      "company": "cusip:535555106"
-    },
-    {
-      "name": "Wienerberger AG",
-      "ticker": "WIE",
-      "asset_type": "Equity",
-      "weight": 0.0033096,
-      "cusip": "A95384110",
-      "company": "cusip:A95384110"
-    },
-    {
-      "name": "Beijing Enterprises Water Group Ltd",
-      "ticker": "371",
-      "asset_type": "Equity",
-      "weight": 0.00315989,
-      "cusip": "G0957L109",
-      "company": "cusip:G0957L109"
     },
     {
       "name": "PILLAR Corp /Japan",
       "ticker": "6490",
       "asset_type": "Equity",
-      "weight": 0.00302306,
+      "weight": 0.00342277,
       "cusip": "J55182109",
       "company": "cusip:J55182109"
+    },
+    {
+      "name": "Lindsay Corp",
+      "ticker": "LNN",
+      "asset_type": "Equity",
+      "weight": 0.00337764,
+      "cusip": "535555106",
+      "company": "cusip:535555106"
+    },
+    {
+      "name": "Beijing Enterprises Water Group Ltd",
+      "ticker": "371",
+      "asset_type": "Equity",
+      "weight": 0.00318286,
+      "cusip": "G0957L109",
+      "company": "cusip:G0957L109"
+    },
+    {
+      "name": "Wienerberger AG",
+      "ticker": "WIE",
+      "asset_type": "Equity",
+      "weight": 0.0030322,
+      "cusip": "A95384110",
+      "company": "cusip:A95384110"
     },
     {
       "name": "Kemira Oyj",
       "ticker": "KEMIRA",
       "asset_type": "Equity",
-      "weight": 0.00300112,
+      "weight": 0.00300125,
       "cusip": "X44073108",
       "company": "cusip:X44073108"
     },
@@ -384,7 +384,7 @@
       "name": "York Water Co/The",
       "ticker": "YORW",
       "asset_type": "Equity",
-      "weight": 0.00296289,
+      "weight": 0.00294757,
       "cusip": "987184108",
       "company": "cusip:987184108"
     },
@@ -392,7 +392,7 @@
       "name": "NWPX Infrastructure Inc",
       "ticker": "NWPX",
       "asset_type": "Equity",
-      "weight": 0.00285901,
+      "weight": 0.0029288,
       "cusip": "667746101",
       "company": "cusip:667746101"
     },
@@ -400,7 +400,7 @@
       "name": "Kitz Corp",
       "ticker": "6498",
       "asset_type": "Equity",
-      "weight": 0.0027422,
+      "weight": 0.0028646,
       "cusip": "J34039115",
       "company": "cusip:J34039115"
     },
@@ -408,7 +408,7 @@
       "name": "Power & Water Utility Co for Jubail & Yanbu",
       "ticker": "MARAFIQ",
       "asset_type": "Equity",
-      "weight": 0.00263814,
+      "weight": 0.00275531,
       "cusip": "M7S61K102",
       "company": "cusip:M7S61K102"
     },
@@ -416,7 +416,7 @@
       "name": "TETRA Technologies Inc",
       "ticker": "TTI",
       "asset_type": "Equity",
-      "weight": 0.00245275,
+      "weight": 0.00265234,
       "cusip": "88162F105",
       "company": "cusip:88162F105"
     },
@@ -424,7 +424,7 @@
       "name": "Consolidated Water Co Ltd",
       "ticker": "CWCO",
       "asset_type": "Equity",
-      "weight": 0.00220703,
+      "weight": 0.00218847,
       "cusip": "G23773107",
       "company": "cusip:G23773107"
     },
@@ -432,7 +432,7 @@
       "name": "Onterris Inc",
       "ticker": "ONT",
       "asset_type": "Equity",
-      "weight": 0.00193875,
+      "weight": 0.00209477,
       "cusip": "615111101",
       "company": "cusip:615111101"
     },
@@ -440,7 +440,7 @@
       "name": "AlKhorayef Water & Power Technologies Co",
       "ticker": "AWPT",
       "asset_type": "Equity",
-      "weight": 0.00160495,
+      "weight": 0.00163534,
       "cusip": "M0852G109",
       "company": "cusip:M0852G109"
     },
@@ -448,30 +448,22 @@
       "name": "CHENGDU XINGRONG INVESTMENT (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00155271,
+      "weight": 0.00155203,
       "company": "name:chengdu xingrong investment a sc sz"
     },
     {
       "name": "Tsukishima Holdings Co Ltd",
       "ticker": "6332",
       "asset_type": "Equity",
-      "weight": 0.00145742,
+      "weight": 0.00148726,
       "cusip": "J93321107",
       "company": "cusip:J93321107"
-    },
-    {
-      "name": "Genuit Group PLC",
-      "ticker": "GEN",
-      "asset_type": "Equity",
-      "weight": 0.00145043,
-      "cusip": "G7179X100",
-      "company": "cusip:G7179X100"
     },
     {
       "name": "Nikkiso Co Ltd",
       "ticker": "6376",
       "asset_type": "Equity",
-      "weight": 0.0013812,
+      "weight": 0.00145331,
       "cusip": "J51484103",
       "company": "cusip:J51484103"
     },
@@ -479,7 +471,7 @@
       "name": "Orbia Advance Corp SAB de CV",
       "ticker": "ORBIA*",
       "asset_type": "Equity",
-      "weight": 0.00137273,
+      "weight": 0.00141584,
       "cusip": "P7S81Y105",
       "company": "cusip:P7S81Y105"
     },
@@ -487,61 +479,69 @@
       "name": "Nomura Micro Science Co Ltd",
       "ticker": "6254",
       "asset_type": "Equity",
-      "weight": 0.00134162,
+      "weight": 0.0013997,
       "cusip": "J5893C102",
       "company": "cusip:J5893C102"
     },
     {
-      "name": "Amata Corp PCL",
-      "ticker": "AMATA-R",
+      "name": "Genuit Group PLC",
+      "ticker": "GEN",
       "asset_type": "Equity",
-      "weight": 0.00123816,
-      "cusip": "Y0099Y126",
-      "company": "cusip:Y0099Y126"
+      "weight": 0.0013433,
+      "cusip": "G7179X100",
+      "company": "cusip:G7179X100"
     },
     {
       "name": "Energy Recovery Inc",
       "ticker": "ERII",
       "asset_type": "Equity",
-      "weight": 0.00116362,
+      "weight": 0.00124083,
       "cusip": "29270J100",
       "company": "cusip:29270J100"
+    },
+    {
+      "name": "Amata Corp PCL",
+      "ticker": "AMATA-R",
+      "asset_type": "Equity",
+      "weight": 0.00119302,
+      "cusip": "Y0099Y126",
+      "company": "cusip:Y0099Y126"
+    },
+    {
+      "name": "Shikoku Kasei Holdings Corp",
+      "ticker": "4099",
+      "asset_type": "Equity",
+      "weight": 0.00111097,
+      "cusip": "J71993117",
+      "company": "cusip:J71993117"
     },
     {
       "name": "BEIJING CAPITAL A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00105494,
+      "weight": 0.00105291,
       "company": "name:beijing capital a hk"
     },
     {
       "name": "Zhongshan Public Utilities Group (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00101442,
+      "weight": 0.00101973,
       "company": "name:zhongshan public utilities group a sc sz"
     },
     {
       "name": "Jindal Saw Ltd",
       "ticker": "JSAW",
       "asset_type": "Equity",
-      "weight": 0.00097376,
+      "weight": 0.00092265,
       "cusip": "Y4448P133",
       "company": "cusip:Y4448P133"
-    },
-    {
-      "name": "Shikoku Kasei Holdings Corp",
-      "ticker": "4099",
-      "asset_type": "Equity",
-      "weight": 0.00097124,
-      "cusip": "J71993117",
-      "company": "cusip:J71993117"
     },
     {
       "name": "Kurimoto Ltd",
       "ticker": "5602",
       "asset_type": "Equity",
-      "weight": 0.00078394,
+      "weight": 0.00076007,
       "cusip": "J37178100",
       "company": "cusip:J37178100"
     },
@@ -549,29 +549,29 @@
       "name": "BEIJING ORIGNWTR A(HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00074715,
+      "weight": 0.00075918,
       "company": "name:beijing orignwtr a hk"
-    },
-    {
-      "name": "JIANGXI HONGCHENG ENVIRONMENT CO LTD A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00056454,
-      "company": "name:jiangxi hongcheng environment"
     },
     {
       "name": "Mitsubishi Kakoki Kaisha Ltd",
       "ticker": "6331",
       "asset_type": "Equity",
-      "weight": 0.00054903,
+      "weight": 0.00057348,
       "cusip": "J43787100",
       "company": "cusip:J43787100"
+    },
+    {
+      "name": "JIANGXI HONGCHENG ENVIRONMENT CO LTD A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00055997,
+      "company": "name:jiangxi hongcheng environment"
     },
     {
       "name": "Torishima Pump Manufacturing Co Ltd",
       "ticker": "6363",
       "asset_type": "Equity",
-      "weight": 0.00049478,
+      "weight": 0.00051554,
       "cusip": "J64169105",
       "company": "cusip:J64169105"
     },
@@ -579,57 +579,71 @@
       "name": "China Lesso Group Holdings Ltd",
       "ticker": "2128",
       "asset_type": "Equity",
-      "weight": 0.00045011,
+      "weight": 0.00047057,
       "cusip": "G2157Q102",
       "company": "cusip:G2157Q102"
     },
     {
-      "name": "CASH & EQUIVALENTS",
-      "ticker": "JPY",
-      "asset_type": "Currency",
-      "weight": 0.00010014,
+      "name": "Invesco Government & Agency Portfolio",
+      "ticker": "AGPXX",
+      "asset_type": "Money Market Fund, Taxable",
+      "weight": 0.00020812,
       "company": null
     },
     {
       "name": "Saudi Riyal",
       "ticker": "SAR",
       "asset_type": "Currency",
-      "weight": 4.989e-05,
+      "weight": 4.92e-05,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
-      "ticker": "CNH",
+      "ticker": "CNY",
       "asset_type": "Currency",
-      "weight": 1.402e-05,
+      "weight": 1.386e-05,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
-      "ticker": "INR",
+      "ticker": "EUR",
       "asset_type": "Currency",
-      "weight": 1.085e-05,
+      "weight": 7.29e-06,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "SEK",
       "asset_type": "Currency",
-      "weight": 4.67e-06,
+      "weight": 4.59e-06,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "GBP",
       "asset_type": "Currency",
-      "weight": 5.7e-07,
+      "weight": 5.6e-07,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "DKK",
       "asset_type": "Currency",
-      "weight": 3.8e-07,
+      "weight": 3.7e-07,
+      "company": null
+    },
+    {
+      "name": "CASH & EQUIVALENTS",
+      "ticker": "JPY",
+      "asset_type": "Currency",
+      "weight": 3.6e-07,
+      "company": null
+    },
+    {
+      "name": "CASH & EQUIVALENTS",
+      "ticker": "INR",
+      "asset_type": "Currency",
+      "weight": 2.8e-07,
       "company": null
     },
     {
@@ -643,6 +657,13 @@
       "name": "SECURITIES LENDING - BNYM",
       "ticker": null,
       "asset_type": "Uninvestible Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "CASH & EQUIVALENTS",
+      "ticker": "USD",
+      "asset_type": "Currency",
       "weight": 0.0,
       "company": null
     },
@@ -662,13 +683,6 @@
     },
     {
       "name": "CASH & EQUIVALENTS",
-      "ticker": "EUR",
-      "asset_type": "Currency",
-      "weight": -3.9e-07,
-      "company": null
-    },
-    {
-      "name": "CASH & EQUIVALENTS",
       "ticker": "MXN",
       "asset_type": "Currency",
       "weight": -1.49e-06,
@@ -678,21 +692,21 @@
       "name": "CASH & EQUIVALENTS",
       "ticker": "CHF",
       "asset_type": "Currency",
-      "weight": -2.03e-06,
+      "weight": -1.97e-06,
+      "company": null
+    },
+    {
+      "name": "CASH & EQUIVALENTS",
+      "ticker": "CNH",
+      "asset_type": "Currency",
+      "weight": -1.385e-05,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "CAD",
       "asset_type": "Currency",
-      "weight": -3.598e-05,
-      "company": null
-    },
-    {
-      "name": "CASH & EQUIVALENTS",
-      "ticker": "USD",
-      "asset_type": "Currency",
-      "weight": -0.0002811,
+      "weight": -3.57e-05,
       "company": null
     },
     {

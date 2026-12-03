@@ -1,73 +1,49 @@
 {
   "ticker": "QTUM",
-  "as_of": "2026-11-30",
-  "fetched_at": "2026-12-01T11:12:42.741568+00:00",
+  "as_of": "2026-12-02",
+  "fetched_at": "2026-12-03T21:49:23.266711+00:00",
   "stale": false,
   "source": "https://www.defianceetfs.com/qtum-full-holdings/",
   "holdings": [
     {
-      "name": "Cloudflare Inc",
-      "ticker": "NET",
-      "asset_type": "Equity",
-      "weight": 0.0213,
-      "cusip": "18915M107",
-      "company": "cusip:18915M107"
-    },
-    {
-      "name": "Elastic Nv",
-      "ticker": "ESTC",
-      "asset_type": "Equity",
-      "weight": 0.0197,
-      "cusip": "N14506104",
-      "company": "cusip:N14506104"
-    },
-    {
       "name": "Global Unichip Corp",
       "ticker": "3443 TT",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.021,
       "sedol": "B056381",
       "company": "cusip:Y2724H114"
     },
     {
-      "name": "Palantir Technologies Inc",
-      "ticker": "PLTR",
+      "name": "Cloudflare Inc",
+      "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.0182,
-      "cusip": "69608A108",
-      "company": "cusip:69608A108"
-    },
-    {
-      "name": "Radnet Inc",
-      "ticker": "RDNT",
-      "asset_type": "Equity",
-      "weight": 0.0177,
-      "cusip": "750491102",
-      "company": "cusip:750491102"
+      "weight": 0.0206,
+      "cusip": "18915M107",
+      "company": "cusip:18915M107"
     },
     {
       "name": "Arqit Quantum Inc",
       "ticker": "ARQQ",
       "asset_type": "Equity",
-      "weight": 0.0176,
+      "weight": 0.0197,
       "cusip": "G0567U127",
       "company": "cusip:G0567U127"
     },
     {
-      "name": "Microsoft Corp",
-      "ticker": "MSFT",
+      "name": "Palantir Technologies Inc",
+      "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0173,
-      "cusip": "594918104",
-      "company": "cusip:594918104"
+      "weight": 0.0194,
+      "cusip": "69608A108",
+      "company": "cusip:69608A108"
     },
     {
-      "name": "Reply Spa",
-      "ticker": "REY IM",
+      "name": "Elastic Nv",
+      "ticker": "ESTC",
       "asset_type": "Equity",
-      "weight": 0.0171,
-      "sedol": "BZ1DZ96",
-      "company": "name:reply"
+      "weight": 0.0182,
+      "cusip": "N14506104",
+      "company": "cusip:N14506104"
     },
     {
       "name": "Snowflake Inc",
@@ -81,15 +57,39 @@
       "name": "Nec Corp",
       "ticker": "6701 JP",
       "asset_type": "Equity",
-      "weight": 0.0169,
+      "weight": 0.0167,
       "sedol": "6640400",
       "company": "cusip:J48818207"
+    },
+    {
+      "name": "Reply Spa",
+      "ticker": "REY IM",
+      "asset_type": "Equity",
+      "weight": 0.0167,
+      "sedol": "BZ1DZ96",
+      "company": "name:reply"
+    },
+    {
+      "name": "Microsoft Corp",
+      "ticker": "MSFT",
+      "asset_type": "Equity",
+      "weight": 0.0165,
+      "cusip": "594918104",
+      "company": "cusip:594918104"
+    },
+    {
+      "name": "Radnet Inc",
+      "ticker": "RDNT",
+      "asset_type": "Equity",
+      "weight": 0.016,
+      "cusip": "750491102",
+      "company": "cusip:750491102"
     },
     {
       "name": "Hitachi Ltd",
       "ticker": "6501 JP",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0159,
       "sedol": "6429104",
       "company": "cusip:J20454112"
     },
@@ -97,17 +97,9 @@
       "name": "Lockheed Martin Corp",
       "ticker": "LMT",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0159,
       "cusip": "539830109",
       "company": "cusip:539830109"
-    },
-    {
-      "name": "Ntt Inc",
-      "ticker": "9432 JT",
-      "asset_type": "Equity",
-      "weight": 0.0161,
-      "sedol": "6641373",
-      "company": "cusip:J59396101"
     },
     {
       "name": "Rtx Corp",
@@ -118,58 +110,90 @@
       "company": "cusip:75513E101"
     },
     {
-      "name": "Teradata Corp",
-      "ticker": "TDC",
+      "name": "Ntt Inc",
+      "ticker": "9432 JT",
       "asset_type": "Equity",
       "weight": 0.0154,
-      "cusip": "88076W103",
-      "company": "cusip:88076W103"
+      "sedol": "6641373",
+      "company": "cusip:J59396101"
     },
     {
       "name": "Amazon.com Inc",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0153,
+      "weight": 0.0152,
       "cusip": "023135106",
       "company": "cusip:023135106"
-    },
-    {
-      "name": "Fujitsu Ltd",
-      "ticker": "6702 JP",
-      "asset_type": "Equity",
-      "weight": 0.0151,
-      "sedol": "6356945",
-      "company": "cusip:J15708159"
-    },
-    {
-      "name": "Wipro Ltd",
-      "ticker": "WIT",
-      "asset_type": "Equity",
-      "weight": 0.0148,
-      "cusip": "97651M109",
-      "company": "cusip:97651M109"
     },
     {
       "name": "Airbus Group Se",
       "ticker": "AIR FP",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.015,
       "sedol": "4012250",
       "company": "cusip:N0280G100"
+    },
+    {
+      "name": "Fujitsu Ltd",
+      "ticker": "6702 JP",
+      "asset_type": "Equity",
+      "weight": 0.0149,
+      "sedol": "6356945",
+      "company": "cusip:J15708159"
+    },
+    {
+      "name": "Horizon Quantum Holdings Ltd",
+      "ticker": "HQ",
+      "asset_type": "Equity",
+      "weight": 0.0148,
+      "cusip": "Y4000A102",
+      "company": "cusip:Y4000A102"
+    },
+    {
+      "name": "Teradata Corp",
+      "ticker": "TDC",
+      "asset_type": "Equity",
+      "weight": 0.0147,
+      "cusip": "88076W103",
+      "company": "cusip:88076W103"
     },
     {
       "name": "Northrop Grumman Corp",
       "ticker": "NOC",
       "asset_type": "Equity",
-      "weight": 0.0145,
+      "weight": 0.0143,
       "cusip": "666807102",
       "company": "cusip:666807102"
+    },
+    {
+      "name": "Wipro Ltd",
+      "ticker": "WIT",
+      "asset_type": "Equity",
+      "weight": 0.0143,
+      "cusip": "97651M109",
+      "company": "cusip:97651M109"
+    },
+    {
+      "name": "Advanced Micro Devices Inc",
+      "ticker": "AMD",
+      "asset_type": "Equity",
+      "weight": 0.0139,
+      "cusip": "007903107",
+      "company": "cusip:007903107"
+    },
+    {
+      "name": "Hewlett Packard Enterprise Co",
+      "ticker": "HPE",
+      "asset_type": "Equity",
+      "weight": 0.0139,
+      "cusip": "42824C109",
+      "company": "cusip:42824C109"
     },
     {
       "name": "Texas Instruments Inc",
       "ticker": "TXN",
       "asset_type": "Equity",
-      "weight": 0.0142,
+      "weight": 0.0139,
       "cusip": "882508104",
       "company": "cusip:882508104"
     },
@@ -177,79 +201,31 @@
       "name": "Asustek Computer Inc",
       "ticker": "2357 TT",
       "asset_type": "Equity",
-      "weight": 0.014,
+      "weight": 0.0134,
       "sedol": "6051046",
       "company": "name:asustek computer"
-    },
-    {
-      "name": "Hewlett Packard Enterprise Co",
-      "ticker": "HPE",
-      "asset_type": "Equity",
-      "weight": 0.0138,
-      "cusip": "42824C109",
-      "company": "cusip:42824C109"
-    },
-    {
-      "name": "Horizon Quantum Holdings Ltd",
-      "ticker": "HQ",
-      "asset_type": "Equity",
-      "weight": 0.0137,
-      "cusip": "Y4000A102",
-      "company": "cusip:Y4000A102"
-    },
-    {
-      "name": "Alchip Technologies Ltd",
-      "ticker": "3661 TT",
-      "asset_type": "Equity",
-      "weight": 0.0133,
-      "sedol": "B4TPSL0",
-      "company": "cusip:G02242108"
-    },
-    {
-      "name": "Advanced Micro Devices Inc",
-      "ticker": "AMD",
-      "asset_type": "Equity",
-      "weight": 0.0133,
-      "cusip": "007903107",
-      "company": "cusip:007903107"
-    },
-    {
-      "name": "Mongodb Inc",
-      "ticker": "MDB",
-      "asset_type": "Equity",
-      "weight": 0.0133,
-      "cusip": "60937P106",
-      "company": "cusip:60937P106"
     },
     {
       "name": "Nutanix Inc",
       "ticker": "NTNX",
       "asset_type": "Equity",
-      "weight": 0.0133,
+      "weight": 0.013,
       "cusip": "67059N108",
       "company": "cusip:67059N108"
     },
     {
-      "name": "Mediatek Inc",
-      "ticker": "2454 TT",
+      "name": "Alchip Technologies Ltd",
+      "ticker": "3661 TT",
       "asset_type": "Equity",
-      "weight": 0.0131,
-      "sedol": "6372480",
-      "company": "cusip:Y5945U103"
-    },
-    {
-      "name": "Koninklijke Kpn Nv",
-      "ticker": "KPN NA",
-      "asset_type": "Equity",
-      "weight": 0.0131,
-      "sedol": "5956078",
-      "company": "name:koninklijke kpn"
+      "weight": 0.0129,
+      "sedol": "B4TPSL0",
+      "company": "cusip:G02242108"
     },
     {
       "name": "Synopsys Inc",
       "ticker": "SNPS",
       "asset_type": "Equity",
-      "weight": 0.0131,
+      "weight": 0.0128,
       "cusip": "871607107",
       "company": "cusip:871607107"
     },
@@ -262,6 +238,22 @@
       "company": "cusip:459200101"
     },
     {
+      "name": "Koninklijke Kpn Nv",
+      "ticker": "KPN NA",
+      "asset_type": "Equity",
+      "weight": 0.0127,
+      "sedol": "5956078",
+      "company": "name:koninklijke kpn"
+    },
+    {
+      "name": "Lattice Semiconductor Corp",
+      "ticker": "LSCC",
+      "asset_type": "Equity",
+      "weight": 0.0127,
+      "cusip": "518415104",
+      "company": "cusip:518415104"
+    },
+    {
       "name": "NXP Semiconductors N V",
       "ticker": "NXPI",
       "asset_type": "Equity",
@@ -270,60 +262,60 @@
       "company": "cusip:N6596X109"
     },
     {
-      "name": "Analog Devices Inc",
-      "ticker": "ADI",
+      "name": "Broadcom Inc",
+      "ticker": "AVGO",
       "asset_type": "Equity",
       "weight": 0.0126,
-      "cusip": "032654105",
-      "company": "cusip:032654105"
+      "cusip": "11135F101",
+      "company": "cusip:11135F101"
     },
     {
-      "name": "Qualcomm Inc",
-      "ticker": "QCOM",
+      "name": "Mediatek Inc",
+      "ticker": "2454 TT",
       "asset_type": "Equity",
-      "weight": 0.0126,
-      "cusip": "747525103",
-      "company": "cusip:747525103"
+      "weight": 0.0125,
+      "sedol": "6372480",
+      "company": "cusip:Y5945U103"
     },
     {
       "name": "Taiwan Semiconductor Manufacturing Co Ltd",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0126,
+      "weight": 0.0125,
       "cusip": "874039100",
       "company": "cusip:874039100"
+    },
+    {
+      "name": "Analog Devices Inc",
+      "ticker": "ADI",
+      "asset_type": "Equity",
+      "weight": 0.0123,
+      "cusip": "032654105",
+      "company": "cusip:032654105"
+    },
+    {
+      "name": "Quantinuum Inc",
+      "ticker": "QNT",
+      "asset_type": "Equity",
+      "weight": 0.0121,
+      "cusip": "74768A104",
+      "company": "cusip:74768A104"
     },
     {
       "name": "Mitsubishi Electric Corp",
       "ticker": "6503 JP",
       "asset_type": "Equity",
-      "weight": 0.0123,
+      "weight": 0.012,
       "sedol": "6597045",
       "company": "cusip:J43873116"
     },
     {
-      "name": "Broadcom Inc",
-      "ticker": "AVGO",
+      "name": "Qualcomm Inc",
+      "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0123,
-      "cusip": "11135F101",
-      "company": "cusip:11135F101"
-    },
-    {
-      "name": "Lattice Semiconductor Corp",
-      "ticker": "LSCC",
-      "asset_type": "Equity",
-      "weight": 0.0122,
-      "cusip": "518415104",
-      "company": "cusip:518415104"
-    },
-    {
-      "name": "Hon Hai Precision Industry Co Ltd",
-      "ticker": "2317 TT",
-      "asset_type": "Equity",
-      "weight": 0.0118,
-      "sedol": "6438564",
-      "company": "name:hon hai precision industry"
+      "weight": 0.0119,
+      "cusip": "747525103",
+      "company": "cusip:747525103"
     },
     {
       "name": "Cisco Systems Inc",
@@ -334,50 +326,74 @@
       "company": "cusip:17275R102"
     },
     {
-      "name": "Alphabet Inc",
-      "ticker": "GOOGL",
-      "asset_type": "Equity",
-      "weight": 0.0117,
-      "cusip": "02079K305",
-      "company": "cusip:02079K107"
-    },
-    {
       "name": "Abb Ltd",
       "ticker": "ABBN SW",
       "asset_type": "Equity",
-      "weight": 0.0113,
+      "weight": 0.0114,
       "sedol": "7108899",
       "company": "cusip:H0010V101"
     },
     {
-      "name": "Cadence Design Systems Inc",
-      "ticker": "CDNS",
+      "name": "Hon Hai Precision Industry Co Ltd",
+      "ticker": "2317 TT",
       "asset_type": "Equity",
-      "weight": 0.0112,
-      "cusip": "127387108",
-      "company": "cusip:127387108"
+      "weight": 0.0113,
+      "sedol": "6438564",
+      "company": "name:hon hai precision industry"
     },
     {
-      "name": "Orange S.a.",
-      "ticker": "ORA FP",
+      "name": "Alphabet Inc",
+      "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.0111,
-      "sedol": "5176177",
-      "company": "cusip:F6866T100"
+      "weight": 0.0112,
+      "cusip": "02079K305",
+      "company": "cusip:02079K107"
     },
     {
       "name": "Micron Technology Inc",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0109,
+      "weight": 0.0111,
       "cusip": "595112103",
       "company": "cusip:595112103"
+    },
+    {
+      "name": "Cadence Design Systems Inc",
+      "ticker": "CDNS",
+      "asset_type": "Equity",
+      "weight": 0.011,
+      "cusip": "127387108",
+      "company": "cusip:127387108"
+    },
+    {
+      "name": "Nve Corp",
+      "ticker": "NVEC",
+      "asset_type": "Equity",
+      "weight": 0.011,
+      "cusip": "629445206",
+      "company": "cusip:629445206"
+    },
+    {
+      "name": "Orange S.a.",
+      "ticker": "ORA FP",
+      "asset_type": "Equity",
+      "weight": 0.0109,
+      "sedol": "5176177",
+      "company": "cusip:F6866T100"
+    },
+    {
+      "name": "Mongodb Inc",
+      "ticker": "MDB",
+      "asset_type": "Equity",
+      "weight": 0.0107,
+      "cusip": "60937P106",
+      "company": "cusip:60937P106"
     },
     {
       "name": "Alibaba Group Holding Ltd",
       "ticker": "BABA",
       "asset_type": "Equity",
-      "weight": 0.0108,
+      "weight": 0.0105,
       "cusip": "01609W102",
       "company": "cusip:01609W102"
     },
@@ -385,7 +401,7 @@
       "name": "Asml Holding Nv",
       "ticker": "ASML",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0104,
       "cusip": "N07059210",
       "company": "cusip:N07059202"
     },
@@ -393,49 +409,17 @@
       "name": "Nvidia Corp",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0104,
       "cusip": "67066G104",
       "company": "cusip:67066G104"
     },
     {
-      "name": "Nve Corp",
-      "ticker": "NVEC",
+      "name": "Coherent Corp",
+      "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.0107,
-      "cusip": "629445206",
-      "company": "cusip:629445206"
-    },
-    {
-      "name": "Quantinuum Inc",
-      "ticker": "QNT",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "cusip": "74768A104",
-      "company": "cusip:74768A104"
-    },
-    {
-      "name": "Cirrus Logic Inc",
-      "ticker": "CRUS",
-      "asset_type": "Equity",
-      "weight": 0.0104,
-      "cusip": "172755100",
-      "company": "cusip:172755100"
-    },
-    {
-      "name": "Tokyo Electron Ltd",
-      "ticker": "8035 JP",
-      "asset_type": "Equity",
-      "weight": 0.01,
-      "sedol": "6895675",
-      "company": "name:tokyo electron"
-    },
-    {
-      "name": "Microchip Technology Inc",
-      "ticker": "MCHP",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "595017104",
-      "company": "cusip:595017104"
+      "weight": 0.0101,
+      "cusip": "19247G107",
+      "company": "cusip:19247G107"
     },
     {
       "name": "Onto Innovation Inc",
@@ -446,18 +430,34 @@
       "company": "cusip:683344105"
     },
     {
-      "name": "Coherent Corp",
-      "ticker": "COHR",
+      "name": "Cirrus Logic Inc",
+      "ticker": "CRUS",
       "asset_type": "Equity",
-      "weight": 0.0096,
-      "cusip": "19247G107",
-      "company": "cusip:19247G107"
+      "weight": 0.0098,
+      "cusip": "172755100",
+      "company": "cusip:172755100"
+    },
+    {
+      "name": "Tokyo Electron Ltd",
+      "ticker": "8035 JP",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "sedol": "6895675",
+      "company": "name:tokyo electron"
+    },
+    {
+      "name": "Microchip Technology Inc",
+      "ticker": "MCHP",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "595017104",
+      "company": "cusip:595017104"
     },
     {
       "name": "Kla Corp",
       "ticker": "KLAC",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0095,
       "cusip": "482480100",
       "company": "cusip:482480100"
     },
@@ -465,31 +465,31 @@
       "name": "Teradyne Inc",
       "ticker": "TER",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0095,
       "cusip": "880770102",
       "company": "cusip:880770102"
+    },
+    {
+      "name": "Infleqtion Inc",
+      "ticker": "INFQ",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "45676K103",
+      "company": "cusip:45676K103"
     },
     {
       "name": "Applied Materials Inc",
       "ticker": "AMAT",
       "asset_type": "Equity",
-      "weight": 0.0094,
+      "weight": 0.0092,
       "cusip": "038222105",
       "company": "cusip:038222105"
-    },
-    {
-      "name": "Astera Labs Inc",
-      "ticker": "ALAB",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "04626A103",
-      "company": "cusip:04626A103"
     },
     {
       "name": "Asm International Nv",
       "ticker": "ASM NA",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.0091,
       "sedol": "5165294",
       "company": "cusip:N07045201"
     },
@@ -497,7 +497,7 @@
       "name": "Mks Inc",
       "ticker": "MKSI",
       "asset_type": "Equity",
-      "weight": 0.0089,
+      "weight": 0.0091,
       "cusip": "55306N104",
       "company": "cusip:55306N104"
     },
@@ -505,17 +505,17 @@
       "name": "Renesas Electronics Corp",
       "ticker": "6723 JP",
       "asset_type": "Equity",
-      "weight": 0.0088,
+      "weight": 0.009,
       "sedol": "6635677",
       "company": "cusip:J4881V107"
     },
     {
-      "name": "Lam Research Corp",
-      "ticker": "LRCX",
+      "name": "Btq Technologies Corp",
+      "ticker": "BTQ",
       "asset_type": "Equity",
-      "weight": 0.0087,
-      "cusip": "512807306",
-      "company": "cusip:512807306"
+      "weight": 0.009,
+      "cusip": "055869101",
+      "company": "cusip:055869101"
     },
     {
       "name": "ON Semiconductor Corp",
@@ -526,26 +526,26 @@
       "company": "cusip:682189105"
     },
     {
-      "name": "Nokia Oyj",
-      "ticker": "NOK",
+      "name": "Astera Labs Inc",
+      "ticker": "ALAB",
       "asset_type": "Equity",
-      "weight": 0.0083,
-      "cusip": "654902204",
-      "company": "cusip:654902204"
+      "weight": 0.0086,
+      "cusip": "04626A103",
+      "company": "cusip:04626A103"
     },
     {
-      "name": "Stmicroelectronics Nv",
-      "ticker": "STM",
+      "name": "Lam Research Corp",
+      "ticker": "LRCX",
       "asset_type": "Equity",
-      "weight": 0.0083,
-      "cusip": "861012102",
-      "company": "cusip:861012102"
+      "weight": 0.0085,
+      "cusip": "512807306",
+      "company": "cusip:512807306"
     },
     {
       "name": "Marvell Technology Inc",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0081,
+      "weight": 0.0084,
       "cusip": "573874104",
       "company": "cusip:573874104"
     },
@@ -553,17 +553,41 @@
       "name": "Tower Semiconductor Ltd",
       "ticker": "TSEM",
       "asset_type": "Equity",
-      "weight": 0.0081,
+      "weight": 0.0083,
       "cusip": "M87915274",
       "company": "cusip:M87915274"
     },
     {
-      "name": "Arm Holdings Plc",
-      "ticker": "ARM",
+      "name": "Nokia Oyj",
+      "ticker": "NOK",
+      "asset_type": "Equity",
+      "weight": 0.0082,
+      "cusip": "654902204",
+      "company": "cusip:654902204"
+    },
+    {
+      "name": "Stmicroelectronics Nv",
+      "ticker": "STM",
+      "asset_type": "Equity",
+      "weight": 0.0082,
+      "cusip": "861012102",
+      "company": "cusip:861012102"
+    },
+    {
+      "name": "Quantum Computing Inc",
+      "ticker": "QUBT",
+      "asset_type": "Equity",
+      "weight": 0.008,
+      "cusip": "74766W108",
+      "company": "cusip:74766W108"
+    },
+    {
+      "name": "Honeywell International Inc",
+      "ticker": "HON",
       "asset_type": "Equity",
       "weight": 0.0079,
-      "cusip": "042068205",
-      "company": "cusip:042068205"
+      "cusip": "438516205",
+      "company": "cusip:438516205"
     },
     {
       "name": "Infineon Technologies Ag",
@@ -574,20 +598,12 @@
       "company": "cusip:D35415104"
     },
     {
-      "name": "Baidu Inc",
-      "ticker": "BIDU",
+      "name": "Arm Holdings Plc",
+      "ticker": "ARM",
       "asset_type": "Equity",
       "weight": 0.0078,
-      "cusip": "056752108",
-      "company": "cusip:056752108"
-    },
-    {
-      "name": "Honeywell International Inc",
-      "ticker": "HON",
-      "asset_type": "Equity",
-      "weight": 0.0078,
-      "cusip": "438516205",
-      "company": "cusip:438516205"
+      "cusip": "042068205",
+      "company": "cusip:042068205"
     },
     {
       "name": "Intel Corp",
@@ -598,68 +614,60 @@
       "company": "cusip:458140100"
     },
     {
-      "name": "Oracle Corp",
-      "ticker": "ORCL",
+      "name": "Baidu Inc",
+      "ticker": "BIDU",
       "asset_type": "Equity",
       "weight": 0.0077,
-      "cusip": "68389X105",
-      "company": "cusip:68389X105"
-    },
-    {
-      "name": "Infleqtion Inc",
-      "ticker": "INFQ",
-      "asset_type": "Equity",
-      "weight": 0.0076,
-      "cusip": "45676K103",
-      "company": "cusip:45676K103"
-    },
-    {
-      "name": "Quantum Computing Inc",
-      "ticker": "QUBT",
-      "asset_type": "Equity",
-      "weight": 0.0075,
-      "cusip": "74766W108",
-      "company": "cusip:74766W108"
+      "cusip": "056752108",
+      "company": "cusip:056752108"
     },
     {
       "name": "Coreweave Inc",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.0075,
       "cusip": "21873S108",
       "company": "cusip:21873S108"
     },
     {
-      "name": "Ionq Inc",
-      "ticker": "IONQ",
+      "name": "Oracle Corp",
+      "ticker": "ORCL",
       "asset_type": "Equity",
-      "weight": 0.0065,
-      "cusip": "46222L108",
-      "company": "cusip:46222L108"
+      "weight": 0.0073,
+      "cusip": "68389X105",
+      "company": "cusip:68389X105"
     },
     {
       "name": "Rigetti Computing Inc",
       "ticker": "RGTI",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0073,
       "cusip": "76655K103",
       "company": "cusip:76655K103"
+    },
+    {
+      "name": "Quantum Emotion Corp",
+      "ticker": "QNC",
+      "asset_type": "Equity",
+      "weight": 0.0071,
+      "cusip": "74767K103",
+      "company": "cusip:74767K103"
+    },
+    {
+      "name": "Ionq Inc",
+      "ticker": "IONQ",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "cusip": "46222L108",
+      "company": "cusip:46222L108"
     },
     {
       "name": "Nebius Group Nv",
       "ticker": "NBIS",
       "asset_type": "Equity",
-      "weight": 0.0064,
+      "weight": 0.0066,
       "cusip": "N97284108",
       "company": "cusip:N97284108"
-    },
-    {
-      "name": "Btq Technologies Corp",
-      "ticker": "BTQ",
-      "asset_type": "Equity",
-      "weight": 0.0063,
-      "cusip": "055869101",
-      "company": "cusip:055869101"
     },
     {
       "name": "Honeywell Aerospace Inc",
@@ -670,18 +678,10 @@
       "company": "cusip:43849R105"
     },
     {
-      "name": "Quantum Emotion Corp",
-      "ticker": "QNC",
-      "asset_type": "Equity",
-      "weight": 0.0054,
-      "cusip": "74767K103",
-      "company": "cusip:74767K103"
-    },
-    {
       "name": "D-wave Quantum Inc",
       "ticker": "QBTS",
       "asset_type": "Equity",
-      "weight": 0.0049,
+      "weight": 0.0055,
       "cusip": "26740W109",
       "company": "cusip:26740W109"
     },
@@ -689,7 +689,7 @@
       "name": "Xanadu Quantum Technologies Ltd",
       "ticker": "XNDU",
       "asset_type": "Equity",
-      "weight": 0.0031,
+      "weight": 0.0039,
       "cusip": "98390R102",
       "company": "cusip:98390R102"
     },
@@ -697,7 +697,7 @@
       "name": "First American Government Obligations Fund 12/01/2031",
       "ticker": "FGXXX",
       "asset_type": "Equity",
-      "weight": 0.0019,
+      "weight": 0.0018,
       "cusip": "31846V336",
       "company": "cusip:31846V336"
     },
@@ -705,14 +705,14 @@
       "name": "Cash & Other",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.001,
+      "weight": 0.0009,
       "company": null
     },
     {
       "name": "Japanese Yen",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0004,
+      "weight": 0.0005,
       "company": null
     },
     {
