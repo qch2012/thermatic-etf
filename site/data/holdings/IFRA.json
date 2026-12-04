@@ -1,7 +1,7 @@
 {
   "ticker": "IFRA",
-  "as_of": "2026-12-02",
-  "fetched_at": "2026-12-03T21:49:11.907078+00:00",
+  "as_of": "2026-12-03",
+  "fetched_at": "2026-12-04T11:16:48.083975+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/294315/ishares-u-s-infrastructure-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "NEXTERA ENERGY",
       "ticker": "NEE",
       "asset_type": "Equity",
-      "weight": 0.042,
+      "weight": 0.0417,
       "location": "United States",
       "company": "cusip:65339F101"
     },
@@ -17,7 +17,7 @@
       "name": "UNION PACIFIC",
       "ticker": "UNP",
       "asset_type": "Equity",
-      "weight": 0.042,
+      "weight": 0.0415,
       "location": "United States",
       "company": "name:union pacific@united states"
     },
@@ -25,7 +25,7 @@
       "name": "QUANTA SERVICES INC",
       "ticker": "PWR",
       "asset_type": "Equity",
-      "weight": 0.039,
+      "weight": 0.0387,
       "location": "United States",
       "company": "cusip:74762E102"
     },
@@ -33,7 +33,7 @@
       "name": "CSX",
       "ticker": "CSX",
       "asset_type": "Equity",
-      "weight": 0.0375,
+      "weight": 0.0373,
       "location": "United States",
       "company": "name:csx@united states"
     },
@@ -41,15 +41,23 @@
       "name": "SOUTHERN",
       "ticker": "SO",
       "asset_type": "Equity",
-      "weight": 0.0313,
+      "weight": 0.0312,
       "location": "United States",
       "company": "cusip:842587107"
+    },
+    {
+      "name": "CATERPILLAR INC",
+      "ticker": "CAT",
+      "asset_type": "Equity",
+      "weight": 0.0292,
+      "location": "United States",
+      "company": "cusip:149123101"
     },
     {
       "name": "NORFOLK SOUTHERN CORP",
       "ticker": "NSC",
       "asset_type": "Equity",
-      "weight": 0.0293,
+      "weight": 0.0291,
       "location": "United States",
       "company": "name:norfolk southern@united states"
     },
@@ -57,25 +65,25 @@
       "name": "DUKE ENERGY CORP",
       "ticker": "DUK",
       "asset_type": "Equity",
-      "weight": 0.0291,
-      "location": "United States",
-      "company": "cusip:26441C204"
-    },
-    {
-      "name": "CATERPILLAR INC",
-      "ticker": "CAT",
-      "asset_type": "Equity",
       "weight": 0.0289,
       "location": "United States",
-      "company": "cusip:149123101"
+      "company": "cusip:26441C204"
     },
     {
       "name": "UNITED RENTALS",
       "ticker": "URI",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0277,
       "location": "United States",
       "company": "cusip:911363109"
+    },
+    {
+      "name": "WILLIAMS",
+      "ticker": "WMB",
+      "asset_type": "Equity",
+      "weight": 0.0254,
+      "location": "United States",
+      "company": "name:williams@united states"
     },
     {
       "name": "CONSTELLATION ENERGY CORP",
@@ -86,18 +94,10 @@
       "company": "cusip:21037T109"
     },
     {
-      "name": "WILLIAMS",
-      "ticker": "WMB",
-      "asset_type": "Equity",
-      "weight": 0.025,
-      "location": "United States",
-      "company": "name:williams@united states"
-    },
-    {
       "name": "CRH PUBLIC LIMITED PLC",
       "ticker": "CRH",
       "asset_type": "Equity",
-      "weight": 0.024,
+      "weight": 0.0245,
       "location": "United States",
       "company": "name:crh public@united states"
     },
@@ -105,7 +105,7 @@
       "name": "NUCOR",
       "ticker": "NUE",
       "asset_type": "Equity",
-      "weight": 0.0225,
+      "weight": 0.0227,
       "location": "United States",
       "company": "name:nucor@united states"
     },
@@ -113,7 +113,7 @@
       "name": "AMERICAN ELECTRIC POWER INC",
       "ticker": "AEP",
       "asset_type": "Equity",
-      "weight": 0.0201,
+      "weight": 0.02,
       "location": "United States",
       "company": "cusip:025537101"
     },
@@ -121,7 +121,7 @@
       "name": "TC ENERGY",
       "ticker": "TRP",
       "asset_type": "Equity",
-      "weight": 0.0191,
+      "weight": 0.0188,
       "location": "Canada",
       "company": "cusip:87807B909"
     },
@@ -129,7 +129,7 @@
       "name": "KINDER MORGAN",
       "ticker": "KMI",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0182,
       "location": "United States",
       "company": "cusip:49456B101"
     },
@@ -137,7 +137,7 @@
       "name": "DOMINION ENERGY",
       "ticker": "D",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0173,
       "location": "United States",
       "company": "cusip:25746U109"
     },
@@ -153,7 +153,7 @@
       "name": "ONEOK",
       "ticker": "OKE",
       "asset_type": "Equity",
-      "weight": 0.0164,
+      "weight": 0.0161,
       "location": "United States",
       "company": "cusip:30609A109"
     },
@@ -161,7 +161,7 @@
       "name": "SEMPRA",
       "ticker": "SRE",
       "asset_type": "Equity",
-      "weight": 0.015,
+      "weight": 0.0151,
       "location": "United States",
       "company": "cusip:816851109"
     },
@@ -169,7 +169,7 @@
       "name": "XCEL ENERGY INC",
       "ticker": "XEL",
       "asset_type": "Equity",
-      "weight": 0.0146,
+      "weight": 0.0145,
       "location": "United States",
       "company": "cusip:98389B100"
     },
@@ -185,7 +185,7 @@
       "name": "VULCAN MATERIALS",
       "ticker": "VMC",
       "asset_type": "Equity",
-      "weight": 0.0143,
+      "weight": 0.0144,
       "location": "United States",
       "company": "name:vulcan materials@united states"
     },
@@ -201,7 +201,7 @@
       "name": "VISTRA",
       "ticker": "VST",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0126,
       "location": "United States",
       "company": "cusip:92840M102"
     },
@@ -217,7 +217,7 @@
       "name": "MARTIN MARIETTA MATERIALS",
       "ticker": "MLM",
       "asset_type": "Equity",
-      "weight": 0.012,
+      "weight": 0.0124,
       "location": "United States",
       "company": "name:martin marietta materials@united states"
     },
@@ -233,7 +233,7 @@
       "name": "STEEL DYNAMICS INC",
       "ticker": "STLD",
       "asset_type": "Equity",
-      "weight": 0.0114,
+      "weight": 0.0115,
       "location": "United States",
       "company": "name:steel dynamics@united states"
     },
@@ -257,7 +257,7 @@
       "name": "ATI",
       "ticker": "ATI",
       "asset_type": "Equity",
-      "weight": 0.0102,
+      "weight": 0.0104,
       "location": "United States",
       "company": "cusip:01741R102"
     },
@@ -273,7 +273,7 @@
       "name": "AMEREN",
       "ticker": "AEE",
       "asset_type": "Equity",
-      "weight": 0.009,
+      "weight": 0.0089,
       "location": "United States",
       "company": "name:ameren@united states"
     },
@@ -294,14 +294,6 @@
       "company": "cusip:349553107"
     },
     {
-      "name": "RELIANCE STEEL & ALUMINUM",
-      "ticker": "RS",
-      "asset_type": "Equity",
-      "weight": 0.0083,
-      "location": "United States",
-      "company": "name:reliance steel aluminum@united states"
-    },
-    {
       "name": "ATMOS ENERGY",
       "ticker": "ATO",
       "asset_type": "Equity",
@@ -310,34 +302,34 @@
       "company": "name:atmos energy@united states"
     },
     {
-      "name": "DTE ENERGY",
-      "ticker": "DTE",
-      "asset_type": "Equity",
-      "weight": 0.0082,
-      "location": "United States",
-      "company": "name:dte energy@united states"
-    },
-    {
       "name": "AMRIZE AG",
       "ticker": "AMRZ",
       "asset_type": "Equity",
-      "weight": 0.0081,
+      "weight": 0.0082,
       "location": "United States",
       "company": "name:amrize@united states"
     },
     {
-      "name": "EVERSOURCE ENERGY",
-      "ticker": "ES",
+      "name": "RELIANCE STEEL & ALUMINUM",
+      "ticker": "RS",
       "asset_type": "Equity",
-      "weight": 0.0078,
+      "weight": 0.0082,
       "location": "United States",
-      "company": "name:eversource energy@united states"
+      "company": "name:reliance steel aluminum@united states"
+    },
+    {
+      "name": "DTE ENERGY",
+      "ticker": "DTE",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "location": "United States",
+      "company": "name:dte energy@united states"
     },
     {
       "name": "CENTERPOINT ENERGY",
       "ticker": "CNP",
       "asset_type": "Equity",
-      "weight": 0.0077,
+      "weight": 0.0078,
       "location": "United States",
       "company": "name:centerpoint energy@united states"
     },
@@ -350,6 +342,14 @@
       "company": "name:firstenergy@united states"
     },
     {
+      "name": "EVERSOURCE ENERGY",
+      "ticker": "ES",
+      "asset_type": "Equity",
+      "weight": 0.0076,
+      "location": "United States",
+      "company": "name:eversource energy@united states"
+    },
+    {
       "name": "PPL CORP",
       "ticker": "PPL",
       "asset_type": "Equity",
@@ -358,36 +358,36 @@
       "company": "name:ppl@united states"
     },
     {
-      "name": "EDISON INTERNATIONAL",
-      "ticker": "EIX",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "location": "United States",
-      "company": "name:edison international@united states"
-    },
-    {
       "name": "API GROUP",
       "ticker": "APG",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.0071,
       "location": "United States",
       "company": "cusip:00187Y100"
+    },
+    {
+      "name": "EDISON INTERNATIONAL",
+      "ticker": "EIX",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "location": "United States",
+      "company": "name:edison international@united states"
     },
     {
       "name": "JACOBS SOLUTIONS INC",
       "ticker": "J",
       "asset_type": "Equity",
-      "weight": 0.0068,
+      "weight": 0.0069,
       "location": "United States",
       "company": "cusip:46982L108"
     },
     {
-      "name": "CMS ENERGY",
-      "ticker": "CMS",
+      "name": "CARLISLE COMPANIES",
+      "ticker": "CSL",
       "asset_type": "Equity",
       "weight": 0.0063,
       "location": "United States",
-      "company": "name:cms energy@united states"
+      "company": "name:carlisle companies@united states"
     },
     {
       "name": "JAMES HARDIE INDUSTRIES PLC",
@@ -398,12 +398,12 @@
       "company": "name:james hardie industries@australia"
     },
     {
-      "name": "CARLISLE COMPANIES",
-      "ticker": "CSL",
+      "name": "CMS ENERGY",
+      "ticker": "CMS",
       "asset_type": "Equity",
       "weight": 0.0062,
       "location": "United States",
-      "company": "name:carlisle companies@united states"
+      "company": "name:cms energy@united states"
     },
     {
       "name": "NISOURCE",
@@ -412,6 +412,14 @@
       "weight": 0.0061,
       "location": "United States",
       "company": "cusip:65473P105"
+    },
+    {
+      "name": "CARPENTER TECHNOLOGY",
+      "ticker": "CRS",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "location": "United States",
+      "company": "cusip:144285103"
     },
     {
       "name": "NRG ENERGY INC",
@@ -428,14 +436,6 @@
       "weight": 0.0057,
       "location": "United States",
       "company": "cusip:30034W106"
-    },
-    {
-      "name": "CARPENTER TECHNOLOGY",
-      "ticker": "CRS",
-      "asset_type": "Equity",
-      "weight": 0.0055,
-      "location": "United States",
-      "company": "cusip:144285103"
     },
     {
       "name": "ALLIANT ENERGY CORP",
@@ -465,7 +465,7 @@
       "name": "MUELLER INDUSTRIES",
       "ticker": "MLI",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0045,
       "location": "United States",
       "company": "cusip:624756102"
     },
@@ -473,7 +473,7 @@
       "name": "SOLSTICE ADVANCED MATERIALS INC",
       "ticker": "SOLS",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.0044,
       "location": "United States",
       "company": "name:solstice advanced materials@united states"
     },
@@ -494,20 +494,20 @@
       "company": "cusip:85472N109"
     },
     {
-      "name": "STERLING INFRASTRUCTURE",
-      "ticker": "STRL",
-      "asset_type": "Equity",
-      "weight": 0.0038,
-      "location": "United States",
-      "company": "cusip:859241101"
-    },
-    {
       "name": "ESSENTIAL UTILITIES INC",
       "ticker": "WTRG",
       "asset_type": "Equity",
       "weight": 0.0037,
       "location": "United States",
       "company": "cusip:29670G102"
+    },
+    {
+      "name": "STERLING INFRASTRUCTURE",
+      "ticker": "STRL",
+      "asset_type": "Equity",
+      "weight": 0.0037,
+      "location": "United States",
+      "company": "cusip:859241101"
     },
     {
       "name": "TETRA TECH",
@@ -521,7 +521,7 @@
       "name": "OWENS CORNING",
       "ticker": "OC",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0037,
       "location": "United States",
       "company": "cusip:690742101"
     },
@@ -545,7 +545,7 @@
       "name": "OSHKOSH CORP",
       "ticker": "OSK",
       "asset_type": "Equity",
-      "weight": 0.0032,
+      "weight": 0.0033,
       "location": "United States",
       "company": "cusip:688239201"
     },
@@ -574,20 +574,20 @@
       "company": "name:bright horizon energy@united states"
     },
     {
-      "name": "IES",
-      "ticker": "IESC",
-      "asset_type": "Equity",
-      "weight": 0.0031,
-      "location": "United States",
-      "company": "name:ies@united states"
-    },
-    {
       "name": "SIMPSON MANUFACTURING",
       "ticker": "SSD",
       "asset_type": "Equity",
       "weight": 0.0031,
       "location": "United States",
       "company": "name:simpson manufacturing@united states"
+    },
+    {
+      "name": "IES",
+      "ticker": "IESC",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "location": "United States",
+      "company": "name:ies@united states"
     },
     {
       "name": "OGE ENERGY",
@@ -614,34 +614,26 @@
       "company": "name:armstrong world industries@united states"
     },
     {
-      "name": "EASTMAN CHEMICAL",
-      "ticker": "EMN",
-      "asset_type": "Equity",
-      "weight": 0.0026,
-      "location": "United States",
-      "company": "name:eastman chemical@united states"
-    },
-    {
-      "name": "CLEVELAND CLIFFS INC",
-      "ticker": "CLF",
-      "asset_type": "Equity",
-      "weight": 0.0026,
-      "location": "United States",
-      "company": "name:cleveland cliffs@united states"
-    },
-    {
       "name": "TEREX",
       "ticker": "TEX",
       "asset_type": "Equity",
-      "weight": 0.0026,
+      "weight": 0.0027,
       "location": "United States",
       "company": "cusip:880779103"
+    },
+    {
+      "name": "EASTMAN CHEMICAL",
+      "ticker": "EMN",
+      "asset_type": "Equity",
+      "weight": 0.0027,
+      "location": "United States",
+      "company": "name:eastman chemical@united states"
     },
     {
       "name": "FLUOR CORP",
       "ticker": "FLR",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.0026,
       "location": "United States",
       "company": "name:fluor@united states"
     },
@@ -654,12 +646,12 @@
       "company": "name:commercial metals@united states"
     },
     {
-      "name": "IDACORP",
-      "ticker": "IDA",
+      "name": "CLEVELAND CLIFFS INC",
+      "ticker": "CLF",
       "asset_type": "Equity",
-      "weight": 0.0024,
+      "weight": 0.0025,
       "location": "United States",
-      "company": "cusip:451107106"
+      "company": "name:cleveland cliffs@united states"
     },
     {
       "name": "BUILDERS FIRSTSOURCE",
@@ -668,6 +660,14 @@
       "weight": 0.0024,
       "location": "United States",
       "company": "name:builders firstsource@united states"
+    },
+    {
+      "name": "IDACORP",
+      "ticker": "IDA",
+      "asset_type": "Equity",
+      "weight": 0.0024,
+      "location": "United States",
+      "company": "cusip:451107106"
     },
     {
       "name": "GRANITE CONSTRUCTION",
@@ -681,17 +681,9 @@
       "name": "EAGLE MATERIALS INC",
       "ticker": "EXP",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.0022,
       "location": "United States",
       "company": "name:eagle materials@united states"
-    },
-    {
-      "name": "TREX",
-      "ticker": "TREX",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "location": "United States",
-      "company": "name:trex@united states"
     },
     {
       "name": "LOUISIANA PACIFIC",
@@ -700,6 +692,14 @@
       "weight": 0.0021,
       "location": "United States",
       "company": "name:louisiana pacific@united states"
+    },
+    {
+      "name": "TREX",
+      "ticker": "TREX",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "location": "United States",
+      "company": "name:trex@united states"
     },
     {
       "name": "ANTERO MIDSTREAM",
@@ -713,17 +713,9 @@
       "name": "VENTURE GLOBAL CLASS A",
       "ticker": "VG",
       "asset_type": "Equity",
-      "weight": 0.0019,
-      "location": "United States",
-      "company": "name:venture global@united states"
-    },
-    {
-      "name": "TXNM ENERGY INC",
-      "ticker": "TXNM",
-      "asset_type": "Equity",
       "weight": 0.0018,
       "location": "United States",
-      "company": "cusip:69349H107"
+      "company": "name:venture global@united states"
     },
     {
       "name": "EVERUS CONSTRUCTION GROUP",
@@ -734,20 +726,20 @@
       "company": "cusip:300426103"
     },
     {
+      "name": "TXNM ENERGY INC",
+      "ticker": "TXNM",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "location": "United States",
+      "company": "cusip:69349H107"
+    },
+    {
       "name": "SOUTHWEST GAS HOLDINGS",
       "ticker": "SWX",
       "asset_type": "Equity",
       "weight": 0.0018,
       "location": "United States",
       "company": "name:southwest gas holdings@united states"
-    },
-    {
-      "name": "TUTOR PERINI",
-      "ticker": "TPC",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "location": "United States",
-      "company": "cusip:901109108"
     },
     {
       "name": "MYR GROUP INC",
@@ -758,10 +750,18 @@
       "company": "cusip:55405W104"
     },
     {
+      "name": "TUTOR PERINI",
+      "ticker": "TPC",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "location": "United States",
+      "company": "cusip:901109108"
+    },
+    {
       "name": "ARGAN",
       "ticker": "AGX",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0016,
       "location": "United States",
       "company": "cusip:04010E109"
     },
@@ -777,7 +777,7 @@
       "name": "PORTLAND GENERAL ELECTRIC",
       "ticker": "POR",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0015,
       "location": "United States",
       "company": "cusip:736508847"
     },
@@ -798,12 +798,12 @@
       "company": "cusip:74164F103"
     },
     {
-      "name": "USD CASH",
-      "ticker": "USD",
-      "asset_type": "Cash",
+      "name": "CONSTRUCTION PARTNERS CLASS A",
+      "ticker": "ROAD",
+      "asset_type": "Equity",
       "weight": 0.0014,
       "location": "United States",
-      "company": null
+      "company": "cusip:21044C107"
     },
     {
       "name": "SPIRE INC",
@@ -814,12 +814,19 @@
       "company": "name:spire@united states"
     },
     {
-      "name": "CONSTRUCTION PARTNERS CLASS A",
-      "ticker": "ROAD",
-      "asset_type": "Equity",
+      "name": "USD CASH",
+      "ticker": "USD",
+      "asset_type": "Cash",
       "weight": 0.0014,
       "location": "United States",
-      "company": "cusip:21044C107"
+      "company": null
+    },
+    {
+      "name": "S&P MID 400 EMINI DEC 26",
+      "ticker": "FAZ6",
+      "asset_type": "Futures",
+      "weight": 0.0,
+      "company": null
     },
     {
       "name": "WEST FRASER TIMBER",
@@ -849,7 +856,7 @@
       "name": "KNIFE RIVER CORP",
       "ticker": "KNF",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.0012,
       "location": "United States",
       "company": "name:knife river@united states"
     },
@@ -862,8 +869,8 @@
       "company": "name:mdu resources group@united states"
     },
     {
-      "name": "S&P MID 400 EMINI DEC 26",
-      "ticker": "FAZ6",
+      "name": "E-MINI UTILITIES SELECT SECTOR DEC",
+      "ticker": "IXSZ6",
       "asset_type": "Futures",
       "weight": 0.0,
       "company": null
@@ -872,7 +879,7 @@
       "name": "KINETIK HOLDINGS CLASS A",
       "ticker": "KNTK",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.001,
       "location": "United States",
       "company": "name:kinetik holdings@united states"
     },
@@ -883,21 +890,6 @@
       "weight": 0.001,
       "location": "United States",
       "company": "cusip:029899101"
-    },
-    {
-      "name": "E-MINI UTILITIES SELECT SECTOR DEC",
-      "ticker": "IXSZ6",
-      "asset_type": "Futures",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "TRINITY INDUSTRIES",
-      "ticker": "TRN",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "location": "United States",
-      "company": "name:trinity industries@united states"
     },
     {
       "name": "AVISTA",
@@ -914,6 +906,14 @@
       "weight": 0.0009,
       "location": "United States",
       "company": "name:chesapeake utilities@united states"
+    },
+    {
+      "name": "TRINITY INDUSTRIES",
+      "ticker": "TRN",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "location": "United States",
+      "company": "name:trinity industries@united states"
     },
     {
       "name": "TREKOR METALS",
@@ -943,7 +943,7 @@
       "name": "LEGENCE CLASS A",
       "ticker": "LGN",
       "asset_type": "Equity",
-      "weight": 0.0009,
+      "weight": 0.0008,
       "location": "United States",
       "company": "cusip:52476L109"
     },
@@ -951,7 +951,7 @@
       "name": "BOISE CASCADE",
       "ticker": "BCC",
       "asset_type": "Equity",
-      "weight": 0.0009,
+      "weight": 0.0008,
       "location": "United States",
       "company": "name:boise cascade@united states"
     },
@@ -964,20 +964,20 @@
       "company": "name:century aluminum@united states"
     },
     {
-      "name": "WESTLAKE CORP",
-      "ticker": "WLK",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "location": "United States",
-      "company": "name:westlake@united states"
-    },
-    {
       "name": "INGEVITY",
       "ticker": "NGVT",
       "asset_type": "Equity",
       "weight": 0.0008,
       "location": "United States",
       "company": "name:ingevity@united states"
+    },
+    {
+      "name": "WESTLAKE CORP",
+      "ticker": "WLK",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "United States",
+      "company": "name:westlake@united states"
     },
     {
       "name": "CENTURI HOLDINGS INC",
@@ -1028,20 +1028,20 @@
       "company": "name:northwest natural holding@united states"
     },
     {
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
+      "weight": 0.0006,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "RYERSON HOLDING",
       "ticker": "RYZ",
       "asset_type": "Equity",
       "weight": 0.0005,
       "location": "United States",
       "company": "name:ryerson holding@united states"
-    },
-    {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.0005,
-      "location": "United States",
-      "company": null
     },
     {
       "name": "WORTHINGTON STEEL INC",
@@ -1124,14 +1124,6 @@
       "company": "cusip:667746101"
     },
     {
-      "name": "MIDDLESEX WATER",
-      "ticker": "MSEX",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "location": "United States",
-      "company": "cusip:596680108"
-    },
-    {
       "name": "MANITOWOC INC",
       "ticker": "MTW",
       "asset_type": "Equity",
@@ -1140,12 +1132,12 @@
       "company": "name:manitowoc@united states"
     },
     {
-      "name": "NPK INTERNATIONAL",
-      "ticker": "NPKI",
+      "name": "MIDDLESEX WATER",
+      "ticker": "MSEX",
       "asset_type": "Equity",
       "weight": 0.0003,
       "location": "United States",
-      "company": "name:npk international@united states"
+      "company": "cusip:596680108"
     },
     {
       "name": "UNITIL CORP",
@@ -1162,6 +1154,14 @@
       "weight": 0.0003,
       "location": "United States",
       "company": "name:compass minerals international@united states"
+    },
+    {
+      "name": "NPK INTERNATIONAL",
+      "ticker": "NPKI",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "location": "United States",
+      "company": "name:npk international@united states"
     },
     {
       "name": "KORNIT DIGITAL",
@@ -1188,20 +1188,20 @@
       "company": "name:metallus@united states"
     },
     {
-      "name": "KOPPERS HOLDINGS INC",
-      "ticker": "KOP",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "location": "United States",
-      "company": "name:koppers holdings@united states"
-    },
-    {
       "name": "LSB INDUSTRIES",
       "ticker": "LXU",
       "asset_type": "Equity",
       "weight": 0.0002,
       "location": "United States",
       "company": "name:lsb industries@united states"
+    },
+    {
+      "name": "KOPPERS HOLDINGS INC",
+      "ticker": "KOP",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "location": "United States",
+      "company": "name:koppers holdings@united states"
     },
     {
       "name": "ALGOMA STEEL GROUP INC",
@@ -1268,6 +1268,13 @@
       "company": "name:intrepid potash@united states"
     },
     {
+      "name": "EMINI ENERGY SELECT SECTOR DEC 26",
+      "ticker": "IXPZ6",
+      "asset_type": "Futures",
+      "weight": 0.0,
+      "company": null
+    },
+    {
       "name": "ASP ISOTOPES",
       "ticker": "ASPI",
       "asset_type": "Equity",
@@ -1290,13 +1297,6 @@
       "weight": 0.0001,
       "location": "United States",
       "company": "name:summit midstream@united states"
-    },
-    {
-      "name": "EMINI ENERGY SELECT SECTOR DEC 26",
-      "ticker": "IXPZ6",
-      "asset_type": "Futures",
-      "weight": 0.0,
-      "company": null
     },
     {
       "name": "MATRIX SERVICE",

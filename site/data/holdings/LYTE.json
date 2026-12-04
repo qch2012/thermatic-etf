@@ -1,22 +1,29 @@
 {
   "ticker": "LYTE",
-  "as_of": "2026-12-02",
-  "fetched_at": "2026-12-03T21:49:16.628227+00:00",
+  "as_of": "2026-12-03",
+  "fetched_at": "2026-12-04T11:16:53.989249+00:00",
   "stale": false,
   "source": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_{mdy}.csv",
   "holdings": [
     {
+      "name": "171779309 SWP",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0009,
+      "company": null
+    },
+    {
       "name": "CIENA CORPORATION-SWAP-NMRA-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.0708,
+      "weight": 0.0679,
       "company": null
     },
     {
       "name": "LandMark Optoelectronics Corp",
       "ticker": "3081 TT",
       "asset_type": "Equity",
-      "weight": 0.0208,
+      "weight": 0.0218,
       "sedol": "BL951P4",
       "company": "name:landmark optoelectronics@taiwan"
     },
@@ -24,29 +31,22 @@
       "name": "FOCI Fiber Optic Communications Inc",
       "ticker": "3363 TT",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0042,
       "sedol": "B02SCD8",
       "company": "name:foci fiber optic communications"
-    },
-    {
-      "name": "United States Treasury Bill 12/03/2026",
-      "ticker": "912797VA2",
-      "asset_type": "Treasury",
-      "weight": 0.5075,
-      "company": null
     },
     {
       "name": "United States Treasury Bill 03/04/2027",
       "ticker": "912797WD5",
       "asset_type": "Treasury",
-      "weight": 0.5021,
+      "weight": 0.4785,
       "company": null
     },
     {
       "name": "Applied Optoelectronics Inc",
       "ticker": "AAOI",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.0181,
       "cusip": "03823U102",
       "company": "cusip:03823U102"
     },
@@ -54,7 +54,7 @@
       "name": "AXT Inc",
       "ticker": "AXTI",
       "asset_type": "Equity",
-      "weight": 0.0104,
+      "weight": 0.0109,
       "cusip": "00246W103",
       "company": "cusip:00246W103"
     },
@@ -62,49 +62,49 @@
       "name": "ACCELINK TECHNOLOGIES CO,LTD.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.024,
+      "weight": 0.0251,
       "company": null
     },
     {
       "name": "EOPTOLINK TECHNOLOGY INC., LTD.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.0804,
+      "weight": 0.0761,
       "company": null
     },
     {
       "name": "ZHONGJI INNOLIGHT CO., LTD.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.1478,
+      "weight": 0.1418,
       "company": null
     },
     {
       "name": "SUZHOU TFC OPTICAL COMMUNICATION CO., LTD.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.0469,
+      "weight": 0.0468,
       "company": null
     },
     {
       "name": "T AND S COMMUNICAT-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.0075,
+      "weight": 0.008,
       "company": null
     },
     {
       "name": "YUANJIE SEMICONDUCTOR TECHNOLOGY CO., LTD.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.0267,
+      "weight": 0.0265,
       "company": null
     },
     {
       "name": "Ciena Corp",
       "ticker": "CIEN",
       "asset_type": "Equity",
-      "weight": 0.1058,
+      "weight": 0.1056,
       "cusip": "171779309",
       "company": "cusip:171779309"
     },
@@ -119,7 +119,7 @@
       "name": "Coherent Corp",
       "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.235,
+      "weight": 0.2388,
       "cusip": "19247G107",
       "company": "cusip:19247G107"
     },
@@ -127,14 +127,14 @@
       "name": "First American Government Obligations Fund 12/01/2031",
       "ticker": "FGXXX",
       "asset_type": "Money Market",
-      "weight": 0.0321,
+      "weight": 0.0401,
       "company": null
     },
     {
       "name": "Fabrinet",
       "ticker": "FN",
       "asset_type": "Equity",
-      "weight": 0.0572,
+      "weight": 0.0575,
       "cusip": "G3323L100",
       "company": "cusip:G3323L100"
     },
@@ -142,7 +142,7 @@
       "name": "Lumentum Holdings Inc",
       "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.1767,
+      "weight": 0.1808,
       "cusip": "55024U109",
       "company": "cusip:55024U109"
     },
@@ -157,7 +157,7 @@
       "name": "Cash & Other",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -1.0741,
+      "weight": -0.5497,
       "company": null
     }
   ]

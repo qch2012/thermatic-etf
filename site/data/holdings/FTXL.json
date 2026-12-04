@@ -1,7 +1,7 @@
 {
   "ticker": "FTXL",
-  "as_of": "2026-12-02",
-  "fetched_at": "2026-12-03T21:49:08.489888+00:00",
+  "as_of": "2026-12-03",
+  "fetched_at": "2026-12-04T11:16:44.442247+00:00",
   "stale": false,
   "source": "https://www.ftportfolios.com/retail/etf/EtfHoldings.aspx?Ticker=FTXL",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "QUALCOMM Incorporated",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0898,
+      "weight": 0.0873,
       "cusip": "747525103",
       "company": "cusip:747525103"
     },
@@ -17,7 +17,7 @@
       "name": "Broadcom Inc.",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0844,
+      "weight": 0.0818,
       "cusip": "11135F101",
       "company": "cusip:11135F101"
     },
@@ -25,31 +25,31 @@
       "name": "Micron Technology, Inc.",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.069,
+      "weight": 0.0699,
       "cusip": "595112103",
       "company": "cusip:595112103"
-    },
-    {
-      "name": "NVIDIA Corporation",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0631,
-      "cusip": "67066G104",
-      "company": "cusip:67066G104"
     },
     {
       "name": "Intel Corporation",
       "ticker": "INTC",
       "asset_type": "Equity",
-      "weight": 0.0621,
+      "weight": 0.062,
       "cusip": "458140100",
       "company": "cusip:458140100"
+    },
+    {
+      "name": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.06,
+      "cusip": "67066G104",
+      "company": "cusip:67066G104"
     },
     {
       "name": "NXP Semiconductors N.V.",
       "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0539,
+      "weight": 0.0562,
       "cusip": "N6596X109",
       "company": "cusip:N6596X109"
     },
@@ -57,7 +57,7 @@
       "name": "Texas Instruments Incorporated",
       "ticker": "TXN",
       "asset_type": "Equity",
-      "weight": 0.0502,
+      "weight": 0.0497,
       "cusip": "882508104",
       "company": "cusip:882508104"
     },
@@ -65,7 +65,7 @@
       "name": "Advanced Micro Devices, Inc.",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0447,
+      "weight": 0.0459,
       "cusip": "007903107",
       "company": "cusip:007903107"
     },
@@ -73,7 +73,7 @@
       "name": "Analog Devices, Inc.",
       "ticker": "ADI",
       "asset_type": "Equity",
-      "weight": 0.0446,
+      "weight": 0.0445,
       "cusip": "032654105",
       "company": "cusip:032654105"
     },
@@ -81,7 +81,7 @@
       "name": "ON Semiconductor Corporation",
       "ticker": "ON",
       "asset_type": "Equity",
-      "weight": 0.0433,
+      "weight": 0.0425,
       "cusip": "682189105",
       "company": "cusip:682189105"
     },
@@ -89,7 +89,7 @@
       "name": "KLA Corporation",
       "ticker": "KLAC",
       "asset_type": "Equity",
-      "weight": 0.0385,
+      "weight": 0.0387,
       "cusip": "482480100",
       "company": "cusip:482480100"
     },
@@ -97,7 +97,7 @@
       "name": "Marvell Technology, Inc.",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0334,
+      "weight": 0.0336,
       "cusip": "573874104",
       "company": "cusip:573874104"
     },
@@ -105,9 +105,17 @@
       "name": "Applied Materials, Inc.",
       "ticker": "AMAT",
       "asset_type": "Equity",
-      "weight": 0.0332,
+      "weight": 0.033,
       "cusip": "038222105",
       "company": "cusip:038222105"
+    },
+    {
+      "name": "Entegris, Inc.",
+      "ticker": "ENTG",
+      "asset_type": "Equity",
+      "weight": 0.0319,
+      "cusip": "29362U104",
+      "company": "cusip:29362U104"
     },
     {
       "name": "Amkor Technology, Inc.",
@@ -118,34 +126,26 @@
       "company": "cusip:031652100"
     },
     {
-      "name": "Lam Research Corporation",
-      "ticker": "LRCX",
-      "asset_type": "Equity",
-      "weight": 0.0303,
-      "cusip": "512807306",
-      "company": "cusip:512807306"
-    },
-    {
       "name": "Microchip Technology Incorporated",
       "ticker": "MCHP",
       "asset_type": "Equity",
-      "weight": 0.03,
+      "weight": 0.0311,
       "cusip": "595017104",
       "company": "cusip:595017104"
     },
     {
-      "name": "Entegris, Inc.",
-      "ticker": "ENTG",
+      "name": "Lam Research Corporation",
+      "ticker": "LRCX",
       "asset_type": "Equity",
-      "weight": 0.0299,
-      "cusip": "29362U104",
-      "company": "cusip:29362U104"
+      "weight": 0.0308,
+      "cusip": "512807306",
+      "company": "cusip:512807306"
     },
     {
       "name": "Teradyne, Inc.",
       "ticker": "TER",
       "asset_type": "Equity",
-      "weight": 0.0255,
+      "weight": 0.0258,
       "cusip": "880770102",
       "company": "cusip:880770102"
     },
@@ -153,7 +153,7 @@
       "name": "Monolithic Power Systems, Inc.",
       "ticker": "MPWR",
       "asset_type": "Equity",
-      "weight": 0.0243,
+      "weight": 0.0248,
       "cusip": "609839105",
       "company": "cusip:609839105"
     },
@@ -161,25 +161,25 @@
       "name": "Cirrus Logic, Inc.",
       "ticker": "CRUS",
       "asset_type": "Equity",
-      "weight": 0.02,
+      "weight": 0.0197,
       "cusip": "172755100",
       "company": "cusip:172755100"
-    },
-    {
-      "name": "Vishay Intertechnology, Inc.",
-      "ticker": "VSH",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "cusip": "928298108",
-      "company": "cusip:928298108"
     },
     {
       "name": "Rambus Inc.",
       "ticker": "RMBS",
       "asset_type": "Equity",
-      "weight": 0.0095,
+      "weight": 0.0098,
       "cusip": "750917106",
       "company": "cusip:750917106"
+    },
+    {
+      "name": "Vishay Intertechnology, Inc.",
+      "ticker": "VSH",
+      "asset_type": "Equity",
+      "weight": 0.0096,
+      "cusip": "928298108",
+      "company": "cusip:928298108"
     },
     {
       "name": "Diodes Incorporated",
@@ -190,10 +190,18 @@
       "company": "cusip:254543101"
     },
     {
+      "name": "Lattice Semiconductor Corporation",
+      "ticker": "LSCC",
+      "asset_type": "Equity",
+      "weight": 0.0071,
+      "cusip": "518415104",
+      "company": "cusip:518415104"
+    },
+    {
       "name": "MACOM Technology Solutions Holdings, Inc.",
       "ticker": "MTSI",
       "asset_type": "Equity",
-      "weight": 0.0066,
+      "weight": 0.0067,
       "cusip": "55405Y100",
       "company": "cusip:55405Y100"
     },
@@ -206,18 +214,10 @@
       "company": "cusip:683344105"
     },
     {
-      "name": "Lattice Semiconductor Corporation",
-      "ticker": "LSCC",
-      "asset_type": "Equity",
-      "weight": 0.0062,
-      "cusip": "518415104",
-      "company": "cusip:518415104"
-    },
-    {
       "name": "Credo Technology Group Holding Ltd",
       "ticker": "CRDO",
       "asset_type": "Equity",
-      "weight": 0.0058,
+      "weight": 0.0056,
       "cusip": "G25457105",
       "company": "cusip:G25457105"
     },
@@ -225,7 +225,7 @@
       "name": "Advanced Energy Industries, Inc.",
       "ticker": "AEIS",
       "asset_type": "Equity",
-      "weight": 0.0056,
+      "weight": 0.0055,
       "cusip": "007973100",
       "company": "cusip:007973100"
     },
@@ -241,7 +241,7 @@
       "name": "Avnet, Inc.",
       "ticker": "AVT",
       "asset_type": "Equity",
-      "weight": 0.0052,
+      "weight": 0.005,
       "cusip": "053807103",
       "company": "cusip:053807103"
     },
@@ -249,7 +249,7 @@
       "name": "FormFactor, Inc.",
       "ticker": "FORM",
       "asset_type": "Equity",
-      "weight": 0.0048,
+      "weight": 0.0049,
       "cusip": "346375108",
       "company": "cusip:346375108"
     },
@@ -273,7 +273,7 @@
       "name": "AXT, Inc.",
       "ticker": "AXTI",
       "asset_type": "Equity",
-      "weight": 0.0038,
+      "weight": 0.0039,
       "cusip": "00246W103",
       "company": "cusip:00246W103"
     },
@@ -281,7 +281,7 @@
       "name": "ACM Research, Inc. (Class A)",
       "ticker": "ACMR",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0036,
       "cusip": "00108J109",
       "company": "cusip:00108J109"
     },
@@ -289,7 +289,7 @@
       "name": "Adeia Inc.",
       "ticker": "ADEA",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0036,
       "cusip": "00676P107",
       "company": "cusip:00676P107"
     },
@@ -305,7 +305,7 @@
       "name": "US Dollar",
       "ticker": "$USD",
       "asset_type": "Cash",
-      "weight": 0.0014,
+      "weight": 0.0019,
       "company": null
     }
   ]
