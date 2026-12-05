@@ -1,17 +1,10 @@
 {
   "ticker": "BKCH",
-  "as_of": "2026-12-03",
-  "fetched_at": "2026-12-04T11:16:26.505755+00:00",
+  "as_of": "2026-12-04",
+  "fetched_at": "2026-12-05T03:50:49.160947+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/bkch_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0003,
-      "company": null
-    },
     {
       "name": "BITGO HOLDINGS INC-CL A",
       "ticker": "BTGO",
@@ -24,47 +17,39 @@
       "name": "INDOKRIPTO KOIN SEMESTA TBK",
       "ticker": "COIN IJ",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0047,
       "sedol": "BV6GGR7",
       "company": "name:indokripto koin semesta tbk"
-    },
-    {
-      "name": "PHOENIX GROUP PLC",
-      "ticker": "PHX UH",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "BQ759B3",
-      "company": "name:phoenix group"
     },
     {
       "name": "AMERICAN BITCOIN CORP-A",
       "ticker": "ABTC",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0045,
       "sedol": "BTCL713",
       "company": "name:american bitcoin"
+    },
+    {
+      "name": "PHOENIX GROUP PLC",
+      "ticker": "PHX UH",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "BQ759B3",
+      "company": "name:phoenix group"
     },
     {
       "name": "CANGO INC/KY-CLASS A",
       "ticker": "CANG",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0041,
       "sedol": "BXWTPD3",
       "company": "name:cango inc ky"
-    },
-    {
-      "name": "CANAAN INC",
-      "ticker": "CAN",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "sedol": "BXXK546",
-      "company": "name:canaan"
     },
     {
       "name": "OSL GROUP LTD",
       "ticker": "863 HK",
       "asset_type": "Equity",
-      "weight": 0.0029,
+      "weight": 0.0031,
       "sedol": "BKPSJS9",
       "company": "name:osl group"
     },
@@ -72,17 +57,33 @@
       "name": "BITCOIN GROUP SE",
       "ticker": "ADE GR",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.0029,
       "sedol": "BBCR986",
       "company": "name:bitcoin group"
+    },
+    {
+      "name": "CANAAN INC",
+      "ticker": "CAN",
+      "asset_type": "Equity",
+      "weight": 0.0029,
+      "sedol": "BXXK546",
+      "company": "name:canaan"
     },
     {
       "name": "EXODUS MOVEMENT INC - A",
       "ticker": "EXOD",
       "asset_type": "Equity",
-      "weight": 0.0027,
+      "weight": 0.0026,
       "sedol": "BNZJKK2",
       "company": "name:exodus movement"
+    },
+    {
+      "name": "GEMINI SPACE STATION INC-A",
+      "ticker": "GEMI",
+      "asset_type": "Equity",
+      "weight": 0.0026,
+      "sedol": "BT6CC06",
+      "company": "name:gemini space station"
     },
     {
       "name": "BTCS INC",
@@ -93,18 +94,10 @@
       "company": "name:btcs"
     },
     {
-      "name": "GEMINI SPACE STATION INC-A",
-      "ticker": "GEMI",
-      "asset_type": "Equity",
-      "weight": 0.0024,
-      "sedol": "BT6CC06",
-      "company": "name:gemini space station"
-    },
-    {
       "name": "BAKKT INC",
       "ticker": "BKKT",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0023,
       "sedol": "BMDLW29",
       "company": "cusip:05759B305"
     },
@@ -112,7 +105,7 @@
       "name": "SOLUNA HOLDINGS INC",
       "ticker": "SLNH",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0021,
       "sedol": "BRBR235",
       "company": "name:soluna holdings"
     },
@@ -120,39 +113,46 @@
       "name": "AMBER INTERNATIONAL HOLDING",
       "ticker": "AMBR",
       "asset_type": "Equity",
-      "weight": 0.002,
+      "weight": 0.0021,
       "sedol": "BQ0KQT2",
       "company": "name:amber international holding"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0005,
+      "company": null
     },
     {
       "name": "COINBASE GLOBAL INC -CLASS A",
       "ticker": "COIN",
       "asset_type": "Equity",
-      "weight": 0.1012,
+      "weight": 0.1031,
       "sedol": "BMC9P69",
       "company": "cusip:19260Q107"
-    },
-    {
-      "name": "BITMINE IMMERSION TECHNOLOGI",
-      "ticker": "BMNR",
-      "asset_type": "Equity",
-      "weight": 0.0974,
-      "sedol": "BNYD8N4",
-      "company": "cusip:09175A206"
     },
     {
       "name": "CIRCLE INTERNET GROUP INC",
       "ticker": "CRCL",
       "asset_type": "Equity",
-      "weight": 0.0938,
+      "weight": 0.0999,
       "sedol": "BL6K237",
       "company": "cusip:172573107"
+    },
+    {
+      "name": "BITMINE IMMERSION TECHNOLOGI",
+      "ticker": "BMNR",
+      "asset_type": "Equity",
+      "weight": 0.0985,
+      "sedol": "BNYD8N4",
+      "company": "cusip:09175A206"
     },
     {
       "name": "RIOT PLATFORMS INC",
       "ticker": "RIOT",
       "asset_type": "Equity",
-      "weight": 0.087,
+      "weight": 0.0862,
       "sedol": "BD9F675",
       "company": "cusip:767292105"
     },
@@ -160,17 +160,9 @@
       "name": "IREN LIMITED",
       "ticker": "IREN",
       "asset_type": "Equity",
-      "weight": 0.0743,
+      "weight": 0.0717,
       "sedol": "BMQ80V2",
       "company": "cusip:Q4982L109"
-    },
-    {
-      "name": "TERAWULF INC",
-      "ticker": "WULF",
-      "asset_type": "Equity",
-      "weight": 0.06,
-      "sedol": "BNBRMS2",
-      "company": "cusip:88080T104"
     },
     {
       "name": "HUT 8 CORP",
@@ -184,15 +176,23 @@
       "name": "CIPHER DIGITAL INC",
       "ticker": "CIFR",
       "asset_type": "Equity",
-      "weight": 0.0553,
+      "weight": 0.0569,
       "sedol": "BMZ8604",
       "company": "cusip:17253J106"
+    },
+    {
+      "name": "TERAWULF INC",
+      "ticker": "WULF",
+      "asset_type": "Equity",
+      "weight": 0.0557,
+      "sedol": "BNBRMS2",
+      "company": "cusip:88080T104"
     },
     {
       "name": "CORE SCIENTIFIC INC",
       "ticker": "CORZ",
       "asset_type": "Equity",
-      "weight": 0.0521,
+      "weight": 0.0524,
       "sedol": "BN70TG2",
       "company": "cusip:21874A106"
     },
@@ -200,47 +200,47 @@
       "name": "MARA HOLDINGS INC",
       "ticker": "MARA",
       "asset_type": "Equity",
-      "weight": 0.0469,
+      "weight": 0.0444,
       "sedol": "BLR7B52",
       "company": "cusip:565788106"
-    },
-    {
-      "name": "GALAXY DIGITAL INC-A",
-      "ticker": "GLXY",
-      "asset_type": "Equity",
-      "weight": 0.0402,
-      "sedol": "BV97X10",
-      "company": "cusip:36317J209"
     },
     {
       "name": "CLEANSPARK INC",
       "ticker": "CLSK",
       "asset_type": "Equity",
-      "weight": 0.0399,
+      "weight": 0.0384,
       "sedol": "BJDRX78",
       "company": "cusip:18452B209"
     },
     {
-      "name": "KEEL INFRASTRUCTURE CORP",
-      "ticker": "KEEL CN",
+      "name": "GALAXY DIGITAL INC-A",
+      "ticker": "GLXY",
       "asset_type": "Equity",
-      "weight": 0.0355,
-      "sedol": "BS2DWC8",
-      "company": "cusip:486917107"
+      "weight": 0.0384,
+      "sedol": "BV97X10",
+      "company": "cusip:36317J209"
     },
     {
       "name": "ETORO GROUP LTD-A",
       "ticker": "ETOR",
       "asset_type": "Equity",
-      "weight": 0.0327,
+      "weight": 0.0348,
       "sedol": "BS491D8",
       "company": "cusip:G32089107"
+    },
+    {
+      "name": "KEEL INFRASTRUCTURE CORP",
+      "ticker": "KEEL CN",
+      "asset_type": "Equity",
+      "weight": 0.0339,
+      "sedol": "BS2DWC8",
+      "company": "cusip:486917107"
     },
     {
       "name": "BULLISH",
       "ticker": "BLSH",
       "asset_type": "Equity",
-      "weight": 0.0272,
+      "weight": 0.0297,
       "sedol": "BV6KVT6",
       "company": "cusip:G16910120"
     },
@@ -248,7 +248,7 @@
       "name": "BITDEER TECHNOLOGIES GROUP-A",
       "ticker": "BTDR",
       "asset_type": "Equity",
-      "weight": 0.0228,
+      "weight": 0.0207,
       "sedol": "BNTCCT0",
       "company": "cusip:G11448100"
     },
@@ -256,7 +256,7 @@
       "name": "HIVE DIGITAL TECHNOLOGIES LT",
       "ticker": "HIVE CN",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0141,
       "sedol": "BM9HHB5",
       "company": "cusip:433921103"
     },
@@ -264,7 +264,7 @@
       "name": "BGIN BLOCKCHAIN LTD CL A",
       "ticker": "BGIN",
       "asset_type": "Equity",
-      "weight": 0.0115,
+      "weight": 0.0126,
       "sedol": "BMHSG80",
       "company": "name:bgin blockchain"
     },
@@ -272,7 +272,7 @@
       "name": "CASH",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0012,
+      "weight": 0.0008,
       "company": null
     }
   ]

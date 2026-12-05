@@ -1,24 +1,15 @@
 {
   "ticker": "CANC",
-  "as_of": "2026-12-03",
-  "fetched_at": "2026-12-04T11:16:29.196672+00:00",
+  "as_of": "2026-12-04",
+  "fetched_at": "2026-12-05T03:50:51.414263+00:00",
   "stale": false,
   "source": "https://temaetfs.com/hubfs/Website/Holdings/CANC-holdings-{mdy}.csv",
   "holdings": [
     {
-      "name": "GENMAB A/S",
-      "ticker": "GMAB",
-      "asset_type": "Equity",
-      "weight": 0.059,
-      "cusip": "372303206",
-      "location": "Denmark",
-      "company": "cusip:372303206"
-    },
-    {
       "name": "COGENT BIOSCIENCES INC",
       "ticker": "COGT",
       "asset_type": "Equity",
-      "weight": 0.0575,
+      "weight": 0.0585,
       "cusip": "19240Q201",
       "location": "United States",
       "company": "cusip:19240Q201"
@@ -33,10 +24,19 @@
       "company": "cusip:76155X100"
     },
     {
+      "name": "GENMAB A/S",
+      "ticker": "GMAB",
+      "asset_type": "Equity",
+      "weight": 0.0557,
+      "cusip": "372303206",
+      "location": "Denmark",
+      "company": "cusip:372303206"
+    },
+    {
       "name": "ROCHE HOLDING AG",
       "ticker": "RHHBY",
       "asset_type": "Equity",
-      "weight": 0.0415,
+      "weight": 0.0411,
       "cusip": "771195104",
       "location": "Switzerland",
       "company": "cusip:771195104"
@@ -45,7 +45,7 @@
       "name": "ELI LILLY & CO",
       "ticker": "LLY",
       "asset_type": "Equity",
-      "weight": 0.0403,
+      "weight": 0.0411,
       "cusip": "532457108",
       "location": "United States",
       "company": "cusip:532457108"
@@ -54,7 +54,7 @@
       "name": "MERCK & CO INC",
       "ticker": "MRK",
       "asset_type": "Equity",
-      "weight": 0.0397,
+      "weight": 0.04,
       "cusip": "58933Y105",
       "location": "United States",
       "company": "cusip:58933Y105"
@@ -63,7 +63,7 @@
       "name": "CG ONCOLOGY INC",
       "ticker": "CGON",
       "asset_type": "Equity",
-      "weight": 0.0372,
+      "weight": 0.0366,
       "cusip": "156944100",
       "location": "United States",
       "company": "cusip:156944100"
@@ -72,7 +72,7 @@
       "name": "BEONE MEDICINES LTD",
       "ticker": "ONC",
       "asset_type": "Equity",
-      "weight": 0.0358,
+      "weight": 0.0366,
       "cusip": "07725L102",
       "location": "Switzerland",
       "company": "cusip:07725L102"
@@ -81,7 +81,7 @@
       "name": "SUMMIT THERAPEUTICS INC",
       "ticker": "SMMT",
       "asset_type": "Equity",
-      "weight": 0.0353,
+      "weight": 0.036,
       "cusip": "86627T108",
       "location": "United States",
       "company": "cusip:86627T108"
@@ -90,7 +90,7 @@
       "name": "BRIDGEBIO PHARMA INC",
       "ticker": "BBIO",
       "asset_type": "Equity",
-      "weight": 0.0346,
+      "weight": 0.0345,
       "cusip": "10806X102",
       "location": "United States",
       "company": "cusip:10806X102"
@@ -108,7 +108,7 @@
       "name": "ERASCA INC",
       "ticker": "ERAS",
       "asset_type": "Equity",
-      "weight": 0.0284,
+      "weight": 0.0288,
       "cusip": "29479A108",
       "location": "United States",
       "company": "cusip:29479A108"
@@ -117,7 +117,7 @@
       "name": "HALOZYME THERAPEUTICS INC",
       "ticker": "HALO",
       "asset_type": "Equity",
-      "weight": 0.0273,
+      "weight": 0.0277,
       "cusip": "40637H109",
       "location": "United States",
       "company": "cusip:40637H109"
@@ -126,7 +126,7 @@
       "name": "EXELIXIS INC",
       "ticker": "EXEL",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0274,
       "cusip": "30161Q104",
       "location": "United States",
       "company": "cusip:30161Q104"
@@ -135,7 +135,7 @@
       "name": "ABBVIE INC",
       "ticker": "ABBV",
       "asset_type": "Equity",
-      "weight": 0.0249,
+      "weight": 0.0251,
       "cusip": "00287Y109",
       "location": "United States",
       "company": "cusip:00287Y109"
@@ -144,32 +144,41 @@
       "name": "NOVARTIS AG",
       "ticker": "NOVN SW",
       "asset_type": "Equity",
-      "weight": 0.0242,
+      "weight": 0.0246,
       "location": "Switzerland",
       "company": "cusip:66987V109"
-    },
-    {
-      "name": "RELAY THERAPEUTICS INC",
-      "ticker": "RLAY",
-      "asset_type": "Equity",
-      "weight": 0.0232,
-      "cusip": "75943R102",
-      "location": "United States",
-      "company": "cusip:75943R102"
     },
     {
       "name": "ASTRAZENECA PLC",
       "ticker": "AZN LN",
       "asset_type": "Equity",
-      "weight": 0.0226,
+      "weight": 0.0229,
       "location": "United Kingdom",
       "company": "cusip:G0593M107"
+    },
+    {
+      "name": "RELAY THERAPEUTICS INC",
+      "ticker": "RLAY",
+      "asset_type": "Equity",
+      "weight": 0.0229,
+      "cusip": "75943R102",
+      "location": "United States",
+      "company": "cusip:75943R102"
+    },
+    {
+      "name": "BRISTOL-MYERS SQUIBB CO",
+      "ticker": "BMY",
+      "asset_type": "Equity",
+      "weight": 0.0216,
+      "cusip": "110122108",
+      "location": "United States",
+      "company": "cusip:110122108"
     },
     {
       "name": "IDEAYA BIOSCIENCES INC",
       "ticker": "IDYA",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0213,
       "cusip": "45166A102",
       "location": "United States",
       "company": "cusip:45166A102"
@@ -178,43 +187,34 @@
       "name": "IMMUNOME INC",
       "ticker": "IMNM",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.021,
       "cusip": "45257U108",
       "location": "United States",
       "company": "cusip:45257U108"
     },
     {
-      "name": "BRISTOL-MYERS SQUIBB CO",
-      "ticker": "BMY",
-      "asset_type": "Equity",
-      "weight": 0.0212,
-      "cusip": "110122108",
-      "location": "United States",
-      "company": "cusip:110122108"
-    },
-    {
-      "name": "CELCUITY INC",
-      "ticker": "CELC",
-      "asset_type": "Equity",
-      "weight": 0.0205,
-      "cusip": "15102K100",
-      "location": "United States",
-      "company": "cusip:15102K100"
-    },
-    {
       "name": "LEGEND BIOTECH CORP",
       "ticker": "LEGN",
       "asset_type": "Equity",
-      "weight": 0.0202,
+      "weight": 0.0209,
       "cusip": "52490G102",
       "location": "Cayman Islands",
       "company": "cusip:52490G102"
     },
     {
+      "name": "CELCUITY INC",
+      "ticker": "CELC",
+      "asset_type": "Equity",
+      "weight": 0.0199,
+      "cusip": "15102K100",
+      "location": "United States",
+      "company": "cusip:15102K100"
+    },
+    {
       "name": "REPLIMUNE GROUP INC",
       "ticker": "REPL",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.0194,
       "cusip": "76029N106",
       "location": "United States",
       "company": "cusip:76029N106"
@@ -223,7 +223,7 @@
       "name": "ZAI LAB LTD",
       "ticker": "ZLAB",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.0181,
       "cusip": "98887Q104",
       "location": "Cayman Islands",
       "company": "cusip:98887Q104"
@@ -232,7 +232,7 @@
       "name": "JOHNSON & JOHNSON",
       "ticker": "JNJ",
       "asset_type": "Equity",
-      "weight": 0.0166,
+      "weight": 0.0167,
       "cusip": "478160104",
       "location": "United States",
       "company": "cusip:478160104"
@@ -241,7 +241,7 @@
       "name": "IOVANCE BIOTHERAPEUTICS INC",
       "ticker": "IOVA",
       "asset_type": "Equity",
-      "weight": 0.0155,
+      "weight": 0.0154,
       "cusip": "462260100",
       "location": "United States",
       "company": "cusip:462260100"
@@ -250,7 +250,7 @@
       "name": "AMGEN INC",
       "ticker": "AMGN",
       "asset_type": "Equity",
-      "weight": 0.0133,
+      "weight": 0.0134,
       "cusip": "031162100",
       "location": "United States",
       "company": "cusip:031162100"
@@ -259,7 +259,7 @@
       "name": "SELLAS LIFE SCIENCES GROUP INC",
       "ticker": "SLS",
       "asset_type": "Equity",
-      "weight": 0.0117,
+      "weight": 0.0119,
       "cusip": "81642T209",
       "location": "United States",
       "company": "cusip:81642T209"
@@ -268,34 +268,34 @@
       "name": "ZYMEWORKS INC",
       "ticker": "ZYME",
       "asset_type": "Equity",
-      "weight": 0.0115,
+      "weight": 0.0116,
       "cusip": "98985Y108",
       "location": "United States",
       "company": "cusip:98985Y108"
     },
     {
-      "name": "ARCUS BIOSCIENCES INC",
-      "ticker": "RCUS",
-      "asset_type": "Equity",
-      "weight": 0.0104,
-      "cusip": "03969F109",
-      "location": "United States",
-      "company": "cusip:03969F109"
-    },
-    {
       "name": "NUVATION BIO INC",
       "ticker": "NUVB",
       "asset_type": "Equity",
-      "weight": 0.0102,
+      "weight": 0.0108,
       "cusip": "67080N101",
       "location": "United States",
       "company": "cusip:67080N101"
     },
     {
+      "name": "ARCUS BIOSCIENCES INC",
+      "ticker": "RCUS",
+      "asset_type": "Equity",
+      "weight": 0.0103,
+      "cusip": "03969F109",
+      "location": "United States",
+      "company": "cusip:03969F109"
+    },
+    {
       "name": "GUARDANT HEALTH INC",
       "ticker": "GH",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0095,
       "cusip": "40131M109",
       "location": "United States",
       "company": "cusip:40131M109"
@@ -304,7 +304,7 @@
       "name": "ANAPTYSBIO INC",
       "ticker": "ANAB",
       "asset_type": "Equity",
-      "weight": 0.009,
+      "weight": 0.0088,
       "cusip": "032724106",
       "location": "United States",
       "company": "cusip:032724106"
@@ -313,7 +313,7 @@
       "name": "VERASTEM INC",
       "ticker": "VSTM",
       "asset_type": "Equity",
-      "weight": 0.0087,
+      "weight": 0.0085,
       "cusip": "92337C203",
       "location": "United States",
       "company": "cusip:92337C203"
@@ -322,7 +322,7 @@
       "name": "CORVUS PHARMACEUTICALS INC",
       "ticker": "CRVS",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0082,
       "cusip": "221015100",
       "location": "United States",
       "company": "cusip:221015100"
@@ -337,28 +337,28 @@
       "company": "cusip:632307104"
     },
     {
-      "name": "KURA ONCOLOGY INC",
-      "ticker": "KURA",
-      "asset_type": "Equity",
-      "weight": 0.0073,
-      "cusip": "50127T109",
-      "location": "United States",
-      "company": "cusip:50127T109"
-    },
-    {
       "name": "UROGEN PHARMA LTD",
       "ticker": "URGN",
       "asset_type": "Equity",
-      "weight": 0.0073,
+      "weight": 0.0072,
       "cusip": "M96088105",
       "location": "Israel",
       "company": "cusip:M96088105"
     },
     {
+      "name": "KURA ONCOLOGY INC",
+      "ticker": "KURA",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "cusip": "50127T109",
+      "location": "United States",
+      "company": "cusip:50127T109"
+    },
+    {
       "name": "GILEAD SCIENCES INC",
       "ticker": "GILD",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.007,
       "cusip": "375558103",
       "location": "United States",
       "company": "cusip:375558103"
@@ -367,7 +367,7 @@
       "name": "IMMUNOCORE HOLDINGS PLC",
       "ticker": "IMCR",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.0068,
       "cusip": "45258D105",
       "location": "United Kingdom",
       "company": "cusip:45258D105"
@@ -376,7 +376,7 @@
       "name": "ORIC PHARMACEUTICALS INC",
       "ticker": "ORIC",
       "asset_type": "Equity",
-      "weight": 0.0059,
+      "weight": 0.0056,
       "cusip": "68622P109",
       "location": "United States",
       "company": "cusip:68622P109"
@@ -385,7 +385,7 @@
       "name": "INHIBRX BIOSCIENCES INC",
       "ticker": "INBX",
       "asset_type": "Equity",
-      "weight": 0.0055,
+      "weight": 0.0054,
       "cusip": "45720N103",
       "location": "United States",
       "company": "cusip:45720N103"
@@ -394,19 +394,10 @@
       "name": "ADLAI NORTYE GROUP LTD",
       "ticker": "ANL",
       "asset_type": "Equity",
-      "weight": 0.0053,
+      "weight": 0.0052,
       "cusip": "00704R109",
       "location": "Singapore",
       "company": "cusip:00704R109"
-    },
-    {
-      "name": "IMMATICS NV",
-      "ticker": "IMTX",
-      "asset_type": "Equity",
-      "weight": 0.0048,
-      "cusip": "N44445109",
-      "location": "Netherlands",
-      "company": "cusip:N44445109"
     },
     {
       "name": "OLEMA ONCOLOGY INC",
@@ -421,16 +412,25 @@
       "name": "TANGO THERAPEUTICS INC",
       "ticker": "TNGX",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0047,
       "cusip": "87583X109",
       "location": "United States",
       "company": "cusip:87583X109"
     },
     {
+      "name": "IMMATICS NV",
+      "ticker": "IMTX",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "cusip": "N44445109",
+      "location": "Netherlands",
+      "company": "cusip:N44445109"
+    },
+    {
       "name": "IMMUNITYBIO INC",
       "ticker": "IBRX",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.004,
       "cusip": "45256X103",
       "location": "United States",
       "company": "cusip:45256X103"
@@ -439,7 +439,7 @@
       "name": "TYRA BIOSCIENCES INC",
       "ticker": "TYRA",
       "asset_type": "Equity",
-      "weight": 0.0033,
+      "weight": 0.0036,
       "cusip": "90240B106",
       "location": "United States",
       "company": "cusip:90240B106"
@@ -448,7 +448,7 @@
       "name": "CULLINAN THERAPEUTICS INC",
       "ticker": "CGEM",
       "asset_type": "Equity",
-      "weight": 0.0033,
+      "weight": 0.003,
       "cusip": "230031106",
       "location": "United States",
       "company": "cusip:230031106"
@@ -473,7 +473,7 @@
       "name": "ARVINAS INC",
       "ticker": "ARVN",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0023,
       "cusip": "04335A105",
       "location": "United States",
       "company": "cusip:04335A105"
@@ -482,7 +482,7 @@
       "name": "BICARA THERAPEUTICS INC",
       "ticker": "BCAX",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "cusip": "055477103",
       "location": "United States",
       "company": "cusip:055477103"
