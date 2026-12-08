@@ -1,25 +1,311 @@
 {
   "ticker": "PAVE",
-  "as_of": "2026-12-04",
-  "fetched_at": "2026-12-05T03:51:13.901074+00:00",
+  "as_of": "2026-12-07",
+  "fetched_at": "2026-12-08T07:55:04.671274+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/pave_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "MASTEC INC",
-      "ticker": "MTZ",
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0003,
+      "company": null
+    },
+    {
+      "name": "FASTENAL CO",
+      "ticker": "FAST",
       "asset_type": "Equity",
-      "weight": 0.0086,
-      "sedol": "2155306",
-      "company": "cusip:576323109"
+      "weight": 0.0379,
+      "sedol": "2332262",
+      "company": "name:fastenal"
+    },
+    {
+      "name": "EMERSON ELECTRIC CO",
+      "ticker": "EMR",
+      "asset_type": "Equity",
+      "weight": 0.0371,
+      "sedol": "2313405",
+      "company": "cusip:291011104"
+    },
+    {
+      "name": "NUCOR CORP",
+      "ticker": "NUE",
+      "asset_type": "Equity",
+      "weight": 0.0364,
+      "sedol": "2651086",
+      "company": "name:nucor@united states"
+    },
+    {
+      "name": "DEERE & CO",
+      "ticker": "DE",
+      "asset_type": "Equity",
+      "weight": 0.0357,
+      "sedol": "2261203",
+      "company": "cusip:244199105"
+    },
+    {
+      "name": "UNITED RENTALS INC",
+      "ticker": "URI",
+      "asset_type": "Equity",
+      "weight": 0.0328,
+      "sedol": "2134781",
+      "company": "cusip:911363109"
+    },
+    {
+      "name": "UNION PACIFIC CORP",
+      "ticker": "UNP",
+      "asset_type": "Equity",
+      "weight": 0.0324,
+      "sedol": "2914734",
+      "company": "name:union pacific@united states"
+    },
+    {
+      "name": "CSX CORP",
+      "ticker": "CSX",
+      "asset_type": "Equity",
+      "weight": 0.0323,
+      "sedol": "2160753",
+      "company": "name:csx@united states"
+    },
+    {
+      "name": "PARKER HANNIFIN CORP",
+      "ticker": "PH",
+      "asset_type": "Equity",
+      "weight": 0.0317,
+      "sedol": "2671501",
+      "company": "cusip:701094104"
+    },
+    {
+      "name": "NORFOLK SOUTHERN CORP",
+      "ticker": "NSC",
+      "asset_type": "Equity",
+      "weight": 0.0317,
+      "sedol": "2641894",
+      "company": "name:norfolk southern@united states"
+    },
+    {
+      "name": "CRH PLC",
+      "ticker": "CRH",
+      "asset_type": "Equity",
+      "weight": 0.0315,
+      "sedol": "B01ZKD6",
+      "company": "name:crh"
+    },
+    {
+      "name": "QUANTA SERVICES INC",
+      "ticker": "PWR",
+      "asset_type": "Equity",
+      "weight": 0.0314,
+      "sedol": "2150204",
+      "company": "cusip:74762E102"
+    },
+    {
+      "name": "SEMPRA",
+      "ticker": "SRE",
+      "asset_type": "Equity",
+      "weight": 0.0288,
+      "sedol": "2138158",
+      "company": "cusip:816851109"
+    },
+    {
+      "name": "ROCKWELL AUTOMATION INC",
+      "ticker": "ROK",
+      "asset_type": "Equity",
+      "weight": 0.028,
+      "sedol": "2754060",
+      "company": "cusip:773903109"
+    },
+    {
+      "name": "TRANE TECHNOLOGIES PLC",
+      "ticker": "TT",
+      "asset_type": "Equity",
+      "weight": 0.0279,
+      "sedol": "BK9ZQ96",
+      "company": "name:trane technologies"
+    },
+    {
+      "name": "HOWMET AEROSPACE INC",
+      "ticker": "HWM",
+      "asset_type": "Equity",
+      "weight": 0.0261,
+      "sedol": "BKLJ8V2",
+      "company": "cusip:443201108"
+    },
+    {
+      "name": "EATON CORP PLC",
+      "ticker": "ETN",
+      "asset_type": "Equity",
+      "weight": 0.0261,
+      "sedol": "B8KQN82",
+      "company": "cusip:G29183103"
+    },
+    {
+      "name": "VULCAN MATERIALS CO",
+      "ticker": "VMC",
+      "asset_type": "Equity",
+      "weight": 0.0225,
+      "sedol": "2931205",
+      "company": "name:vulcan materials@united states"
+    },
+    {
+      "name": "STEEL DYNAMICS INC",
+      "ticker": "STLD",
+      "asset_type": "Equity",
+      "weight": 0.02,
+      "sedol": "2849472",
+      "company": "name:steel dynamics@united states"
+    },
+    {
+      "name": "MARTIN MARIETTA MATERIALS",
+      "ticker": "MLM",
+      "asset_type": "Equity",
+      "weight": 0.0199,
+      "sedol": "2572079",
+      "company": "name:martin marietta materials@united states"
+    },
+    {
+      "name": "EMCOR GROUP INC",
+      "ticker": "EME",
+      "asset_type": "Equity",
+      "weight": 0.0179,
+      "sedol": "2474164",
+      "company": "name:emcor group@united states"
+    },
+    {
+      "name": "ATI INC",
+      "ticker": "ATI",
+      "asset_type": "Equity",
+      "weight": 0.0167,
+      "sedol": "2526117",
+      "company": "cusip:01741R102"
+    },
+    {
+      "name": "AMRIZE LTD",
+      "ticker": "AMRZ",
+      "asset_type": "Equity",
+      "weight": 0.0146,
+      "sedol": "BV5F675",
+      "company": "name:amrize@united states"
+    },
+    {
+      "name": "HUBBELL INC",
+      "ticker": "HUBB",
+      "asset_type": "Equity",
+      "weight": 0.0143,
+      "sedol": "BDFG6S3",
+      "company": "cusip:443510607"
+    },
+    {
+      "name": "RELIANCE INC",
+      "ticker": "RS",
+      "asset_type": "Equity",
+      "weight": 0.0131,
+      "sedol": "2729068",
+      "company": "name:reliance"
+    },
+    {
+      "name": "WOODWARD INC",
+      "ticker": "WWD",
+      "asset_type": "Equity",
+      "weight": 0.013,
+      "sedol": "2948089",
+      "company": "cusip:980745103"
+    },
+    {
+      "name": "FORTIVE CORP",
+      "ticker": "FTV",
+      "asset_type": "Equity",
+      "weight": 0.0127,
+      "sedol": "BYT3MK1",
+      "company": "cusip:34959J108"
+    },
+    {
+      "name": "JACOBS SOLUTIONS INC",
+      "ticker": "J",
+      "asset_type": "Equity",
+      "weight": 0.0111,
+      "sedol": "BNGC0D3",
+      "company": "cusip:46982L108"
+    },
+    {
+      "name": "IDEX CORP",
+      "ticker": "IEX",
+      "asset_type": "Equity",
+      "weight": 0.0107,
+      "sedol": "2456612",
+      "company": "cusip:45167R104"
+    },
+    {
+      "name": "CARLISLE COS INC",
+      "ticker": "CSL",
+      "asset_type": "Equity",
+      "weight": 0.0103,
+      "sedol": "2176318",
+      "company": "name:carlisle cos"
+    },
+    {
+      "name": "RBC BEARINGS INC",
+      "ticker": "RBC",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "sedol": "B0GLYB5",
+      "company": "name:rbc bearings@united states"
+    },
+    {
+      "name": "WESCO INTERNATIONAL INC",
+      "ticker": "WCC",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "sedol": "2416973",
+      "company": "cusip:95082P105"
+    },
+    {
+      "name": "CARPENTER TECHNOLOGY",
+      "ticker": "CRS",
+      "asset_type": "Equity",
+      "weight": 0.0089,
+      "sedol": "2177504",
+      "company": "cusip:144285103"
+    },
+    {
+      "name": "LINCOLN ELECTRIC HOLDINGS",
+      "ticker": "LECO",
+      "asset_type": "Equity",
+      "weight": 0.0088,
+      "sedol": "2516851",
+      "company": "cusip:533900106"
     },
     {
       "name": "RPM INTERNATIONAL INC",
       "ticker": "RPM",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0084,
       "sedol": "2756174",
       "company": "name:rpm international"
+    },
+    {
+      "name": "MASTEC INC",
+      "ticker": "MTZ",
+      "asset_type": "Equity",
+      "weight": 0.0083,
+      "sedol": "2155306",
+      "company": "cusip:576323109"
+    },
+    {
+      "name": "LEGENCE CORP-CL A",
+      "ticker": "LGN",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "sedol": "BT6CC17",
+      "company": "cusip:52476L109"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.001,
+      "company": null
     },
     {
       "name": "CRANE CO",
@@ -33,7 +319,7 @@
       "name": "TRIMBLE INC",
       "ticker": "TRMB",
       "asset_type": "Equity",
-      "weight": 0.0076,
+      "weight": 0.0079,
       "sedol": "2903958",
       "company": "cusip:896239100"
     },
@@ -41,7 +327,7 @@
       "name": "GRACO INC",
       "ticker": "GGG",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.0072,
       "sedol": "2380443",
       "company": "name:graco"
     },
@@ -57,7 +343,7 @@
       "name": "PENTAIR PLC",
       "ticker": "PNR",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.007,
       "sedol": "BLS09M3",
       "company": "cusip:G7S00T104"
     },
@@ -65,7 +351,7 @@
       "name": "AECOM",
       "ticker": "ACM",
       "asset_type": "Equity",
-      "weight": 0.0067,
+      "weight": 0.0068,
       "sedol": "B1VZ431",
       "company": "cusip:00766T100"
     },
@@ -102,36 +388,36 @@
       "company": "name:alcoa"
     },
     {
-      "name": "STERLING INFRASTRUCTURE INC",
-      "ticker": "STRL",
-      "asset_type": "Equity",
-      "weight": 0.0056,
-      "sedol": "2632876",
-      "company": "cusip:859241101"
-    },
-    {
       "name": "ADVANCED DRAINAGE SYSTEMS IN",
       "ticker": "WMS",
       "asset_type": "Equity",
-      "weight": 0.0055,
+      "weight": 0.0056,
       "sedol": "BP7RS59",
       "company": "name:advanced drainage systems in"
     },
     {
-      "name": "VALMONT INDUSTRIES",
-      "ticker": "VMI",
+      "name": "STERLING INFRASTRUCTURE INC",
+      "ticker": "STRL",
       "asset_type": "Equity",
-      "weight": 0.0051,
-      "sedol": "2926825",
-      "company": "cusip:920253101"
+      "weight": 0.0053,
+      "sedol": "2632876",
+      "company": "cusip:859241101"
     },
     {
       "name": "EXPONENT INC",
       "ticker": "EXPO",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0051,
       "sedol": "2330318",
       "company": "name:exponent"
+    },
+    {
+      "name": "VALMONT INDUSTRIES",
+      "ticker": "VMI",
+      "asset_type": "Equity",
+      "weight": 0.005,
+      "sedol": "2926825",
+      "company": "cusip:920253101"
     },
     {
       "name": "ZURN ELKAY WATER SOLUTIONS CORPORATION",
@@ -150,10 +436,18 @@
       "company": "name:westlake@united states"
     },
     {
+      "name": "BADGER METER INC",
+      "ticker": "BMI",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "2069128",
+      "company": "cusip:056525108"
+    },
+    {
       "name": "SPX TECHNOLOGIES INC",
       "ticker": "SPXC",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0043,
       "sedol": "BQ1L7V3",
       "company": "cusip:78473E103"
     },
@@ -161,23 +455,15 @@
       "name": "COLUMBUS MCKINNON CORP/NY",
       "ticker": "CMCO",
       "asset_type": "Equity",
-      "weight": 0.0043,
+      "weight": 0.0042,
       "sedol": "2211071",
       "company": "name:columbus mckinnon corp ny"
-    },
-    {
-      "name": "BADGER METER INC",
-      "ticker": "BMI",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "2069128",
-      "company": "cusip:056525108"
     },
     {
       "name": "TEREX CORP",
       "ticker": "TEX",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.0041,
       "sedol": "2884224",
       "company": "cusip:880779103"
     },
@@ -198,14 +484,6 @@
       "company": "name:cleveland cliffs@united states"
     },
     {
-      "name": "TITAN MACHINERY INC",
-      "ticker": "TITN",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "B29H3T5",
-      "company": "name:titan machinery"
-    },
-    {
       "name": "BUILDERS FIRSTSOURCE INC",
       "ticker": "BLDR",
       "asset_type": "Equity",
@@ -214,28 +492,20 @@
       "company": "name:builders firstsource@united states"
     },
     {
-      "name": "POWELL INDUSTRIES INC",
-      "ticker": "POWL",
-      "asset_type": "Equity",
-      "weight": 0.0037,
-      "sedol": "2697422",
-      "company": "cusip:739128106"
-    },
-    {
-      "name": "FORGENT POWER SOLUTIONS-CL A",
-      "ticker": "FPS",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "BV9C843",
-      "company": "cusip:34631F102"
-    },
-    {
       "name": "TUTOR PERINI CORP",
       "ticker": "TPC",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0037,
       "sedol": "2681760",
       "company": "cusip:901109108"
+    },
+    {
+      "name": "POWELL INDUSTRIES INC",
+      "ticker": "POWL",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "sedol": "2697422",
+      "company": "cusip:739128106"
     },
     {
       "name": "LOUISIANA-PACIFIC CORP",
@@ -244,6 +514,14 @@
       "weight": 0.0036,
       "sedol": "2535243",
       "company": "name:louisiana pacific@united states"
+    },
+    {
+      "name": "TITAN MACHINERY INC",
+      "ticker": "TITN",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "sedol": "B29H3T5",
+      "company": "name:titan machinery"
     },
     {
       "name": "EAGLE MATERIALS INC",
@@ -262,6 +540,14 @@
       "company": "name:united states lime mineral"
     },
     {
+      "name": "FORGENT POWER SOLUTIONS-CL A",
+      "ticker": "FPS",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BV9C843",
+      "company": "cusip:34631F102"
+    },
+    {
       "name": "GRANITE CONSTRUCTION INC",
       "ticker": "GVA",
       "asset_type": "Equity",
@@ -273,23 +559,15 @@
       "name": "DYCOM INDUSTRIES INC",
       "ticker": "DY",
       "asset_type": "Equity",
-      "weight": 0.0034,
+      "weight": 0.0033,
       "sedol": "2289841",
       "company": "cusip:267475101"
-    },
-    {
-      "name": "SOLV ENERGY INC-CL A",
-      "ticker": "MWH",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "BWTRBN5",
-      "company": "cusip:78475V103"
     },
     {
       "name": "CSW INDUSTRIALS INC",
       "ticker": "CSW",
       "asset_type": "Equity",
-      "weight": 0.0034,
+      "weight": 0.0033,
       "sedol": "BYQD1J6",
       "company": "cusip:126402106"
     },
@@ -300,6 +578,30 @@
       "weight": 0.0032,
       "sedol": "B3TPPZ6",
       "company": "name:ryerson holding@united states"
+    },
+    {
+      "name": "CALIX INC",
+      "ticker": "CALX",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "sedol": "B3S4L67",
+      "company": "cusip:13100M509"
+    },
+    {
+      "name": "SOLV ENERGY INC-CL A",
+      "ticker": "MWH",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "sedol": "BWTRBN5",
+      "company": "cusip:78475V103"
+    },
+    {
+      "name": "MUELLER WATER PRODUCTS INC-A",
+      "ticker": "MWA",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "sedol": "B15RZR4",
+      "company": "cusip:624758108"
     },
     {
       "name": "DNOW INC",
@@ -313,41 +615,17 @@
       "name": "CUSTOM TRUCK ONE SOURCE INC",
       "ticker": "CTOS",
       "asset_type": "Equity",
-      "weight": 0.0031,
+      "weight": 0.003,
       "sedol": "BL66YS4",
       "company": "name:custom truck one source"
-    },
-    {
-      "name": "MUELLER WATER PRODUCTS INC-A",
-      "ticker": "MWA",
-      "asset_type": "Equity",
-      "weight": 0.0031,
-      "sedol": "B15RZR4",
-      "company": "cusip:624758108"
     },
     {
       "name": "HERC HOLDINGS INC",
       "ticker": "HRI",
       "asset_type": "Equity",
-      "weight": 0.0031,
+      "weight": 0.003,
       "sedol": "BZBZ020",
       "company": "cusip:42704L104"
-    },
-    {
-      "name": "CALIX INC",
-      "ticker": "CALX",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "sedol": "B3S4L67",
-      "company": "cusip:13100M509"
-    },
-    {
-      "name": "DXP ENTERPRISES INC",
-      "ticker": "DXPE",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "sedol": "2276627",
-      "company": "cusip:233377407"
     },
     {
       "name": "MDU RESOURCES GROUP INC",
@@ -358,10 +636,18 @@
       "company": "name:mdu resources group@united states"
     },
     {
+      "name": "DXP ENTERPRISES INC",
+      "ticker": "DXPE",
+      "asset_type": "Equity",
+      "weight": 0.0029,
+      "sedol": "2276627",
+      "company": "cusip:233377407"
+    },
+    {
       "name": "GORMAN-RUPP CO",
       "ticker": "GRC",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.0029,
       "sedol": "2379281",
       "company": "cusip:383082104"
     },
@@ -374,36 +660,20 @@
       "company": "name:wabash national"
     },
     {
-      "name": "MYR GROUP INC/DELAWARE",
-      "ticker": "MYRG",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "B3CLS18",
-      "company": "name:myr group inc delaware"
-    },
-    {
-      "name": "PREFORMED LINE PRODUCTS CO",
-      "ticker": "PLPC",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "2798466",
-      "company": "cusip:740444104"
-    },
-    {
-      "name": "EVERUS CONSTRUCTION GROUP",
-      "ticker": "ECG",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BSVLTM2",
-      "company": "cusip:300426103"
-    },
-    {
       "name": "TRINITY INDUSTRIES INC",
       "ticker": "TRN",
       "asset_type": "Equity",
       "weight": 0.0027,
       "sedol": "2904627",
       "company": "name:trinity industries@united states"
+    },
+    {
+      "name": "PREFORMED LINE PRODUCTS CO",
+      "ticker": "PLPC",
+      "asset_type": "Equity",
+      "weight": 0.0027,
+      "sedol": "2798466",
+      "company": "cusip:740444104"
     },
     {
       "name": "METALLUS INC",
@@ -414,12 +684,12 @@
       "company": "name:metallus@united states"
     },
     {
-      "name": "ARGAN INC",
-      "ticker": "AGX",
+      "name": "MYR GROUP INC/DELAWARE",
+      "ticker": "MYRG",
       "asset_type": "Equity",
-      "weight": 0.0026,
-      "sedol": "2804501",
-      "company": "cusip:04010E109"
+      "weight": 0.0027,
+      "sedol": "B3CLS18",
+      "company": "name:myr group inc delaware"
     },
     {
       "name": "INSTEEL INDUSTRIES INC",
@@ -428,6 +698,22 @@
       "weight": 0.0026,
       "sedol": "2325875",
       "company": "name:insteel industries@united states"
+    },
+    {
+      "name": "EVERUS CONSTRUCTION GROUP",
+      "ticker": "ECG",
+      "asset_type": "Equity",
+      "weight": 0.0026,
+      "sedol": "BSVLTM2",
+      "company": "cusip:300426103"
+    },
+    {
+      "name": "ARGAN INC",
+      "ticker": "AGX",
+      "asset_type": "Equity",
+      "weight": 0.0026,
+      "sedol": "2804501",
+      "company": "cusip:04010E109"
     },
     {
       "name": "MINERALS TECHNOLOGIES INC",
@@ -441,7 +727,7 @@
       "name": "CENTURI HOLDINGS INC",
       "ticker": "CTRI",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.0023,
       "sedol": "BMDPVF7",
       "company": "name:centuri holdings@united states"
     },
@@ -449,17 +735,9 @@
       "name": "PRIMORIS SERVICES CORP",
       "ticker": "PRIM",
       "asset_type": "Equity",
-      "weight": 0.0024,
+      "weight": 0.0023,
       "sedol": "B1GC200",
       "company": "cusip:74164F103"
-    },
-    {
-      "name": "CONSTRUCTION PARTNERS INC-A",
-      "ticker": "ROAD",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "BDT5M66",
-      "company": "cusip:21044C107"
     },
     {
       "name": "GREENBRIER COMPANIES INC",
@@ -470,12 +748,12 @@
       "company": "name:greenbrier companies"
     },
     {
-      "name": "GIBRALTAR INDUSTRIES INC",
-      "ticker": "ROCK",
+      "name": "CONSTRUCTION PARTNERS INC-A",
+      "ticker": "ROAD",
       "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "2369226",
-      "company": "name:gibraltar industries@united states"
+      "weight": 0.0023,
+      "sedol": "BDT5M66",
+      "company": "cusip:21044C107"
     },
     {
       "name": "KNIFE RIVER CORP",
@@ -486,20 +764,20 @@
       "company": "name:knife river@united states"
     },
     {
+      "name": "GIBRALTAR INDUSTRIES INC",
+      "ticker": "ROCK",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "2369226",
+      "company": "name:gibraltar industries@united states"
+    },
+    {
       "name": "NWPX INFRASTRUCTURE INC",
       "ticker": "NWPX",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0021,
       "sedol": "2035925",
       "company": "cusip:667746101"
-    },
-    {
-      "name": "CENTURY ALUMINUM COMPANY",
-      "ticker": "CENX",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "2186254",
-      "company": "name:century aluminum@united states"
     },
     {
       "name": "ASTEC INDUSTRIES INC",
@@ -510,298 +788,20 @@
       "company": "name:astec industries@united states"
     },
     {
+      "name": "CENTURY ALUMINUM COMPANY",
+      "ticker": "CENX",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "2186254",
+      "company": "name:century aluminum@united states"
+    },
+    {
       "name": "TITAN AMERICA SA",
       "ticker": "TTAM",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.002,
       "sedol": "BNM4XQ7",
       "company": "name:titan america"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "company": null
-    },
-    {
-      "name": "LEGENCE CORP-CL A",
-      "ticker": "LGN",
-      "asset_type": "Equity",
-      "weight": 0.0016,
-      "sedol": "BT6CC17",
-      "company": "cusip:52476L109"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.001,
-      "company": null
-    },
-    {
-      "name": "FASTENAL CO",
-      "ticker": "FAST",
-      "asset_type": "Equity",
-      "weight": 0.0378,
-      "sedol": "2332262",
-      "company": "name:fastenal"
-    },
-    {
-      "name": "EMERSON ELECTRIC CO",
-      "ticker": "EMR",
-      "asset_type": "Equity",
-      "weight": 0.037,
-      "sedol": "2313405",
-      "company": "cusip:291011104"
-    },
-    {
-      "name": "NUCOR CORP",
-      "ticker": "NUE",
-      "asset_type": "Equity",
-      "weight": 0.0365,
-      "sedol": "2651086",
-      "company": "name:nucor@united states"
-    },
-    {
-      "name": "DEERE & CO",
-      "ticker": "DE",
-      "asset_type": "Equity",
-      "weight": 0.0353,
-      "sedol": "2261203",
-      "company": "cusip:244199105"
-    },
-    {
-      "name": "QUANTA SERVICES INC",
-      "ticker": "PWR",
-      "asset_type": "Equity",
-      "weight": 0.0322,
-      "sedol": "2150204",
-      "company": "cusip:74762E102"
-    },
-    {
-      "name": "UNITED RENTALS INC",
-      "ticker": "URI",
-      "asset_type": "Equity",
-      "weight": 0.0321,
-      "sedol": "2134781",
-      "company": "cusip:911363109"
-    },
-    {
-      "name": "UNION PACIFIC CORP",
-      "ticker": "UNP",
-      "asset_type": "Equity",
-      "weight": 0.0319,
-      "sedol": "2914734",
-      "company": "name:union pacific@united states"
-    },
-    {
-      "name": "CSX CORP",
-      "ticker": "CSX",
-      "asset_type": "Equity",
-      "weight": 0.0319,
-      "sedol": "2160753",
-      "company": "name:csx@united states"
-    },
-    {
-      "name": "CRH PLC",
-      "ticker": "CRH",
-      "asset_type": "Equity",
-      "weight": 0.0315,
-      "sedol": "B01ZKD6",
-      "company": "name:crh"
-    },
-    {
-      "name": "NORFOLK SOUTHERN CORP",
-      "ticker": "NSC",
-      "asset_type": "Equity",
-      "weight": 0.0312,
-      "sedol": "2641894",
-      "company": "name:norfolk southern@united states"
-    },
-    {
-      "name": "PARKER HANNIFIN CORP",
-      "ticker": "PH",
-      "asset_type": "Equity",
-      "weight": 0.031,
-      "sedol": "2671501",
-      "company": "cusip:701094104"
-    },
-    {
-      "name": "TRANE TECHNOLOGIES PLC",
-      "ticker": "TT",
-      "asset_type": "Equity",
-      "weight": 0.0283,
-      "sedol": "BK9ZQ96",
-      "company": "name:trane technologies"
-    },
-    {
-      "name": "SEMPRA",
-      "ticker": "SRE",
-      "asset_type": "Equity",
-      "weight": 0.0281,
-      "sedol": "2138158",
-      "company": "cusip:816851109"
-    },
-    {
-      "name": "ROCKWELL AUTOMATION INC",
-      "ticker": "ROK",
-      "asset_type": "Equity",
-      "weight": 0.0281,
-      "sedol": "2754060",
-      "company": "cusip:773903109"
-    },
-    {
-      "name": "EATON CORP PLC",
-      "ticker": "ETN",
-      "asset_type": "Equity",
-      "weight": 0.0265,
-      "sedol": "B8KQN82",
-      "company": "cusip:G29183103"
-    },
-    {
-      "name": "HOWMET AEROSPACE INC",
-      "ticker": "HWM",
-      "asset_type": "Equity",
-      "weight": 0.0256,
-      "sedol": "BKLJ8V2",
-      "company": "cusip:443201108"
-    },
-    {
-      "name": "VULCAN MATERIALS CO",
-      "ticker": "VMC",
-      "asset_type": "Equity",
-      "weight": 0.0228,
-      "sedol": "2931205",
-      "company": "name:vulcan materials@united states"
-    },
-    {
-      "name": "STEEL DYNAMICS INC",
-      "ticker": "STLD",
-      "asset_type": "Equity",
-      "weight": 0.0202,
-      "sedol": "2849472",
-      "company": "name:steel dynamics@united states"
-    },
-    {
-      "name": "MARTIN MARIETTA MATERIALS",
-      "ticker": "MLM",
-      "asset_type": "Equity",
-      "weight": 0.0201,
-      "sedol": "2572079",
-      "company": "name:martin marietta materials@united states"
-    },
-    {
-      "name": "EMCOR GROUP INC",
-      "ticker": "EME",
-      "asset_type": "Equity",
-      "weight": 0.0179,
-      "sedol": "2474164",
-      "company": "name:emcor group@united states"
-    },
-    {
-      "name": "ATI INC",
-      "ticker": "ATI",
-      "asset_type": "Equity",
-      "weight": 0.0166,
-      "sedol": "2526117",
-      "company": "cusip:01741R102"
-    },
-    {
-      "name": "AMRIZE LTD",
-      "ticker": "AMRZ",
-      "asset_type": "Equity",
-      "weight": 0.0146,
-      "sedol": "BV5F675",
-      "company": "name:amrize@united states"
-    },
-    {
-      "name": "HUBBELL INC",
-      "ticker": "HUBB",
-      "asset_type": "Equity",
-      "weight": 0.0141,
-      "sedol": "BDFG6S3",
-      "company": "cusip:443510607"
-    },
-    {
-      "name": "RELIANCE INC",
-      "ticker": "RS",
-      "asset_type": "Equity",
-      "weight": 0.0132,
-      "sedol": "2729068",
-      "company": "name:reliance"
-    },
-    {
-      "name": "WOODWARD INC",
-      "ticker": "WWD",
-      "asset_type": "Equity",
-      "weight": 0.0131,
-      "sedol": "2948089",
-      "company": "cusip:980745103"
-    },
-    {
-      "name": "FORTIVE CORP",
-      "ticker": "FTV",
-      "asset_type": "Equity",
-      "weight": 0.0125,
-      "sedol": "BYT3MK1",
-      "company": "cusip:34959J108"
-    },
-    {
-      "name": "JACOBS SOLUTIONS INC",
-      "ticker": "J",
-      "asset_type": "Equity",
-      "weight": 0.011,
-      "sedol": "BNGC0D3",
-      "company": "cusip:46982L108"
-    },
-    {
-      "name": "IDEX CORP",
-      "ticker": "IEX",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "sedol": "2456612",
-      "company": "cusip:45167R104"
-    },
-    {
-      "name": "CARLISLE COS INC",
-      "ticker": "CSL",
-      "asset_type": "Equity",
-      "weight": 0.0102,
-      "sedol": "2176318",
-      "company": "name:carlisle cos"
-    },
-    {
-      "name": "RBC BEARINGS INC",
-      "ticker": "RBC",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "sedol": "B0GLYB5",
-      "company": "name:rbc bearings@united states"
-    },
-    {
-      "name": "WESCO INTERNATIONAL INC",
-      "ticker": "WCC",
-      "asset_type": "Equity",
-      "weight": 0.0095,
-      "sedol": "2416973",
-      "company": "cusip:95082P105"
-    },
-    {
-      "name": "CARPENTER TECHNOLOGY",
-      "ticker": "CRS",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "sedol": "2177504",
-      "company": "cusip:144285103"
-    },
-    {
-      "name": "LINCOLN ELECTRIC HOLDINGS",
-      "ticker": "LECO",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "sedol": "2516851",
-      "company": "cusip:533900106"
     }
   ]
 }
