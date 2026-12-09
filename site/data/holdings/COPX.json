@@ -1,66 +1,23 @@
 {
   "ticker": "COPX",
-  "as_of": "2026-12-07",
-  "fetched_at": "2026-12-08T07:54:45.289492+00:00",
+  "as_of": "2026-12-08",
+  "fetched_at": "2026-12-09T07:06:01.467242+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/copx_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "SAUDI RIYAL",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "CANADIAN DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "HONG KONG DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "JAPANESE YEN",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0001,
-      "company": null
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0007,
-      "company": null
-    },
-    {
       "name": "BHP GROUP LTD",
       "ticker": "BHP AU",
       "asset_type": "Equity",
-      "weight": 0.0551,
+      "weight": 0.0548,
       "sedol": "6144690",
       "company": "name:bhp group@australia"
-    },
-    {
-      "name": "BOLIDEN AB",
-      "ticker": "BOL SS",
-      "asset_type": "Equity",
-      "weight": 0.054,
-      "sedol": "BPYTZ57",
-      "company": "name:boliden"
     },
     {
       "name": "TECK RESOURCES LTD-CLS B",
       "ticker": "TECK/B CN",
       "asset_type": "Equity",
-      "weight": 0.0522,
+      "weight": 0.0518,
       "sedol": "2879327",
       "company": "name:teck resources ltd cls"
     },
@@ -68,15 +25,23 @@
       "name": "ANGLO AMERICAN PLC",
       "ticker": "AAL LN",
       "asset_type": "Equity",
-      "weight": 0.0511,
+      "weight": 0.0513,
       "sedol": "BTK05J6",
       "company": "name:anglo american@united kingdom"
+    },
+    {
+      "name": "BOLIDEN AB",
+      "ticker": "BOL SS",
+      "asset_type": "Equity",
+      "weight": 0.0512,
+      "sedol": "BPYTZ57",
+      "company": "name:boliden"
     },
     {
       "name": "ANTOFAGASTA PLC",
       "ticker": "ANTO LN",
       "asset_type": "Equity",
-      "weight": 0.0506,
+      "weight": 0.0509,
       "sedol": "0045614",
       "company": "name:antofagasta@united kingdom"
     },
@@ -84,7 +49,7 @@
       "name": "HUDBAY MINERALS INC",
       "ticker": "HBM CN",
       "asset_type": "Equity",
-      "weight": 0.0495,
+      "weight": 0.0493,
       "sedol": "B05BDX1",
       "company": "name:hudbay minerals@canada"
     },
@@ -92,7 +57,7 @@
       "name": "GLENCORE PLC",
       "ticker": "GLEN LN",
       "asset_type": "Equity",
-      "weight": 0.0481,
+      "weight": 0.0487,
       "sedol": "B4T3BW6",
       "company": "name:glencore@united kingdom"
     },
@@ -100,7 +65,7 @@
       "name": "ZIJIN MINING GROUP CO LTD-H",
       "ticker": "2899 HK",
       "asset_type": "Equity",
-      "weight": 0.0475,
+      "weight": 0.0483,
       "sedol": "6725299",
       "company": "name:zijin mining group@china"
     },
@@ -108,9 +73,17 @@
       "name": "LUNDIN MINING CORP",
       "ticker": "LUN CN",
       "asset_type": "Equity",
-      "weight": 0.0469,
+      "weight": 0.0472,
       "sedol": "2866857",
       "company": "name:lundin mining@canada"
+    },
+    {
+      "name": "FIRST QUANTUM MINERALS LTD",
+      "ticker": "FM CN",
+      "asset_type": "Equity",
+      "weight": 0.0461,
+      "sedol": "2347608",
+      "company": "name:first quantum minerals@canada"
     },
     {
       "name": "FREEPORT-MCMORAN INC",
@@ -124,39 +97,31 @@
       "name": "SOUTHERN COPPER CORP",
       "ticker": "SCCO",
       "asset_type": "Equity",
-      "weight": 0.0453,
+      "weight": 0.045,
       "sedol": "2823777",
       "company": "name:southern copper@peru"
-    },
-    {
-      "name": "FIRST QUANTUM MINERALS LTD",
-      "ticker": "FM CN",
-      "asset_type": "Equity",
-      "weight": 0.0448,
-      "sedol": "2347608",
-      "company": "name:first quantum minerals@canada"
-    },
-    {
-      "name": "KGHM POLSKA MIEDZ SA",
-      "ticker": "KGH PW",
-      "asset_type": "Equity",
-      "weight": 0.0437,
-      "sedol": "5263251",
-      "company": "name:kghm polska miedz@poland"
     },
     {
       "name": "SUMITOMO METAL MINING CO LTD",
       "ticker": "5713 JP",
       "asset_type": "Equity",
-      "weight": 0.0429,
+      "weight": 0.0435,
       "sedol": "6858849",
       "company": "name:sumitomo metal mining"
+    },
+    {
+      "name": "KGHM POLSKA MIEDZ SA",
+      "ticker": "KGH PW",
+      "asset_type": "Equity",
+      "weight": 0.0429,
+      "sedol": "5263251",
+      "company": "name:kghm polska miedz@poland"
     },
     {
       "name": "SANDFIRE RESOURCES LTD",
       "ticker": "SFR AU",
       "asset_type": "Equity",
-      "weight": 0.0373,
+      "weight": 0.0368,
       "sedol": "6739739",
       "company": "name:sandfire resources@australia"
     },
@@ -164,7 +129,7 @@
       "name": "CHINA GOLD INTERNATIONAL RES",
       "ticker": "2099 HK",
       "asset_type": "Equity",
-      "weight": 0.0293,
+      "weight": 0.0302,
       "sedol": "B60FNV8",
       "company": "name:china gold international res"
     },
@@ -172,7 +137,7 @@
       "name": "CAPSTONE COPPER CORP",
       "ticker": "CS CN",
       "asset_type": "Equity",
-      "weight": 0.0272,
+      "weight": 0.0275,
       "sedol": "BMY5XY9",
       "company": "name:capstone copper@canada"
     },
@@ -180,7 +145,7 @@
       "name": "IVANHOE MINES LTD-CL A",
       "ticker": "IVN CN",
       "asset_type": "Equity",
-      "weight": 0.0233,
+      "weight": 0.0235,
       "sedol": "BD73C40",
       "company": "name:ivanhoe mines@canada"
     },
@@ -188,7 +153,7 @@
       "name": "MMG LTD",
       "ticker": "1208 HK",
       "asset_type": "Equity",
-      "weight": 0.0232,
+      "weight": 0.0234,
       "sedol": "6728793",
       "company": "name:mmg@china"
     },
@@ -212,7 +177,7 @@
       "name": "JIANGXI COPPER CO LTD-H",
       "ticker": "358 HK",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0167,
       "sedol": "6000305",
       "company": "name:jiangxi copper@china"
     },
@@ -220,7 +185,7 @@
       "name": "ERO COPPER CORP",
       "ticker": "ERO CN",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0146,
       "sedol": "BF02Z72",
       "company": "name:ero copper@canada"
     },
@@ -228,7 +193,7 @@
       "name": "TREKOR METALS LTD",
       "ticker": "TGB",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0144,
       "sedol": "BRSCTS7",
       "company": "name:trekor metals@canada"
     },
@@ -236,7 +201,7 @@
       "name": "WANGUO GOLD GROUP LTD",
       "ticker": "3939 HK",
       "asset_type": "Equity",
-      "weight": 0.0121,
+      "weight": 0.0127,
       "sedol": "BV106D0",
       "company": "name:wanguo gold group"
     },
@@ -244,7 +209,7 @@
       "name": "ALTIUS MINERALS CORPORATION",
       "ticker": "ALS CN",
       "asset_type": "Equity",
-      "weight": 0.0114,
+      "weight": 0.0113,
       "sedol": "2122355",
       "company": "name:altius minerals"
     },
@@ -252,7 +217,7 @@
       "name": "NGEX MINERALS LTD",
       "ticker": "NGEX CN",
       "asset_type": "Equity",
-      "weight": 0.0112,
+      "weight": 0.011,
       "sedol": "BXQ75J9",
       "company": "name:ngex minerals@canada"
     },
@@ -260,7 +225,7 @@
       "name": "CHINA NONFERROUS MINING CORP",
       "ticker": "1258 HK",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0108,
       "sedol": "B890GY2",
       "company": "name:china nonferrous mining"
     },
@@ -268,38 +233,15 @@
       "name": "ATALAYA MINING COPPER SA",
       "ticker": "ATYM LN",
       "asset_type": "Equity",
-      "weight": 0.0089,
+      "weight": 0.0088,
       "sedol": "BYZTVM8",
       "company": "name:atalaya mining copper@united kingdom"
-    },
-    {
-      "name": "NORTHERN DYNASTY MINERALS",
-      "ticker": "NDM CN",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "2637848",
-      "company": "name:northern dynasty minerals@canada"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "company": null
-    },
-    {
-      "name": "VALIENTE RESOURCES INC",
-      "ticker": "VALX CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BXM4CG0",
-      "company": "name:valiente resources@canada"
     },
     {
       "name": "AL MASANE AL KOBRA MINING CO",
       "ticker": "AMAK AB",
       "asset_type": "Equity",
-      "weight": 0.0057,
+      "weight": 0.0056,
       "sedol": "BNNVLT6",
       "company": "name:al masane al kobra mining@saudi arabia"
     },
@@ -323,7 +265,7 @@
       "name": "IVANHOE ELECTRIC INC / US",
       "ticker": "IE",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0043,
       "sedol": "BPF0KH6",
       "company": "name:ivanhoe electric inc us"
     },
@@ -368,12 +310,70 @@
       "company": "name:develop global"
     },
     {
+      "name": "SAUDI RIYAL",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "CANADIAN DOLLAR",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "HONG KONG DOLLAR",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "JAPANESE YEN",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0,
+      "company": null
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0003,
+      "company": null
+    },
+    {
       "name": "FARADAY COPPER CORP",
       "ticker": "FDY CN",
       "asset_type": "Equity",
       "weight": 0.0018,
       "sedol": "BLNNJN8",
       "company": "name:faraday copper@canada"
+    },
+    {
+      "name": "NORTHERN DYNASTY MINERALS",
+      "ticker": "NDM CN",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "2637848",
+      "company": "name:northern dynasty minerals@canada"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0005,
+      "company": null
+    },
+    {
+      "name": "VALIENTE RESOURCES INC",
+      "ticker": "VALX CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BXM4CG0",
+      "company": "name:valiente resources@canada"
     }
   ]
 }

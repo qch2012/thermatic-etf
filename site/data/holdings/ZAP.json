@@ -1,57 +1,25 @@
 {
   "ticker": "ZAP",
-  "as_of": "2026-12-07",
-  "fetched_at": "2026-12-08T07:55:17.471372+00:00",
+  "as_of": "2026-12-08",
+  "fetched_at": "2026-12-09T07:08:08.483418+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/zap_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "EROCK INC-A",
-      "ticker": "EROC",
+      "name": "DUKE ENERGY CORP",
+      "ticker": "DUK",
       "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BM927N2",
-      "company": "name:erock"
-    },
-    {
-      "name": "EVGO INC",
-      "ticker": "EVGO",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BP2Q7L0",
-      "company": "cusip:30052F100"
-    },
-    {
-      "name": "CHARGEPOINT HOLDINGS INC",
-      "ticker": "CHPT",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BVN2B39",
-      "company": "name:chargepoint holdings"
+      "weight": 0.0432,
+      "sedol": "B7VD3F2",
+      "company": "cusip:26441C204"
     },
     {
       "name": "NEXTERA ENERGY INC",
       "ticker": "NEE",
       "asset_type": "Equity",
-      "weight": 0.0434,
+      "weight": 0.043,
       "sedol": "2328915",
       "company": "cusip:65339F101"
-    },
-    {
-      "name": "DUKE ENERGY CORP",
-      "ticker": "DUK",
-      "asset_type": "Equity",
-      "weight": 0.0433,
-      "sedol": "B7VD3F2",
-      "company": "cusip:26441C204"
-    },
-    {
-      "name": "DOMINION ENERGY INC",
-      "ticker": "D",
-      "asset_type": "Equity",
-      "weight": 0.0431,
-      "sedol": "2542049",
-      "company": "cusip:25746U109"
     },
     {
       "name": "CONSOLIDATED EDISON INC",
@@ -62,10 +30,18 @@
       "company": "cusip:209115104"
     },
     {
+      "name": "DOMINION ENERGY INC",
+      "ticker": "D",
+      "asset_type": "Equity",
+      "weight": 0.0428,
+      "sedol": "2542049",
+      "company": "cusip:25746U109"
+    },
+    {
       "name": "PUBLIC SERVICE ENTERPRISE GP",
       "ticker": "PEG",
       "asset_type": "Equity",
-      "weight": 0.0424,
+      "weight": 0.0426,
       "sedol": "2707677",
       "company": "cusip:744573106"
     },
@@ -73,31 +49,31 @@
       "name": "XCEL ENERGY INC",
       "ticker": "XEL",
       "asset_type": "Equity",
-      "weight": 0.0422,
+      "weight": 0.042,
       "sedol": "2614807",
       "company": "cusip:98389B100"
-    },
-    {
-      "name": "EXELON CORP",
-      "ticker": "EXC",
-      "asset_type": "Equity",
-      "weight": 0.042,
-      "sedol": "2670519",
-      "company": "cusip:30161N101"
     },
     {
       "name": "SOUTHERN CO/THE",
       "ticker": "SO",
       "asset_type": "Equity",
-      "weight": 0.0417,
+      "weight": 0.042,
       "sedol": "2829601",
       "company": "cusip:842587107"
+    },
+    {
+      "name": "EXELON CORP",
+      "ticker": "EXC",
+      "asset_type": "Equity",
+      "weight": 0.0419,
+      "sedol": "2670519",
+      "company": "cusip:30161N101"
     },
     {
       "name": "NATIONAL GRID PLC-SP ADR",
       "ticker": "NGG",
       "asset_type": "Equity",
-      "weight": 0.0411,
+      "weight": 0.0409,
       "sedol": "BZ8FYV0",
       "company": "cusip:BDR05C901"
     },
@@ -113,7 +89,7 @@
       "name": "AMERICAN ELECTRIC POWER",
       "ticker": "AEP",
       "asset_type": "Equity",
-      "weight": 0.0402,
+      "weight": 0.0399,
       "sedol": "2026242",
       "company": "cusip:025537101"
     },
@@ -121,7 +97,7 @@
       "name": "QUANTA SERVICES INC",
       "ticker": "PWR",
       "asset_type": "Equity",
-      "weight": 0.0392,
+      "weight": 0.0395,
       "sedol": "2150204",
       "company": "cusip:74762E102"
     },
@@ -129,7 +105,7 @@
       "name": "AMETEK INC",
       "ticker": "AME",
       "asset_type": "Equity",
-      "weight": 0.0378,
+      "weight": 0.0381,
       "sedol": "2089212",
       "company": "cusip:031100100"
     },
@@ -137,31 +113,31 @@
       "name": "CONSTELLATION ENERGY",
       "ticker": "CEG",
       "asset_type": "Equity",
-      "weight": 0.0356,
+      "weight": 0.0355,
       "sedol": "BMH4FS1",
       "company": "cusip:21037T109"
-    },
-    {
-      "name": "BLOOM ENERGY CORP- A",
-      "ticker": "BE",
-      "asset_type": "Equity",
-      "weight": 0.0351,
-      "sedol": "BDD1BB8",
-      "company": "cusip:093712107"
     },
     {
       "name": "VISTRA CORP.",
       "ticker": "VST",
       "asset_type": "Equity",
-      "weight": 0.0338,
+      "weight": 0.0346,
       "sedol": "BZ8VJQ8",
       "company": "cusip:92840M102"
+    },
+    {
+      "name": "BLOOM ENERGY CORP- A",
+      "ticker": "BE",
+      "asset_type": "Equity",
+      "weight": 0.0342,
+      "sedol": "BDD1BB8",
+      "company": "cusip:093712107"
     },
     {
       "name": "EATON CORP PLC",
       "ticker": "ETN",
       "asset_type": "Equity",
-      "weight": 0.0334,
+      "weight": 0.0338,
       "sedol": "B8KQN82",
       "company": "cusip:G29183103"
     },
@@ -185,7 +161,7 @@
       "name": "FIRSTENERGY CORP",
       "ticker": "FE",
       "asset_type": "Equity",
-      "weight": 0.0292,
+      "weight": 0.0293,
       "sedol": "2100920",
       "company": "name:firstenergy@united states"
     },
@@ -193,7 +169,7 @@
       "name": "EDISON INTERNATIONAL",
       "ticker": "EIX",
       "asset_type": "Equity",
-      "weight": 0.0268,
+      "weight": 0.0269,
       "sedol": "2829515",
       "company": "name:edison international@united states"
     },
@@ -233,25 +209,25 @@
       "name": "EMERA INC",
       "ticker": "EMA",
       "asset_type": "Equity",
-      "weight": 0.0171,
+      "weight": 0.017,
       "sedol": "B11JS64",
       "company": "name:emera@canada"
-    },
-    {
-      "name": "PINNACLE WEST CAPITAL",
-      "ticker": "PNW",
-      "asset_type": "Equity",
-      "weight": 0.0133,
-      "sedol": "2048804",
-      "company": "cusip:723484101"
     },
     {
       "name": "MASTEC INC",
       "ticker": "MTZ",
       "asset_type": "Equity",
-      "weight": 0.013,
+      "weight": 0.0132,
       "sedol": "2155306",
       "company": "cusip:576323109"
+    },
+    {
+      "name": "PINNACLE WEST CAPITAL",
+      "ticker": "PNW",
+      "asset_type": "Equity",
+      "weight": 0.0131,
+      "sedol": "2048804",
+      "company": "cusip:723484101"
     },
     {
       "name": "OGE ENERGY CORP",
@@ -262,59 +238,36 @@
       "company": "cusip:670837103"
     },
     {
+      "name": "EROCK INC-A",
+      "ticker": "EROC",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BM927N2",
+      "company": "name:erock"
+    },
+    {
+      "name": "EVGO INC",
+      "ticker": "EVGO",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "sedol": "BP2Q7L0",
+      "company": "cusip:30052F100"
+    },
+    {
+      "name": "CHARGEPOINT HOLDINGS INC",
+      "ticker": "CHPT",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "sedol": "BVN2B39",
+      "company": "name:chargepoint holdings"
+    },
+    {
       "name": "IDACORP INC",
       "ticker": "IDA",
       "asset_type": "Equity",
-      "weight": 0.009,
+      "weight": 0.0089,
       "sedol": "2296937",
       "company": "cusip:451107106"
-    },
-    {
-      "name": "HAWAIIAN ELECTRIC INDS",
-      "ticker": "HE",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "2415204",
-      "company": "name:hawaiian electric inds"
-    },
-    {
-      "name": "AMERICAN SUPERCONDUCTOR CORP",
-      "ticker": "AMSC",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "BWH64F7",
-      "company": "cusip:030111207"
-    },
-    {
-      "name": "FUELCELL ENERGY INC",
-      "ticker": "FCEL",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BSPS0J3",
-      "company": "cusip:35952H700"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "company": null
-    },
-    {
-      "name": "EOS ENERGY ENTERPRISES INC",
-      "ticker": "EOSE",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "BN7KCQ3",
-      "company": "cusip:29415C101"
-    },
-    {
-      "name": "AMERESCO INC-CL A",
-      "ticker": "AMRC",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "sedol": "B3SWPT2",
-      "company": "cusip:02361E108"
     },
     {
       "name": "TXNM ENERGY INC",
@@ -328,7 +281,7 @@
       "name": "PORTLAND GENERAL ELECTRIC CO",
       "ticker": "POR",
       "asset_type": "Equity",
-      "weight": 0.0062,
+      "weight": 0.0061,
       "sedol": "B125XQ6",
       "company": "cusip:736508847"
     },
@@ -344,7 +297,7 @@
       "name": "ENERSYS",
       "ticker": "ENS",
       "asset_type": "Equity",
-      "weight": 0.0055,
+      "weight": 0.0056,
       "sedol": "B020GQ5",
       "company": "cusip:29275Y102"
     },
@@ -352,7 +305,7 @@
       "name": "FORGENT POWER SOLUTIONS-CL A",
       "ticker": "FPS",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0056,
       "sedol": "BV9C843",
       "company": "cusip:34631F102"
     },
@@ -383,7 +336,7 @@
       "name": "PLUG POWER INC",
       "ticker": "PLUG",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.002,
       "sedol": "2508386",
       "company": "cusip:72919P202"
     },
@@ -394,6 +347,53 @@
       "weight": 0.0018,
       "sedol": "BNXK803",
       "company": "cusip:67079K100"
+    },
+    {
+      "name": "HAWAIIAN ELECTRIC INDS",
+      "ticker": "HE",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "sedol": "2415204",
+      "company": "name:hawaiian electric inds"
+    },
+    {
+      "name": "AMERICAN SUPERCONDUCTOR CORP",
+      "ticker": "AMSC",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "sedol": "BWH64F7",
+      "company": "cusip:030111207"
+    },
+    {
+      "name": "FUELCELL ENERGY INC",
+      "ticker": "FCEL",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BSPS0J3",
+      "company": "cusip:35952H700"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0009,
+      "company": null
+    },
+    {
+      "name": "EOS ENERGY ENTERPRISES INC",
+      "ticker": "EOSE",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "BN7KCQ3",
+      "company": "cusip:29415C101"
+    },
+    {
+      "name": "AMERESCO INC-CL A",
+      "ticker": "AMRC",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "B3SWPT2",
+      "company": "cusip:02361E108"
     }
   ]
 }
