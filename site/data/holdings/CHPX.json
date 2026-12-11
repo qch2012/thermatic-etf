@@ -1,57 +1,10 @@
 {
   "ticker": "CHPX",
-  "as_of": "2026-12-09",
-  "fetched_at": "2026-12-10T10:46:53.790634+00:00",
+  "as_of": "2026-12-10",
+  "fetched_at": "2026-12-11T11:48:02.141108+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/chpx_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0011,
-      "company": null
-    },
-    {
-      "name": "RIGETTI COMPUTING INC",
-      "ticker": "RGTI",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BN45WL6",
-      "company": "cusip:76655K103"
-    },
-    {
-      "name": "D-WAVE QUANTUM INC",
-      "ticker": "QBTS",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BMCCXH5",
-      "company": "cusip:26740W109"
-    },
-    {
-      "name": "MAASE INC-A",
-      "ticker": "MAAS",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "sedol": "BPSMJL6",
-      "company": "name:maase"
-    },
-    {
-      "name": "MITAC HOLDINGS CORP",
-      "ticker": "3706 TT",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BDRZRW9",
-      "company": "name:mitac holdings"
-    },
-    {
-      "name": "QUANTINUUM INC-A",
-      "ticker": "QNT",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BW9NLS8",
-      "company": "cusip:74768A104"
-    },
     {
       "name": "IQM QUANTUM COMPUTERS OY-ADR",
       "ticker": "IQMX",
@@ -122,26 +75,26 @@
       "company": null
     },
     {
-      "name": "MICRON TECHNOLOGY INC",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.1047,
-      "sedol": "2588184",
-      "company": "cusip:595112103"
-    },
-    {
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.1012,
+      "weight": 0.1069,
       "sedol": "BDZ78H9",
       "company": "cusip:11135F101"
+    },
+    {
+      "name": "MICRON TECHNOLOGY INC",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.1042,
+      "sedol": "2588184",
+      "company": "cusip:595112103"
     },
     {
       "name": "TAIWAN SEMICONDUCTOR-SP ADR",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0939,
+      "weight": 0.0926,
       "sedol": "2113382",
       "company": "cusip:874039100"
     },
@@ -149,7 +102,7 @@
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0807,
+      "weight": 0.079,
       "sedol": "2379504",
       "company": "cusip:67066G104"
     },
@@ -157,7 +110,7 @@
       "name": "CISCO SYSTEMS INC",
       "ticker": "CSCO",
       "asset_type": "Equity",
-      "weight": 0.0562,
+      "weight": 0.056,
       "sedol": "2198163",
       "company": "cusip:17275R102"
     },
@@ -165,7 +118,7 @@
       "name": "SK HYNIX INC",
       "ticker": "000660 KS",
       "asset_type": "Equity",
-      "weight": 0.0521,
+      "weight": 0.0557,
       "sedol": "6450267",
       "company": "cusip:78392B206"
     },
@@ -181,15 +134,31 @@
       "name": "QUALCOMM INC",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0439,
+      "weight": 0.0429,
       "sedol": "2714923",
       "company": "cusip:747525103"
+    },
+    {
+      "name": "MEDIATEK INC",
+      "ticker": "2454 TT",
+      "asset_type": "Equity",
+      "weight": 0.0426,
+      "sedol": "6372480",
+      "company": "cusip:Y5945U103"
+    },
+    {
+      "name": "ASML HOLDING NV-NY REG SHS",
+      "ticker": "ASML",
+      "asset_type": "Equity",
+      "weight": 0.0421,
+      "sedol": "B908F01",
+      "company": "name:asml holding nv ny reg shs"
     },
     {
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0436,
+      "weight": 0.042,
       "sedol": "2007849",
       "company": "cusip:007903107"
     },
@@ -197,39 +166,23 @@
       "name": "INTEL CORP",
       "ticker": "INTC",
       "asset_type": "Equity",
-      "weight": 0.0435,
+      "weight": 0.0417,
       "sedol": "2463247",
       "company": "cusip:458140100"
-    },
-    {
-      "name": "ASML HOLDING NV-NY REG SHS",
-      "ticker": "ASML",
-      "asset_type": "Equity",
-      "weight": 0.0427,
-      "sedol": "B908F01",
-      "company": "name:asml holding nv ny reg shs"
     },
     {
       "name": "ARM HOLDINGS PLC-ADR",
       "ticker": "ARM",
       "asset_type": "Equity",
-      "weight": 0.0412,
+      "weight": 0.0402,
       "sedol": "BNSP5P7",
       "company": "cusip:042068205"
-    },
-    {
-      "name": "MEDIATEK INC",
-      "ticker": "2454 TT",
-      "asset_type": "Equity",
-      "weight": 0.039,
-      "sedol": "6372480",
-      "company": "cusip:Y5945U103"
     },
     {
       "name": "MARVELL TECHNOLOGY INC",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.035,
+      "weight": 0.0342,
       "sedol": "BNKJSM5",
       "company": "cusip:573874104"
     },
@@ -237,7 +190,7 @@
       "name": "CADENCE DESIGN SYS INC",
       "ticker": "CDNS",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0219,
       "sedol": "2302232",
       "company": "name:cadence design sys"
     },
@@ -245,7 +198,7 @@
       "name": "SYNOPSYS INC",
       "ticker": "SNPS",
       "asset_type": "Equity",
-      "weight": 0.0216,
+      "weight": 0.0217,
       "sedol": "2867719",
       "company": "cusip:871607107"
     },
@@ -253,7 +206,7 @@
       "name": "VERTIV HOLDINGS CO-A",
       "ticker": "VRT",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0176,
       "sedol": "BL3LWS8",
       "company": "cusip:92537N108"
     },
@@ -261,7 +214,7 @@
       "name": "MONOLITHIC POWER SYSTEMS INC",
       "ticker": "MPWR",
       "asset_type": "Equity",
-      "weight": 0.0166,
+      "weight": 0.0164,
       "sedol": "B01Z7J1",
       "company": "cusip:609839105"
     },
@@ -269,7 +222,7 @@
       "name": "HEWLETT PACKARD ENTERPRISE",
       "ticker": "HPE",
       "asset_type": "Equity",
-      "weight": 0.0162,
+      "weight": 0.0156,
       "sedol": "BYVYWS0",
       "company": "cusip:42824C109"
     },
@@ -277,39 +230,86 @@
       "name": "NETAPP INC",
       "ticker": "NTAP",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.0091,
       "sedol": "2630643",
       "company": "cusip:64110D104"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0011,
+      "company": null
+    },
+    {
+      "name": "RIGETTI COMPUTING INC",
+      "ticker": "RGTI",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BN45WL6",
+      "company": "cusip:76655K103"
+    },
+    {
+      "name": "D-WAVE QUANTUM INC",
+      "ticker": "QBTS",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BMCCXH5",
+      "company": "cusip:26740W109"
+    },
+    {
+      "name": "MAASE INC-A",
+      "ticker": "MAAS",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BPSMJL6",
+      "company": "name:maase"
+    },
+    {
+      "name": "MITAC HOLDINGS CORP",
+      "ticker": "3706 TT",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BDRZRW9",
+      "company": "name:mitac holdings"
+    },
+    {
+      "name": "QUANTINUUM INC-A",
+      "ticker": "QNT",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BW9NLS8",
+      "company": "cusip:74768A104"
     },
     {
       "name": "ASTERA LABS INC",
       "ticker": "ALAB",
       "asset_type": "Equity",
-      "weight": 0.0072,
+      "weight": 0.007,
       "sedol": "BMTQ7V2",
       "company": "cusip:04626A103"
-    },
-    {
-      "name": "CELESTICA INC",
-      "ticker": "CLS",
-      "asset_type": "Equity",
-      "weight": 0.0066,
-      "sedol": "BMDLRD5",
-      "company": "cusip:15101Q207"
     },
     {
       "name": "ACCTON TECHNOLOGY CORP",
       "ticker": "2345 TT",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0069,
       "sedol": "6005214",
       "company": "cusip:Y0002S109"
+    },
+    {
+      "name": "CELESTICA INC",
+      "ticker": "CLS",
+      "asset_type": "Equity",
+      "weight": 0.0067,
+      "sedol": "BMDLRD5",
+      "company": "cusip:15101Q207"
     },
     {
       "name": "QUANTA COMPUTER INC",
       "ticker": "2382 TT",
       "asset_type": "Equity",
-      "weight": 0.0064,
+      "weight": 0.0066,
       "sedol": "6141011",
       "company": "name:quanta computer@taiwan"
     },
@@ -317,7 +317,7 @@
       "name": "NEBIUS GROUP NV",
       "ticker": "NBIS",
       "asset_type": "Equity",
-      "weight": 0.0063,
+      "weight": 0.0059,
       "sedol": "B5BSZB3",
       "company": "cusip:N97284108"
     },
@@ -325,31 +325,31 @@
       "name": "COREWEAVE INC-CL A",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0044,
       "sedol": "BTTRKN7",
       "company": "cusip:21873S108"
-    },
-    {
-      "name": "CREDO TECHNOLOGY GROUP HOLDI",
-      "ticker": "CRDO",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "BLD13F2",
-      "company": "cusip:G25457105"
     },
     {
       "name": "WIWYNN CORP",
       "ticker": "6669 TT",
       "asset_type": "Equity",
-      "weight": 0.0041,
+      "weight": 0.0042,
       "sedol": "BF4QXG5",
       "company": "cusip:Y9673D101"
+    },
+    {
+      "name": "CREDO TECHNOLOGY GROUP HOLDI",
+      "ticker": "CRDO",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "BLD13F2",
+      "company": "cusip:G25457105"
     },
     {
       "name": "CEREBRAS SYSTEMS INC - A",
       "ticker": "CBRS",
       "asset_type": "Equity",
-      "weight": 0.0039,
+      "weight": 0.0038,
       "sedol": "BQ732F2",
       "company": "cusip:15675D103"
     },
@@ -357,7 +357,7 @@
       "name": "SUPER MICRO COMPUTER INC",
       "ticker": "SMCI",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0035,
       "sedol": "BRC3N73",
       "company": "cusip:86800U302"
     },
@@ -365,7 +365,7 @@
       "name": "IONQ INC",
       "ticker": "IONQ",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0034,
       "sedol": "BP484B3",
       "company": "cusip:46222L108"
     },
@@ -373,7 +373,7 @@
       "name": "ALCHIP TECHNOLOGIES LTD",
       "ticker": "3661 TT",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.003,
       "sedol": "B4TPSL0",
       "company": "cusip:G02242108"
     },
@@ -381,7 +381,7 @@
       "name": "RAMBUS INC",
       "ticker": "RMBS",
       "asset_type": "Equity",
-      "weight": 0.0023,
+      "weight": 0.0022,
       "sedol": "2721967",
       "company": "cusip:750917106"
     }

@@ -1,7 +1,7 @@
 {
   "ticker": "PHO",
-  "as_of": "2026-12-08",
-  "fetched_at": "2026-12-10T10:47:16.730711+00:00",
+  "as_of": "2026-12-09",
+  "fetched_at": "2026-12-11T11:48:27.045973+00:00",
   "stale": false,
   "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V142/holdings/fund?idType=cusip&productType=ETF",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Ferguson Enterprises Inc",
       "ticker": "FERG",
       "asset_type": "Equity",
-      "weight": 0.0844878,
+      "weight": 0.08491359,
       "cusip": "31488V107",
       "company": "cusip:31488V107"
     },
@@ -17,7 +17,7 @@
       "name": "IDEXX Laboratories Inc",
       "ticker": "IDXX",
       "asset_type": "Equity",
-      "weight": 0.08299309,
+      "weight": 0.08259422,
       "cusip": "45168D104",
       "company": "cusip:45168D104"
     },
@@ -25,7 +25,7 @@
       "name": "Ecolab Inc",
       "ticker": "ECL",
       "asset_type": "Equity",
-      "weight": 0.08000221,
+      "weight": 0.07999578,
       "cusip": "278865100",
       "company": "cusip:278865100"
     },
@@ -33,7 +33,7 @@
       "name": "Roper Technologies Inc",
       "ticker": "ROP",
       "asset_type": "Equity",
-      "weight": 0.0737181,
+      "weight": 0.07323139,
       "cusip": "776696106",
       "company": "cusip:776696106"
     },
@@ -41,31 +41,31 @@
       "name": "Waters Corp",
       "ticker": "WAT",
       "asset_type": "Equity",
-      "weight": 0.0716722,
+      "weight": 0.07088304,
       "cusip": "941848103",
       "company": "cusip:941848103"
-    },
-    {
-      "name": "Agilent Technologies Inc",
-      "ticker": "A",
-      "asset_type": "Equity",
-      "weight": 0.04385734,
-      "cusip": "00846U101",
-      "company": "cusip:00846U101"
     },
     {
       "name": "Veralto Corp",
       "ticker": "VLTO",
       "asset_type": "Equity",
-      "weight": 0.04369525,
+      "weight": 0.04361734,
       "cusip": "92338C103",
       "company": "cusip:92338C103"
+    },
+    {
+      "name": "Agilent Technologies Inc",
+      "ticker": "A",
+      "asset_type": "Equity",
+      "weight": 0.04351013,
+      "cusip": "00846U101",
+      "company": "cusip:00846U101"
     },
     {
       "name": "Pentair PLC",
       "ticker": "PNR",
       "asset_type": "Equity",
-      "weight": 0.0419558,
+      "weight": 0.0426517,
       "cusip": "G7S00T104",
       "company": "cusip:G7S00T104"
     },
@@ -73,7 +73,7 @@
       "name": "American Water Works Co Inc",
       "ticker": "AWK",
       "asset_type": "Equity",
-      "weight": 0.04170279,
+      "weight": 0.04157195,
       "cusip": "030420103",
       "company": "cusip:030420103"
     },
@@ -81,7 +81,7 @@
       "name": "AECOM",
       "ticker": "ACM",
       "asset_type": "Equity",
-      "weight": 0.03968539,
+      "weight": 0.0398375,
       "cusip": "00766T100",
       "company": "cusip:00766T100"
     },
@@ -89,7 +89,7 @@
       "name": "Trimble Inc",
       "ticker": "TRMB",
       "asset_type": "Equity",
-      "weight": 0.0333916,
+      "weight": 0.03318023,
       "cusip": "896239100",
       "company": "cusip:896239100"
     },
@@ -97,7 +97,7 @@
       "name": "Xylem Inc/NY",
       "ticker": "XYL",
       "asset_type": "Equity",
-      "weight": 0.03312006,
+      "weight": 0.03307165,
       "cusip": "98419M100",
       "company": "cusip:98419M100"
     },
@@ -105,7 +105,7 @@
       "name": "IDEX Corp",
       "ticker": "IEX",
       "asset_type": "Equity",
-      "weight": 0.03125589,
+      "weight": 0.03150356,
       "cusip": "45167R104",
       "company": "cusip:45167R104"
     },
@@ -113,23 +113,15 @@
       "name": "Jacobs Solutions Inc",
       "ticker": "J",
       "asset_type": "Equity",
-      "weight": 0.02927912,
+      "weight": 0.02913935,
       "cusip": "46982L108",
       "company": "cusip:46982L108"
-    },
-    {
-      "name": "Bentley Systems Inc",
-      "ticker": "BSY",
-      "asset_type": "Equity",
-      "weight": 0.02292222,
-      "cusip": "08265T208",
-      "company": "cusip:08265T208"
     },
     {
       "name": "Watts Water Technologies Inc",
       "ticker": "WTS",
       "asset_type": "Equity",
-      "weight": 0.02289284,
+      "weight": 0.02300167,
       "cusip": "942749102",
       "company": "cusip:942749102"
     },
@@ -137,15 +129,23 @@
       "name": "A O Smith Corp",
       "ticker": "AOS",
       "asset_type": "Equity",
-      "weight": 0.022561,
+      "weight": 0.0226385,
       "cusip": "831865209",
       "company": "cusip:831865209"
+    },
+    {
+      "name": "Bentley Systems Inc",
+      "ticker": "BSY",
+      "asset_type": "Equity",
+      "weight": 0.02245601,
+      "cusip": "08265T208",
+      "company": "cusip:08265T208"
     },
     {
       "name": "Tetra Tech Inc",
       "ticker": "TTEK",
       "asset_type": "Equity",
-      "weight": 0.02145341,
+      "weight": 0.02141231,
       "cusip": "88162G103",
       "company": "cusip:88162G103"
     },
@@ -153,7 +153,7 @@
       "name": "Advanced Drainage Systems Inc",
       "ticker": "WMS",
       "asset_type": "Equity",
-      "weight": 0.02030247,
+      "weight": 0.02061041,
       "cusip": "00790R104",
       "company": "cusip:00790R104"
     },
@@ -161,7 +161,7 @@
       "name": "Valmont Industries Inc",
       "ticker": "VMI",
       "asset_type": "Equity",
-      "weight": 0.02014946,
+      "weight": 0.02041536,
       "cusip": "920253101",
       "company": "cusip:920253101"
     },
@@ -169,7 +169,7 @@
       "name": "Core & Main Inc",
       "ticker": "CNM",
       "asset_type": "Equity",
-      "weight": 0.02002384,
+      "weight": 0.01999169,
       "cusip": "21874C102",
       "company": "cusip:21874C102"
     },
@@ -177,31 +177,31 @@
       "name": "Mueller Industries Inc",
       "ticker": "MLI",
       "asset_type": "Equity",
-      "weight": 0.01538784,
+      "weight": 0.01542749,
       "cusip": "624756102",
       "company": "cusip:624756102"
-    },
-    {
-      "name": "Badger Meter Inc",
-      "ticker": "BMI",
-      "asset_type": "Equity",
-      "weight": 0.01492519,
-      "cusip": "056525108",
-      "company": "cusip:056525108"
     },
     {
       "name": "Itron Inc",
       "ticker": "ITRI",
       "asset_type": "Equity",
-      "weight": 0.01478441,
+      "weight": 0.01494089,
       "cusip": "465741106",
       "company": "cusip:465741106"
+    },
+    {
+      "name": "Badger Meter Inc",
+      "ticker": "BMI",
+      "asset_type": "Equity",
+      "weight": 0.01489534,
+      "cusip": "056525108",
+      "company": "cusip:056525108"
     },
     {
       "name": "Zurn Elkay Water Solutions Corp",
       "ticker": "ZWS",
       "asset_type": "Equity",
-      "weight": 0.00898545,
+      "weight": 0.00909701,
       "cusip": "98983L108",
       "company": "cusip:98983L108"
     },
@@ -209,7 +209,7 @@
       "name": "Cia de Saneamento Basico do Estado de Sao Paulo SABESP",
       "ticker": "SBS",
       "asset_type": "Equity",
-      "weight": 0.00865424,
+      "weight": 0.00871591,
       "cusip": "20441A102",
       "company": "cusip:20441A102"
     },
@@ -217,7 +217,7 @@
       "name": "Stantec Inc",
       "ticker": "STN",
       "asset_type": "Equity",
-      "weight": 0.00796272,
+      "weight": 0.0079948,
       "cusip": "85472N109",
       "company": "cusip:85472N109"
     },
@@ -225,7 +225,7 @@
       "name": "Hawkins Inc",
       "ticker": "HWKN",
       "asset_type": "Equity",
-      "weight": 0.005744,
+      "weight": 0.00588461,
       "cusip": "420261109",
       "company": "cusip:420261109"
     },
@@ -233,7 +233,7 @@
       "name": "Franklin Electric Co Inc",
       "ticker": "FELE",
       "asset_type": "Equity",
-      "weight": 0.00564592,
+      "weight": 0.00576401,
       "cusip": "353514102",
       "company": "cusip:353514102"
     },
@@ -241,7 +241,7 @@
       "name": "Mueller Water Products Inc",
       "ticker": "MWA",
       "asset_type": "Equity",
-      "weight": 0.00561528,
+      "weight": 0.00566178,
       "cusip": "624758108",
       "company": "cusip:624758108"
     },
@@ -249,7 +249,7 @@
       "name": "American States Water Co",
       "ticker": "AWR",
       "asset_type": "Equity",
-      "weight": 0.00523829,
+      "weight": 0.00527214,
       "cusip": "029899101",
       "company": "cusip:029899101"
     },
@@ -257,7 +257,7 @@
       "name": "Watermark Utilities",
       "ticker": "CWT",
       "asset_type": "Equity",
-      "weight": 0.00519449,
+      "weight": 0.00523542,
       "cusip": "130788102",
       "company": "cusip:130788102"
     },
@@ -265,7 +265,7 @@
       "name": "H2O America",
       "ticker": "HTO",
       "asset_type": "Equity",
-      "weight": 0.00504879,
+      "weight": 0.00505294,
       "cusip": "784305104",
       "company": "cusip:784305104"
     },
@@ -273,7 +273,7 @@
       "name": "NWPX Infrastructure Inc",
       "ticker": "NWPX",
       "asset_type": "Equity",
-      "weight": 0.00383134,
+      "weight": 0.00384996,
       "cusip": "667746101",
       "company": "cusip:667746101"
     },
@@ -281,7 +281,7 @@
       "name": "Lindsay Corp",
       "ticker": "LNN",
       "asset_type": "Equity",
-      "weight": 0.00291647,
+      "weight": 0.00294764,
       "cusip": "535555106",
       "company": "cusip:535555106"
     },
@@ -289,7 +289,7 @@
       "name": "Gorman-Rupp Co/The",
       "ticker": "GRC",
       "asset_type": "Equity",
-      "weight": 0.00276979,
+      "weight": 0.00279043,
       "cusip": "383082104",
       "company": "cusip:383082104"
     },
@@ -297,30 +297,30 @@
       "name": "Middlesex Water Co",
       "ticker": "MSEX",
       "asset_type": "Equity",
-      "weight": 0.00184128,
+      "weight": 0.00185306,
       "cusip": "596680108",
       "company": "cusip:596680108"
-    },
-    {
-      "name": "Invesco Government & Agency Portfolio",
-      "ticker": "AGPXX",
-      "asset_type": "Money Market Fund, Taxable",
-      "weight": 0.00150333,
-      "company": null
     },
     {
       "name": "Energy Recovery Inc",
       "ticker": "ERII",
       "asset_type": "Equity",
-      "weight": 0.00150219,
+      "weight": 0.00154123,
       "cusip": "29270J100",
       "company": "cusip:29270J100"
+    },
+    {
+      "name": "Invesco Government & Agency Portfolio",
+      "ticker": "AGPXX",
+      "asset_type": "Money Market Fund, Taxable",
+      "weight": 0.00150231,
+      "company": null
     },
     {
       "name": "York Water Co/The",
       "ticker": "YORW",
       "asset_type": "Equity",
-      "weight": 0.00083839,
+      "weight": 0.00084383,
       "cusip": "987184108",
       "company": "cusip:987184108"
     },
@@ -328,7 +328,7 @@
       "name": "Consolidated Water Co Ltd",
       "ticker": "CWCO",
       "asset_type": "Equity",
-      "weight": 0.00048873,
+      "weight": 0.00050183,
       "cusip": "G23773107",
       "company": "cusip:G23773107"
     },
