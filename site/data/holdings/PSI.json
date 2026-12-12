@@ -1,31 +1,31 @@
 {
   "ticker": "PSI",
-  "as_of": "2026-12-09",
-  "fetched_at": "2026-12-11T11:48:28.163556+00:00",
+  "as_of": "2026-12-10",
+  "fetched_at": "2026-12-12T12:01:18.348561+00:00",
   "stale": false,
   "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V647/holdings/fund?idType=cusip&productType=ETF",
   "holdings": [
     {
-      "name": "Micron Technology Inc",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.05376252,
-      "cusip": "595112103",
-      "company": "cusip:595112103"
-    },
-    {
       "name": "Broadcom Inc",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.05194407,
+      "weight": 0.05572003,
       "cusip": "11135F101",
       "company": "cusip:11135F101"
+    },
+    {
+      "name": "Micron Technology Inc",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.05430394,
+      "cusip": "595112103",
+      "company": "cusip:595112103"
     },
     {
       "name": "KLA Corp",
       "ticker": "KLAC",
       "asset_type": "Equity",
-      "weight": 0.05068601,
+      "weight": 0.05058197,
       "cusip": "482480100",
       "company": "cusip:482480100"
     },
@@ -33,7 +33,7 @@
       "name": "Texas Instruments Inc",
       "ticker": "TXN",
       "asset_type": "Equity",
-      "weight": 0.05030137,
+      "weight": 0.05016703,
       "cusip": "882508104",
       "company": "cusip:882508104"
     },
@@ -41,31 +41,31 @@
       "name": "Advanced Micro Devices Inc",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0497082,
+      "weight": 0.0486522,
       "cusip": "007903107",
       "company": "cusip:007903107"
-    },
-    {
-      "name": "Lam Research Corp",
-      "ticker": "LRCX",
-      "asset_type": "Equity",
-      "weight": 0.04713372,
-      "cusip": "512807306",
-      "company": "cusip:512807306"
     },
     {
       "name": "Analog Devices Inc",
       "ticker": "ADI",
       "asset_type": "Equity",
-      "weight": 0.04711192,
+      "weight": 0.04703248,
       "cusip": "032654105",
       "company": "cusip:032654105"
+    },
+    {
+      "name": "Lam Research Corp",
+      "ticker": "LRCX",
+      "asset_type": "Equity",
+      "weight": 0.04599923,
+      "cusip": "512807306",
+      "company": "cusip:512807306"
     },
     {
       "name": "NVIDIA Corp",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.04150504,
+      "weight": 0.04127584,
       "cusip": "67066G104",
       "company": "cusip:67066G104"
     },
@@ -73,135 +73,143 @@
       "name": "Impinj Inc",
       "ticker": "PI",
       "asset_type": "Equity",
-      "weight": 0.03341712,
+      "weight": 0.03532428,
       "cusip": "453204109",
       "company": "cusip:453204109"
-    },
-    {
-      "name": "Axcelis Technologies Inc",
-      "ticker": "ACLS",
-      "asset_type": "Equity",
-      "weight": 0.02914753,
-      "cusip": "054540208",
-      "company": "cusip:054540208"
-    },
-    {
-      "name": "Entegris Inc",
-      "ticker": "ENTG",
-      "asset_type": "Equity",
-      "weight": 0.02913367,
-      "cusip": "29362U104",
-      "company": "cusip:29362U104"
-    },
-    {
-      "name": "NXP Semiconductors NV",
-      "ticker": "NXPI",
-      "asset_type": "Equity",
-      "weight": 0.0288528,
-      "cusip": "N6596X109",
-      "company": "cusip:N6596X109"
     },
     {
       "name": "Allegro MicroSystems Inc",
       "ticker": "ALGM",
       "asset_type": "Equity",
-      "weight": 0.02878918,
+      "weight": 0.0292669,
       "cusip": "01749D105",
       "company": "cusip:01749D105"
     },
     {
-      "name": "Monolithic Power Systems Inc",
-      "ticker": "MPWR",
+      "name": "NXP Semiconductors NV",
+      "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.02858125,
-      "cusip": "609839105",
-      "company": "cusip:609839105"
+      "weight": 0.02910101,
+      "cusip": "N6596X109",
+      "company": "cusip:N6596X109"
     },
     {
       "name": "Skyworks Solutions Inc",
       "ticker": "SWKS",
       "asset_type": "Equity",
-      "weight": 0.02851677,
+      "weight": 0.028879,
       "cusip": "83088M102",
       "company": "cusip:83088M102"
+    },
+    {
+      "name": "Monolithic Power Systems Inc",
+      "ticker": "MPWR",
+      "asset_type": "Equity",
+      "weight": 0.02854821,
+      "cusip": "609839105",
+      "company": "cusip:609839105"
+    },
+    {
+      "name": "Axcelis Technologies Inc",
+      "ticker": "ACLS",
+      "asset_type": "Equity",
+      "weight": 0.02835287,
+      "cusip": "054540208",
+      "company": "cusip:054540208"
     },
     {
       "name": "Semtech Corp",
       "ticker": "SMTC",
       "asset_type": "Equity",
-      "weight": 0.02805856,
+      "weight": 0.02818693,
       "cusip": "816850101",
       "company": "cusip:816850101"
     },
     {
-      "name": "Microchip Technology Inc",
-      "ticker": "MCHP",
+      "name": "Entegris Inc",
+      "ticker": "ENTG",
       "asset_type": "Equity",
-      "weight": 0.02792869,
-      "cusip": "595017104",
-      "company": "cusip:595017104"
+      "weight": 0.02798531,
+      "cusip": "29362U104",
+      "company": "cusip:29362U104"
     },
     {
       "name": "MACOM Technology Solutions Holdings Inc",
       "ticker": "MTSI",
       "asset_type": "Equity",
-      "weight": 0.02784009,
+      "weight": 0.02775964,
       "cusip": "55405Y100",
       "company": "cusip:55405Y100"
     },
     {
-      "name": "Cohu Inc",
-      "ticker": "COHU",
+      "name": "Microchip Technology Inc",
+      "ticker": "MCHP",
       "asset_type": "Equity",
-      "weight": 0.02778578,
-      "cusip": "192576106",
-      "company": "cusip:192576106"
+      "weight": 0.02758567,
+      "cusip": "595017104",
+      "company": "cusip:595017104"
     },
     {
       "name": "MKS Inc",
       "ticker": "MKSI",
       "asset_type": "Equity",
-      "weight": 0.02765196,
+      "weight": 0.02758216,
       "cusip": "55306N104",
       "company": "cusip:55306N104"
     },
     {
-      "name": "Teradyne Inc",
-      "ticker": "TER",
+      "name": "Cohu Inc",
+      "ticker": "COHU",
       "asset_type": "Equity",
-      "weight": 0.02751011,
-      "cusip": "880770102",
-      "company": "cusip:880770102"
-    },
-    {
-      "name": "Diodes Inc",
-      "ticker": "DIOD",
-      "asset_type": "Equity",
-      "weight": 0.0271888,
-      "cusip": "254543101",
-      "company": "cusip:254543101"
+      "weight": 0.0273466,
+      "cusip": "192576106",
+      "company": "cusip:192576106"
     },
     {
       "name": "ON Semiconductor Corp",
       "ticker": "ON",
       "asset_type": "Equity",
-      "weight": 0.02712101,
+      "weight": 0.02727803,
       "cusip": "682189105",
       "company": "cusip:682189105"
+    },
+    {
+      "name": "Diodes Inc",
+      "ticker": "DIOD",
+      "asset_type": "Equity",
+      "weight": 0.02701195,
+      "cusip": "254543101",
+      "company": "cusip:254543101"
+    },
+    {
+      "name": "Teradyne Inc",
+      "ticker": "TER",
+      "asset_type": "Equity",
+      "weight": 0.02675665,
+      "cusip": "880770102",
+      "company": "cusip:880770102"
     },
     {
       "name": "Kulicke & Soffa Industries Inc",
       "ticker": "KLIC",
       "asset_type": "Equity",
-      "weight": 0.0270487,
+      "weight": 0.02649607,
       "cusip": "501242101",
       "company": "cusip:501242101"
+    },
+    {
+      "name": "Power Integrations Inc",
+      "ticker": "POWI",
+      "asset_type": "Equity",
+      "weight": 0.02636019,
+      "cusip": "739276103",
+      "company": "cusip:739276103"
     },
     {
       "name": "FormFactor Inc",
       "ticker": "FORM",
       "asset_type": "Equity",
-      "weight": 0.02685108,
+      "weight": 0.0263587,
       "cusip": "346375108",
       "company": "cusip:346375108"
     },
@@ -209,23 +217,15 @@
       "name": "Tower Semiconductor Ltd",
       "ticker": "TSEM",
       "asset_type": "Equity",
-      "weight": 0.02662878,
+      "weight": 0.02621589,
       "cusip": "M87915274",
       "company": "cusip:M87915274"
-    },
-    {
-      "name": "Power Integrations Inc",
-      "ticker": "POWI",
-      "asset_type": "Equity",
-      "weight": 0.02660096,
-      "cusip": "739276103",
-      "company": "cusip:739276103"
     },
     {
       "name": "Amkor Technology Inc",
       "ticker": "AMKR",
       "asset_type": "Equity",
-      "weight": 0.02590555,
+      "weight": 0.02550768,
       "cusip": "031652100",
       "company": "cusip:031652100"
     },
@@ -233,7 +233,7 @@
       "name": "AXT Inc",
       "ticker": "AXTI",
       "asset_type": "Equity",
-      "weight": 0.0255689,
+      "weight": 0.02537813,
       "cusip": "00246W103",
       "company": "cusip:00246W103"
     },
@@ -241,7 +241,7 @@
       "name": "Photronics Inc",
       "ticker": "PLAB",
       "asset_type": "Equity",
-      "weight": 0.02068603,
+      "weight": 0.02181855,
       "cusip": "719405102",
       "company": "cusip:719405102"
     },
@@ -249,7 +249,7 @@
       "name": "Invesco Government & Agency Portfolio",
       "ticker": "AGPXX",
       "asset_type": "Money Market Fund, Taxable",
-      "weight": 0.00103381,
+      "weight": 0.00116685,
       "company": null
     },
     {

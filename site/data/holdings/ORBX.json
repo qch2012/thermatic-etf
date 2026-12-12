@@ -1,117 +1,15 @@
 {
   "ticker": "ORBX",
-  "as_of": "2026-12-10",
-  "fetched_at": "2026-12-11T11:48:25.371523+00:00",
+  "as_of": "2026-12-11",
+  "fetched_at": "2026-12-12T12:01:15.334739+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/orbx_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0004,
-      "company": null
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0001,
-      "company": null
-    },
-    {
-      "name": "GILAT SATELLITE NETWORKS LTD",
-      "ticker": "GILT",
-      "asset_type": "Equity",
-      "weight": 0.0081,
-      "sedol": "2598075",
-      "company": "cusip:M51474118"
-    },
-    {
-      "name": "YORK SPACE SYSTEMS INC",
-      "ticker": "YSS",
-      "asset_type": "Equity",
-      "weight": 0.0076,
-      "sedol": "BV4MN09",
-      "company": "cusip:987084100"
-    },
-    {
-      "name": "CREOTECH INSTRUMENTS SA",
-      "ticker": "CRI PW",
-      "asset_type": "Equity",
-      "weight": 0.0074,
-      "sedol": "BLR7GY6",
-      "company": "name:creotech instruments@poland"
-    },
-    {
-      "name": "SATELLOGIC INC-A",
-      "ticker": "SATL",
-      "asset_type": "Equity",
-      "weight": 0.0073,
-      "sedol": "BT8QHD4",
-      "company": "cusip:80401C100"
-    },
-    {
-      "name": "QPS HOLDINGS INC",
-      "ticker": "464A JP",
-      "asset_type": "Equity",
-      "weight": 0.007,
-      "sedol": "BN6NH91",
-      "company": "name:qps holdings@japan"
-    },
-    {
-      "name": "TELESAT CORP",
-      "ticker": "TSAT",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "BLD1BD6",
-      "company": "cusip:879512309"
-    },
-    {
-      "name": "SYNSPECTIVE INC",
-      "ticker": "290A JP",
-      "asset_type": "Equity",
-      "weight": 0.0063,
-      "sedol": "BM9WB85",
-      "company": "name:synspective@japan"
-    },
-    {
-      "name": "SPIRE GLOBAL INC",
-      "ticker": "SPIR",
-      "asset_type": "Equity",
-      "weight": 0.0058,
-      "sedol": "BRC45W5",
-      "company": "cusip:848560306"
-    },
-    {
-      "name": "ISPACE INC/JAPAN",
-      "ticker": "9348 JP",
-      "asset_type": "Equity",
-      "weight": 0.0047,
-      "sedol": "BMF7MM5",
-      "company": "name:ispace inc japan"
-    },
-    {
-      "name": "VIRGIN GALACTIC HOLDINGS INC",
-      "ticker": "SPCE",
-      "asset_type": "Equity",
-      "weight": 0.0046,
-      "sedol": "BSNTQK1",
-      "company": "cusip:92766K403"
-    },
-    {
-      "name": "ADDVALUE TECHNOLOGIES LTD",
-      "ticker": "ADDV SP",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "6260336",
-      "company": "name:addvalue technologies"
-    },
-    {
       "name": "SPACE EXPLORATION TECHN-CL A",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.1956,
+      "weight": 0.2052,
       "sedol": "BXCVG25",
       "company": "cusip:84615Q103"
     },
@@ -119,7 +17,7 @@
       "name": "ROCKET LAB CORP",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.107,
+      "weight": 0.1063,
       "sedol": "BT6C8Z3",
       "company": "cusip:773121108"
     },
@@ -127,7 +25,7 @@
       "name": "VIASAT INC",
       "ticker": "VSAT",
       "asset_type": "Equity",
-      "weight": 0.104,
+      "weight": 0.0996,
       "sedol": "2946243",
       "company": "cusip:92552V100"
     },
@@ -135,15 +33,23 @@
       "name": "MDA SPACE LTD",
       "ticker": "MDA CN",
       "asset_type": "Equity",
-      "weight": 0.0492,
+      "weight": 0.0483,
       "sedol": "BMZ0WL3",
       "company": "cusip:55293N109"
+    },
+    {
+      "name": "IRIDIUM COMMUNICATIONS INC",
+      "ticker": "IRDM",
+      "asset_type": "Equity",
+      "weight": 0.045,
+      "sedol": "B2QH310",
+      "company": "cusip:46269C102"
     },
     {
       "name": "PLANET LABS PBC",
       "ticker": "PL",
       "asset_type": "Equity",
-      "weight": 0.0465,
+      "weight": 0.045,
       "sedol": "BM8JV32",
       "company": "cusip:72703X106"
     },
@@ -151,47 +57,39 @@
       "name": "FIREFLY AEROSPACE INC",
       "ticker": "FLY",
       "asset_type": "Equity",
-      "weight": 0.045,
+      "weight": 0.0441,
       "sedol": "BPK4SR9",
       "company": "cusip:31816X106"
-    },
-    {
-      "name": "IRIDIUM COMMUNICATIONS INC",
-      "ticker": "IRDM",
-      "asset_type": "Equity",
-      "weight": 0.0448,
-      "sedol": "B2QH310",
-      "company": "cusip:46269C102"
     },
     {
       "name": "GLOBALSTAR INC",
       "ticker": "GSAT",
       "asset_type": "Equity",
-      "weight": 0.0423,
+      "weight": 0.0426,
       "sedol": "BRJMM32",
       "company": "cusip:378973507"
-    },
-    {
-      "name": "AST SPACEMOBILE INC",
-      "ticker": "ASTS",
-      "asset_type": "Equity",
-      "weight": 0.0409,
-      "sedol": "BNLZ3X8",
-      "company": "cusip:00217D100"
     },
     {
       "name": "REDWIRE CORP",
       "ticker": "RDW",
       "asset_type": "Equity",
-      "weight": 0.0407,
+      "weight": 0.0406,
       "sedol": "BL5FDV8",
       "company": "cusip:75776W103"
+    },
+    {
+      "name": "AST SPACEMOBILE INC",
+      "ticker": "ASTS",
+      "asset_type": "Equity",
+      "weight": 0.0396,
+      "sedol": "BNLZ3X8",
+      "company": "cusip:00217D100"
     },
     {
       "name": "INTUITIVE MACHINES INC",
       "ticker": "LUNR",
       "asset_type": "Equity",
-      "weight": 0.0389,
+      "weight": 0.0374,
       "sedol": "BNHTR54",
       "company": "cusip:46125A100"
     },
@@ -199,7 +97,7 @@
       "name": "SES",
       "ticker": "SESG FP",
       "asset_type": "Equity",
-      "weight": 0.0365,
+      "weight": 0.0367,
       "sedol": "B00ZQQ2",
       "company": "name:ses"
     },
@@ -207,7 +105,7 @@
       "name": "AVIO SPA",
       "ticker": "AVIO IM",
       "asset_type": "Equity",
-      "weight": 0.0325,
+      "weight": 0.0333,
       "sedol": "BYWZZF0",
       "company": "cusip:T0R27R125"
     },
@@ -215,7 +113,7 @@
       "name": "EUTELSAT COMMUNICATIONS",
       "ticker": "ETL FP",
       "asset_type": "Equity",
-      "weight": 0.0261,
+      "weight": 0.0265,
       "sedol": "B0M7KJ7",
       "company": "name:eutelsat communications"
     },
@@ -223,7 +121,7 @@
       "name": "BLACKSKY TECHNOLOGY INC",
       "ticker": "BKSY",
       "asset_type": "Equity",
-      "weight": 0.0149,
+      "weight": 0.015,
       "sedol": "BSQNQM2",
       "company": "cusip:09263B207"
     },
@@ -231,7 +129,7 @@
       "name": "OHB SE",
       "ticker": "OHB GR",
       "asset_type": "Equity",
-      "weight": 0.0134,
+      "weight": 0.0137,
       "sedol": "7058228",
       "company": "name:ohb@germany"
     },
@@ -239,7 +137,7 @@
       "name": "FILTRONIC PLC",
       "ticker": "FTC LN",
       "asset_type": "Equity",
-      "weight": 0.0129,
+      "weight": 0.0123,
       "sedol": "0336299",
       "company": "name:filtronic@united kingdom"
     },
@@ -263,7 +161,7 @@
       "name": "INTELLIAN TECHNOLOGIES INC",
       "ticker": "189300 KS",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0087,
       "sedol": "BYX4V69",
       "company": "name:intellian technologies"
     },
@@ -271,9 +169,111 @@
       "name": "OVZON AB",
       "ticker": "OVZON SS",
       "asset_type": "Equity",
-      "weight": 0.0084,
+      "weight": 0.0083,
       "sedol": "BD21M27",
       "company": "name:ovzon"
+    },
+    {
+      "name": "GILAT SATELLITE NETWORKS LTD",
+      "ticker": "GILT",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "sedol": "2598075",
+      "company": "cusip:M51474118"
+    },
+    {
+      "name": "YORK SPACE SYSTEMS INC",
+      "ticker": "YSS",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "sedol": "BV4MN09",
+      "company": "cusip:987084100"
+    },
+    {
+      "name": "CREOTECH INSTRUMENTS SA",
+      "ticker": "CRI PW",
+      "asset_type": "Equity",
+      "weight": 0.0076,
+      "sedol": "BLR7GY6",
+      "company": "name:creotech instruments@poland"
+    },
+    {
+      "name": "SATELLOGIC INC-A",
+      "ticker": "SATL",
+      "asset_type": "Equity",
+      "weight": 0.0073,
+      "sedol": "BT8QHD4",
+      "company": "cusip:80401C100"
+    },
+    {
+      "name": "QPS HOLDINGS INC",
+      "ticker": "464A JP",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "sedol": "BN6NH91",
+      "company": "name:qps holdings@japan"
+    },
+    {
+      "name": "TELESAT CORP",
+      "ticker": "TSAT",
+      "asset_type": "Equity",
+      "weight": 0.0067,
+      "sedol": "BLD1BD6",
+      "company": "cusip:879512309"
+    },
+    {
+      "name": "SYNSPECTIVE INC",
+      "ticker": "290A JP",
+      "asset_type": "Equity",
+      "weight": 0.0066,
+      "sedol": "BM9WB85",
+      "company": "name:synspective@japan"
+    },
+    {
+      "name": "SPIRE GLOBAL INC",
+      "ticker": "SPIR",
+      "asset_type": "Equity",
+      "weight": 0.0058,
+      "sedol": "BRC45W5",
+      "company": "cusip:848560306"
+    },
+    {
+      "name": "ISPACE INC/JAPAN",
+      "ticker": "9348 JP",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "sedol": "BMF7MM5",
+      "company": "name:ispace inc japan"
+    },
+    {
+      "name": "VIRGIN GALACTIC HOLDINGS INC",
+      "ticker": "SPCE",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "BSNTQK1",
+      "company": "cusip:92766K403"
+    },
+    {
+      "name": "ADDVALUE TECHNOLOGIES LTD",
+      "ticker": "ADDV SP",
+      "asset_type": "Equity",
+      "weight": 0.0041,
+      "sedol": "6260336",
+      "company": "name:addvalue technologies"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0004,
+      "company": null
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0001,
+      "company": null
     }
   ]
 }
