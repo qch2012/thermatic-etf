@@ -1,7 +1,7 @@
 {
   "ticker": "FOTO",
-  "as_of": "2026-12-10",
-  "fetched_at": "2026-12-12T12:01:04.372066+00:00",
+  "as_of": "2026-12-14",
+  "fetched_at": "2026-12-15T16:15:37.010819+00:00",
   "stale": false,
   "source": "https://jdkfnvgkfwotjlyovbrk.supabase.co/functions/v1/fund-public-api?ticker=FOTO&view=all",
   "holdings": [
@@ -9,35 +9,35 @@
       "name": "CASH AND CASH EQUIVALENTS",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.516885,
+      "weight": 0.507795,
       "company": null
     },
     {
       "name": "RECV FOTO TRS COHR EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.094972,
+      "weight": 0.098345,
       "company": null
     },
     {
       "name": "RECV FOTO TRS FN EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.092856,
+      "weight": 0.088451,
       "company": null
     },
     {
       "name": "RECV FOTO TRS LITE EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.077399,
+      "weight": 0.079127,
       "company": null
     },
     {
       "name": "LUMENTUM HOLDINGS INC",
       "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.070527,
+      "weight": 0.072102,
       "cusip": "55024U109",
       "company": "cusip:55024U109"
     },
@@ -45,7 +45,7 @@
       "name": "IPG PHOTONICS CORP",
       "ticker": "IPGP",
       "asset_type": "Equity",
-      "weight": 0.068782,
+      "weight": 0.067704,
       "cusip": "44980X109",
       "company": "cusip:44980X109"
     },
@@ -53,35 +53,35 @@
       "name": "RECV FOTO TRS LASR EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.067927,
+      "weight": 0.067223,
       "company": null
     },
     {
       "name": "RECV FOTO TRS IPGP EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.058775,
+      "weight": 0.057854,
       "company": null
     },
     {
       "name": "RECV FOTO TRS VIAV EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.056561,
+      "weight": 0.056978,
       "company": null
     },
     {
       "name": "RECV FOTO TRS CIEN EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.049579,
+      "weight": 0.052125,
       "company": null
     },
     {
       "name": "COHERENT CORP COMMON STOCK",
       "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.043478,
+      "weight": 0.045022,
       "cusip": "19247G107",
       "company": "cusip:19247G107"
     },
@@ -89,7 +89,7 @@
       "name": "CIENA CORP",
       "ticker": "CIEN",
       "asset_type": "Equity",
-      "weight": 0.041274,
+      "weight": 0.043394,
       "cusip": "171779309",
       "company": "cusip:171779309"
     },
@@ -97,7 +97,7 @@
       "name": "nLight Inc.",
       "ticker": "LASR",
       "asset_type": "Equity",
-      "weight": 0.03924,
+      "weight": 0.038833,
       "cusip": "65487K100",
       "company": "cusip:65487K100"
     },
@@ -105,7 +105,7 @@
       "name": "VIAVI SOLUTIONS INC",
       "ticker": "VIAV",
       "asset_type": "Equity",
-      "weight": 0.037839,
+      "weight": 0.038118,
       "cusip": "925550105",
       "company": "cusip:925550105"
     },
@@ -113,14 +113,14 @@
       "name": "RECV FOTO TRS MKSI EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.033513,
+      "weight": 0.03349,
       "company": null
     },
     {
       "name": "Fabrinet",
       "ticker": "FN",
       "asset_type": "Equity",
-      "weight": 0.032337,
+      "weight": 0.030803,
       "cusip": "G3323L100",
       "company": "cusip:G3323L100"
     },
@@ -128,21 +128,14 @@
       "name": "RECV FOTO TRS NOVT EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.029401,
-      "company": null
-    },
-    {
-      "name": "RECV FOTO TRS PLAB EQ",
-      "ticker": null,
-      "asset_type": "Swap",
-      "weight": 0.02072,
+      "weight": 0.029349,
       "company": null
     },
     {
       "name": "NOVANTA INC",
       "ticker": "NOVT",
       "asset_type": "Equity",
-      "weight": 0.019837,
+      "weight": 0.019801,
       "cusip": "67000B104",
       "company": "cusip:67000B104"
     },
@@ -150,15 +143,22 @@
       "name": "MKS Instruments Inc",
       "ticker": "MKSI",
       "asset_type": "Equity",
-      "weight": 0.019778,
+      "weight": 0.019765,
       "cusip": "55306N104",
       "company": "cusip:55306N104"
+    },
+    {
+      "name": "RECV FOTO TRS PLAB EQ",
+      "ticker": null,
+      "asset_type": "Swap",
+      "weight": 0.019517,
+      "company": null
     },
     {
       "name": "APPLIED OPTOELECTRONICS INC",
       "ticker": "AAOI",
       "asset_type": "Equity",
-      "weight": 0.015736,
+      "weight": 0.014791,
       "cusip": "03823U102",
       "company": "cusip:03823U102"
     },
@@ -166,7 +166,7 @@
       "name": "POET TECHNOLOGIES INC COMMON STOCK",
       "ticker": "POET US",
       "asset_type": "Equity",
-      "weight": 0.012397,
+      "weight": 0.011619,
       "cusip": "73044W302",
       "company": "cusip:73044W302"
     },
@@ -174,7 +174,7 @@
       "name": "PHOTRONICS INC",
       "ticker": "PLAB",
       "asset_type": "Equity",
-      "weight": 0.010894,
+      "weight": 0.010262,
       "cusip": "719405102",
       "company": "cusip:719405102"
     },
@@ -182,14 +182,14 @@
       "name": "RECV FOTO TRS LWLG EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.008389,
+      "weight": 0.008103,
       "company": null
     },
     {
       "name": "AEVA TECHNOLOGIES, INC. COMMON STOCK",
       "ticker": "AEVA",
       "asset_type": "Equity",
-      "weight": 0.006567,
+      "weight": 0.006145,
       "cusip": "00835Q202",
       "company": "cusip:00835Q202"
     },
@@ -197,7 +197,7 @@
       "name": "SIVERS IMA HOLDING AB",
       "ticker": "SIVE",
       "asset_type": "Equity",
-      "weight": 0.004136,
+      "weight": 0.003826,
       "cusip": "B4LSFQ904",
       "company": "cusip:B4LSFQ904"
     },
@@ -205,7 +205,7 @@
       "name": "LIGHTWAVE LOGIC INC",
       "ticker": "LWLG",
       "asset_type": "Equity",
-      "weight": 0.00363,
+      "weight": 0.003506,
       "cusip": "532275104",
       "company": "cusip:532275104"
     },
@@ -213,84 +213,84 @@
       "name": "PAYB FOTO TRS SIVEF EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.005101,
+      "weight": -0.005012,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS LWLG EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.01079,
+      "weight": -0.0106,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS PLAB EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.027019,
+      "weight": -0.026544,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS MKSI EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.030902,
+      "weight": -0.030359,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS NOVT EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.032287,
+      "weight": -0.031719,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS CIEN EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.048993,
+      "weight": -0.048132,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS VIAV EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.049094,
+      "weight": -0.04823,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS LASR EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.052323,
+      "weight": -0.051403,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS IPGP EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.054627,
+      "weight": -0.053666,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS COHR EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.067404,
+      "weight": -0.066219,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS LITE EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.07139,
+      "weight": -0.070135,
       "company": null
     },
     {
       "name": "PAYB FOTO TRS FN EQ",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": -0.083499,
+      "weight": -0.08203,
       "company": null
     }
   ]

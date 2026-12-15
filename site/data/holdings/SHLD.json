@@ -1,15 +1,75 @@
 {
   "ticker": "SHLD",
-  "as_of": "2026-12-11",
-  "fetched_at": "2026-12-12T12:01:20.960939+00:00",
+  "as_of": "2026-12-14",
+  "fetched_at": "2026-12-15T16:15:52.430778+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/shld_full-holdings_{date}.csv",
   "holdings": [
     {
+      "name": "EURO",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "TURKISH LIRA",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "ISRAELI SHEKEL",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.001,
+      "company": null
+    },
+    {
+      "name": "CSG NV",
+      "ticker": "CSG NA",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "sedol": "BTQKW99",
+      "company": "name:csg"
+    },
+    {
+      "name": "EXAIL TECHNOLOGIES",
+      "ticker": "EXA FP",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "B06BGH5",
+      "company": "cusip:F4606F100"
+    },
+    {
+      "name": "BITTIUM OYJ",
+      "ticker": "BITTI FH",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "sedol": "5792982",
+      "company": "name:bittium"
+    },
+    {
+      "name": "VOYAGER TECHNOLOGIES INC-A",
+      "ticker": "VOYG",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BQMJ1G9",
+      "company": "cusip:92892B103"
+    },
+    {
       "name": "PALANTIR TECHNOLOGIES INC-A",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0807,
+      "weight": 0.0793,
       "sedol": "BN78DQ4",
       "company": "cusip:69608A108"
     },
@@ -17,7 +77,7 @@
       "name": "GENERAL DYNAMICS CORP",
       "ticker": "GD",
       "asset_type": "Equity",
-      "weight": 0.0766,
+      "weight": 0.077,
       "sedol": "2365161",
       "company": "cusip:369550108"
     },
@@ -25,9 +85,17 @@
       "name": "LOCKHEED MARTIN CORP",
       "ticker": "LMT",
       "asset_type": "Equity",
-      "weight": 0.0764,
+      "weight": 0.0767,
       "sedol": "2522096",
       "company": "cusip:539830109"
+    },
+    {
+      "name": "NORTHROP GRUMMAN CORP",
+      "ticker": "NOC",
+      "asset_type": "Equity",
+      "weight": 0.076,
+      "sedol": "2648806",
+      "company": "cusip:666807102"
     },
     {
       "name": "RTX CORPORATION",
@@ -38,42 +106,34 @@
       "company": "cusip:75513E101"
     },
     {
-      "name": "NORTHROP GRUMMAN CORP",
-      "ticker": "NOC",
-      "asset_type": "Equity",
-      "weight": 0.0749,
-      "sedol": "2648806",
-      "company": "cusip:666807102"
-    },
-    {
       "name": "BAE SYSTEMS PLC",
       "ticker": "BA/ LN",
       "asset_type": "Equity",
-      "weight": 0.0468,
+      "weight": 0.0467,
       "sedol": "0263494",
       "company": "cusip:05523R107"
-    },
-    {
-      "name": "THALES SA",
-      "ticker": "HO FP",
-      "asset_type": "Equity",
-      "weight": 0.0447,
-      "sedol": "4162791",
-      "company": "cusip:883219206"
     },
     {
       "name": "RHEINMETALL AG",
       "ticker": "RHM GR",
       "asset_type": "Equity",
-      "weight": 0.0446,
+      "weight": 0.044,
       "sedol": "5334588",
       "company": "cusip:76206K107"
+    },
+    {
+      "name": "THALES SA",
+      "ticker": "HO FP",
+      "asset_type": "Equity",
+      "weight": 0.044,
+      "sedol": "4162791",
+      "company": "cusip:883219206"
     },
     {
       "name": "SAAB AB-B",
       "ticker": "SAABB SS",
       "asset_type": "Equity",
-      "weight": 0.0431,
+      "weight": 0.0425,
       "sedol": "BPXZH27",
       "company": "cusip:W72838175"
     },
@@ -81,7 +141,7 @@
       "name": "L3HARRIS TECHNOLOGIES INC",
       "ticker": "LHX",
       "asset_type": "Equity",
-      "weight": 0.042,
+      "weight": 0.0422,
       "sedol": "BK9DTN5",
       "company": "cusip:502431109"
     },
@@ -89,7 +149,7 @@
       "name": "LEONARDO SPA",
       "ticker": "LDO IM",
       "asset_type": "Equity",
-      "weight": 0.0417,
+      "weight": 0.0414,
       "sedol": "B0DJNG0",
       "company": "cusip:52660W101"
     },
@@ -97,31 +157,31 @@
       "name": "ELBIT SYSTEMS LTD",
       "ticker": "ESLT IT",
       "asset_type": "Equity",
-      "weight": 0.0355,
+      "weight": 0.0374,
       "sedol": "6308913",
       "company": "cusip:M3760D101"
-    },
-    {
-      "name": "LEIDOS HOLDINGS INC",
-      "ticker": "LDOS",
-      "asset_type": "Equity",
-      "weight": 0.029,
-      "sedol": "BDV82B8",
-      "company": "cusip:525327102"
     },
     {
       "name": "HANWHA AEROSPACE CO LTD",
       "ticker": "012450 KS",
       "asset_type": "Equity",
-      "weight": 0.0288,
+      "weight": 0.029,
       "sedol": "6772671",
       "company": "name:hanwha aerospace@south korea"
+    },
+    {
+      "name": "LEIDOS HOLDINGS INC",
+      "ticker": "LDOS",
+      "asset_type": "Equity",
+      "weight": 0.0287,
+      "sedol": "BDV82B8",
+      "company": "cusip:525327102"
     },
     {
       "name": "KONGSBERG GRUPPEN ASA",
       "ticker": "KOG NO",
       "asset_type": "Equity",
-      "weight": 0.0271,
+      "weight": 0.0276,
       "sedol": "BSTRB82",
       "company": "name:kongsberg gruppen@norway"
     },
@@ -129,7 +189,7 @@
       "name": "BOOZ ALLEN HAMILTON HOLDINGS",
       "ticker": "BAH",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.0211,
       "sedol": "B5367T7",
       "company": "name:booz allen hamilton holdings"
     },
@@ -137,7 +197,7 @@
       "name": "HUNTINGTON INGALLS INDUSTRIE",
       "ticker": "HII",
       "asset_type": "Equity",
-      "weight": 0.0203,
+      "weight": 0.0202,
       "sedol": "B40SSC9",
       "company": "cusip:446413106"
     },
@@ -145,199 +205,15 @@
       "name": "BWX TECHNOLOGIES INC",
       "ticker": "BWXT",
       "asset_type": "Equity",
-      "weight": 0.0195,
+      "weight": 0.0199,
       "sedol": "BZ0W624",
       "company": "cusip:05605H100"
-    },
-    {
-      "name": "MOOG INC-CLASS A",
-      "ticker": "MOG/A",
-      "asset_type": "Equity",
-      "weight": 0.0156,
-      "sedol": "2601218",
-      "company": "cusip:615394202"
-    },
-    {
-      "name": "BABCOCK INTL GROUP PLC",
-      "ticker": "BAB LN",
-      "asset_type": "Equity",
-      "weight": 0.0123,
-      "sedol": "0969703",
-      "company": "name:babcock intl group"
-    },
-    {
-      "name": "DASSAULT AVIATION SA",
-      "ticker": "AM FP",
-      "asset_type": "Equity",
-      "weight": 0.0108,
-      "sedol": "BMT9L19",
-      "company": "cusip:F24539102"
-    },
-    {
-      "name": "PARSONS CORP",
-      "ticker": "PSN",
-      "asset_type": "Equity",
-      "weight": 0.0106,
-      "sedol": "BJN4N02",
-      "company": "cusip:70202L102"
-    },
-    {
-      "name": "HENSOLDT AG",
-      "ticker": "HAG GR",
-      "asset_type": "Equity",
-      "weight": 0.0103,
-      "sedol": "BN0SDX8",
-      "company": "cusip:42701C107"
-    },
-    {
-      "name": "KRATOS DEFENSE & SECURITY",
-      "ticker": "KTOS",
-      "asset_type": "Equity",
-      "weight": 0.0102,
-      "sedol": "2512149",
-      "company": "cusip:50077B207"
-    },
-    {
-      "name": "MERCURY SYSTEMS INC",
-      "ticker": "MRCY",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "sedol": "2144047",
-      "company": "cusip:589378108"
-    },
-    {
-      "name": "AEROVIRONMENT INC",
-      "ticker": "AVAV",
-      "asset_type": "Equity",
-      "weight": 0.0087,
-      "sedol": "B1P5YY8",
-      "company": "cusip:008073108"
-    },
-    {
-      "name": "AMENTUM HOLDINGS INC",
-      "ticker": "AMTM",
-      "asset_type": "Equity",
-      "weight": 0.0084,
-      "sedol": "BMZLFJ5",
-      "company": "cusip:023939101"
-    },
-    {
-      "name": "KOREA AEROSPACE INDUSTRIES",
-      "ticker": "047810 KS",
-      "asset_type": "Equity",
-      "weight": 0.0071,
-      "sedol": "B3N3363",
-      "company": "name:korea aerospace industries@south korea"
-    },
-    {
-      "name": "KARMAN HOLDINGS INC",
-      "ticker": "KRMN",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "BTRFVH4",
-      "company": "cusip:485924104"
-    },
-    {
-      "name": "LIG DEFENSE&AEROSPACE CO LTD",
-      "ticker": "079550 KS",
-      "asset_type": "Equity",
-      "weight": 0.0065,
-      "sedol": "BZ0RDZ1",
-      "company": "name:lig defense aerospace@south korea"
-    },
-    {
-      "name": "ASELSAN ELEKTRONIK SANAYI",
-      "ticker": "ASELS TI",
-      "asset_type": "Equity",
-      "weight": 0.0064,
-      "sedol": "B03MP41",
-      "company": "name:aselsan elektronik sanayi"
-    },
-    {
-      "name": "HANWHA SYSTEMS CO LTD",
-      "ticker": "272210 KS",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "sedol": "BJN3H96",
-      "company": "name:hanwha systems@south korea"
-    },
-    {
-      "name": "PLANET LABS PBC",
-      "ticker": "PL",
-      "asset_type": "Equity",
-      "weight": 0.0057,
-      "sedol": "BM8JV32",
-      "company": "cusip:72703X106"
-    },
-    {
-      "name": "OSI SYSTEMS INC",
-      "ticker": "OSIS",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "2111579",
-      "company": "cusip:671044105"
-    },
-    {
-      "name": "QINETIQ GROUP PLC",
-      "ticker": "QQ/ LN",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "B0WMWD0",
-      "company": "cusip:G7303P106"
-    },
-    {
-      "name": "TKMS AG& CO KGAA",
-      "ticker": "TKMS GR",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BS801X7",
-      "company": "cusip:D8T5DP107"
-    },
-    {
-      "name": "CHEMRING GROUP PLC",
-      "ticker": "CHG LN",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "B45C9X4",
-      "company": "cusip:163867104"
-    },
-    {
-      "name": "CSG NV",
-      "ticker": "CSG NA",
-      "asset_type": "Equity",
-      "weight": 0.0024,
-      "sedol": "BTQKW99",
-      "company": "name:csg"
-    },
-    {
-      "name": "EXAIL TECHNOLOGIES",
-      "ticker": "EXA FP",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "B06BGH5",
-      "company": "cusip:F4606F100"
-    },
-    {
-      "name": "VOYAGER TECHNOLOGIES INC-A",
-      "ticker": "VOYG",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "BQMJ1G9",
-      "company": "cusip:92892B103"
-    },
-    {
-      "name": "BITTIUM OYJ",
-      "ticker": "BITTI FH",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "5792982",
-      "company": "name:bittium"
     },
     {
       "name": "ELECTRO OPTIC SYSTEMS HOLDIN",
       "ticker": "EOS AU",
       "asset_type": "Equity",
-      "weight": 0.0015,
+      "weight": 0.0014,
       "sedol": "6293990",
       "company": "name:electro optic systems holdin"
     },
@@ -350,20 +226,20 @@
       "company": "cusip:637215104"
     },
     {
-      "name": "BIGBEAR.AI HOLDINGS INC",
-      "ticker": "BBAI",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "BM92RJ8",
-      "company": "cusip:08975B109"
-    },
-    {
       "name": "KRAKEN ROBOTICS INC",
       "ticker": "PNG CN",
       "asset_type": "Equity",
       "weight": 0.0013,
       "sedol": "BD6NK36",
       "company": "name:kraken robotics@canada"
+    },
+    {
+      "name": "BIGBEAR.AI HOLDINGS INC",
+      "ticker": "BBAI",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BM92RJ8",
+      "company": "cusip:08975B109"
     },
     {
       "name": "DRONESHIELD LTD",
@@ -397,10 +273,169 @@
       "company": "name:austal"
     },
     {
+      "name": "KARMAN HOLDINGS INC",
+      "ticker": "KRMN",
+      "asset_type": "Equity",
+      "weight": 0.0072,
+      "sedol": "BTRFVH4",
+      "company": "cusip:485924104"
+    },
+    {
+      "name": "KOREA AEROSPACE INDUSTRIES",
+      "ticker": "047810 KS",
+      "asset_type": "Equity",
+      "weight": 0.0072,
+      "sedol": "B3N3363",
+      "company": "name:korea aerospace industries@south korea"
+    },
+    {
+      "name": "LIG DEFENSE&AEROSPACE CO LTD",
+      "ticker": "079550 KS",
+      "asset_type": "Equity",
+      "weight": 0.0067,
+      "sedol": "BZ0RDZ1",
+      "company": "name:lig defense aerospace@south korea"
+    },
+    {
+      "name": "ASELSAN ELEKTRONIK SANAYI",
+      "ticker": "ASELS TI",
+      "asset_type": "Equity",
+      "weight": 0.0065,
+      "sedol": "B03MP41",
+      "company": "name:aselsan elektronik sanayi"
+    },
+    {
+      "name": "HANWHA SYSTEMS CO LTD",
+      "ticker": "272210 KS",
+      "asset_type": "Equity",
+      "weight": 0.0062,
+      "sedol": "BJN3H96",
+      "company": "name:hanwha systems@south korea"
+    },
+    {
+      "name": "PLANET LABS PBC",
+      "ticker": "PL",
+      "asset_type": "Equity",
+      "weight": 0.0057,
+      "sedol": "BM8JV32",
+      "company": "cusip:72703X106"
+    },
+    {
+      "name": "OSI SYSTEMS INC",
+      "ticker": "OSIS",
+      "asset_type": "Equity",
+      "weight": 0.0052,
+      "sedol": "2111579",
+      "company": "cusip:671044105"
+    },
+    {
+      "name": "QINETIQ GROUP PLC",
+      "ticker": "QQ/ LN",
+      "asset_type": "Equity",
+      "weight": 0.0051,
+      "sedol": "B0WMWD0",
+      "company": "cusip:G7303P106"
+    },
+    {
+      "name": "TKMS AG& CO KGAA",
+      "ticker": "TKMS GR",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "BS801X7",
+      "company": "cusip:D8T5DP107"
+    },
+    {
+      "name": "CHEMRING GROUP PLC",
+      "ticker": "CHG LN",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "B45C9X4",
+      "company": "cusip:163867104"
+    },
+    {
+      "name": "KOREAN WON",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0004,
+      "company": null
+    },
+    {
+      "name": "MOOG INC-CLASS A",
+      "ticker": "MOG/A",
+      "asset_type": "Equity",
+      "weight": 0.0156,
+      "sedol": "2601218",
+      "company": "cusip:615394202"
+    },
+    {
+      "name": "BABCOCK INTL GROUP PLC",
+      "ticker": "BAB LN",
+      "asset_type": "Equity",
+      "weight": 0.0122,
+      "sedol": "0969703",
+      "company": "name:babcock intl group"
+    },
+    {
+      "name": "DASSAULT AVIATION SA",
+      "ticker": "AM FP",
+      "asset_type": "Equity",
+      "weight": 0.0108,
+      "sedol": "BMT9L19",
+      "company": "cusip:F24539102"
+    },
+    {
+      "name": "PARSONS CORP",
+      "ticker": "PSN",
+      "asset_type": "Equity",
+      "weight": 0.0105,
+      "sedol": "BJN4N02",
+      "company": "cusip:70202L102"
+    },
+    {
+      "name": "KRATOS DEFENSE & SECURITY",
+      "ticker": "KTOS",
+      "asset_type": "Equity",
+      "weight": 0.0103,
+      "sedol": "2512149",
+      "company": "cusip:50077B207"
+    },
+    {
+      "name": "HENSOLDT AG",
+      "ticker": "HAG GR",
+      "asset_type": "Equity",
+      "weight": 0.0102,
+      "sedol": "BN0SDX8",
+      "company": "cusip:42701C107"
+    },
+    {
+      "name": "MERCURY SYSTEMS INC",
+      "ticker": "MRCY",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "sedol": "2144047",
+      "company": "cusip:589378108"
+    },
+    {
+      "name": "AEROVIRONMENT INC",
+      "ticker": "AVAV",
+      "asset_type": "Equity",
+      "weight": 0.0084,
+      "sedol": "B1P5YY8",
+      "company": "cusip:008073108"
+    },
+    {
+      "name": "AMENTUM HOLDINGS INC",
+      "ticker": "AMTM",
+      "asset_type": "Equity",
+      "weight": 0.0083,
+      "sedol": "BMZLFJ5",
+      "company": "cusip:023939101"
+    },
+    {
       "name": "APPLIED AEROSPACE & DEFENSE",
       "ticker": "AADX",
       "asset_type": "Equity",
-      "weight": 0.0007,
+      "weight": 0.0006,
       "sedol": "BT24ZK7",
       "company": "cusip:03815J107"
     },
@@ -408,44 +443,9 @@
       "name": "YORK SPACE SYSTEMS INC",
       "ticker": "YSS",
       "asset_type": "Equity",
-      "weight": 0.0006,
+      "weight": 0.0005,
       "sedol": "BV4MN09",
       "company": "cusip:987084100"
-    },
-    {
-      "name": "KOREAN WON",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "company": null
-    },
-    {
-      "name": "EURO",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "TURKISH LIRA",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "ISRAELI SHEKEL",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0007,
-      "company": null
     }
   ]
 }
