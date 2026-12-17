@@ -49,6 +49,17 @@ class StockTests(unittest.TestCase):
         self.assertNotIn("Alphabet Inc Class C", stocks)
         self.assertNotIn("Alphabet Inc Class A", stocks)
 
+    def test_holders_cover_every_eligible_fund(self):
+        funds = [fund("A", "Semis"), fund("B", "AI"), fund("D", "Multi", group="Broad thematic"), fund("E", "Cloud", status="Too small"),
+                 {**fund("P", "AI"), "partial_holdings": [{"name": "NVIDIA Corp", "ticker": "NVDA", "weight": 0.07, "company": None}]}]
+        files = {"A": {"holdings": [row("NVIDIA Corp", 0.05), row("NVIDIA Corp", 0.01)]}, "B": {"holdings": [row("NVIDIA Corp", 0.02)]},
+                 "D": {"holdings": [row("NVIDIA Corp", 0.09)]}, "E": {"holdings": [row("NVIDIA Corp", 0.5)]}}
+        match_companies([*files.values(), {"holdings": funds[-1]["partial_holdings"]}], [])
+        funds[-1]["partial_holdings"][0]["company"] = files["A"]["holdings"][0]["company"]
+        stock, = build(funds, files, listings(DIRECTORY))
+        self.assertEqual([(h["ticker"], h["weight"]) for h in stock["holders"]], [("D", 0.09), ("P", 0.07), ("A", 0.06), ("B", 0.02)])
+        self.assertEqual([f["ticker"] for f in stock["funds"]], ["A", "B"])  # the ranking still ignores D and P
+
     def test_listing_tags(self):
         funds = [fund("A", "Semis"), fund("B", "AI")]
         files = {

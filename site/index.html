@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- ?v=: change it when a script changes, so browsers never mix a new file with an old saved copy of another. -->
+  <link rel="stylesheet" href="style.css?v=2026-12-17">
+  <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-17" defer></script>
   <script src="status.js" defer></script>
   <script src="tabs.js" defer></script>
@@ -89,9 +89,9 @@
     <section id="stocks" class="panel" aria-labelledby="stocks-title">
       <div class="section-head">
         <h2 id="stocks-title">Stocks</h2>
-        <p class="lede">Companies that funds in the most themes hold. Click one for the funds that hold it.</p>
+        <p class="lede">Companies that funds in the most themes hold. Click one for a chart of the ETFs that hold it.</p>
       </div>
-      <details class="how"><summary>How this works</summary><p>A stock counts in a theme when an eligible fund in that theme holds it at 1% or more. Why 1%: smaller positions are a fund's long tail, not a sign the company belongs to the theme. Listed stocks are held in 2 or more themes, ranked by number of themes, then number of funds, then average weight. Why themes first: the AI theme alone has dozens of funds, so counting funds would mostly measure that one theme. Broad multi-theme funds are left out because they hold everything and would push up every large company. Share classes and listings of one company count once. "Direct" means the company is based in the US or Canada, or has a US exchange listing (including ADRs, so TSMC shows as TSM); Canadian companies are assumed to trade on the TSX. "Via ETF" means no such listing was found, only foreign or over-the-counter trading, so the simplest way to hold it is through a fund: the side panel lists the funds by weight. Search looks up any stock, including ones in a single theme, and shows the 3 eligible funds that give it the largest weight, with each fund's own 1-month and 3-month return. Click a theme to see that fund on the Momentum tab; Back returns to your search. Why it has no 1% cut-off and keeps broad funds: there the question is which fund holds the most of one stock, not which theme it belongs to. Some issuers' holdings can't be read automatically. Those funds are searched by their top 10 from Yahoo instead and marked *. Why: a fund's biggest positions are what can put it in a top 3, so ten are far better than none. Yahoo gives no date, so those weights may be old, and such a fund may hold the stock without showing up here. This list measures how widely a company is held, not how good it is, and it leans toward large technology companies. For reading only: it does not change scores or ranks.</p></details>
+      <details class="how"><summary>How this works</summary><p>A stock counts in a theme when an eligible fund in that theme holds it at 1% or more. Why 1%: smaller positions are a fund's long tail, not a sign the company belongs to the theme. Listed stocks are held in 2 or more themes, ranked by number of themes, then number of funds, then average weight. Why themes first: the AI theme alone has dozens of funds, so counting funds would mostly measure that one theme. Broad multi-theme funds are left out because they hold everything and would push up every large company. Share classes and listings of one company count once. "Direct" means the company is based in the US or Canada, or has a US exchange listing (including ADRs, so TSMC shows as TSM); Canadian companies are assumed to trade on the TSX. "Via ETF" means no such listing was found, only foreign or over-the-counter trading, so the simplest way to hold it is through a fund. 1st, 2nd and 3rd are the ETFs with the largest weight in the stock. Click a stock for a chart of up to 10 ETFs holding it: the bar is the weight, the colour is that ETF's own momentum (same four labels as the Momentum tab). Why the ETF's own and not its theme's: an ETF can move differently from its theme, and the ETF is what you would buy. These count every eligible ETF at any weight, broad ones too, so there can be more than in the Funds column. Only shares count, not swaps (contracts that pay a stock's return), because issuers do not label those by company; a few ETFs, such as DRAM, hold much of their exposure that way and show too low a weight here. Search looks up any stock, including ones in a single theme, and shows the 3 eligible funds that give it the largest weight. In the chart, click a theme to see that ETF on the Momentum tab; Back returns here. Why it has no 1% cut-off and keeps broad funds: there the question is which fund holds the most of one stock, not which theme it belongs to. Some issuers' holdings can't be read automatically. Those funds are searched by their top 10 from Yahoo instead and marked *. Why: a fund's biggest positions are what can put it in a top 3, so ten are far better than none. Yahoo gives no date, so those weights may be old, and such a fund may hold the stock without showing up here. This list measures how widely a company is held, not how good it is, and it leans toward large technology companies. For reading only: it does not change scores or ranks.</p></details>
       <form class="controls" onsubmit="return false">
         <label>Find a stock <input id="stocks-search" type="search" placeholder="Ticker or name" autocomplete="off"></label>
         <label>Themes <select id="stocks-bucket">
@@ -110,10 +110,10 @@
           <div id="stocks-body" class="stocks-scroll"><p>Loading…</p></div>
           <button id="stocks-more" type="button" hidden>Show all</button>
         </div>
-        <aside id="stocks-detail" class="trend-side" aria-live="polite" aria-label="Funds holding the stock"><p class="note">Click a stock to see the funds that hold it.</p></aside>
+        <aside id="stocks-detail" class="trend-side" aria-live="polite" aria-label="Funds holding the stock"><p class="note">Click a stock to see a chart of the ETFs that hold it.</p></aside>
       </div>
     </section>
-    <script src="stocks.js?v=2026-12-17c" defer></script>
+    <script src="stocks.js?v=2026-12-17d" defer></script>
 
     <!-- Ranking history (#8) -->
     <section id="moves" class="panel" aria-labelledby="moves-heading">

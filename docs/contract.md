@@ -79,7 +79,7 @@ Optional: `warnings` (array of string), non-fatal data-source problems.
 
 Written by #9: `top_holdings`, array of up to 3 `{name: string, weight: number}` (weight is a fraction of the fund), largest first; derivation under "Holdings files". Absent = no holdings file; Overlap shows "full holdings unavailable" (never Yahoo's top 10, SPEC 4.1).
 
-Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search, the "Top 3 holdings" column and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or stocks.json.
+Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search, the "Top 3 holdings" column and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or for which stocks stocks.json lists and how they rank (only its `holders`).
 
 ## Score and rank (for live weights, #5)
 
@@ -216,4 +216,4 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 |---|---|---|
 | `generated_at` | string | Same as screen.json. |
 | `holdings_as_of` | `[date, date]` | Oldest and newest `as_of` among the holdings files used. |
-| `stocks` | array | Stocks held at ≥ 1% by eligible, non-Broad-thematic funds in 2+ themes, most themes first. Each: `name`, `ticker` (US symbol when matched, else the fund's), `country` (or `null`), `direct` (bool), `listing` (why direct or not), `themes` (sorted names), `avg_weight`, `funds` (`{ticker, theme, weight}`, largest weight first). |
+| `stocks` | array | Stocks held at ≥ 1% by eligible, non-Broad-thematic funds in 2+ themes, most themes first. Each: `name`, `ticker` (US symbol when matched, else the fund's), `country` (or `null`), `direct` (bool), `listing` (why direct or not), `themes` (sorted names), `avg_weight`, `funds` (`{ticker, theme, weight}`, largest weight first), `holders` (`{ticker, weight}`, every eligible fund holding it at any weight, Broad thematic and `partial_holdings` funds included, largest first; used for the top 3 and the chart, not for ranking). |

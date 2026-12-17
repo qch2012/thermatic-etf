@@ -46,8 +46,18 @@ def us_symbol(holding, listed):
 
 def build(funds, files, listed):
     """funds: screen.json funds. files: ticker → holdings file with `company` keys. listed: from listings().
-    Returns stocks held at MIN_WEIGHT or more by eligible funds in 2+ themes, most themes first."""
+    Returns stocks held at MIN_WEIGHT or more by eligible funds in 2+ themes, most themes first. Each stock's `holders` is
+    every eligible fund holding it at any weight, Broad thematic and top-10-only (partial_holdings) funds included."""
     by_ticker = {f["ticker"]: f for f in funds}
+    holders = {}
+    for fund in funds:
+        if fund["status"] == "Eligible":
+            held = {}
+            for h in files[fund["ticker"]]["holdings"] if fund["ticker"] in files else fund.get("partial_holdings") or []:
+                if h.get("company") and (h["weight"] or 0) > 0:
+                    held[h["company"]] = held.get(h["company"], 0.0) + h["weight"]
+            for company, weight in held.items():
+                holders.setdefault(company, []).append({"ticker": fund["ticker"], "weight": round(weight, 6)})
     stocks = {}
     for ticker, file in files.items():
         fund = by_ticker.get(ticker)
@@ -64,7 +74,7 @@ def build(funds, files, listed):
                 stock["rows"] += rows[company]
                 stock["funds"].append({"ticker": ticker, "theme": fund["theme"], "weight": round(weight, 6)})
     out = []
-    for stock in stocks.values():
+    for company, stock in stocks.items():
         themes = sorted({f["theme"] for f in stock["funds"]})
         if len(themes) < 2:
             continue
@@ -80,5 +90,6 @@ def build(funds, files, listed):
         fund_list = sorted(stock["funds"], key=lambda f: (-f["weight"], f["ticker"]))
         out.append({"name": rows[0]["name"], "ticker": symbol or rows[0].get("ticker"), "country": country,
                     "direct": country in DIRECT_COUNTRIES or symbol is not None, "listing": listing, "themes": themes,
-                    "avg_weight": round(sum(f["weight"] for f in fund_list) / len(fund_list), 6), "funds": fund_list})
+                    "avg_weight": round(sum(f["weight"] for f in fund_list) / len(fund_list), 6), "funds": fund_list,
+                    "holders": sorted(holders[company], key=lambda f: (-f["weight"], f["ticker"]))})
     return sorted(out, key=lambda s: (-len(s["themes"]), -len(s["funds"]), -s["avg_weight"], s["name"]))

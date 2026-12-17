@@ -83,6 +83,7 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
     return node;
   };
   const pct = v => `${(v * 100).toFixed(1)}%`;
+  const pct2 = v => `${(v * 100).toFixed(2)}%`;
   const state = { all: false, buckets: {} };
   const signed = v => v == null ? '—' : `${v > 0 ? '+' : ''}${pct(v)}`;
 
@@ -94,22 +95,45 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
     return button;
   };
 
-  // Funds holding one stock, largest weight first; the top one is the most direct way to own it through an ETF.
-  const renderDetail = stock => {
-    const table = el('table', null, 'heatmap');
-    table.append(el('caption', `${stock.name}: ${stock.listing}. Funds holding it at 1% or more, largest weight first; the top one is highlighted.`));
-    const head = el('tr');
-    ['Fund', 'Theme', 'Momentum', 'Weight'].forEach(t => head.append(el('th', t)));
-    table.createTHead().append(head);
-    const body = table.createTBody();
-    stock.funds.forEach((f, i) => {
-      const row = el('tr', null, i === 0 ? 'top' : '');
-      const theme = el('td');
-      theme.append(momentumLink(f));
-      row.append(el('td', f.ticker), theme, el('td', state.buckets[f.theme] ?? '—'), el('td', pct(f.weight), 'num'));
-      body.append(row);
+  // One ETF in a "1st / 2nd / 3rd" cell. * = known from Yahoo's top 10 only.
+  const star = fund => fund.partial_holdings ? '*' : '';
+  const etfCell = holder => {
+    if (!holder) return el('td', '—');
+    const fund = state.funds.get(holder.ticker), cell = el('td', null, 'nowrap');
+    cell.append(tickerCell(fund), el('div', `${pct2(holder.weight)}${star(fund)}`));
+    return cell;
+  };
+
+  // Chart of the ETFs holding one stock: bar length = weight, bar colour and label = the ETF's own momentum status.
+  const HOLDERS_SHOWN = 10;
+  const renderDetail = (name, holders, note = '') => {
+    const shown = holders.slice(0, HOLDERS_SHOWN), funds = shown.map(h => state.funds.get(h.ticker));
+    const summary = `${holders.length > shown.length ? `Top ${shown.length} of ${holders.length} ETFs` : `${shown.length} ETF${shown.length === 1 ? '' : 's'}`}`
+      + ` holding it, largest weight first. Bar length: weight. Colour: the ETF's own momentum.${note}${funds.some(star) ? ' * From Yahoo, undated, so the weight may be old.' : ''}`;
+    const list = el('ol', null, 'holders');
+    shown.forEach((h, i) => {
+      const fund = funds[i], status = bucket(fund.trend ?? {});
+      const row = el('li', null, status ? `bucket-${status.toLowerCase()}` : '');
+      row.title = `${fund.name}: ${pct2(h.weight)} in ${name}`;
+      const head = el('div', null, 'holder-head'), bar = el('span', null, 'bar'), weight = el('div', null, 'holder-weight');
+      head.append(el('b', fund.ticker), momentumLink(fund), el('span', status ?? 'Too new', 'status'),
+        el('span', `1M ${signed(fund.trend?.['1m'])} · 3M ${signed(fund.trend?.['3m'])}`, 'note'));
+      bar.style.setProperty('--share', h.weight / shown[0].weight);
+      weight.append(bar, `${pct2(h.weight)}${star(fund)}`);
+      row.append(head, weight);
+      list.append(row);
     });
-    document.getElementById('stocks-detail').replaceChildren(table);
+    const detail = document.getElementById('stocks-detail');
+    detail.replaceChildren(el('h3', name), el('p', summary, 'note'), list);
+    if (detail.getBoundingClientRect().top > innerHeight) detail.scrollIntoView({ block: 'start' });  // narrow screens: it sits below the list
+  };
+
+  const stockCell = (name, holders, note) => {
+    const button = Object.assign(el('button', name, 'chart-link'), { type: 'button', title: `Show the ETFs holding ${name}` });
+    button.addEventListener('click', () => renderDetail(name, holders, note));
+    const cell = el('td', null, 'name');
+    cell.append(button);
+    return cell;
   };
 
   // Search: the 3 funds with the largest weight in each matching stock. Replaces the table while the box has text.
@@ -148,15 +172,7 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
     const body = table.createTBody();
     for (const stock of found.slice(0, SEARCH_SHOWN)) {
       const row = el('tr');
-      row.append(el('td', stock.name, 'name'), el('td', stock.ticker ?? '—', 'ticker'));
-      for (let i = 0; i < 3; i++) {
-        const cell = el('td', stock.funds[i] ? null : '—');
-        if (stock.funds[i]) {
-          const fund = state.eligible.find(f => f.ticker === stock.funds[i].ticker);
-          cell.append(tickerCell(fund), ` ${(stock.funds[i].weight * 100).toFixed(2)}%${partial.has(fund.ticker) ? '*' : ''}`, el('div', `1M ${signed(fund.trend?.['1m'])} · 3M ${signed(fund.trend?.['3m'])}`, 'note'), momentumLink(fund));
-        }
-        row.append(cell);
-      }
+      row.append(stockCell(stock.name, stock.funds), el('td', stock.ticker ?? '—', 'ticker'), ...[0, 1, 2].map(n => etfCell(stock.funds[n])));
       body.append(row);
     }
     box.replaceChildren(table);
@@ -166,30 +182,26 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
     const query = document.getElementById('stocks-search').value.trim();
     // The filters only apply to the cross-theme list.
     for (const id of ['stocks-bucket', 'stocks-via-etf']) document.getElementById(id).disabled = Boolean(query);
-    document.getElementById('stocks-detail').hidden = Boolean(query);
     if (query) return renderSearch(query);
     const choice = document.getElementById('stocks-bucket').value;
     const wanted = choice ? new Set(choice.split(',')) : null;
     const themes = wanted && new Set(Object.keys(state.buckets).filter(t => wanted.has(state.buckets[t])));
     const rows = filterStocks(state.data.stocks, themes, document.getElementById('stocks-via-etf').checked);
     const table = el('table');
-    table.append(el('caption', `${rows.length} stocks held by funds in 2 or more ${wanted ? 'of the selected ' : ''}themes.`));
+    table.append(el('caption', `${rows.length} stocks held by funds in 2 or more ${wanted ? 'of the selected ' : ''}themes. 1st to 3rd: the ETFs with the largest weight in it. Click a stock for a chart.`));
     const head = el('tr');
-    [['#', 'num'], ['Stock'], ['Ticker'], ['Country'], ['Buy'], ['Themes', 'num'], ['Funds', 'num'], ['Avg weight', 'num'], ['Theme names']]
+    [['#', 'num'], ['Stock'], ['Ticker'], ['Buy'], ['Themes', 'num'], ['Funds', 'num'], ['1st'], ['2nd'], ['3rd']]
       .forEach(([t, cls]) => head.append(el('th', t, cls)));
     table.createTHead().append(head);
     const body = table.createTBody();
     rows.slice(0, state.all ? rows.length : STOCKS_SHOWN).forEach((stock, i) => {
       const row = el('tr');
-      const name = el('button', stock.name, 'chart-link');
-      name.type = 'button';
-      name.addEventListener('click', () => renderDetail(stock));
-      const nameCell = el('td', null, 'name');
-      nameCell.append(name);
-      const buy = Object.assign(el('td', stock.direct ? 'Direct' : 'Via ETF', stock.direct ? 'nowrap' : 'nowrap via-etf'), { title: stock.listing });
-      const names = Object.assign(el('td', stock.themes.join(', '), 'holdings'), { title: stock.themes.join(', ') });
-      row.append(el('td', i + 1, 'num'), nameCell, el('td', stock.ticker ?? '—', 'ticker'), el('td', stock.country ?? '—', 'nowrap'),
-        buy, el('td', stock.themes.length, 'num'), el('td', stock.funds.length, 'num'), el('td', pct(stock.avg_weight), 'num'), names);
+      // Every ETF holding it; `funds` until a stocks.json with `holders` is published.
+      const holders = (stock.holders ?? stock.funds).filter(h => state.funds.has(h.ticker) && (!themes || themes.has(state.funds.get(h.ticker).theme)));
+      const buy = Object.assign(el('td', stock.direct ? 'Direct' : 'Via ETF', stock.direct ? 'nowrap' : 'nowrap via-etf'), { title: `${stock.listing}${stock.country ? ` · ${stock.country}` : ''}` });
+      const inThemes = Object.assign(el('td', stock.themes.length, 'num'), { title: stock.themes.join(', ') });
+      row.append(el('td', i + 1, 'num'), stockCell(stock.name, holders, wanted ? ' Only the selected themes.' : ''), el('td', stock.ticker ?? '—', 'ticker'),
+        buy, inThemes, el('td', stock.funds.length, 'num'), ...[0, 1, 2].map(n => etfCell(holders[n])));
       body.append(row);
     });
     document.getElementById('stocks-body').replaceChildren(table);
@@ -204,6 +216,7 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
   }))).then(([stocks, screen]) => {
     state.data = stocks;
     state.eligible = screen.funds.filter(f => f.status === 'Eligible');
+    state.funds = new Map(state.eligible.map(f => [f.ticker, f]));
     for (const theme of screen.themes.map(t => t.theme)) {
       state.buckets[theme] = bucket(themeTrend(screen.funds.filter(f => f.theme === theme && f.status === 'Eligible')));
     }
