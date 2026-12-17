@@ -1,31 +1,31 @@
 {
   "ticker": "BAI",
-  "as_of": "2026-12-11",
-  "fetched_at": "2026-12-15T16:15:24.462483+00:00",
+  "as_of": "2026-12-15",
+  "fetched_at": "2026-12-17T02:47:23.791280+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf/latest-holdings.csv",
   "holdings": [
     {
-      "name": "BROADCOM INC",
-      "ticker": "AVGO",
-      "asset_type": "Equity",
-      "weight": 0.0681,
-      "location": "United States",
-      "company": "cusip:11135F101"
-    },
-    {
       "name": "ANTHROPIC CLASS A",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0646,
+      "weight": 0.0684,
       "location": "United States",
       "company": "name:anthropic@united states"
+    },
+    {
+      "name": "BROADCOM INC",
+      "ticker": "AVGO",
+      "asset_type": "Equity",
+      "weight": 0.0679,
+      "location": "United States",
+      "company": "cusip:11135F101"
     },
     {
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0544,
+      "weight": 0.0537,
       "location": "United States",
       "company": "cusip:007903107"
     },
@@ -33,7 +33,7 @@
       "name": "MICRON TECHNOLOGY",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0542,
+      "weight": 0.0531,
       "location": "United States",
       "company": "cusip:595112103"
     },
@@ -41,7 +41,7 @@
       "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0495,
+      "weight": 0.0474,
       "location": "Taiwan",
       "company": "cusip:874039100"
     },
@@ -49,7 +49,7 @@
       "name": "SPACE EXPLORATION TECHNOLOGIES COR",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0451,
+      "weight": 0.0463,
       "location": "United States",
       "company": "name:space exploration technologies cor@united states"
     },
@@ -57,7 +57,7 @@
       "name": "SNOWFLAKE",
       "ticker": "SNOW",
       "asset_type": "Equity",
-      "weight": 0.0314,
+      "weight": 0.0333,
       "location": "United States",
       "company": "cusip:833445109"
     },
@@ -65,7 +65,7 @@
       "name": "AMAZON.COM INC",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0307,
+      "weight": 0.0305,
       "location": "United States",
       "company": "cusip:023135106"
     },
@@ -73,7 +73,7 @@
       "name": "ARISTA NETWORKS",
       "ticker": "ANET",
       "asset_type": "Equity",
-      "weight": 0.0293,
+      "weight": 0.0294,
       "location": "United States",
       "company": "cusip:040413205"
     },
@@ -81,7 +81,7 @@
       "name": "MICROSOFT",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.0283,
+      "weight": 0.0271,
       "location": "United States",
       "company": "cusip:594918104"
     },
@@ -89,7 +89,7 @@
       "name": "PALO ALTO NETWORKS",
       "ticker": "PANW",
       "asset_type": "Equity",
-      "weight": 0.0267,
+      "weight": 0.0266,
       "location": "United States",
       "company": "cusip:697435105"
     },
@@ -102,18 +102,10 @@
       "company": "cusip:22788C105"
     },
     {
-      "name": "NVIDIA",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0239,
-      "location": "United States",
-      "company": "cusip:67066G104"
-    },
-    {
       "name": "WESTERN DIGITAL CORP",
       "ticker": "WDC",
       "asset_type": "Equity",
-      "weight": 0.023,
+      "weight": 0.0236,
       "location": "United States",
       "company": "cusip:958102105"
     },
@@ -121,23 +113,23 @@
       "name": "MARVELL TECHNOLOGY",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0217,
+      "weight": 0.0227,
       "location": "United States",
       "company": "cusip:573874104"
     },
     {
-      "name": "LAM RESEARCH",
-      "ticker": "LRCX",
+      "name": "NVIDIA",
+      "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0208,
+      "weight": 0.0221,
       "location": "United States",
-      "company": "cusip:512807306"
+      "company": "cusip:67066G104"
     },
     {
       "name": "ELITE MATERIAL",
       "ticker": "2383",
       "asset_type": "Equity",
-      "weight": 0.0207,
+      "weight": 0.0205,
       "location": "Taiwan",
       "company": "name:elite material@taiwan"
     },
@@ -145,47 +137,47 @@
       "name": "ASIA VITAL COMPONENTS",
       "ticker": "3017",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0191,
       "location": "Taiwan",
       "company": "name:asia vital components@taiwan"
     },
     {
-      "name": "ASE TECHNOLOGY HOLDING",
-      "ticker": "3711",
+      "name": "LAM RESEARCH",
+      "ticker": "LRCX",
       "asset_type": "Equity",
-      "weight": 0.0169,
-      "location": "Taiwan",
-      "company": "cusip:Y0249T100"
-    },
-    {
-      "name": "LUMENTUM HOLDINGS",
-      "ticker": "LITE",
-      "asset_type": "Equity",
-      "weight": 0.0167,
+      "weight": 0.019,
       "location": "United States",
-      "company": "cusip:55024U109"
+      "company": "cusip:512807306"
     },
     {
       "name": "GLOBAL UNICHIP",
       "ticker": "3443",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0175,
       "location": "Taiwan",
       "company": "cusip:Y2724H114"
     },
     {
-      "name": "MACOM TECHNOLOGY SOLUTIONS",
-      "ticker": "MTSI",
+      "name": "LUMENTUM HOLDINGS",
+      "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.0156,
+      "weight": 0.017,
       "location": "United States",
-      "company": "cusip:55405Y100"
+      "company": "cusip:55024U109"
+    },
+    {
+      "name": "ASE TECHNOLOGY HOLDING",
+      "ticker": "3711",
+      "asset_type": "Equity",
+      "weight": 0.0166,
+      "location": "Taiwan",
+      "company": "cusip:Y0249T100"
     },
     {
       "name": "ACCTON TECHNOLOGY",
       "ticker": "2345",
       "asset_type": "Equity",
-      "weight": 0.0154,
+      "weight": 0.0162,
       "location": "Taiwan",
       "company": "cusip:Y0002S109"
     },
@@ -193,23 +185,23 @@
       "name": "OKTA CLASS A",
       "ticker": "OKTA",
       "asset_type": "Equity",
-      "weight": 0.0154,
+      "weight": 0.0162,
       "location": "United States",
       "company": "cusip:679295105"
     },
     {
-      "name": "UNIMICRON TECHNOLOGY",
-      "ticker": "3037",
+      "name": "MACOM TECHNOLOGY SOLUTIONS",
+      "ticker": "MTSI",
       "asset_type": "Equity",
-      "weight": 0.0149,
-      "location": "Taiwan",
-      "company": "name:unimicron technology@taiwan"
+      "weight": 0.0157,
+      "location": "United States",
+      "company": "cusip:55405Y100"
     },
     {
       "name": "SK HYNIX",
       "ticker": "000660",
       "asset_type": "Equity",
-      "weight": 0.0146,
+      "weight": 0.0144,
       "location": "Korea (South)",
       "company": "cusip:78392B206"
     },
@@ -217,49 +209,65 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.0135,
+      "weight": 0.0141,
       "location": "United States",
       "company": "cusip:88160R101"
+    },
+    {
+      "name": "UNIMICRON TECHNOLOGY",
+      "ticker": "3037",
+      "asset_type": "Equity",
+      "weight": 0.0137,
+      "location": "Taiwan",
+      "company": "name:unimicron technology@taiwan"
     },
     {
       "name": "AKAMAI TECHNOLOGIES",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.013,
+      "weight": 0.0129,
       "location": "United States",
       "company": "cusip:00971T101"
-    },
-    {
-      "name": "BLOOM ENERGY CLASS A",
-      "ticker": "BE",
-      "asset_type": "Equity",
-      "weight": 0.0122,
-      "location": "United States",
-      "company": "cusip:093712107"
     },
     {
       "name": "FLEX LTD",
       "ticker": "FLEX",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.0125,
       "location": "United States",
       "company": "name:flex@united states"
+    },
+    {
+      "name": "BLOOM ENERGY CLASS A",
+      "ticker": "BE",
+      "asset_type": "Equity",
+      "weight": 0.0123,
+      "location": "United States",
+      "company": "cusip:093712107"
+    },
+    {
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
+      "weight": 0.0121,
+      "location": "United States",
+      "company": null
     },
     {
       "name": "ENTEGRIS INC",
       "ticker": "ENTG",
       "asset_type": "Equity",
-      "weight": 0.0111,
+      "weight": 0.0106,
       "location": "United States",
       "company": "cusip:29362U104"
     },
     {
-      "name": "TOWER SEMICONDUCTOR",
-      "ticker": "TSEM",
+      "name": "RESONAC HOLDINGS",
+      "ticker": "4004",
       "asset_type": "Equity",
       "weight": 0.0104,
-      "location": "Israel",
-      "company": "cusip:M87915274"
+      "location": "Japan",
+      "company": "name:resonac holdings@japan"
     },
     {
       "name": "CELESTICA",
@@ -273,25 +281,17 @@
       "name": "COREWEAVE CLASS A",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0099,
+      "weight": 0.01,
       "location": "United States",
       "company": "cusip:21873S108"
     },
     {
-      "name": "CREDO TECHNOLOGY GROUP HOLDING LTD",
-      "ticker": "CRDO",
+      "name": "TOWER SEMICONDUCTOR",
+      "ticker": "TSEM",
       "asset_type": "Equity",
-      "weight": 0.0096,
-      "location": "United States",
-      "company": "cusip:G25457105"
-    },
-    {
-      "name": "RESONAC HOLDINGS",
-      "ticker": "4004",
-      "asset_type": "Equity",
-      "weight": 0.0096,
-      "location": "Japan",
-      "company": "name:resonac holdings@japan"
+      "weight": 0.0099,
+      "location": "Israel",
+      "company": "cusip:M87915274"
     },
     {
       "name": "ELASTIC",
@@ -302,34 +302,26 @@
       "company": "cusip:N14506104"
     },
     {
-      "name": "INTEL CORPORATION",
-      "ticker": "INTC",
-      "asset_type": "Equity",
-      "weight": 0.0087,
-      "location": "United States",
-      "company": "cusip:458140100"
-    },
-    {
       "name": "CLOUDFLARE CLASS A",
       "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.0084,
+      "weight": 0.0093,
       "location": "United States",
       "company": "cusip:18915M107"
     },
     {
-      "name": "ONTO INNOVATION",
-      "ticker": "ONTO",
+      "name": "CREDO TECHNOLOGY GROUP HOLDING LTD",
+      "ticker": "CRDO",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0091,
       "location": "United States",
-      "company": "cusip:683344105"
+      "company": "cusip:G25457105"
     },
     {
       "name": "ALPHABET CLASS A",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.007,
+      "weight": 0.0072,
       "location": "United States",
       "company": "cusip:02079K107"
     },
@@ -342,12 +334,12 @@
       "company": "name:iqvia holdings@united states"
     },
     {
-      "name": "MONOLITHIC POWER SYSTEMS",
-      "ticker": "MPWR",
+      "name": "ONTO INNOVATION",
+      "ticker": "ONTO",
       "asset_type": "Equity",
-      "weight": 0.0064,
+      "weight": 0.0062,
       "location": "United States",
-      "company": "cusip:609839105"
+      "company": "cusip:683344105"
     },
     {
       "name": "OPENAI SERIES C PREF EQ Prvt",
@@ -358,6 +350,22 @@
       "company": "name:openai series c pref eq prvt@united states"
     },
     {
+      "name": "MONOLITHIC POWER SYSTEMS",
+      "ticker": "MPWR",
+      "asset_type": "Equity",
+      "weight": 0.006,
+      "location": "United States",
+      "company": "cusip:609839105"
+    },
+    {
+      "name": "CISCO SYSTEMS INC",
+      "ticker": "CSCO",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "location": "United States",
+      "company": "cusip:17275R102"
+    },
+    {
       "name": "ADVANTEST",
       "ticker": "6857",
       "asset_type": "Equity",
@@ -366,34 +374,26 @@
       "company": "name:advantest@japan"
     },
     {
-      "name": "USD CASH",
-      "ticker": "USD",
-      "asset_type": "Cash",
-      "weight": 0.0058,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.0056,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CISCO SYSTEMS INC",
-      "ticker": "CSCO",
+      "name": "LATTICE SEMICONDUCTOR",
+      "ticker": "LSCC",
       "asset_type": "Equity",
-      "weight": 0.0056,
+      "weight": 0.0053,
       "location": "United States",
-      "company": "cusip:17275R102"
+      "company": "cusip:518415104"
+    },
+    {
+      "name": "ALCHIP TECHNOLOGIES",
+      "ticker": "3661",
+      "asset_type": "Equity",
+      "weight": 0.0052,
+      "location": "Taiwan",
+      "company": "cusip:G02242108"
     },
     {
       "name": "TWIST BIOSCIENCE",
       "ticker": "TWST",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0048,
       "location": "United States",
       "company": "cusip:90184D100"
     },
@@ -409,7 +409,7 @@
       "name": "GITLAB CLASS A",
       "ticker": "GTLB",
       "asset_type": "Equity",
-      "weight": 0.0039,
+      "weight": 0.0038,
       "location": "United States",
       "company": "cusip:37637K108"
     },
@@ -417,23 +417,15 @@
       "name": "TEMPUS AI CLASS A",
       "ticker": "TEM",
       "asset_type": "Equity",
-      "weight": 0.0036,
-      "location": "United States",
-      "company": "cusip:88023B103"
-    },
-    {
-      "name": "LATTICE SEMICONDUCTOR",
-      "ticker": "LSCC",
-      "asset_type": "Equity",
       "weight": 0.0035,
       "location": "United States",
-      "company": "cusip:518415104"
+      "company": "cusip:88023B103"
     },
     {
       "name": "ANTHROPIC LKUP 11 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0026,
+      "weight": 0.0028,
       "location": "United States",
       "company": "name:anthropic lkup 11 prvt@united states"
     },
@@ -441,15 +433,31 @@
       "name": "ANTHROPIC LKUP 5 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0024,
+      "weight": 0.0026,
       "location": "United States",
       "company": "name:anthropic lkup 5 prvt@united states"
+    },
+    {
+      "name": "ASTERA LABS",
+      "ticker": "ALAB",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "location": "United States",
+      "company": "cusip:04626A103"
+    },
+    {
+      "name": "RAINBOW ROBOTICS",
+      "ticker": "277810",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "location": "Korea (South)",
+      "company": "cusip:Y7S740108"
     },
     {
       "name": "ANTHROPIC LKUP 6 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "location": "United States",
       "company": "name:anthropic lkup 6 prvt@united states"
     },
@@ -457,7 +465,7 @@
       "name": "ANTHROPIC LKUP 7 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "location": "United States",
       "company": "name:anthropic lkup 7 prvt@united states"
     },
@@ -465,7 +473,7 @@
       "name": "ANTHROPIC LKUP 8 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "location": "United States",
       "company": "name:anthropic lkup 8 prvt@united states"
     },
@@ -473,7 +481,7 @@
       "name": "ANTHROPIC LKUP 9 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "location": "United States",
       "company": "name:anthropic lkup 9 prvt@united states"
     },
@@ -481,15 +489,23 @@
       "name": "ANTHROPIC LKUP 10 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "location": "United States",
       "company": "name:anthropic lkup 10 prvt@united states"
+    },
+    {
+      "name": "USD CASH",
+      "ticker": "USD",
+      "asset_type": "Cash",
+      "weight": 0.0018,
+      "location": "United States",
+      "company": null
     },
     {
       "name": "ANTHROPIC LKUP 3 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0014,
+      "weight": 0.0015,
       "location": "United States",
       "company": "name:anthropic lkup 3 prvt@united states"
     },
@@ -497,49 +513,25 @@
       "name": "ANTHROPIC LKUP 4 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0014,
+      "weight": 0.0015,
       "location": "United States",
       "company": "name:anthropic lkup 4 prvt@united states"
     },
     {
-      "name": "ANTHROPIC LKUP 1 Prvt",
-      "ticker": "ANT",
+      "name": "ANTHROPIC RESTRICTED Prvt",
+      "ticker": "-",
       "asset_type": "Equity",
-      "weight": 0.0012,
+      "weight": 0.0013,
       "location": "United States",
-      "company": "name:anthropic lkup 1 prvt@united states"
+      "company": "name:anthropic restricted prvt@united states"
     },
     {
       "name": "ANTHROPIC LKUP 2 Prvt",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0012,
+      "weight": 0.0013,
       "location": "United States",
       "company": "name:anthropic lkup 2 prvt@united states"
-    },
-    {
-      "name": "TWD CASH",
-      "ticker": "TWD",
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "location": "Taiwan",
-      "company": null
-    },
-    {
-      "name": "RAINBOW ROBOTICS",
-      "ticker": "277810",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "location": "Korea (South)",
-      "company": "cusip:Y7S740108"
-    },
-    {
-      "name": "KRW CASH",
-      "ticker": "KRW",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Korea (South)",
-      "company": null
     },
     {
       "name": "ACCTON TECHNOLOGY CORP DUMMY",
@@ -574,19 +566,19 @@
       "company": null
     },
     {
-      "name": "TWD/USD",
-      "ticker": "TWD",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "AUD CASH",
       "ticker": "AUD",
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Australia",
+      "company": null
+    },
+    {
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
       "company": null
     },
     {
@@ -598,20 +590,44 @@
       "company": null
     },
     {
-      "name": "SANDISK",
-      "ticker": "SNDK",
-      "asset_type": "Equity",
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
       "weight": 0.0,
       "location": "United States",
-      "company": "cusip:80004C200"
+      "company": null
     },
     {
-      "name": "SUPER MICRO COMPUTER INC",
-      "ticker": "SMCI",
-      "asset_type": "Equity",
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
       "weight": 0.0,
       "location": "United States",
-      "company": "cusip:86800U302"
+      "company": null
+    },
+    {
+      "name": "KRW/USD",
+      "ticker": "KRW",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "KRW CASH",
+      "ticker": "KRW",
+      "asset_type": "Cash",
+      "weight": -0.0017,
+      "location": "Korea (South)",
+      "company": null
+    },
+    {
+      "name": "TWD CASH",
+      "ticker": "TWD",
+      "asset_type": "Cash",
+      "weight": -0.0033,
+      "location": "Taiwan",
+      "company": null
     }
   ]
 }

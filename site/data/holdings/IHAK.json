@@ -1,7 +1,7 @@
 {
   "ticker": "IHAK",
-  "as_of": "2026-12-11",
-  "fetched_at": "2026-12-15T16:15:41.461152+00:00",
+  "as_of": "2026-12-15",
+  "fetched_at": "2026-12-17T02:47:47.650771+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/307352/ishares-cybersecurity-and-tech-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "NETSKOPE CLASS A",
       "ticker": "NTSK",
       "asset_type": "Equity",
-      "weight": 0.0866,
+      "weight": 0.0879,
       "location": "United States",
       "company": "cusip:64119N608"
     },
@@ -17,41 +17,41 @@
       "name": "QUALYS",
       "ticker": "QLYS",
       "asset_type": "Equity",
-      "weight": 0.0606,
+      "weight": 0.0604,
       "location": "United States",
       "company": "cusip:74758T303"
-    },
-    {
-      "name": "ZSCALER",
-      "ticker": "ZS",
-      "asset_type": "Equity",
-      "weight": 0.0565,
-      "location": "United States",
-      "company": "cusip:98980G102"
     },
     {
       "name": "SENTINELONE INC CLASS A",
       "ticker": "S",
       "asset_type": "Equity",
-      "weight": 0.0559,
+      "weight": 0.0572,
       "location": "United States",
       "company": "cusip:81730H109"
     },
     {
-      "name": "TENABLE HOLDINGS INC",
-      "ticker": "TENB",
+      "name": "ZSCALER",
+      "ticker": "ZS",
       "asset_type": "Equity",
-      "weight": 0.0497,
+      "weight": 0.0566,
       "location": "United States",
-      "company": "cusip:88025T102"
+      "company": "cusip:98980G102"
     },
     {
       "name": "OKTA CLASS A",
       "ticker": "OKTA",
       "asset_type": "Equity",
-      "weight": 0.0473,
+      "weight": 0.0499,
       "location": "United States",
       "company": "cusip:679295105"
+    },
+    {
+      "name": "TENABLE HOLDINGS INC",
+      "ticker": "TENB",
+      "asset_type": "Equity",
+      "weight": 0.0493,
+      "location": "United States",
+      "company": "cusip:88025T102"
     },
     {
       "name": "PALO ALTO NETWORKS",
@@ -70,18 +70,10 @@
       "company": "cusip:922280102"
     },
     {
-      "name": "SCIENCE APPLICATIONS INTERNATIONAL",
-      "ticker": "SAIC",
-      "asset_type": "Equity",
-      "weight": 0.0402,
-      "location": "United States",
-      "company": "cusip:808625107"
-    },
-    {
       "name": "CROWDSTRIKE HOLDINGS CLASS A",
       "ticker": "CRWD",
       "asset_type": "Equity",
-      "weight": 0.0396,
+      "weight": 0.0397,
       "location": "United States",
       "company": "cusip:22788C105"
     },
@@ -89,7 +81,7 @@
       "name": "CACI INTERNATIONAL INC CLASS A",
       "ticker": "CACI",
       "asset_type": "Equity",
-      "weight": 0.039,
+      "weight": 0.0382,
       "location": "United States",
       "company": "cusip:127190304"
     },
@@ -97,49 +89,57 @@
       "name": "BOOZ ALLEN HAMILTON HOLDING CLASS",
       "ticker": "BAH",
       "asset_type": "Equity",
-      "weight": 0.0389,
+      "weight": 0.0375,
       "location": "United States",
       "company": "name:booz allen hamilton holding class@united states"
+    },
+    {
+      "name": "SCIENCE APPLICATIONS INTERNATIONAL",
+      "ticker": "SAIC",
+      "asset_type": "Equity",
+      "weight": 0.0374,
+      "location": "United States",
+      "company": "cusip:808625107"
     },
     {
       "name": "CHECK POINT SOFTWARE TECHNOLOGIES",
       "ticker": "CHKP",
       "asset_type": "Equity",
-      "weight": 0.0359,
+      "weight": 0.0355,
       "location": "Israel",
       "company": "cusip:M22465104"
-    },
-    {
-      "name": "ALARM.COM HOLDINGS",
-      "ticker": "ALRM",
-      "asset_type": "Equity",
-      "weight": 0.0347,
-      "location": "United States",
-      "company": "cusip:011642105"
-    },
-    {
-      "name": "FORTINET",
-      "ticker": "FTNT",
-      "asset_type": "Equity",
-      "weight": 0.0344,
-      "location": "United States",
-      "company": "cusip:34959E109"
-    },
-    {
-      "name": "TREND MICRO",
-      "ticker": "4704",
-      "asset_type": "Equity",
-      "weight": 0.033,
-      "location": "Japan",
-      "company": "name:trend micro@japan"
     },
     {
       "name": "BLACKBERRY",
       "ticker": "BB",
       "asset_type": "Equity",
-      "weight": 0.0322,
+      "weight": 0.0341,
       "location": "Canada",
       "company": "cusip:09228F103"
+    },
+    {
+      "name": "FORTINET",
+      "ticker": "FTNT",
+      "asset_type": "Equity",
+      "weight": 0.034,
+      "location": "United States",
+      "company": "cusip:34959E109"
+    },
+    {
+      "name": "ALARM.COM HOLDINGS",
+      "ticker": "ALRM",
+      "asset_type": "Equity",
+      "weight": 0.0337,
+      "location": "United States",
+      "company": "cusip:011642105"
+    },
+    {
+      "name": "TREND MICRO",
+      "ticker": "4704",
+      "asset_type": "Equity",
+      "weight": 0.0326,
+      "location": "Japan",
+      "company": "name:trend micro@japan"
     },
     {
       "name": "A10 NETWORKS",
@@ -153,7 +153,7 @@
       "name": "CLEAR SECURE CLASS A",
       "ticker": "YOU",
       "asset_type": "Equity",
-      "weight": 0.0279,
+      "weight": 0.028,
       "location": "United States",
       "company": "name:clear secure@united states"
     },
@@ -161,7 +161,7 @@
       "name": "NETCOMPANY GROUP",
       "ticker": "NETC",
       "asset_type": "Equity",
-      "weight": 0.0237,
+      "weight": 0.0239,
       "location": "Denmark",
       "company": "name:netcompany group@denmark"
     },
@@ -169,7 +169,7 @@
       "name": "AKAMAI TECHNOLOGIES",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0211,
+      "weight": 0.0209,
       "location": "United States",
       "company": "cusip:00971T101"
     },
@@ -177,7 +177,7 @@
       "name": "CALIX NETWORKS",
       "ticker": "CALX",
       "asset_type": "Equity",
-      "weight": 0.0198,
+      "weight": 0.0189,
       "location": "United States",
       "company": "name:calix networks@united states"
     },
@@ -185,7 +185,7 @@
       "name": "SAILPOINT",
       "ticker": "SAIL",
       "asset_type": "Equity",
-      "weight": 0.0179,
+      "weight": 0.0176,
       "location": "United States",
       "company": "cusip:78781J109"
     },
@@ -193,7 +193,7 @@
       "name": "ACCTON TECHNOLOGY",
       "ticker": "2345",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0171,
       "location": "Taiwan",
       "company": "cusip:Y0002S109"
     },
@@ -201,7 +201,7 @@
       "name": "RADWARE",
       "ticker": "RDWR",
       "asset_type": "Equity",
-      "weight": 0.0158,
+      "weight": 0.0165,
       "location": "Israel",
       "company": "cusip:M81873107"
     },
@@ -209,7 +209,7 @@
       "name": "RAPID7",
       "ticker": "RPD",
       "asset_type": "Equity",
-      "weight": 0.0124,
+      "weight": 0.0134,
       "location": "United States",
       "company": "cusip:753422104"
     },
@@ -217,7 +217,7 @@
       "name": "ONESPAN",
       "ticker": "OSPN",
       "asset_type": "Equity",
-      "weight": 0.0101,
+      "weight": 0.0099,
       "location": "United States",
       "company": "cusip:68287N100"
     },
@@ -225,7 +225,7 @@
       "name": "TEAMVIEWER",
       "ticker": "TMV",
       "asset_type": "Equity",
-      "weight": 0.0078,
+      "weight": 0.0077,
       "location": "Germany",
       "company": "name:teamviewer@germany"
     },
@@ -233,15 +233,23 @@
       "name": "NCC GROUP PLC",
       "ticker": "NCC",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0052,
       "location": "United Kingdom",
       "company": "name:ncc group@united kingdom"
+    },
+    {
+      "name": "DIGITAL ARTS INC",
+      "ticker": "2326",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "location": "Japan",
+      "company": "name:digital arts@japan"
     },
     {
       "name": "ALLOT LTD",
       "ticker": "ALLT",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0046,
       "location": "Israel",
       "company": "name:allot@israel"
     },
@@ -249,23 +257,15 @@
       "name": "GB GROUP PLC",
       "ticker": "GBG",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0046,
       "location": "United Kingdom",
       "company": "name:gb group@united kingdom"
-    },
-    {
-      "name": "DIGITAL ARTS INC",
-      "ticker": "2326",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "location": "Japan",
-      "company": "name:digital arts@japan"
     },
     {
       "name": "BLK CSH FND TREASURY SL AGENCY",
       "ticker": "XTSLA",
       "asset_type": "Money Market",
-      "weight": 0.0021,
+      "weight": 0.002,
       "location": "United States",
       "company": null
     },
@@ -286,14 +286,6 @@
       "company": "name:zetrix ai@malaysia"
     },
     {
-      "name": "TWD CASH",
-      "ticker": "TWD",
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "location": "Taiwan",
-      "company": null
-    },
-    {
       "name": "CASH COLLATERAL USD HBCFT",
       "ticker": "HBCFT",
       "asset_type": "Cash Collateral and Margins",
@@ -302,20 +294,44 @@
       "company": null
     },
     {
-      "name": "ACCTON TECHNOLOGY CORP DUMMY",
-      "ticker": "-",
-      "asset_type": "Equity",
-      "weight": 0.0,
-      "location": "Taiwan",
-      "company": "name:accton technology corp dummy@taiwan"
+      "name": "CAD CASH",
+      "ticker": "CAD",
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "location": "Canada",
+      "company": null
     },
     {
       "name": "JPY CASH",
       "ticker": "JPY",
       "asset_type": "Cash",
-      "weight": 0.0,
+      "weight": 0.0001,
       "location": "Japan",
       "company": null
+    },
+    {
+      "name": "DKK CASH",
+      "ticker": "DKK",
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "location": "Denmark",
+      "company": null
+    },
+    {
+      "name": "EUR CASH",
+      "ticker": "EUR",
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "location": "European Union",
+      "company": null
+    },
+    {
+      "name": "ACCTON TECHNOLOGY CORP DUMMY",
+      "ticker": "-",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "location": "Taiwan",
+      "company": "name:accton technology corp dummy@taiwan"
     },
     {
       "name": "MYR CASH",
@@ -326,19 +342,19 @@
       "company": null
     },
     {
-      "name": "CAD CASH",
-      "ticker": "CAD",
+      "name": "TWD CASH",
+      "ticker": "TWD",
       "asset_type": "Cash",
       "weight": 0.0,
-      "location": "Canada",
+      "location": "Taiwan",
       "company": null
     },
     {
-      "name": "DKK CASH",
-      "ticker": "DKK",
+      "name": "GBP CASH",
+      "ticker": "GBP",
       "asset_type": "Cash",
       "weight": 0.0,
-      "location": "Denmark",
+      "location": "United Kingdom",
       "company": null
     },
     {
@@ -358,27 +374,19 @@
       "company": null
     },
     {
-      "name": "EUR CASH",
-      "ticker": "EUR",
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "location": "European Union",
-      "company": null
-    },
-    {
-      "name": "GBP CASH",
-      "ticker": "GBP",
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "location": "United Kingdom",
-      "company": null
-    },
-    {
       "name": "KRW CASH",
       "ticker": "KRW",
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Korea (South)",
+      "company": null
+    },
+    {
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
       "company": null
     },
     {
@@ -392,7 +400,7 @@
       "name": "USD CASH",
       "ticker": "USD",
       "asset_type": "Cash",
-      "weight": -0.0001,
+      "weight": -0.0012,
       "location": "United States",
       "company": null
     }
