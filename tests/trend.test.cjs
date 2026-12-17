@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trendShade, themeTrend, bucket, leaders, rebaseYear, chartStart } = require('../site/trend.js');
+const { trendShade, themeTrend, bucket, improvement, arrowColor, leaders, rebaseYear, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -46,4 +46,17 @@ test('leaders: best return first for the period, themes without one left out, ze
   const { ranked, up } = leaders(rows, '3m');
   assert.deepEqual(ranked.map(r => r.theme), ['B', 'D', 'A']);
   assert.equal(up, 2);
+});
+
+test('improvement: change in the 1M return over a week, null when unknown', () => {
+  const t = themeTrend([{ trend: { '1m': -0.01, '1m_prev': -0.1, '1w': 0.02 } }]);
+  assert.equal(improvement(t).toFixed(3), '0.090');
+  assert.equal(t['1w'], 0.02);
+  assert.equal(improvement(themeTrend([{ trend: { '1m': -0.01 } }])), null);
+});
+
+test('arrow colour: green better, red worse, stronger for bigger changes, capped at 10 points', () => {
+  assert.equal(arrowColor(0), 'rgba(0, 120, 45, 0.40)');
+  assert.equal(arrowColor(-0.05), 'rgba(190, 20, 20, 0.70)');
+  assert.equal(arrowColor(0.3), 'rgba(0, 120, 45, 1.00)');
 });

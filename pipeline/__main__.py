@@ -34,14 +34,15 @@ TREND_DAYS = {"1m": 30, "3m": 91, "6m": 182, "1y": 365}
 
 
 def trend(prices):
-    """Return over each period: last close / last close on or before (last date - days) - 1. None if too young."""
+    """Return over each period: last close / last close on or before (last date - days) - 1. None if too young.
+    Plus `1w` (last 7 days) and `1m_prev` (what `1m` was 7 days earlier), to show whether a move is getting better or worse."""
     last = date.fromisoformat(prices[-1]["date"])
-    result = {}
-    for key, days in TREND_DAYS.items():
-        target = (last - timedelta(days=days)).isoformat()
-        base = [p for p in prices if p["date"] <= target]
-        result[key] = prices[-1]["adjusted_close"] / base[-1]["adjusted_close"] - 1 if base else None
-    return result
+
+    def change(days, ago=0):
+        end, base = ([p["adjusted_close"] for p in prices if p["date"] <= (last - timedelta(days=d)).isoformat()][-1:] for d in (ago, ago + days))
+        return end[0] / base[0] - 1 if base else None
+
+    return {**{key: change(days) for key, days in TREND_DAYS.items()}, "1w": change(7), "1m_prev": change(TREND_DAYS["1m"], ago=7)}
 
 
 def three_years_before(day):

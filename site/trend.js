@@ -20,12 +20,22 @@ function trendShade(value, cap) {
 // Theme return per period = median of its funds, so one wild fund can't drag the whole theme.
 function themeTrend(funds) {
   const out = {};
-  for (const [key] of TREND_PERIODS) {
+  for (const key of [...TREND_PERIODS.map(p => p[0]), '1w', '1m_prev']) {
     const values = funds.map(f => f.trend?.[key]).filter(v => v != null).sort((a, b) => a - b);
     const mid = values.length >> 1;
     out[key] = !values.length ? null : values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
   }
   return out;
+}
+
+// How far the 1M return moved in a week; null when either is unknown. An old bad week leaving the 1M window also lifts it,
+// so the tiles show the last 7 days (1w) next to it.
+const improvement = trend => trend['1m'] == null || trend['1m_prev'] == null ? null : trend['1m'] - trend['1m_prev'];
+
+// Arrow colour for that change: green better, red worse, stronger for a bigger change, full at 10 points. Never fainter than 0.4.
+function arrowColor(change) {
+  const alpha = 0.4 + 0.6 * Math.min(Math.abs(change) / 0.1, 1);
+  return change >= 0 ? `rgba(0, 120, 45, ${alpha.toFixed(2)})` : `rgba(190, 20, 20, ${alpha.toFixed(2)})`;
 }
 
 // null when the theme is too new to have a 1M and 3M return.
@@ -64,7 +74,7 @@ function leaders(rows, key) {
   return { ranked, up: ranked.filter(r => r.trend[key] >= 0).length };
 }
 
-if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, leaders, rebaseYear, chartStart, TREND_PERIODS };
+if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, leaders, rebaseYear, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -77,10 +87,26 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
   const pct = v => v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
 
+  // Arrow for the week's change in the 1M return, and the same in words; null until the pipeline has written 1m_prev.
+  const changeArrow = trend => {
+    const change = improvement(trend ?? {});
+    if (change == null) return null;
+    const arrow = el('span', change >= 0 ? '▲' : '▼', 'arrow');
+    arrow.style.color = arrowColor(change);
+    return { arrow, text: `1M was ${pct(trend['1m_prev'])} a week ago, ${Math.abs(change * 100).toFixed(1)} points ${change >= 0 ? 'better' : 'worse'} now. Last 7 days ${pct(trend['1w'])}.` };
+  };
+
   const returnCells = (row, trend) => {
     for (const [key, , cap] of TREND_PERIODS) {
       const cell = el('td', pct(trend?.[key]));
       cell.style.background = trendShade(trend?.[key], cap);
+      const change = key === '1m' && changeArrow(trend);
+      if (change) {
+        const box = el('div', null, 'arrow-cell');
+        box.append(change.arrow, el('span', pct(trend[key])));
+        cell.replaceChildren(box);
+        cell.title = change.text;
+      }
       row.append(cell);
     }
   };
@@ -277,8 +303,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     button.dataset.theme = name.replace(/^\d+\. /, '');  // Leaders tiles read "1. Water"
     button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
     button.style.background = trendShade(trend[key], cap);
-    button.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
-    if (extra) button.append(el('span', extra, 'tag'));
+    const line = el('span', null, 'line'), change = key === '1m' && changeArrow(trend);
+    line.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
+    if (extra) line.append(el('span', extra, 'tag'));
+    button.append(line);
+    if (change) {
+      button.title = `${change.text} ${button.title}`;
+      const move = el('span', null, 'tag');
+      move.append(change.arrow, ` from ${pct(trend['1m_prev'])} · 1W ${pct(trend['1w'])}`);
+      button.append(move);
+    }
     button.addEventListener('click', () => {
       document.querySelectorAll('#trend-body .tile[aria-pressed=true]').forEach(t => t.setAttribute('aria-pressed', 'false'));
       button.setAttribute('aria-pressed', 'true');
@@ -325,12 +359,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       .sort((a, b) => b.trend['1m'] - a.trend['1m']);
 
     const board = el('div', null, 'board');
+    const lists = [];
     for (const [name, why] of BUCKETS) {
       const inBucket = rows.filter(r => r.bucket === name);
       const box = el('section', null, `bucket bucket-${name.toLowerCase()}`);
       box.append(el('h3', `${name} (${inBucket.length})`), el('p', why, 'why'));
       const list = el('div', null, 'tiles');
-      for (const r of inBucket) list.append(tile(r.theme, r.trend, null, () => renderDetail(r.theme, r.all, r.members.length, r.trend)));
+      const tiles = new Map(inBucket.map(r => [r, tile(r.theme, r.trend, null, () => renderDetail(r.theme, r.all, r.members.length, r.trend))]));
+      list.append(...tiles.values());
+      lists.push({ list, tiles });
       if (!inBucket.length) list.append(el('p', 'None right now.', 'why'));
       box.append(list);
       board.append(box);
@@ -345,6 +382,22 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       for (const r of reference) list.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference)));
       strip.append(list);
       parts.push(strip);
+    }
+    if (rows.some(r => improvement(r.trend) != null)) {
+      const orders = { 'Best 1M': r => r.trend['1m'], 'Most improved': r => improvement(r.trend) };
+      const sorter = el('div', null, 'periods');
+      for (const [name, value] of Object.entries(orders)) {
+        const button = Object.assign(el('button', name), { type: 'button' });
+        button.setAttribute('aria-pressed', String(name === 'Best 1M'));
+        button.addEventListener('click', () => {
+          sorter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+          // Appending a tile already on the page moves it, so the selected theme stays selected.
+          for (const { list, tiles } of lists) list.append(...[...tiles].sort(([a], [b]) => (value(b) ?? -Infinity) - (value(a) ?? -Infinity)).map(t => t[1]));
+        });
+        sorter.append(button);
+      }
+      sorter.prepend(el('span', 'Sort each group by', 'note'));
+      parts.push(sorter);
     }
     parts.push(board);
     if (tooNew.length) parts.push(el('p', `Too new to judge: ${tooNew.join(', ')}.`, 'why'));
