@@ -33,7 +33,8 @@ function stockIndex(files) {
     }
   }
   const ranked = map => [...map].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
-  return [...companies.values()].map(c => ({
+  return [...companies].map(([company, c]) => ({
+    company,
     names: ranked(c.names).map(n => n[0]),
     tickers: ranked(c.tickers).map(t => t[0]),
     funds: ranked(c.funds).map(([ticker, weight]) => ({ ticker, weight })),
@@ -63,7 +64,16 @@ function commonHoldings(files, n = 10) {
     .slice(0, n);
 }
 
-if (typeof module !== 'undefined') module.exports = { filterStocks, stockIndex, searchStocks, commonHoldings };
+// One fund's largest companies, each with its average weight over the theme's `files` (a fund without the company counts as 0).
+function fundHoldings(file, files, n = 10) {
+  const average = new Map(stockIndex(files).map(c => [c.company, c.funds.reduce((sum, f) => sum + f.weight, 0) / files.length]));
+  return stockIndex([file])
+    .map(c => ({ name: c.names[0], ticker: c.tickers[0], weight: c.funds[0].weight, average: average.get(c.company) ?? 0 }))
+    .sort((a, b) => b.weight - a.weight || (a.name < b.name ? -1 : 1))
+    .slice(0, n);
+}
+
+if (typeof module !== 'undefined') module.exports = { filterStocks, stockIndex, searchStocks, commonHoldings, fundHoldings };
 
 if (typeof document !== 'undefined' && document.getElementById('stocks')) {
   const el = (tag, text, className) => {

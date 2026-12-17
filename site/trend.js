@@ -151,26 +151,42 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.replaceChildren(card);
   };
 
-  // The theme's top 10 shared holdings (commonHoldings in stocks.js). Full holdings files only: a top 10 would count as 0 for stocks it leaves out.
-  const renderCommon = async (box, funds) => {
-    box.replaceChildren(el('p', 'Loading holdings…', 'note'));
-    const files = (await Promise.all(funds.filter(f => f.top_holdings).map(f =>
-      fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
-    const stocks = commonHoldings(files);
-    if (!stocks.length) return box.replaceChildren(el('p', files.length ? 'No stock is held by 2 or more of these funds.' : 'Full holdings unavailable for these funds.', 'note'));
+  // Holdings under the chart: the theme's top 10 shared ones, or with `fund` that fund's own top 10 next to the theme average.
+  // Averages use full holdings files only: a top 10 would count as 0 for stocks it leaves out.
+  const loadHoldings = async funds => (await Promise.all(funds.filter(f => f.top_holdings).map(f =>
+    fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+
+  const renderHoldings = (box, funds, files, fund = null) => {
+    const share = v => `${(v * 100).toFixed(2)}%`;
     const missing = funds.filter(f => !files.some(file => file.ticker === f.ticker)).map(f => f.ticker);
+    const left = missing.length ? ` Not in the average (no full holdings): ${missing.join(', ')}.` : '';
+    let stocks, caption, columns, last;
+    if (fund) {
+      const full = files.find(f => f.ticker === fund.ticker);
+      stocks = fundHoldings(full ?? { ticker: fund.ticker, holdings: fund.partial_holdings ?? [] }, files);
+      if (!stocks.length) return box.replaceChildren(el('p', `Holdings unavailable for ${fund.ticker}.`, 'note'));
+      caption = `Top ${stocks.length} holdings of ${fund.ticker}${full ? `, as of ${full.as_of}` : ' (from Yahoo, undated, so weights may be old)'}. `
+        + `Theme avg: average weight across ${files.length} fund${files.length === 1 ? '' : 's'}; a fund without the stock counts as 0%.${left}`;
+      columns = [`${fund.ticker} weight`, 'Theme avg'];
+      last = s => files.length ? share(s.average) : '—';
+    } else {
+      stocks = commonHoldings(files);
+      if (!stocks.length) return box.replaceChildren(el('p', files.length ? 'No stock is held by 2 or more of these funds.' : 'Full holdings unavailable for these funds.', 'note'));
+      caption = files.length > 1
+        ? `Top ${stocks.length} common holdings, by average weight across ${files.length} funds. A fund without the stock counts as 0%.${left}`
+        : `Top ${stocks.length} holdings of ${files[0].ticker}, the only fund here with full holdings.${left}`;
+      columns = [files.length > 1 ? 'Avg weight' : 'Weight', 'Held by'];
+      last = s => `${s.held} of ${files.length}`;
+    }
     const table = el('table', null, 'heatmap');
-    table.append(el('caption', (files.length > 1
-      ? `Top ${stocks.length} common holdings, by average weight across ${files.length} funds. A fund without the stock counts as 0%.`
-      : `Top ${stocks.length} holdings of ${files[0].ticker}, the only fund here with full holdings.`)
-      + (missing.length ? ` Not included (no full holdings): ${missing.join(', ')}.` : '')));
+    table.append(el('caption', caption));
     const head = el('tr');
-    ['#', 'Stock', 'Ticker', files.length > 1 ? 'Avg weight' : 'Weight', 'Held by'].forEach(t => head.append(el('th', t)));
+    ['#', 'Stock', 'Ticker', ...columns].forEach(t => head.append(el('th', t)));
     table.createTHead().append(head);
     const body = table.createTBody();
     stocks.forEach((s, i) => {
       const row = el('tr');
-      row.append(el('td', i + 1), el('td', s.name), el('td', s.ticker ?? '—'), el('td', `${(s.weight * 100).toFixed(2)}%`), el('td', `${s.held} of ${files.length}`));
+      row.append(el('td', i + 1), el('td', s.name), el('td', s.ticker ?? '—'), el('td', share(s.weight)), el('td', last(s)));
       body.append(row);
     });
     box.replaceChildren(table);
@@ -194,13 +210,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     for (const fund of all) {
       const row = el('tr', null, rankOf(fund) <= 3 ? 'top' : '');
       row.append(el('td', rankOf(fund)));
-      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: show snapshot and add to chart` });
+      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: show snapshot and holdings, add to chart` });
       pick.setAttribute('aria-pressed', 'false');
       pick.addEventListener('click', () => {
         table.querySelectorAll('button[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
         pick.setAttribute('aria-pressed', 'true');
         renderSnapshot(snapshot, fund);
         drawChart(fund.ticker);
+        loading.then(files => renderHoldings(holdings, all, files, fund));
       });
       const cell = el('td');
       cell.append(pick);
@@ -210,10 +227,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     const chart = el('div', null, 'trend-chart');
     const snapshot = el('div', null, 'snapshot-box');
-    snapshot.append(el('p', 'Click a fund name above for its snapshot and to add it to the chart.', 'note'));
-    const common = el('div', null, 'snapshot-box');
-    detail.replaceChildren(table, chart, snapshot, common);
-    renderCommon(common, all);
+    snapshot.append(el('p', 'Click a fund name above for its snapshot and top 10 holdings, and to add it to the chart.', 'note'));
+    const holdings = el('div', null, 'snapshot-box');
+    holdings.append(el('p', 'Loading holdings…', 'note'));
+    detail.replaceChildren(table, chart, snapshot, holdings);
+    const loading = loadHoldings(all);
+    loading.then(files => renderHoldings(holdings, all, files));
     const charted = all.slice(0, 3).map(f => f.ticker);
     const drawChart = picked => {
       const extra = picked && !charted.includes(picked);

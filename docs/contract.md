@@ -79,7 +79,7 @@ Optional: `warnings` (array of string), non-fatal data-source problems.
 
 Written by #9: `top_holdings`, array of up to 3 `{name: string, weight: number}` (weight is a fraction of the fund), largest first; derivation under "Holdings files". Absent = no holdings file; Overlap shows "full holdings unavailable" (never Yahoo's top 10, SPEC 4.1).
 
-Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search and the "Top 3 holdings" column, marked as top 10 only. Never used for overlap or stocks.json.
+Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search, the "Top 3 holdings" column and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or stocks.json.
 
 ## Score and rank (for live weights, #5)
 
