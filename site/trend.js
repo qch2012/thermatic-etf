@@ -66,6 +66,8 @@ function leaders(rows, key) {
 
 if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, leaders, rebaseYear, chartStart, TREND_PERIODS };
 
+let showInMomentum = null;  // set once the board is drawn; used by stocks.js
+
 if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const el = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -149,8 +151,34 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.replaceChildren(card);
   };
 
+  // The theme's top 10 shared holdings (commonHoldings in stocks.js). Full holdings files only: a top 10 would count as 0 for stocks it leaves out.
+  const renderCommon = async (box, funds) => {
+    box.replaceChildren(el('p', 'Loading holdings…', 'note'));
+    const files = (await Promise.all(funds.filter(f => f.top_holdings).map(f =>
+      fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+    const stocks = commonHoldings(files);
+    if (!stocks.length) return box.replaceChildren(el('p', files.length ? 'No stock is held by 2 or more of these funds.' : 'Full holdings unavailable for these funds.', 'note'));
+    const missing = funds.filter(f => !files.some(file => file.ticker === f.ticker)).map(f => f.ticker);
+    const table = el('table', null, 'heatmap');
+    table.append(el('caption', (files.length > 1
+      ? `Top ${stocks.length} common holdings, by average weight across ${files.length} funds. A fund without the stock counts as 0%.`
+      : `Top ${stocks.length} holdings of ${files[0].ticker}, the only fund here with full holdings.`)
+      + (missing.length ? ` Not included (no full holdings): ${missing.join(', ')}.` : '')));
+    const head = el('tr');
+    ['#', 'Stock', 'Ticker', files.length > 1 ? 'Avg weight' : 'Weight', 'Held by'].forEach(t => head.append(el('th', t)));
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    stocks.forEach((s, i) => {
+      const row = el('tr');
+      row.append(el('td', i + 1), el('td', s.name), el('td', s.ticker ?? '—'), el('td', `${(s.weight * 100).toFixed(2)}%`), el('td', `${s.held} of ${files.length}`));
+      body.append(row);
+    });
+    box.replaceChildren(table);
+  };
+
   // Breakdown for one theme: the eligible-fund median, then its eligible funds by rank (top 3 highlighted), then the chart.
-  const renderDetail = (theme, all, eligibleCount, trend) => {
+  // Clicking a fund shows its snapshot and adds it to the chart when it is not in the top 3. `focus`: a fund to select on opening.
+  const renderDetail = (theme, all, eligibleCount, trend, focus = null) => {
     all = all.filter(f => f.status === 'Eligible').sort((a, b) => rankOf(a) - rankOf(b));
     const detail = document.getElementById('trend-detail');
     const table = el('table', null, 'heatmap');
@@ -166,12 +194,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     for (const fund of all) {
       const row = el('tr', null, rankOf(fund) <= 3 ? 'top' : '');
       row.append(el('td', rankOf(fund)));
-      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: show snapshot` });
+      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: show snapshot and add to chart` });
       pick.setAttribute('aria-pressed', 'false');
       pick.addEventListener('click', () => {
         table.querySelectorAll('button[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
         pick.setAttribute('aria-pressed', 'true');
         renderSnapshot(snapshot, fund);
+        drawChart(fund.ticker);
       });
       const cell = el('td');
       cell.append(pick);
@@ -181,9 +210,18 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     const chart = el('div', null, 'trend-chart');
     const snapshot = el('div', null, 'snapshot-box');
-    snapshot.append(el('p', 'Click a fund name above for its snapshot.', 'note'));
-    detail.replaceChildren(table, chart, snapshot);
-    renderChart(chart, all.slice(0, 3).map(f => f.ticker), benchmark, 'Top 3 by score');
+    snapshot.append(el('p', 'Click a fund name above for its snapshot and to add it to the chart.', 'note'));
+    const common = el('div', null, 'snapshot-box');
+    detail.replaceChildren(table, chart, snapshot, common);
+    renderCommon(common, all);
+    const charted = all.slice(0, 3).map(f => f.ticker);
+    const drawChart = picked => {
+      const extra = picked && !charted.includes(picked);
+      renderChart(chart, extra ? [...charted, picked] : charted, benchmark, `Top 3 by score${extra ? `, ${picked}` : ''}`);
+    };
+    const focused = focus && [...table.querySelectorAll('button.chart-link')].find(b => b.textContent === focus);
+    if (focused) focused.click();
+    else drawChart();
   };
 
   // Defensive sector funds (config/settings.yaml `reference`): compared against the themes, never scored.
@@ -217,6 +255,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const button = el('button', null, 'tile');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
+    button.dataset.theme = name.replace(/^\d+\. /, '');  // Leaders tiles read "1. Water"
     button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
     button.style.background = trendShade(trend[key], cap);
     button.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
@@ -307,6 +346,19 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       switcher.append(button);
     }
     show(view);
+
+    // Called from the Stocks tab: switch to this tab with the fund's theme open and the fund selected. Back returns to the search.
+    // Runs after tabs.js has shown the tab, since that scrolls to the top.
+    showInMomentum = (theme, ticker) => {
+      addEventListener('hashchange', () => {
+        const r = rows.find(r => r.theme === theme);
+        document.querySelectorAll('#trend-body .tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === theme)));
+        renderDetail(theme, r.all, r.members.length, r.trend, ticker);
+        const detail = document.getElementById('trend-detail');
+        if (detail.getBoundingClientRect().top > innerHeight) detail.scrollIntoView({ block: 'start' });
+      }, { once: true });
+      location.hash = '#trend';
+    };
   };
   let view = 'Buckets';
 

@@ -70,11 +70,18 @@ AIPO: {parser: defiance, url: "https://www.defianceetfs.com/aipo-full-holdings/"
 COPJ: {parser: sprott, url: "https://sprottetfs.com/copj-sprott-junior-copper-miners-etf"}
 SETM: {parser: sprott, url: "https://sprottetfs.com/setm-sprott-critical-materials-etf/"}
 REXC: {parser: sprott, url: "https://sprottetfs.com/rexc-rare-earths-ex-china-etf"}
-# VanEck: the fund page's holdings "xlsx" download. ESPO, NLR and REMX are not listed: their download URL returns the HTML page, not a file.
+# VanEck: the fund page's holdings "xlsx" download. The short /etf/equity/<ticker>/ address works only for some funds; for others it returns a web page (for SMHX, SMH's), so those use the full fund-page address.
 SMH: {parser: vaneck, url: "https://www.vaneck.com/us/en/etf/equity/smh/holdings/download/xlsx/"}
 IBOT: {parser: vaneck, url: "https://www.vaneck.com/us/en/etf/equity/ibot/holdings/download/xlsx/"}
 DAPP: {parser: vaneck, url: "https://www.vaneck.com/us/en/etf/equity/dapp/holdings/download/xlsx/"}
 MOO: {parser: vaneck, url: "https://www.vaneck.com/us/en/etf/equity/moo/holdings/download/xlsx/"}
+ESPO: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/video-gaming-esports-etf-espo/downloads/holdings/"}
+NLR: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/uranium-nuclear-energy-etf-nlr/downloads/holdings/"}
+REMX: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/rare-earth-strategic-metals-etf-remx/downloads/holdings/"}
+SMHX: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/fabless-semiconductor-etf-smhx/downloads/holdings/"}
+RACK: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/data-center-supply-chain-etf-rack/downloads/holdings/"}
+WARP: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/space-etf-warp/downloads/holdings/"}
+NODE: {parser: vaneck, url: "https://www.vaneck.com/us/en/investments/onchain-economy-etf-node/downloads/holdings/"}
 # State Street: ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-<ticker>.xlsx (the fund page's holdings download).
 FITE: {parser: ssga, url: "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-fite.xlsx"}
 ROKT: {parser: ssga, url: "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-rokt.xlsx"}
@@ -128,3 +135,37 @@ AIBF: {parser: ishares, url: "https://www.ishares.com/us/products/353593/ishares
 BILT: {parser: ishares, url: "https://www.ishares.com/us/products/345073/ishares-infrastructure-active-etf/latest-holdings.csv"}
 # VistaShares: the fund page's "Download holdings" CSV, checked 2026-11-23.
 AIS: {parser: vistashares, url: "https://www.vistashares.com/etf/ais/holdings.csv"}
+# Amplify: one daily file for all its funds, same format as Roundhill's, so it uses that parser. The fund pages refuse scripts (403) but this file does not. Checked 2026-12-17.
+HACK: {parser: roundhill, args: {account: HACK}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+BLOK: {parser: roundhill, args: {account: BLOK}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+IPAY: {parser: roundhill, args: {account: IPAY}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+BATT: {parser: roundhill, args: {account: BATT}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+MJ: {parser: roundhill, args: {account: MJ}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+AIVC: {parser: roundhill, args: {account: AIVC}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+IBUY: {parser: roundhill, args: {account: IBUY}, url: "https://amplifyetfs.com/wp-content/uploads/feeds/AmplifyWeb.40XL.XL_Holdings.csv"}
+# KraneShares: csv/<MM_DD_YYYY>_<ticker>_holdings.csv. The fund pages refuse scripts (403) but these files do not. Checked 2026-12-17.
+KWEB: {parser: kraneshares, url: "https://kraneshares.com/csv/{m_d_y}_kweb_holdings.csv"}
+KSTR: {parser: kraneshares, url: "https://kraneshares.com/csv/{m_d_y}_kstr_holdings.csv"}
+AGIX: {parser: kraneshares, url: "https://kraneshares.com/csv/{m_d_y}_agix_holdings.csv"}
+KOID: {parser: kraneshares, url: "https://kraneshares.com/csv/{m_d_y}_koid_holdings.csv"}
+# Added 2026-12-17: one or a few funds per issuer, each from the file or data its own fund page uses.
+POW: {parser: vistashares, url: "https://www.vistashares.com/etf/pow/holdings.csv"}
+# Innovator and Procure files have Roundhill's format. Procure's file name changes daily, so it is found through the fund page.
+LOUP: {parser: roundhill, args: {account: LOUP}, url: "https://www.innovatoretfs.com/etf/loup_holdings.csv"}
+UFO: {parser: roundhill, args: {account: UFO}, url: "https://procureetfs.com/ufo/", link: 'href="([^"]*/UFO-JP-Holdings-[^"]*\.csv)"'}
+# Exchange Traded Concepts: the number is the holdings table's id in the fund page's data.
+ROBO: {parser: etc, url: "https://cms.etc-webmaker.com/holdings/42"}
+THNQ: {parser: etc, url: "https://cms.etc-webmaker.com/holdings/44"}
+EMQQ: {parser: etc, url: "https://cms.etc-webmaker.com/holdings/19"}
+NUKZ: {parser: etc, url: "https://cms.etc-webmaker.com/holdings/246"}
+TOLZ: {parser: proshares, url: "https://accounts.profunds.com/etfdata/ByFund/TOLZ-psdlyhld.csv"}
+MSOS: {parser: advisorshares, url: "https://advisorshares.com/wp-content/uploads/csv/holdings/AdvisorShares_MSOS_Holdings_File.csv"}
+NFRA: {parser: flexshares, url: "https://www.flexshares.com/content/dam/ntflexshares/fund/nfra/nfra-holdings.csv"}
+SHOC: {parser: strive, url: "https://www.strivefunds.com/shoc", link: '(/download-holdings\?fund=SHOC)'}
+SAMT: {parser: strategas, url: "https://strategasetfs.com/holding/download/samt"}
+TMAT: {parser: mainmgt, url: "https://mainmgtetfs.com/etfs/download-mti.php"}
+IVES: {parser: wedbush, url: "https://wedbushfunds.com/assets/feeds/feeds.php?fund=IVES"}
+ELFY: {parser: alps, url: "https://www.alpsfunds.com/_hcms/api/getData?api_url=https://secure.alpsinc.com/MarketingAPI/api/v1/Holding/ELFY/Full"}
+ANTW: {parser: harbor, url: "https://www.harborcapital.com/etf/ANTW/"}
+EUV: {parser: corgi, url: "https://corgiinvest.com/euv"}
+BITQ: {parser: bitwise, url: "https://bitqetf.com/"}

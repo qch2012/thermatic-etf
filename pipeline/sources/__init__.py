@@ -7,7 +7,7 @@ class Source(Protocol):
         ...
 
     def profile(self, ticker: str) -> dict:
-        """net_assets (USD or None), expense_ratio (fraction or None), assets_source; optional warnings list."""
+        """net_assets (USD or None), expense_ratio (fraction or None), assets_source; optional warnings list and top10 (holdings rows)."""
         ...
 
 

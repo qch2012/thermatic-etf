@@ -3,8 +3,14 @@
 
 # aliases: names that are one company but don't match by identifier or normalized name.
 aliases:
-  - names: ["Leonardo SpA", "Leonardo-Finmeccanica SpA"]
-    reason: Finmeccanica renamed itself Leonardo-Finmeccanica in 2016 and Leonardo in 2017; NATO's file still uses the old name.
+  - names: ["Leonardo SpA", "Leonardo-Finmeccanica SpA", "Leonardo SpA Az nom Post raggruppamento"]
+    reason: Finmeccanica renamed itself Leonardo-Finmeccanica in 2016 and Leonardo in 2017; NATO's file still uses the old name. The third spelling is Yahoo's (WDEF).
+  - names: ["PDD Holdings Inc", "Pinduoduo Inc"]
+    reason: Pinduoduo renamed itself PDD Holdings in 2023; EMQQ's file still uses the old name.
+  - names: ["Nebius Group NV", "Yandex NV"]
+    reason: Yandex NV renamed itself Nebius Group in 2024; RACK's file still uses the old name.
+  - names: ["International Business Machines Corp", "Intl Business Machines Corp"]
+    reason: Some issuers abbreviate International, so the first-word rule doesn't join them.
 
 # never_merge: names that normalize alike but are different companies. Each listed name then matches only its
 # exact spelling (identifiers and aliases still apply). Different countries already keep names apart, so this is

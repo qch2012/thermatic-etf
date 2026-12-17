@@ -6,7 +6,8 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <!-- ?v=: change it when a script changes, so browsers never mix a new file with an old saved copy of another. -->
+  <script src="app.js?v=2026-12-17" defer></script>
   <script src="status.js" defer></script>
   <script src="tabs.js" defer></script>
 </head>
@@ -34,13 +35,13 @@
         <h2 id="trend-title">Momentum</h2>
         <p class="lede">Themes sorted by last month against the last 3 months. Click a tile for its funds.</p>
       </div>
-      <details class="how"><summary>How this works</summary><p>Each theme sorted by last month against the last 3 months. Why two periods: the 3-month move shows the trend, the 1-month move shows whether it is still going. Theme return = median of its eligible funds, so one outlier fund can't move the whole theme. Tile colour and number = last month's return (green up, red down, darker = bigger, full at 10%). The Leaders view (switch at the top) ranks every theme by one period's return (pick 1M, 3M, 6M or 1Y), best first. Why: the buckets answer which direction a theme is heading, the list answers which themes are moving most right now. Its heading counts how many themes are up, so you can tell a broad rise (most themes up) from a narrow one (only a few). Click a theme for all its funds over 1M / 3M / 6M / 1Y, with the top 3 by score highlighted. The defensive sectors row (utilities, staples, health care, real estate) is there to compare against: themes falling while these rise suggests investors are favouring safer sectors. For reading only: does not change scores or ranks.</p></details>
+      <details class="how"><summary>How this works</summary><p>Each theme sorted by last month against the last 3 months. Why two periods: the 3-month move shows the trend, the 1-month move shows whether it is still going. Theme return = median of its eligible funds, so one outlier fund can't move the whole theme. Tile colour and number = last month's return (green up, red down, darker = bigger, full at 10%). The Leaders view (switch at the top) ranks every theme by one period's return (pick 1M, 3M, 6M or 1Y), best first. Why: the buckets answer which direction a theme is heading, the list answers which themes are moving most right now. Its heading counts how many themes are up, so you can tell a broad rise (most themes up) from a narrow one (only a few). Click a theme for all its funds over 1M / 3M / 6M / 1Y, with the top 3 by score highlighted. Click a fund in that list to add its line to the chart, next to the top 3 and QQQ. Below the chart are the 10 stocks the theme's funds share, by average weight. Why a fund without the stock counts as 0%: otherwise a stock held heavily by two funds would rank above one that nearly every fund holds. Only funds with full holdings count, because a top 10 can't tell a small position from none. The defensive sectors row (utilities, staples, health care, real estate) is there to compare against: themes falling while these rise suggests investors are favouring safer sectors. For reading only: does not change scores or ranks.</p></details>
       <div class="trend-layout">
         <div id="trend-body"><p>Loading…</p></div>
         <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
       </div>
     </section>
-    <script src="trend.js" defer></script>
+    <script src="trend.js?v=2026-12-17c" defer></script>
 
     <!-- Fund table (SPEC 6.1) and live weights (#5) -->
     <section id="screen" class="panel" aria-labelledby="funds-title">
@@ -90,8 +91,9 @@
         <h2 id="stocks-title">Stocks</h2>
         <p class="lede">Companies that funds in the most themes hold. Click one for the funds that hold it.</p>
       </div>
-      <details class="how"><summary>How this works</summary><p>A stock counts in a theme when an eligible fund in that theme holds it at 1% or more. Why 1%: smaller positions are a fund's long tail, not a sign the company belongs to the theme. Listed stocks are held in 2 or more themes, ranked by number of themes, then number of funds, then average weight. Why themes first: the AI theme alone has dozens of funds, so counting funds would mostly measure that one theme. Broad multi-theme funds are left out because they hold everything and would push up every large company. Share classes and listings of one company count once. "Direct" means the company is based in the US or Canada, or has a US exchange listing (including ADRs, so TSMC shows as TSM); Canadian companies are assumed to trade on the TSX. "Via ETF" means no such listing was found, only foreign or over-the-counter trading, so the simplest way to hold it is through a fund: the side panel lists the funds by weight. This list measures how widely a company is held, not how good it is, and it leans toward large technology companies. For reading only: it does not change scores or ranks.</p></details>
+      <details class="how"><summary>How this works</summary><p>A stock counts in a theme when an eligible fund in that theme holds it at 1% or more. Why 1%: smaller positions are a fund's long tail, not a sign the company belongs to the theme. Listed stocks are held in 2 or more themes, ranked by number of themes, then number of funds, then average weight. Why themes first: the AI theme alone has dozens of funds, so counting funds would mostly measure that one theme. Broad multi-theme funds are left out because they hold everything and would push up every large company. Share classes and listings of one company count once. "Direct" means the company is based in the US or Canada, or has a US exchange listing (including ADRs, so TSMC shows as TSM); Canadian companies are assumed to trade on the TSX. "Via ETF" means no such listing was found, only foreign or over-the-counter trading, so the simplest way to hold it is through a fund: the side panel lists the funds by weight. Search looks up any stock, including ones in a single theme, and shows the 3 eligible funds that give it the largest weight, with each fund's own 1-month and 3-month return. Click a theme to see that fund on the Momentum tab; Back returns to your search. Why it has no 1% cut-off and keeps broad funds: there the question is which fund holds the most of one stock, not which theme it belongs to. Some issuers' holdings can't be read automatically. Those funds are searched by their top 10 from Yahoo instead and marked *. Why: a fund's biggest positions are what can put it in a top 3, so ten are far better than none. Yahoo gives no date, so those weights may be old, and such a fund may hold the stock without showing up here. This list measures how widely a company is held, not how good it is, and it leans toward large technology companies. For reading only: it does not change scores or ranks.</p></details>
       <form class="controls" onsubmit="return false">
+        <label>Find a stock <input id="stocks-search" type="search" placeholder="Ticker or name" autocomplete="off"></label>
         <label>Themes <select id="stocks-bucket">
           <option value="">All themes</option>
           <option value="Rising,Recovering">Rising + Recovering</option>
@@ -111,7 +113,7 @@
         <aside id="stocks-detail" class="trend-side" aria-live="polite" aria-label="Funds holding the stock"><p class="note">Click a stock to see the funds that hold it.</p></aside>
       </div>
     </section>
-    <script src="stocks.js" defer></script>
+    <script src="stocks.js?v=2026-12-17b" defer></script>
 
     <!-- Ranking history (#8) -->
     <section id="moves" class="panel" aria-labelledby="moves-heading">

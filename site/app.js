@@ -63,7 +63,9 @@ const COLUMNS = [
 ];
 
 function holdingsText(fund) {
-  return fund.top_holdings?.map(h => `${h.name} ${percent(h.weight)}`).join(', ') || '—';
+  if (fund.top_holdings) return fund.top_holdings.map(h => `${h.name} ${percent(h.weight)}`).join(', ') || '—';
+  const partial = fund.partial_holdings?.slice(0, 3).map(h => `${h.name} ${percent(h.weight)}`).join(', ');
+  return partial ? `${partial} (Yahoo, undated)` : '—';
 }
 
 function tickerCell(fund) {

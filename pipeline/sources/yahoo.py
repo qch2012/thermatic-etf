@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 import json
 import math
+import re
 import urllib.error
 from urllib.parse import quote, urlencode
 
@@ -13,6 +14,19 @@ def raw(value):
 
 def day(timestamp):
     return datetime.fromtimestamp(timestamp, timezone.utc).date().isoformat()
+
+
+def top10(module):
+    """Yahoo `topHoldings` as holdings rows (SPEC 4.1). Yahoo gives no date. "2330.TW" → "2330 TW", so it can't look like a US ticker.
+    Rows without a symbol and money market funds (5 letters ending XX) are not stocks."""
+    rows = []
+    for h in module.get("holdings") or []:
+        symbol, weight = h.get("symbol") or "", raw(h.get("holdingPercent"))
+        if isinstance(weight, (int, float)) and 0 < weight <= 1 and h.get("holdingName"):
+            stock = symbol and not re.fullmatch(r"[A-Z]{3}XX", symbol)
+            rows.append({"name": re.sub(r"\s+Ordinary Shares\b.*", "", h["holdingName"]), "ticker": symbol.replace(".", " ") or None,
+                         "asset_type": "Equity" if stock else "Other", "weight": weight})
+    return rows
 
 
 class Yahoo:
@@ -48,7 +62,7 @@ class Yahoo:
             self.crumb = self.session.get("https://query1.finance.yahoo.com/v1/test/getcrumb").strip()
             if not self.crumb or "<" in self.crumb:
                 raise ValueError("Invalid Yahoo crumb")
-        query = urlencode({"modules": "summaryDetail,fundProfile,price", "crumb": self.crumb})
+        query = urlencode({"modules": "summaryDetail,fundProfile,price,topHoldings", "crumb": self.crumb})
         data = json.loads(self.session.get(
             f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{quote(ticker, safe='')}?{query}"
         ))["quoteSummary"]
@@ -76,4 +90,5 @@ class Yahoo:
         for value in (assets, fee):
             if value is not None and (not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0):
                 raise ValueError(f"Invalid Yahoo profile number: {ticker}")
-        return {"net_assets": assets, "expense_ratio": fee, "assets_source": source, "warnings": warnings}
+        return {"net_assets": assets, "expense_ratio": fee, "assets_source": source, "warnings": warnings,
+                "top10": top10(result.get("topHoldings") or {})}

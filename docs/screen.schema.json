@@ -69,7 +69,9 @@
         "performance_unmeasured": {"type": "boolean"},
         "warnings": {"type": "array", "items": {"type": "string"}},
         "top_holdings": {"type": "array", "items": {"type": "object", "required": ["name", "weight"],
-          "properties": {"name": {"type": "string"}, "weight": {"type": "number"}}}}
+          "properties": {"name": {"type": "string"}, "weight": {"type": "number"}}}},
+        "partial_holdings": {"type": "array", "items": {"type": "object", "required": ["name", "ticker", "weight", "company"],
+          "properties": {"name": {"type": "string"}, "ticker": {"type": ["string", "null"]}, "weight": {"type": "number"}, "company": {"type": "string"}}}}
       }}
   }
 }

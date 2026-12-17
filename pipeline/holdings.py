@@ -27,6 +27,9 @@ COUNTRY_ALIASES = {"korea": "south korea", "korea (south)": "south korea", "kore
                    "republic of korea": "south korea", "russian federation": "russia"}
 
 
+US_TICKER = re.compile(r"([A-Z]{1,5})( U[A-Z])?")  # "IBM", "IBM US"; not "3037 TT"
+
+
 def country(location):
     location = (location or "").lower()
     return COUNTRY_ALIASES.get(location, location)
@@ -53,7 +56,7 @@ def is_equity(holding):
 def match_companies(files, aliases, never_merge=()):
     """Give every equity row a `company` key shared by the same company in every fund (SPEC 6.5).
     Rows are one company if they share an identifier (ISIN, CUSIP or SEDOL), are listed together in
-    holding_aliases.yaml, or have the same normalized name AND a compatible location: the same country,
+    holding_aliases.yaml, have the same US-style ticker and the same first word in the name, or have the same normalized name AND a compatible location: the same country,
     or one row has no country while that name appears with only one country this run. So "Siemens AG"
     (Germany) and "Siemens Ltd" (India) stay apart, while an ADR without a country still joins its local
     listing. Names in a `never_merge` entry match only their exact spelling.
@@ -89,6 +92,11 @@ def match_companies(files, aliases, never_merge=()):
         for field in ("isin", "cusip", "sedol"):
             if h.get(field):
                 union(node(h), f"{field}:{h[field]}")
+        # Same US-style ticker and same first word joins "ASML HOLDING ADR REPRESENTING" with "ASML Holding NV". The word keeps apart
+        # companies that share a symbol on two exchanges (AIR is AAR in the US and Airbus in Paris).
+        symbol = US_TICKER.fullmatch((h.get("ticker") or "").strip())
+        if symbol and h["name"].lower() not in exact:
+            union(node(h), f"ticker:{symbol[1]}:{normalize(h['name']).split()[0]}")
     for alias in aliases:  # explicit: joins every listing of these names, whatever the country
         nodes = [n for name in alias["names"] for n in by_base.get(base(name), ())]
         for n in nodes[1:]:
@@ -107,9 +115,11 @@ def top_holdings(file, n=3):
     return sorted(companies.values(), key=lambda c: (-c["weight"], c["name"]))[:n]
 
 
-def refresh(funds, out_dir, sources, aliases, get, write, never_merge=()):
+def refresh(funds, out_dir, sources, aliases, get, write, never_merge=(), top10=None):
     """Fetch each eligible fund's issuer file, write site/data/holdings/<TICKER>.json and set Fund.top_holdings.
-    A failed fetch or parse reuses the last good file (stale); with none, the fund gets no holdings."""
+    A failed fetch or parse reuses the last good file (stale); with none, the fund gets no holdings.
+    An eligible fund left without a file gets Fund.partial_holdings from `top10` (ticker → Yahoo rows) instead: only for the stock search and
+    the top-3 column, never for overlap or stocks.json, where partial and full lists don't compare."""
     files, memo = {}, {}
     for fund in funds:
         ticker, source = fund["ticker"], sources.get(fund["ticker"])
@@ -130,7 +140,9 @@ def refresh(funds, out_dir, sources, aliases, get, write, never_merge=()):
                     files[ticker] = {**last, "stale": True}
                 except Exception as error:
                     logging.warning("%s holdings: last good file unusable: %s", ticker, error)
-    match_companies(list(files.values()), aliases, never_merge)
+    partial = {f["ticker"]: {"holdings": top10[f["ticker"]]} for f in funds
+               if f["status"] == "Eligible" and f["ticker"] not in files and (top10 or {}).get(f["ticker"])}
+    match_companies([*files.values(), *partial.values()], aliases, never_merge)
     for ticker, file in files.items():
         write(out_dir / f"{ticker}.json", file)
     for fund in funds:
@@ -138,10 +150,13 @@ def refresh(funds, out_dir, sources, aliases, get, write, never_merge=()):
             fund["top_holdings"] = top_holdings(files[fund["ticker"]])
         elif fund["status"] == "Eligible":
             logging.info("%s: full holdings unavailable", fund["ticker"])
+            if fund["ticker"] in partial:
+                fund["partial_holdings"] = [{k: h[k] for k in ("name", "ticker", "weight", "company")}
+                                            for h in partial[fund["ticker"]]["holdings"] if h["company"]]
 
 
-def fill_holdings(funds, out_dir, write):
+def fill_holdings(funds, out_dir, write, top10=None):
     """Pipeline entry point: config from config/holdings_sources.yaml and config/holding_aliases.yaml."""
     sources = yaml.safe_load(SOURCES.read_text())
     overrides = yaml.safe_load(ALIASES.read_text()) or {}
-    refresh(funds, out_dir, sources, overrides.get("aliases") or [], Session().get, write, overrides.get("never_merge") or [])
+    refresh(funds, out_dir, sources, overrides.get("aliases") or [], Session().get, write, overrides.get("never_merge") or [], top10)

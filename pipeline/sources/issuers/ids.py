@@ -1,3 +1,6 @@
+import re
+
+
 def _value(char):
     return int(char, 36)  # digits 0-9, letters A-Z = 10-35
 
@@ -19,6 +22,17 @@ def identifiers(code):
         total = sum(_value(char) * w for char, w in zip(code[:6], (1, 3, 1, 7, 3, 9)))
         return {"sedol": code} if code[6].isdigit() and (10 - total % 10) % 10 == int(code[6]) else {}
     return {}
+
+
+def spreadsheet_code(code, lengths=(7, 9)):
+    """Undo what a spreadsheet does to a security code before the issuer exports it: (identifiers, is_security).
+    Lost leading zeros are put back if the check digit then fits (`97023105` -> Boeing's 097023105). A CUSIP like 75513E101 read as a number
+    (`7.55E+105`, `INF`) can't be recovered, but it still shows the row is a security and not cash."""
+    code = (code or "").strip().upper()
+    ids = identifiers(code)
+    if not ids and code.isdigit():
+        ids = next(filter(None, (identifiers(code.zfill(n)) for n in lengths)), {})
+    return ids, bool(ids) or bool(re.fullmatch(r"\d(\.\d+)?E\+\d+|INF", code))
 
 
 def pct(value):

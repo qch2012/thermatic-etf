@@ -20,6 +20,9 @@ from pipeline.sources.issuers.globalx import parse_globalx
 from pipeline.sources.issuers.ids import identifiers
 from pipeline.sources.issuers.invesco import parse_invesco
 from pipeline.sources.issuers.ishares import parse_ishares
+from pipeline.sources.issuers.ids import spreadsheet_code
+from pipeline.sources.yahoo import top10
+from pipeline.sources.issuers.kraneshares import parse_kraneshares
 from pipeline.sources.issuers.roundhill import parse_roundhill
 from pipeline.sources.issuers.select import parse_select
 from pipeline.sources.issuers.sprott import parse_sprott
@@ -137,7 +140,7 @@ class ParserTests(unittest.TestCase):
         files = {"ishares": ["ishares_IDEF_2026-10-15.csv", "ishares_ITA_2026-10-15.csv", "ishares_IFRA_2026-10-15.csv"], "themes": ["themes_NATO_2026-10-17.csv"],
                  "select": ["select_EUAD_2026-10-17.json", "select_FOTO_2026-10-18.json"], "globalx": ["globalx_BOTZ_2026-10-16.csv"],
                  "firsttrust": ["firsttrust_GRID_2026-10-16.html"], "ark": ["ark_ARKW_2026-10-06.csv"], "tema": ["tema_DISK_2026-10-16.csv"],
-                 "defiance": ["defiance_QTUM_2026-10-17.html"], "sprott": ["sprott_COPJ_2026-10-16.html"], "invesco": ["invesco_PPA_2026-10-16.json"]}
+                 "defiance": ["defiance_QTUM_2026-10-17.html"], "sprott": ["sprott_COPJ_2026-10-16.html"], "invesco": ["invesco_PPA_2026-10-16.json"], "kraneshares": ["kraneshares_AGIX_2026-12-16.csv"]}
         for parser, names in files.items():
             for name in names:
                 for r in PARSERS[parser]((FIXTURES / name).read_text(encoding="utf-8-sig"))["holdings"]:
@@ -264,6 +267,98 @@ class ParserTests(unittest.TestCase):
             self.assertEqual((rows[name]["asset_type"], "cusip" in rows[name]), ("Other", False), name)
         self.assertEqual(rows["TPG INC"]["weight"], 1.77e-6)  # "1.77E-4" percent
 
+    def test_amplify_file_uses_the_roundhill_parser(self):
+        # Real Amplify file (rows of HACK and AIVC kept), dated the next trade date, 12/17.
+        text = (FIXTURES / "amplify_HACK_AIVC_2026-12-16.csv").read_text(encoding="utf-8-sig")
+        parsed = parse_roundhill(text, "HACK")
+        self.assertEqual(parsed["as_of"], "2026-12-16")
+        types = {r["name"]: r["asset_type"] for r in parsed["holdings"]}
+        self.assertEqual((types["Broadcom Inc"], types["Cash & Other"]), ("Equity", "Cash"))
+        self.assertEqual(types["Invesco Government & Agency Portfolio 12/31/2031"], "Money Market")
+        self.assertAlmostEqual(sum(r["weight"] for r in parsed["holdings"]), 1, delta=0.002)
+
+    def test_kraneshares_csv(self):
+        # Real AGIX file: private shares, currencies and cash have no identifier and are not Equity.
+        text = (FIXTURES / "kraneshares_AGIX_2026-12-16.csv").read_text(encoding="utf-8-sig")
+        parsed = parse_kraneshares(text)
+        self.assertEqual(parsed["as_of"], "2026-12-16")
+        rows = {r["name"]: r for r in parsed["holdings"]}
+        self.assertEqual(rows["META PLATFORMS INC"], {"name": "META PLATFORMS INC", "ticker": "META", "asset_type": "Equity", "weight": 0.0529, "isin": "US30303M1027"})
+        for name in ("ANTHROPIC PBC PRE-IPO SHARES", "JAPANESE YEN", "Cash"):
+            self.assertEqual(rows[name]["asset_type"], "Other", name)
+        asked = []
+        fetch({"parser": "kraneshares", "url": "https://x/{m_d_y}_agix.csv"}, lambda url: asked.append(url) or text, today=date(2026, 12, 16))
+        self.assertEqual(asked, ["https://x/12_16_2026_agix.csv"])
+
+    def test_single_fund_issuers(self):
+        # Real files of 2026-12-16 (the ALPS, Harbor, Corgi and Bitwise ones cut down to the holdings). Expected: rows, total weight, one known
+        # company's row, and rows that must not count as a position in a company.
+        page = "Data as of 12/15/2026 <p>Data as of 12/16/2026. Holdings are subject to change.</p>"
+        cases = [
+            ("etc", "etc_NUKZ_2026-12-16.json", {}, 53, 1, ("CCJ", 0.0767), ["CASH & OTHER"]),
+            ("proshares", "proshares_TOLZ_2026-12-16.csv", {}, 114, 1, ("ENB", 0.05515929), ["Net Other Assets (Liabilities)"]),
+            ("advisorshares", "advisorshares_MSOS_2026-12-16.csv", {}, 21, 1, ("CURA", 0.2397), ["GREEN THUMB INDUSTRIES SWAP", "CASH", "Derivatives Collateral"]),
+            ("flexshares", "flexshares_NFRA_2026-12-16.csv", {}, 211, 1, ("CNR", 0.030878), ["CASH", "JAPANESE YEN"]),
+            ("strive", "strive_SHOC_2026-12-16.csv", {"page": page}, 32, 1, ("NVDA", 0.2), ["Cash & Other"]),
+            ("strategas", "strategas_SAMT_2026-12-16.csv", {}, 35, 1, ("V", 0.037), ["Cash", "CANADIAN DOLLAR"]),
+            ("mainmgt", "mainmgt_TMAT_2026-12-16.csv", {}, 87, 1, ("AMD US", 0.0194), ["US DOLLARS", "Receivables/Payables"]),
+            ("wedbush", "wedbush_IVES_2026-12-16.json", {}, 31, 1, ("AVGO", 0.0557686536), ["DREYFUS TR & AG CSH MGMT-INS"]),
+            ("roundhill", "procure_UFO_2026-12-16.csv", {"account": "UFO"}, 68, 1, ("BA", 0.0194), ["Cash & Other", "EURO"]),
+            ("alps", "alps_ELFY_2026-12-16.json", {}, 5, None, ("ACM", 0.0133), []),
+            ("harbor", "harbor_ANTW_2026-12-16.html", {}, 26, 1, ("WULF", 0.064), ["Cash and Other Assets Less Liabilities"]),
+            ("corgi", "corgi_EUV_2026-12-16.html", {}, 41, 1, ("COHR", 0.0426), ["Cash & Other"]),
+            ("bitwise", "bitwise_BITQ_2026-12-16.html", {}, 30, 1, ("COIN", 0.09139114944), []),
+        ]
+        for parser, name, args, count, total, (ticker, weight), not_equity in cases:
+            with self.subTest(name):
+                parsed = PARSERS[parser]((FIXTURES / name).read_text(encoding="utf-8-sig"), **args)
+                rows = parsed["holdings"]
+                self.assertEqual((parsed["as_of"], len(rows)), ("2026-12-16", count))
+                if total:
+                    self.assertAlmostEqual(sum(r["weight"] for r in rows), total, delta=0.002)
+                self.assertEqual([(r["asset_type"], r["weight"]) for r in rows if r["ticker"] == ticker], [("Equity", weight)])
+                types = {r["name"]: r["asset_type"] for r in rows}
+                for other in not_equity:
+                    self.assertNotEqual(types[other], "Equity", other)
+
+    def test_spreadsheet_damaged_codes(self):
+        self.assertEqual(spreadsheet_code("97023105"), ({"cusip": "097023105"}, True))  # Boeing
+        self.assertEqual(spreadsheet_code("7.55E+105"), ({}, True))  # RTX 75513E101: lost, but still a security
+        for cash in ("Cash&Other", "CASHTWD", "USD", ""):
+            self.assertEqual(spreadsheet_code(cash), ({}, False), cash)
+
+    def test_link_source_follows_the_page(self):
+        text = (FIXTURES / "procure_UFO_2026-12-16.csv").read_text(encoding="utf-8-sig")
+        pages = {"https://x/ufo/": '<a href="/f/UFO-1.csv">here</a>', "https://x/f/UFO-1.csv": text}
+        source = {"parser": "roundhill", "args": {"account": "UFO"}, "url": "https://x/ufo/", "link": 'href="([^"]*UFO-[^"]*)"'}
+        self.assertEqual(fetch(source, pages.__getitem__)["as_of"], "2026-12-16")
+
+    def test_yahoo_top10_is_kept_apart_from_full_holdings(self):
+        rows = top10({"holdings": [{"symbol": "ASML.AS", "holdingName": "ASML Holding NV", "holdingPercent": {"raw": 0.05}},
+                                   {"symbol": "FGXXX", "holdingName": "First American Government Obligs X", "holdingPercent": {"raw": 0.04}},
+                                   {"symbol": "0788.HK", "holdingName": "China Tower Corp Ltd Ordinary Shares - Class H", "holdingPercent": {"raw": 0.03}}]})
+        self.assertEqual([(r["name"], r["ticker"], r["asset_type"]) for r in rows],
+                         [("ASML Holding NV", "ASML AS", "Equity"), ("First American Government Obligs X", "FGXXX", "Other"), ("China Tower Corp Ltd", "0788 HK", "Equity")])
+        funds = [{"ticker": "BOTZ", "status": "Eligible"}, {"ticker": "CHPS", "status": "Eligible"}, {"ticker": "TINY", "status": "Too small"}]
+        source = {"BOTZ": {"parser": "globalx", "url": "https://x/a.csv"}}
+        text = (FIXTURES / "globalx_BOTZ_2026-10-16.csv").read_text(encoding="utf-8-sig")
+        written = []
+        refresh(funds, Path("/nonexistent"), source, [], lambda url: text, lambda path, data: written.append(path.stem),
+                top10={"BOTZ": rows, "CHPS": rows, "TINY": rows})
+        self.assertEqual(written, ["BOTZ"])
+        self.assertNotIn("partial_holdings", funds[0])
+        self.assertNotIn("top_holdings", funds[1])
+        self.assertEqual([h["name"] for h in funds[1]["partial_holdings"]], ["ASML Holding NV", "China Tower Corp Ltd"])
+        self.assertNotIn("partial_holdings", funds[2])
+
+    def test_same_ticker_and_first_word_is_one_company(self):
+        files = [{"holdings": [row("ASML HOLDING ADR REPRESENTING", 0.1, ticker="ASML"), row("AIRBUS SE", 0.1, ticker="AIR")]},
+                 {"holdings": [row("ASML Holding NV", 0.1, ticker="ASML US"), row("AAR CORP", 0.1, ticker="AIR")]}]
+        match_companies(files, [])
+        (asml_a, airbus), (asml_b, aar) = ([h["company"] for h in f["holdings"]] for f in files)
+        self.assertEqual(asml_a, asml_b)
+        self.assertNotEqual(airbus, aar)
+
     def test_vaneck_xlsx(self):
         # Real SMH file (vaneck.com/us/en/etf/equity/smh/holdings/download/xlsx/). Identifier column is FIGI: not emitted.
         parsed = parse_vaneck((FIXTURES / "vaneck_SMH_2026-10-15.xlsx").read_bytes())
@@ -297,7 +392,7 @@ class ParserTests(unittest.TestCase):
 
 
 def row(name, weight, **ids):
-    return {"name": name, "ticker": None, "asset_type": ids.pop("asset_type", "Equity"), "weight": weight, **ids}
+    return {"name": name, "ticker": ids.pop("ticker", None), "asset_type": ids.pop("asset_type", "Equity"), "weight": weight, **ids}
 
 
 # Rows as published on 2026-10-17: NATO (Themes CSV) holds local listings, EUAD (Select / Tuttle) holds ADRs.

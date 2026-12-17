@@ -162,15 +162,17 @@ def run(settings, output, cache_dir, directory_text=None):
         except Exception as error:
             logging.warning("benchmark %s: %s", benchmark, error)
             benchmark = None
+    top10 = {f["ticker"]: f.pop("top10", None) for f in funds}  # published only for funds without full holdings
     holdings_files = []  # written only after checks pass, like price files
     if source_name != "stub":  # synthetic screens get no real holdings; keeps stub runs offline
         try:
-            fill_holdings(funds, output.parent / "holdings", lambda path, data: holdings_files.append((path, data)))
+            fill_holdings(funds, output.parent / "holdings", lambda path, data: holdings_files.append((path, data)), top10)
         except Exception as error:  # SPEC 4.1: holdings failures never block publishing
             logging.warning("holdings skipped: %s", error)
             holdings_files.clear()
             for fund in funds:
                 fund.pop("top_holdings", None)
+                fund.pop("partial_holdings", None)
     result = {"data_source": source_name, "synthetic": source_name == "stub",
               "generated_at": datetime.now(timezone.utc).isoformat(), "data_as_of": max(last_dates, default=None),
               "weights": WEIGHTS, "themes": summaries,
