@@ -269,8 +269,9 @@ function niceTicks(lo, hi, count = 4) {
 
 const DAY = 864e5;
 
-function chartSvg(series, shade, baseline, label, rank = false) {
-  const W = 720, H = 300, left = 48, right = 56, top = 12, bottom = 26;
+// `right`: room for the line labels. A series with `area` is filled down to 0, green above and red below.
+function chartSvg(series, shade, baseline, label, rank = false, right = 56) {
+  const W = 720, H = 300, left = 48, top = 12, bottom = 26;
   const days = series.flatMap(s => s.dates.map(d => Date.parse(d) / DAY));
   const all = series.flatMap(s => s.values).concat(baseline ?? []);
   const x0 = days.reduce((a, b) => Math.min(a, b)), x1 = days.reduce((a, b) => Math.max(a, b));
@@ -302,6 +303,12 @@ function chartSvg(series, shade, baseline, label, rank = false) {
   if (baseline != null) out.push(`<line class="base" x1="${left}" x2="${W - right}" y1="${y(baseline)}" y2="${y(baseline)}"/>`);
   for (const s of series) {
     const points = s.values.map((v, i) => `${x(Date.parse(s.dates[i]) / DAY).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    if (s.area) {
+      for (const [side, clamp] of [['up', Math.max], ['down', Math.min]]) {
+        const edge = s.values.map((v, i) => `${x(Date.parse(s.dates[i]) / DAY).toFixed(1)},${y(clamp(v, 0)).toFixed(1)}`).join(' ');
+        out.push(`<polygon class="area-${side}" points="${x(Date.parse(s.dates[0]) / DAY).toFixed(1)},${y(0).toFixed(1)} ${edge} ${x(Date.parse(s.dates.at(-1)) / DAY).toFixed(1)},${y(0).toFixed(1)}"/>`);
+      }
+    }
     out.push(`<polyline data-ticker="${esc(s.ticker)}" points="${points}" fill="none" stroke="${s.color}" stroke-width="${s.color === OTHER_COLOR ? 1 : 2}"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`);
     if (rank) s.values.forEach((v, i) => out.push(`<circle cx="${x(Date.parse(s.dates[i]) / DAY).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.5" fill="${s.color}"/>`));
   }

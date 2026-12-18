@@ -78,7 +78,7 @@ function leaders(rows, key) {
 // the gap is over 1 point, so a theme that just tracks the benchmark is Lagging. null without gaps.
 const VERSUS_GROUPS = [
   ['Beating', 'Ahead on more than half the days, and still ahead at the end.'],
-  ['Late jump', 'Ahead at the end, but not on most days. The lead came late.'],
+  ['Late jump', 'Ahead at the end, but not on most days. The end number alone looks better than the period was.'],
   ['Faded', 'Ahead on more than half the days, but not at the end. It lost its lead.'],
   ['Lagging', 'Not ahead on most days, and not at the end. Includes themes that only track it.'],
 ];
@@ -145,12 +145,21 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!v) return box.replaceChildren();
     const name = CHART_PERIODS.find(p => p[0] === period)[1], dates = versus.dates[period];
     const summary = `${theme} vs ${benchmark}, ${name}: ${versusText(v)}. Line = median fund's return minus ${benchmark}'s, in points.`;
+    // Shown as symbols: group name, share of days ahead as a bar (tick = half), where it ended. The words are in the tooltips.
+    const days = Math.round(v.ahead * 100), end = v.end * 100, side = end > 1 ? 'up' : end < -1 ? 'down' : 'level';
+    const stats = el('div', null, 'versus-stats');
+    const bar = Object.assign(el('span', null, 'versus-bar'), { title: `Ahead of ${benchmark} on ${days}% of days. The tick marks half.` });
+    const fill = el('i');
+    fill.style.width = `${days}%`;
+    bar.append(fill);
+    stats.append(Object.assign(el('h3', v.name), { title: versusWhy(v.name) }), bar, el('span', `${days}%`),
+      Object.assign(el('b', `${{ up: '▲', down: '▼', level: '≈' }[side]} ${end > 0 ? '+' : ''}${end.toFixed(1)}`, `versus-${side}`),
+        { title: `Ended ${Math.abs(end).toFixed(1)} points ${end >= 0 ? 'ahead of' : 'behind'} ${benchmark}${side === 'level' ? ' (within 1 point: level)' : ''}.` }));
     box.innerHTML = chartSvg([
-      { ticker: 'Theme', dates, values: gaps.map(g => g * 100), color: LINE_COLORS[0] },
+      { ticker: theme, dates, values: gaps.map(g => g * 100), color: LINE_COLORS[0], area: true },
       { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true },
-    ], null, null, summary);
-    box.prepend(Object.assign(el('h3', `${v.name} vs ${benchmark}`), { title: versusWhy(v.name) }));
-    box.append(el('p', summary, 'note'));
+    ], null, null, summary, false, Math.max(56, 12 + theme.length * 6.5));
+    box.prepend(stats);
   };
   const renderChart = async (box, funds, benchmark, label) => {
     redrawChart = () => renderChart(box, funds, benchmark, label);
