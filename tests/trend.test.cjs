@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, leaders, rebaseYear, chartStart } = require('../site/trend.js');
+const { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -70,4 +70,10 @@ test('versus the benchmark: most days and the end, each by more than 1 point', (
   assert.equal(name([0.005, 0.01, 0.005]), 'Lagging');  // tracks it
   assert.equal(name([0.02, -0.02]), 'Lagging');  // half the days is not most
   assert.equal(versusGroup(undefined), null);
+});
+
+test('gapTo: minus the benchmark on each day, using its last close before a day it lacks; the benchmark itself is flat at 0', () => {
+  const base = { dates: ['2026-01-01', '2026-01-02', '2026-01-05'], values: [100, 110, 90] };
+  assert.deepEqual(gapTo({ dates: ['2025-12-31', '2026-01-02', '2026-01-03', '2026-01-05'], values: [100, 105, 120, 95] }, base).values, [0, -5, 10, 5]);
+  assert.deepEqual(gapTo(base, base).values, [0, 0, 0]);
 });

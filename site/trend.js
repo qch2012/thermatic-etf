@@ -68,6 +68,15 @@ function rebaseYear(dates, closes, end, start = periodStart(end, '1y')) {
   return { dates: dates.slice(i, last + 1), values: closes.slice(i, last + 1).map(v => v / closes[i] * 100) };
 }
 
+// A rebased line minus the benchmark's, in points: each day against the benchmark's last close on or before it.
+function gapTo(line, base) {
+  let i = 0;
+  return { dates: line.dates, values: line.values.map((v, n) => {
+    while (i + 1 < base.dates.length && base.dates[i + 1] <= line.dates[n]) i++;
+    return v - base.values[i];
+  }) };
+}
+
 // Leaders list: themes with a return for the period, best first, plus how many of them are up (zero counts as up).
 function leaders(rows, key) {
   const ranked = rows.filter(r => r.trend[key] != null).sort((a, b) => b.trend[key] - a.trend[key]);
@@ -88,7 +97,7 @@ function versusGroup(gaps) {
   return { name: ahead > 0.5 ? (end > 0.01 ? 'Beating' : 'Faded') : (end > 0.01 ? 'Late jump' : 'Lagging'), ahead, end };
 }
 
-if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, leaders, rebaseYear, chartStart, TREND_PERIODS };
+if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -126,7 +135,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // Chart over the chosen period (1M, 3M, 6M, YTD or 1Y) (or since the funds' first shared date, if one is younger), of some funds plus
-  // the benchmark (dashed), each labelled at its end; no other lines. Used for a theme's top 3 and for the defensive sectors.
+  // the benchmark (dashed), each labelled at its end; no other lines. Lines are gaps to the benchmark, so it is flat at zero; without
+  // a benchmark price file they are rebased to 100 instead. Used for a theme's top 3 and for the defensive sectors.
   // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
   // and the choice carries over to the next chart opened.
   // Drawing, price loading and live ranks are the Funds tab's (app.js loadPrices / chartSvg / rankOf, shared globals),
@@ -179,11 +189,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       series.push({ ticker, ...line, color: isBenchmark ? BENCHMARK_COLOR : LINE_COLORS[i], dash: isBenchmark });
     });
     if (!series.length) return box.replaceChildren(el('p', `No chart: ${notes.join('; ')}.`, 'note'));
+    const base = series.find(s => s.dash);
+    const lines = base ? series.map(s => ({ ...s, ...gapTo(s, base) })) : series;
     const name = CHART_PERIODS.find(p => p[0] === period)[1];
-    const summary = `${label} and ${benchmark ?? 'no benchmark'}, ${start === periodStart(end, period) ? (period === 'ytd' ? 'year to date' : `last ${name}`) : `from ${start} (first date all of them share, since one is younger than ${name})`} to ${end}, rebased to 100.${notes.length ? ` ${notes.join('; ')}.` : ''}`;
+    const summary = `${label}${base ? ` minus ${benchmark}` : ''}, ${start === periodStart(end, period) ? (period === 'ytd' ? 'year to date' : `last ${name}`) : `from ${start} (first date all of them share, since one is younger than ${name})`} to ${end}, ${base ? 'in points' : 'rebased to 100'}.${notes.length ? ` ${notes.join('; ')}.` : ''}`;
     // Legend carries each line's end value, since the lines have no labels of their own.
-    const legend = series.map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}`}"></i>`
-      + `${esc(s.ticker)} <b>${s.values.at(-1).toFixed(0)}</b>${s.dash ? ' (benchmark)' : ''}</li>`).join('');
+    const ending = v => base ? `${v > 0 ? '+' : ''}${v.toFixed(1)}` : v.toFixed(0);
+    const legend = lines.map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}`}"></i>`
+      + `${esc(s.ticker)}${s.dash ? ' (benchmark)' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
     const buttons = el('div', null, 'periods');
     for (const [key, text] of CHART_PERIODS) {
       const button = el('button', text);
@@ -192,8 +205,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label); redrawLeaders?.(); });
       buttons.append(button);
     }
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(series, null, 100, summary)}`;
-    box.prepend(buttons);
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, null, base ? null : 100, summary)}`;
+    box.prepend(buttons, ...(base ? [el('h3', `Gap to ${benchmark}, in points`)] : []));
     box.append(el('p', summary, 'note'));
   };
 
