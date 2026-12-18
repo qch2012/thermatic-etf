@@ -433,29 +433,32 @@ const html = fs.readFileSync('site/index.html', 'utf8');
 const method = html.match(/<section id="method"[\s\S]*?<\/section>/)?.[0] ?? '';
 const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-test('Method panel: linked from the top, and every rule has its why right after it', () => {
+test('Method panel: linked from the top, one short line per step, each with its reason', () => {
   assert.match(html, /<nav[^>]*>[\s\S]*<a href="#method">/);
-  const items = [...method.matchAll(/<li>\s*<p class="rule">([\s\S]*?)<\/p>\s*<p class="why">([\s\S]*?)<\/p>\s*<\/li>/g)];
-  assert.ok(items.length >= 18, `only ${items.length} rule/why pairs`);
-  assert.equal(items.length, (method.match(/<p class="rule">/g) ?? []).length);  // no rule without a why
-  assert.equal(items.length, (method.match(/<p class="why">/g) ?? []).length);
-  for (const [, rule, why] of items) {
-    assert.ok(strip(rule).trim().length > 20, strip(rule));
-    assert.match(strip(why), /^\s*Why: \S/, strip(rule));
-    assert.ok(strip(why).length > 40, `thin reason for: ${strip(rule)}`);
+  const steps = [...method.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)].map(m => strip(m[2]));
+  assert.equal(steps.length, 5);
+  for (const step of steps) {
+    assert.ok(step.length <= 120, `too long for one line: ${step}`);
+    assert.match(step, /\bas\b|\bso\b|because|\(the point\)/, `no reason: ${step}`);
   }
 });
 
-test('Method panel states the SPEC section 5 numbers and gate status texts', () => {
-  const spec = fs.readFileSync('SPEC.md', 'utf8').split('## 5. Screening method')[1].split('## 6.')[0].replace(/\\/g, '');
-  const words = strip(method);
-  // Literals from SPEC 5.2 to 5.6, typed here rather than parsed, so a wording change in the panel is caught.
-  for (const needle of ['$100M', '$25M', '$0.5M', '63 trading days', '3 years', '0.5 years', '365.25', '252', '40%', '20%',
+const SPEC = fs.readFileSync('SPEC.md', 'utf8').replace(/\\/g, '');
+const SECTION_5 = SPEC.split('## 5. Screening method')[1].split('## 6.')[0];
+const APPENDIX = SPEC.split('## Appendix: section 5 rules')[1] ?? '';
+
+test('Method panel and SPEC appendix state the SPEC section 5 numbers; every appendix rule has its reason', () => {
+  // Literals from SPEC 5.2 to 5.6, typed here rather than parsed, so a wording change is caught.
+  const onPage = ['$100M', '$25M', '$0.5M', '3 years', '40%', '20%'];
+  for (const needle of [...onPage, '63 trading days', '0.5 years', '365.25', '252',
     'No price data', 'No net-asset data', 'Under $100M (established minimum)', 'Under $25M (emerging minimum)', 'Under $0.5M avg daily $ volume', 'Top 3']) {
-    assert.ok(spec.includes(needle), `SPEC section 5 has no "${needle}" (fix the test)`);
-    assert.ok(words.includes(needle), `Method panel is missing "${needle}"`);
+    assert.ok(SECTION_5.includes(needle), `SPEC section 5 has no "${needle}" (fix the test)`);
+    assert.ok(APPENDIX.includes(needle), `SPEC appendix is missing "${needle}"`);
+    if (onPage.includes(needle)) assert.ok(strip(method).includes(needle), `Method panel is missing "${needle}"`);
   }
-  assert.match(words, /sliders/i);
+  const rules = APPENDIX.split('\n').filter(l => l.startsWith('- '));
+  assert.ok(rules.length >= 18, `only ${rules.length} rules`);
+  for (const rule of rules) assert.match(rule, / Why: \S.{20,}/, rule);
 });
 
 test('page is noindex and loads nothing from outside: no CDN, external font or tracker', () => {
@@ -475,12 +478,11 @@ test('every form control has a text label', () => {
   }
 });
 
-test('Method panel: the Gates list holds exactly the four gates; age is explained outside it', () => {
-  const part = h3 => method.split(/<h3>/).find(chunk => chunk.startsWith(h3)) ?? '';
-  const gates = part('Gates');
-  assert.equal((gates.match(/<li>/g) ?? []).length, 4);
-  assert.doesNotMatch(strip(gates), /365\.25/);
-  assert.match(strip(method), /Age is the days between the first trade date/);
+test('SPEC appendix: the Gates list holds exactly the four gates; age is explained outside it', () => {
+  const gates = APPENDIX.split('### ').find(part => part.startsWith('Gates')) ?? '';
+  assert.equal((gates.match(/^- /gm) ?? []).length, 4);
+  assert.doesNotMatch(gates, /365\.25/);
+  assert.match(APPENDIX, /Age is the days between the first trade date/);
 });
 
 // Ranking history (SPEC 6.4). Today = the run date, 2026-10-17. Snapshots hold pipeline (default-weight) ranks.

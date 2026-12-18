@@ -104,7 +104,8 @@ html { scroll-padding-top: 4rem; }
 .lede { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 details.how { margin: var(--space-2xs) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 details.how p { max-width: 60rem; }
-details.how dl, dl.steps { display: grid; grid-template-columns: max-content minmax(0, 44rem); gap: var(--space-2xs) var(--space-sm); margin: var(--space-xs) 0; }
+details.how dl, dl.steps { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2xs) var(--space-sm); margin: var(--space-xs) 0; }
+dl.steps { font-size: var(--text-sm); }
 details.how dt, dl.steps dt { font-weight: 650; color: var(--color-ink); }
 details.how dd, dl.steps dd { margin: 0; }
 @media (max-width: 40rem) { details.how dl, dl.steps { grid-template-columns: 1fr; gap: 0; } details.how dd, dl.steps dd { margin-bottom: var(--space-2xs); } }
@@ -291,13 +292,6 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 #overlap-pair { font-size: var(--text-sm); }
 
 /* ---- Method ---------------------------------------------------------------------------------- */
-.method > * { max-width: 52rem; }
-.method > p:first-of-type { color: var(--color-ink-2); font-size: var(--text-sm); }
-.method h3 { margin-top: var(--space-md); }
-.rules { list-style: none; margin: var(--space-2xs) 0; padding: 0; font-size: var(--text-sm); }
-.rules li { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-rule); }
-.rules p { margin: 0; }
-.rules .why { margin-top: var(--space-3xs); padding-left: var(--space-xs); border-left: 2px solid var(--color-rule-strong); font-size: var(--text-sm); }
 
 /* ---- Small screens --------------------------------------------------------------------------- */
 @media (max-width: 40rem) {

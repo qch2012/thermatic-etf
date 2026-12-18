@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-18n">
+  <link rel="stylesheet" href="style.css?v=2026-12-18o">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-18c" defer></script>
   <script src="status.js" defer></script>
@@ -38,11 +38,13 @@
       <details class="how"><summary>How this works</summary>
         <dl>
           <dt>Number, colour</dt><dd>The theme's return: the median of its funds, so one wild fund can't skew it.</dd>
-          <dt>▲ ▼</dt><dd>Better or worse than a week ago. Two themes at -1% can be heading opposite ways. Hover for the last 7 days: a bad old week dropping out also gives a ▲.</dd>
+          <dt>▲ ▼</dt><dd>Better or worse than a week ago. Hover for the last 7 days, as an old bad week dropping out also gives a ▲.</dd>
           <dt>Buckets</dt><dd>Last month against the last 3 months, to show the trend and whether it is turning.</dd>
-          <dt>vs QQQ</dt><dd>Compared every day, because one good week can flatter the end number. <b>Beating</b>: ahead most days and at the end. <b>Late jump</b>: only at the end. <b>Faded</b>: most days, not at the end. <b>Lagging</b>: neither. Ahead means by over 1 point, since tracking QQQ isn't beating it.</dd>
+          <dt>vs QQQ</dt><dd>Compared every day, as one good week can flatter the end. Ahead = by over 1 point, since tracking isn't beating.</dd>
+          <dt>Results</dt><dd><b>Beating</b>: ahead most days and at the end. <b>Late jump</b>: only at the end. <b>Faded</b>: only most days. <b>Lagging</b>: neither.</dd>
           <dt>◐ 1/2</dt><dd>The funds disagree: 1 of 2 ended ahead of QQQ. Which fund you pick matters more than the theme.</dd>
-          <dt>Charts</dt><dd>Dashed line = QQQ, so above it is ahead. Thick line = theme, thin lines = funds. A falling line means QQQ is doing better, even if prices rose. Funds too new for the period are left out, as they can't be compared.</dd>
+          <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose.</dd>
+          <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
           <dt>Dots</dt><dd>One per fund: green ended ahead of QQQ, hollow level, red behind.</dd>
           <dt>Common holdings</dt><dd>Average weight across the theme's funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
           <dt>Defensive sectors</dt><dd>For comparison. If they rise while themes fall, investors may be playing it safe.</dd>
@@ -168,146 +170,13 @@
     <!-- Method panel (#12): wording follows SPEC section 5; every rule has its reason beside it -->
     <section id="method" class="panel method" aria-labelledby="method-heading">
       <h2 id="method-heading">Method</h2>
-      <p>How funds are picked and scored, in short.</p>
       <dl class="steps">
-        <dt>1. Collect</dt><dd>Every US-listed ETF whose name matches a theme, since every fund has a name to go by. Leveraged, bond and crypto funds are out, as they don't compare.</dd>
-        <dt>2. Filter</dt><dd>A fund needs price and size data, at least $100M ($25M if under 3 years old) and $0.5M traded a day. Tiny or thinly traded funds tend to close or cost more to trade.</dd>
-        <dt>3. Measure</dt><dd>All funds in a theme are compared over the same dates, up to 3 years, so none gets a luckier stretch.</dd>
-        <dt>4. Score</dt><dd>40% size, 40% return for the risk taken, 20% cost. Big funds tend to last, performance is the point, and fees are paid every year.</dd>
-        <dt>5. Read it</dt><dd>A score ranks a fund within its own theme only. A 70 in one theme isn't the same as a 70 in another.</dd>
+        <dt>1. Collect</dt><dd>Every US-listed ETF whose name matches a theme. Leveraged, bond and crypto funds are out, as they don't compare.</dd>
+        <dt>2. Filter</dt><dd>At least $100M ($25M if under 3 years old) and $0.5M traded a day, as tiny funds tend to close.</dd>
+        <dt>3. Measure</dt><dd>Same dates for every fund in a theme, up to 3 years, so none gets a luckier stretch.</dd>
+        <dt>4. Score</dt><dd>40% size (big funds last), 40% return for the risk taken (the point), 20% cost (paid every year).</dd>
+        <dt>5. Compare</dt><dd>Only within a theme, because a score ranks a fund against its own theme's funds.</dd>
       </dl>
-      <details class="how"><summary>Exact rules, each with its reason</summary>
-      <h3>Which funds are screened</h3>
-      <ul class="rules">
-        <li>
-          <p class="rule">Start with every ETF in the Nasdaq directory, except test issues.</p>
-          <p class="why">Why: it lists every US-traded ETF, so none is missed.</p>
-        </li>
-        <li>
-          <p class="rule">Drop leveraged, inverse, option-income, buffer, bond, spot crypto and futures funds, plus a short list of tickers.</p>
-          <p class="why">Why: they don't simply hold a theme's companies, so comparing them would mislead.</p>
-        </li>
-        <li>
-          <p class="rule">Sort funds into themes by name. The first matching rule wins, and fixes for single tickers beat the rules.</p>
-          <p class="why">Why: every fund has a name, and one match means one theme.</p>
-        </li>
-        <li>
-          <p class="rule">Put each theme in one of four groups: Technology, Physical world, Social or Broad thematic.</p>
-          <p class="why">Why: it follows Morningstar, and four groups are easy to browse.</p>
-        </li>
-      </ul>
-      <h3>How age is measured</h3>
-      <ul class="rules">
-        <li>
-          <p class="rule">Age is the days between the first trade date and the last price date, divided by 365.25.</p>
-          <p class="why">Why: 365.25 counts leap years, so age in years doesn't drift.</p>
-        </li>
-      </ul>
-      <h3>Gates: all four must pass, in this order</h3>
-      <p>A fund that fails stays in the data and shows the first gate it failed.</p>
-      <ul class="rules">
-        <li>
-          <p class="rule">Price data: has a price history. If not: "No price data".</p>
-          <p class="why">Why: without prices there is no age, trading volume or return.</p>
-        </li>
-        <li>
-          <p class="rule">Net assets: has a figure from some source. If not: "No net-asset data". Fallback sources are marked *.</p>
-          <p class="why">Why: size is 40% of the score, so a guess would distort the ranking.</p>
-        </li>
-        <li>
-          <p class="rule">Size: at least $100M, or $25M if younger than 3 years. If not: "Under $100M (established minimum)" or "Under $25M (emerging minimum)".</p>
-          <p class="why">Why: tiny funds close more often. New funds get a lower bar because all start small.</p>
-        </li>
-        <li>
-          <p class="rule">Liquidity: trades at least $0.5M a day, averaged over 63 trading days. If not: "Under $0.5M avg daily $ volume".</p>
-          <p class="why">Why: thinly traded funds are hard to buy or sell at a fair price. 63 days smooths out a quiet week.</p>
-        </li>
-      </ul>
-      <h3>Performance window: one per theme, shared by its funds</h3>
-      <ul class="rules">
-        <li>
-          <p class="rule">Only eligible funds aged 0.5 years or more are measured. Younger ones are marked 🆕.</p>
-          <p class="why">Why: a few weeks of prices say little, and a new fund shouldn't shorten everyone's window.</p>
-        </li>
-        <li>
-          <p class="rule">It ends on the last trading date all measured funds share. It starts at the newest one's launch, or 3 years before the end if that is later, moved to the next shared trading date.</p>
-          <p class="why">Why: everyone is judged over the same dates, and old markets don't dominate.</p>
-        </li>
-        <li>
-          <p class="rule">Only dates that every measured fund traded on count.</p>
-          <p class="why">Why: returns and volatility then cover identical days.</p>
-        </li>
-        <li>
-          <p class="rule">Its length L is the calendar days from start to end, divided by 365.25. Under 0.5 years, or with no measured funds, the theme is unmeasured.</p>
-          <p class="why">Why: less than six months is mostly noise, and saying so is more honest than ranking on it.</p>
-        </li>
-      </ul>
-      <h3>The numbers</h3>
-      <ul class="rules">
-        <li>
-          <p class="rule">Return = end price / start price − 1, using adjusted close.</p>
-          <p class="why">Why: adjusted close includes payouts, so income funds aren't marked down.</p>
-        </li>
-        <li>
-          <p class="rule">Annualized return = (end price / start price)^(1/L) − 1, even for windows under a year.</p>
-          <p class="why">Why: it puts windows of different lengths on the same yearly scale.</p>
-        </li>
-        <li>
-          <p class="rule">Volatility = sample standard deviation (n − 1) of daily log returns × √252.</p>
-          <p class="why">Why: it shows how bumpy the ride was. 252 is the trading days in a year.</p>
-        </li>
-        <li>
-          <p class="rule">Ratio = annualized return / volatility. Higher is better. It is not the Sharpe ratio: no risk-free rate is subtracted.</p>
-          <p class="why">Why: it rewards return per unit of bumpiness, using only the funds' own prices.</p>
-        </li>
-      </ul>
-      <h3>The score: 0 to 100, within one theme</h3>
-      <ul class="rules">
-        <li>
-          <p class="rule">Each part is a percentile among the theme's eligible funds: rank / number of funds. Ties share the average rank. The best, or only, fund gets 1.0.</p>
-          <p class="why">Why: size, cost and return then share one scale, and one extreme fund can't swamp the rest.</p>
-        </li>
-        <li>
-          <p class="rule">Score = 100 × (40% size + 20% cost + 40% performance). Size is net assets, cost is the expense ratio (lower is better), and performance is the ratio, among measured funds only.</p>
-          <p class="why">Why: big funds tend to last, and performance is the point. Cost counts less, but you pay it every year.</p>
-        </li>
-        <li>
-          <p class="rule">A missing expense ratio or unmeasured performance gets a neutral 0.5. Unmeasured performance is marked †.</p>
-          <p class="why">Why: a fund is neither rewarded nor punished for what we can't see.</p>
-        </li>
-        <li>
-          <p class="rule">Ties go to the larger fund.</p>
-          <p class="why">Why: with equal scores, the fund with more assets is the safer pick.</p>
-        </li>
-        <li>
-          <p class="rule">Scores can't be compared across themes.</p>
-          <p class="why">Why: a score only ranks a fund against its own theme.</p>
-        </li>
-        <li>
-          <p class="rule">Daily dollar volume is shown but not scored.</p>
-          <p class="why">Why: it rises with size, so size would count twice.</p>
-        </li>
-      </ul>
-      <h3>What the Funds tab shows</h3>
-      <ul class="rules">
-        <li>
-          <p class="rule">Top 3 per theme, with no minimum score.</p>
-          <p class="why">Why: the gates already drop weak funds, and a short list is easier to use.</p>
-        </li>
-        <li>
-          <p class="rule">Themes are grouped, then ordered by their largest fund's net assets.</p>
-          <p class="why">Why: the themes with the most money in them come first.</p>
-        </li>
-        <li>
-          <p class="rule">Themes where no fund passed are listed separately, with the reasons.</p>
-          <p class="why">Why: an empty theme should read as "nothing passed", not "forgotten".</p>
-        </li>
-        <li>
-          <p class="rule">The sliders change the weights and the top N, not the gates, windows or percentiles.</p>
-          <p class="why">Why: weights are a matter of taste. Gates and windows are facts about the data.</p>
-        </li>
-      </ul>
-      </details>
     </section>
   </main>
 </body>
