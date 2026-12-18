@@ -1,10 +1,31 @@
 {
   "ticker": "BUG",
-  "as_of": "2026-12-16",
-  "fetched_at": "2026-12-18T01:44:47.133085+00:00",
+  "as_of": "2026-12-17",
+  "fetched_at": "2026-12-18T23:06:46.441771+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/bug_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0013,
+      "company": null
+    },
+    {
+      "name": "KOREAN WON",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "company": null
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0006,
+      "company": null
+    },
     {
       "name": "RAPID7 INC",
       "ticker": "RPD",
@@ -17,7 +38,7 @@
       "name": "TELOS CORPORATION",
       "ticker": "TLS",
       "asset_type": "Equity",
-      "weight": 0.0053,
+      "weight": 0.0052,
       "sedol": "BLDDYL1",
       "company": "cusip:87969B101"
     },
@@ -25,7 +46,7 @@
       "name": "ONESPAN INC",
       "ticker": "OSPN",
       "asset_type": "Equity",
-      "weight": 0.0053,
+      "weight": 0.0051,
       "sedol": "BFNSSD4",
       "company": "cusip:68287N100"
     },
@@ -41,7 +62,7 @@
       "name": "HENNGE KK",
       "ticker": "4475 JP",
       "asset_type": "Equity",
-      "weight": 0.0043,
+      "weight": 0.0042,
       "sedol": "BKWBPS3",
       "company": "name:hennge kk"
     },
@@ -49,9 +70,17 @@
       "name": "AMIYA CORP",
       "ticker": "4258 JP",
       "asset_type": "Equity",
-      "weight": 0.0034,
+      "weight": 0.0035,
       "sedol": "BN6SNS7",
       "company": "name:amiya"
+    },
+    {
+      "name": "ARQIT QUANTUM INC",
+      "ticker": "ARQQ",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "BP092J4",
+      "company": "cusip:G0567U127"
     },
     {
       "name": "DIGITAL ARTS INC",
@@ -62,20 +91,20 @@
       "company": "name:digital arts@japan"
     },
     {
-      "name": "ARQIT QUANTUM INC",
-      "ticker": "ARQQ",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BP092J4",
-      "company": "cusip:G0567U127"
-    },
-    {
       "name": "FFRI SECURITY INC",
       "ticker": "3692 JP",
       "asset_type": "Equity",
-      "weight": 0.0023,
+      "weight": 0.0024,
       "sedol": "BQJYQS4",
       "company": "name:ffri security"
+    },
+    {
+      "name": "GORILLA TECHNOLOGY GROUP INC",
+      "ticker": "GRRR",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "BPBRRM5",
+      "company": "cusip:G4000K175"
     },
     {
       "name": "NCC GROUP PLC",
@@ -89,39 +118,31 @@
       "name": "CYBER SECURITY CLOUD INC",
       "ticker": "4493 JP",
       "asset_type": "Equity",
-      "weight": 0.002,
+      "weight": 0.0021,
       "sedol": "BLH7KW2",
       "company": "name:cyber security cloud"
-    },
-    {
-      "name": "GORILLA TECHNOLOGY GROUP INC",
-      "ticker": "GRRR",
-      "asset_type": "Equity",
-      "weight": 0.002,
-      "sedol": "BPBRRM5",
-      "company": "cusip:G4000K175"
-    },
-    {
-      "name": "PALO ALTO NETWORKS INC",
-      "ticker": "PANW",
-      "asset_type": "Equity",
-      "weight": 0.0683,
-      "sedol": "B87ZMX0",
-      "company": "cusip:697435105"
     },
     {
       "name": "CLOUDFLARE INC - CLASS A",
       "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.0673,
+      "weight": 0.0689,
       "sedol": "BJXC5M2",
       "company": "cusip:18915M107"
+    },
+    {
+      "name": "PALO ALTO NETWORKS INC",
+      "ticker": "PANW",
+      "asset_type": "Equity",
+      "weight": 0.0682,
+      "sedol": "B87ZMX0",
+      "company": "cusip:697435105"
     },
     {
       "name": "FORTINET INC",
       "ticker": "FTNT",
       "asset_type": "Equity",
-      "weight": 0.0671,
+      "weight": 0.0675,
       "sedol": "B5B2106",
       "company": "cusip:34959E109"
     },
@@ -137,7 +158,7 @@
       "name": "OKTA INC",
       "ticker": "OKTA",
       "asset_type": "Equity",
-      "weight": 0.0578,
+      "weight": 0.0572,
       "sedol": "BDFZSP1",
       "company": "cusip:679295105"
     },
@@ -145,7 +166,7 @@
       "name": "NETSKOPE INC-CL A",
       "ticker": "NTSK",
       "asset_type": "Equity",
-      "weight": 0.0551,
+      "weight": 0.0543,
       "sedol": "BQT3J26",
       "company": "cusip:64119N608"
     },
@@ -153,7 +174,7 @@
       "name": "SENTINELONE INC -CLASS A",
       "ticker": "S",
       "asset_type": "Equity",
-      "weight": 0.0526,
+      "weight": 0.0517,
       "sedol": "BP7L1B8",
       "company": "cusip:81730H109"
     },
@@ -169,7 +190,7 @@
       "name": "AKAMAI TECHNOLOGIES INC",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0502,
+      "weight": 0.0499,
       "sedol": "2507457",
       "company": "cusip:00971T101"
     },
@@ -177,7 +198,7 @@
       "name": "F5 INC",
       "ticker": "FFIV",
       "asset_type": "Equity",
-      "weight": 0.0496,
+      "weight": 0.0489,
       "sedol": "2427599",
       "company": "cusip:315616102"
     },
@@ -185,7 +206,7 @@
       "name": "SAILPOINT INC",
       "ticker": "SAIL",
       "asset_type": "Equity",
-      "weight": 0.046,
+      "weight": 0.0482,
       "sedol": "BRXZ3P6",
       "company": "cusip:78781J109"
     },
@@ -193,15 +214,23 @@
       "name": "QUALYS INC",
       "ticker": "QLYS",
       "asset_type": "Equity",
-      "weight": 0.0398,
+      "weight": 0.0391,
       "sedol": "B7XJTN8",
       "company": "cusip:74758T303"
+    },
+    {
+      "name": "RUBRIK INC-A",
+      "ticker": "RBRK",
+      "asset_type": "Equity",
+      "weight": 0.0391,
+      "sedol": "BSLQK57",
+      "company": "cusip:781154109"
     },
     {
       "name": "CHECK POINT SOFTWARE TECH",
       "ticker": "CHKP",
       "asset_type": "Equity",
-      "weight": 0.0394,
+      "weight": 0.0388,
       "sedol": "2181334",
       "company": "cusip:M22465104"
     },
@@ -209,23 +238,15 @@
       "name": "COMMVAULT SYSTEMS INC",
       "ticker": "CVLT",
       "asset_type": "Equity",
-      "weight": 0.0389,
+      "weight": 0.0378,
       "sedol": "B142B38",
       "company": "cusip:204166102"
-    },
-    {
-      "name": "RUBRIK INC-A",
-      "ticker": "RBRK",
-      "asset_type": "Equity",
-      "weight": 0.038,
-      "sedol": "BSLQK57",
-      "company": "cusip:781154109"
     },
     {
       "name": "GEN DIGITAL INC",
       "ticker": "GEN",
       "asset_type": "Equity",
-      "weight": 0.0351,
+      "weight": 0.0348,
       "sedol": "BJN4XN5",
       "company": "cusip:668771108"
     },
@@ -233,7 +254,7 @@
       "name": "TREND MICRO INC",
       "ticker": "4704 JP",
       "asset_type": "Equity",
-      "weight": 0.0351,
+      "weight": 0.0343,
       "sedol": "6125286",
       "company": "name:trend micro inc japan"
     },
@@ -241,7 +262,7 @@
       "name": "TENABLE HOLDINGS INC",
       "ticker": "TENB",
       "asset_type": "Equity",
-      "weight": 0.0332,
+      "weight": 0.0329,
       "sedol": "BF7J7N6",
       "company": "cusip:88025T102"
     },
@@ -249,7 +270,7 @@
       "name": "VARONIS SYSTEMS INC",
       "ticker": "VRNS",
       "asset_type": "Equity",
-      "weight": 0.0331,
+      "weight": 0.0324,
       "sedol": "BJZ2ZR5",
       "company": "cusip:922280102"
     },
@@ -257,39 +278,25 @@
       "name": "A10 NETWORKS INC",
       "ticker": "ATEN",
       "asset_type": "Equity",
-      "weight": 0.0167,
+      "weight": 0.0166,
       "sedol": "BKQVBN6",
       "company": "cusip:002121101"
-    },
-    {
-      "name": "RADWARE LTD",
-      "ticker": "RDWR",
-      "asset_type": "Equity",
-      "weight": 0.0112,
-      "sedol": "2494548",
-      "company": "cusip:M81873107"
     },
     {
       "name": "AHNLAB INC",
       "ticker": "053800 KS",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0112,
       "sedol": "6406271",
       "company": "name:ahnlab"
     },
     {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0007,
-      "company": null
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0013,
-      "company": null
+      "name": "RADWARE LTD",
+      "ticker": "RDWR",
+      "asset_type": "Equity",
+      "weight": 0.011,
+      "sedol": "2494548",
+      "company": "cusip:M81873107"
     }
   ]
 }
