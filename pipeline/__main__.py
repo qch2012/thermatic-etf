@@ -35,16 +35,18 @@ TREND_DAYS = {"1m": 30, "3m": 91, "6m": 182, "1y": 365}
 
 def trend(prices):
     """Return over each period: last close / last close on or before (last date - days) - 1. None if too young.
-    Plus `ytd` (since the previous year's last close, on or before Dec 31), `1w` (last 7 days) and `1m_prev` (what `1m` was
-    7 days earlier, to show whether a move is getting better or worse)."""
+    Plus `ytd` (since the previous year's last close, on or before Dec 31), `1w` (last 7 days) and `<period>_prev` for each
+    period (what it was 7 days earlier, to show whether a move is getting better or worse; `ytd_prev` keeps the same Dec 31
+    start, so it is None in the year's first week)."""
     last = date.fromisoformat(prices[-1]["date"])
 
     def change(days, ago=0):
         end, base = ([p["adjusted_close"] for p in prices if p["date"] <= (last - timedelta(days=d)).isoformat()][-1:] for d in (ago, ago + days))
         return end[0] / base[0] - 1 if base else None
 
-    return {**{key: change(days) for key, days in TREND_DAYS.items()}, "ytd": change((last - date(last.year - 1, 12, 31)).days),
-            "1w": change(7), "1m_prev": change(TREND_DAYS["1m"], ago=7)}
+    ytd = (last - date(last.year - 1, 12, 31)).days
+    return {**{key: change(days) for key, days in TREND_DAYS.items()}, "ytd": change(ytd), "1w": change(7),
+            **{f"{key}_prev": change(days, ago=7) for key, days in TREND_DAYS.items()}, "ytd_prev": change(ytd - 7, ago=7) if ytd > 7 else None}
 
 
 def three_years_before(day):

@@ -20,7 +20,7 @@ function trendShade(value, cap) {
 // Theme return per period = median of its funds, so one wild fund can't drag the whole theme.
 function themeTrend(funds) {
   const out = {};
-  for (const key of [...TREND_PERIODS.map(p => p[0]), '1w', '1m_prev']) {
+  for (const key of [...TREND_PERIODS.flatMap(p => [p[0], `${p[0]}_prev`]), '1w']) {
     const values = funds.map(f => f.trend?.[key]).filter(v => v != null).sort((a, b) => a - b);
     const mid = values.length >> 1;
     out[key] = !values.length ? null : values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
@@ -28,9 +28,9 @@ function themeTrend(funds) {
   return out;
 }
 
-// How far the 1M return moved in a week; null when either is unknown. An old bad week leaving the 1M window also lifts it,
-// so the tiles show the last 7 days (1w) next to it.
-const improvement = trend => trend['1m'] == null || trend['1m_prev'] == null ? null : trend['1m'] - trend['1m_prev'];
+// How far a period's return (1M unless `key` says otherwise) moved in a week; null when either is unknown. An old bad week
+// leaving the window also lifts it, so the tiles show the last 7 days (1w) next to it.
+const improvement = (trend, key = '1m') => trend[key] == null || trend[`${key}_prev`] == null ? null : trend[key] - trend[`${key}_prev`];
 
 // Arrow colour for that change: green better, red worse, stronger for a bigger change, full at 10 points. Never fainter than 0.4.
 function arrowColor(change) {
@@ -87,13 +87,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
   const pct = v => v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
 
-  // Arrow for the week's change in the 1M return, and the same in words; null until the pipeline has written 1m_prev.
-  const changeArrow = trend => {
-    const change = improvement(trend ?? {});
+  // Arrow for the week's change in a period's return, and the same in words; null until the pipeline has written <key>_prev.
+  const changeArrow = (trend, key = '1m') => {
+    const change = improvement(trend ?? {}, key);
     if (change == null) return null;
     const arrow = el('span', change >= 0 ? '▲' : '▼', 'arrow');
     arrow.style.color = arrowColor(change);
-    return { arrow, text: `1M was ${pct(trend['1m_prev'])} a week ago, ${Math.abs(change * 100).toFixed(1)} points ${change >= 0 ? 'better' : 'worse'} now. Last 7 days ${pct(trend['1w'])}.` };
+    return { arrow, text: `${TREND_PERIODS.find(p => p[0] === key)[1]} was ${pct(trend[`${key}_prev`])} a week ago, ${Math.abs(change * 100).toFixed(1)} points ${change >= 0 ? 'better' : 'worse'} now. Last 7 days ${pct(trend['1w'])}.` };
   };
 
   const returnCells = (row, trend) => {
@@ -307,13 +307,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     button.dataset.theme = name.replace(/^\d+\. /, '');  // Leaders tiles read "1. Water"
     button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
     button.style.background = trendShade(trend[key], cap);
-    const line = el('span', null, 'line'), change = key === '1m' && changeArrow(trend);
+    const line = el('span', null, 'line'), change = changeArrow(trend, key);
     line.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
     if (extra) line.append(el('span', extra, 'tag'));
     button.append(line);
     if (change) button.title = `${change.text} ${button.title}`;
     if (change && inline) {
-      change.arrow.title = `${change.arrow.textContent} from ${pct(trend['1m_prev'])} · 1W ${pct(trend['1w'])}`;
+      change.arrow.title = `${change.arrow.textContent} from ${pct(trend[`${key}_prev`])} · 1W ${pct(trend['1w'])}`;
       line.append(change.arrow);
     } else if (change) {
       const move = el('span', null, 'tag');

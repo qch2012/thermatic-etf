@@ -53,6 +53,7 @@ test('improvement: change in the 1M return over a week, null when unknown', () =
   assert.equal(improvement(t).toFixed(3), '0.090');
   assert.equal(t['1w'], 0.02);
   assert.equal(improvement(themeTrend([{ trend: { '1m': -0.01 } }])), null);
+  assert.equal(improvement(themeTrend([{ trend: { '3m': 0.2, '3m_prev': 0.25 } }]), '3m').toFixed(3), '-0.050');
 });
 
 test('arrow colour: green better, red worse, stronger for bigger changes, capped at 10 points', () => {
