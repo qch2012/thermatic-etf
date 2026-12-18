@@ -131,6 +131,25 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return { arrow, text: `${TREND_PERIODS.find(p => p[0] === key)[1]} was ${pct(trend[`${key}_prev`])} a week ago, ${Math.abs(change * 100).toFixed(1)} points ${change >= 0 ? 'better' : 'worse'} now. Last 7 days ${pct(trend['1w'])}.` };
   };
 
+  // Tooltip that shows at once, and on tap: the browser's own (title) needs the mouse held still, too slow for small targets.
+  const tip = (node, text) => { node.dataset.tip = text; return node; };
+  const tipBox = el('div', null, 'tip');
+  tipBox.hidden = true;
+  tipBox.setAttribute('role', 'tooltip');
+  document.body.append(tipBox);
+  const showTip = event => {
+    const node = event.target.closest?.('[data-tip]');
+    tipBox.hidden = !node?.isConnected;  // a click can redraw the button it was on
+    if (tipBox.hidden) return;
+    tipBox.textContent = node.dataset.tip;
+    const at = node.getBoundingClientRect(), box = tipBox.getBoundingClientRect();
+    tipBox.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - box.width - 8))}px`;
+    tipBox.style.top = `${at.bottom + box.height + 14 > innerHeight ? at.top - box.height - 8 : at.bottom + 8}px`;
+  };
+  document.addEventListener('mouseover', showTip);
+  document.addEventListener('click', showTip);
+  document.addEventListener('scroll', () => { tipBox.hidden = true; }, true);
+
   const returnCells = (row, trend) => {
     for (const [key, , cap] of TREND_PERIODS) {
       const cell = el('td', pct(trend?.[key]));
@@ -172,15 +191,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const versusStats = (v, split, dots) => {
     const days = Math.round(v.ahead * 100), end = v.end * 100, side = end > 1 ? 'up' : end < -1 ? 'down' : 'level';
     const stats = el('div', null, 'versus-stats');
-    const bar = Object.assign(el('span', null, 'versus-bar'), { title: `Ahead of ${benchmark} on ${days}% of days. The tick marks half.` });
+    const bar = tip(el('span', null, 'versus-bar'), `Ahead of ${benchmark} on ${days}% of days. The tick marks half.`);
     const fill = el('i');
     fill.style.width = `${days}%`;
     bar.append(fill);
-    stats.append(Object.assign(el('b', v.name), { title: versusWhy(v.name) }), bar, el('span', `${days}%`),
-      Object.assign(el('b', `${{ up: '▲', down: '▼', level: '≈' }[side]} ${points(end)}`, `versus-${side}`),
-        { title: `Ended ${Math.abs(end).toFixed(1)} points ${end >= 0 ? 'ahead of' : 'behind'} ${benchmark}${side === 'level' ? ' (within 1 point: level)' : ''}.` }));
+    stats.append(tip(el('b', v.name), versusWhy(v.name)), bar, el('span', `${days}%`),
+      tip(el('b', `${{ up: '▲', down: '▼', level: '≈' }[side]} ${points(end)}`, `versus-${side}`),
+        `Ended ${Math.abs(end).toFixed(1)} points ${end >= 0 ? 'ahead of' : 'behind'} ${benchmark}${side === 'level' ? ' (within 1 point: level)' : ''}.`));
     if (split) {
-      dots.append(Object.assign(el('span', `${split.split ? '◐ ' : ''}${split.ahead}/${split.total}`), { title: splitText(split) }));
+      dots.append(tip(el('span', `${split.split ? '◐ ' : ''}${split.ahead}/${split.total}`), splitText(split)));
       stats.append(dots);
     }
     return stats;
@@ -190,8 +209,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const results = lines.map(l => ({ ticker: l.ticker, ...versusGroup(gapTo(base, l).values.slice(1).map(v => -v / 100)) }))
       .filter(r => r.name).sort((a, b) => b.end - a.end);
     const dots = el('span', null, 'versus-dots');
-    dots.append(...results.map(r => Object.assign(el('i', null, r.end > 0.01 ? 'dot-up' : r.end < -0.01 ? 'dot-down' : 'dot-level'),
-      { title: `${r.ticker}: ${r.name}, ${versusText(r)}.` })));
+    dots.append(...results.map(r => tip(el('i', null, r.end > 0.01 ? 'dot-up' : r.end < -0.01 ? 'dot-down' : 'dot-level'),
+      `${r.ticker}: ${r.name}, ${versusText(r)}.`)));
     return dots;
   };
   const renderChart = async (box, funds, benchmark, label, theme = null) => {
@@ -489,10 +508,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!list.children.length) list.append(el('p', 'None right now.', 'why'));
     const filter = el('div', null, 'periods');
     if (groups.some(Boolean)) {
-      filter.append(Object.assign(el('span', `vs ${benchmark}`, 'note'), { title: `How each theme did against ${benchmark} on every day of the period, not just at the end.` }));
+      filter.append(tip(el('span', `vs ${benchmark}`, 'note'), `How each theme did against ${benchmark} on every day of the period, not just at the end.`));
       for (const name of [null, ...VERSUS_GROUPS.map(g => g[0])]) {
         const count = name ? groups.filter(g => g?.name === name).length : ranked.length;
-        const button = Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button', title: name ? versusWhy(name) : 'Every theme, no filter.' });
+        const button = tip(Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button' }), name ? versusWhy(name) : 'Every theme, no filter.');
         button.setAttribute('aria-pressed', String(name === versusFilter));
         button.addEventListener('click', () => { versusFilter = name; renderLeaders(rows, box); });
         filter.append(button);
