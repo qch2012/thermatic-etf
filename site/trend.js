@@ -1,6 +1,6 @@
 // Momentum board (SPEC 6.8). Reads each fund's `trend` returns from screen.json; display only, never scored.
 // Colour depth = return / cap, so a 10% month and a 50% year both read as a strong move.
-const TREND_PERIODS = [['1m', '1M', 0.1], ['3m', '3M', 0.2], ['6m', '6M', 0.3], ['1y', '1Y', 0.5]];
+const TREND_PERIODS = [['1m', '1M', 0.1], ['3m', '3M', 0.2], ['6m', '6M', 0.3], ['ytd', 'YTD', 0.3], ['1y', '1Y', 0.5]];
 
 // Each bucket compares last month (short) with the last 3 months (long). Order = board order.
 const BUCKETS = [
@@ -113,14 +113,17 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // Chart over the chosen period (1M, 3M, 6M, YTD or 1Y) (or since the funds' first shared date, if one is younger), of some funds plus
   // the benchmark (dashed), each labelled at its end; no other lines. Used for a theme's top 3 and for the defensive sectors.
-  // The period buttons redraw it; the choice carries over to the next chart opened.
+  // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
+  // and the choice carries over to the next chart opened.
   // Drawing, price loading and live ranks are the Funds tab's (app.js loadPrices / chartSvg / rankOf, shared globals),
   // so the top 3 follow the score-weight sliders.
   const BENCHMARK_COLOR = '#18232c';
   const LINE_COLORS = [...SERIES_COLORS, '#1a7f5a'];  // 4th line for the four defensive sectors
   let benchmark = null, benchmarkTrend = null;  // screen.json `benchmark` (QQQ) and its `benchmark_trend`
-  let period = '1y';
+  let period = '1m';
+  let redrawChart = null, redrawLeaders = null;  // the chart and Leaders list on the page, to follow a period change
   const renderChart = async (box, funds, benchmark, label) => {
+    redrawChart = () => renderChart(box, funds, benchmark, label);
     const token = box.dataset.token = String(Math.random());  // a later click wins over a slow load
     box.replaceChildren(el('p', 'Loading chart…', 'note'));
     const tickers = funds.concat(benchmark ? [benchmark] : []);
@@ -146,7 +149,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const button = el('button', text);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(key === period));
-      button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label); });
+      button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label); redrawLeaders?.(); });
       buttons.append(button);
     }
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(series, null, 100, summary)}`;
@@ -325,22 +328,25 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return button;
   };
 
-  // Leaders: every theme in one list, best return first, for the chosen period. The buttons re-sort it in place.
-  let leadersPeriod = '1m';
+  // Leaders: every theme in one list, best return first, for the chosen period. The buttons re-sort it in place
+  // and redraw the chart in the side panel over the same period.
   const renderLeaders = (rows, box = el('section', null, 'bucket bucket-leaders')) => {
-    const [, label, cap] = TREND_PERIODS.find(p => p[0] === leadersPeriod);
-    const { ranked, up } = leaders(rows, leadersPeriod);
+    redrawLeaders = () => renderLeaders(rows, box);
+    const selected = box.querySelector('.tile[aria-pressed=true]')?.dataset.theme;
+    const [, label, cap] = TREND_PERIODS.find(p => p[0] === period);
+    const { ranked, up } = leaders(rows, period);
     const buttons = el('div', null, 'periods');
     for (const [key, text] of TREND_PERIODS) {
       const button = el('button', text);
       button.type = 'button';
-      button.setAttribute('aria-pressed', String(key === leadersPeriod));
-      button.addEventListener('click', () => { leadersPeriod = key; renderLeaders(rows, box); });
+      button.setAttribute('aria-pressed', String(key === period));
+      button.addEventListener('click', () => { period = key; renderLeaders(rows, box); redrawChart?.(); });
       buttons.append(button);
     }
     const list = el('div', null, 'tiles');
     ranked.forEach((r, i) => list.append(tile(`${i + 1}. ${r.theme}`, r.trend, null,
-      () => renderDetail(r.theme, r.all, r.members.length, r.trend), leadersPeriod, cap)));
+      () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap)));
+    list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
     box.replaceChildren(el('h3', `Leaders: ${up} of ${ranked.length} themes up over ${label}`),
       el('p', 'All themes ranked by their return over the chosen period, best first. Many themes up at once means a broad rise; few means only some are leading.', 'why'),
       buttons, list);
