@@ -12,7 +12,7 @@ import urllib.error
 
 import yaml
 
-from pipeline.__main__ import ROOT, run, trend
+from pipeline.__main__ import ROOT, run, trend, versus
 from pipeline.method import classify, gate, percentiles, score
 from pipeline.sources import create
 from pipeline.sources.directory import parse
@@ -185,6 +185,18 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(trend(prices[-2:])["1m_prev"], None)
 
 
+    def test_versus_benchmark(self):
+        def file(*rows):
+            return {"dates": [d for d, _ in rows], "adjusted_close": [c for _, c in rows]}
+        files = {"QQQ": file(("2026-02-27", 100), ("2026-03-30", 110), ("2026-03-31", 120)),
+                 "AAA": file(("2026-02-27", 10), ("2026-03-30", 12), ("2026-03-31", 12)),
+                 "BBB": file(("2026-02-26", 10), ("2026-03-31", 14)),  # no close on 03-30: its last one counts
+                 "NEW": file(("2026-03-30", 10), ("2026-03-31", 50))}  # younger than 1M: left out
+        out = versus({"T": ["AAA", "BBB", "NEW"], "Young": ["NEW"]}, files, "QQQ")
+        self.assertEqual(out, {"dates": {"1m": ["2026-03-30", "2026-03-31"]},
+                               "gaps": {"T": {"1m": [0.0, 0.1]}, "Young": {}}})
+        self.assertEqual(versus({"T": ["AAA"]}, files, None), {"dates": {}, "gaps": {"T": {}}})
+
     def test_directory(self):
         self.assertEqual([f["ticker"] for f in parse(DIRECTORY)], ["AAA", "BBB", "CCC"])
         with self.assertRaises(ValueError):
@@ -242,6 +254,7 @@ class PipelineTests(unittest.TestCase):
                              [("XLU", "Utilities", {"1m", "3m", "6m", "1y", "ytd", "1w", "1m_prev", "3m_prev", "6m_prev", "1y_prev", "ytd_prev"})])
             # Stub prices run 2022-01-03 to Fri 2026-01-02; last 3 calendar years = 785 weekdays from 2023-01-02.
             self.assertEqual(result["data_as_of"], "2026-01-02")
+            self.assertEqual(set(json.loads((path / "versus.json").read_text())["gaps"]["Semiconductors"]), {"1m", "3m", "6m", "ytd", "1y"})
             prices = json.loads((path / "prices/AAA.json").read_text())
             self.assertEqual(set(prices), {"ticker", "dates", "adjusted_close"})
             self.assertEqual(prices["ticker"], "AAA")

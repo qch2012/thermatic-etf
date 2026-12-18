@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trendShade, themeTrend, bucket, improvement, arrowColor, leaders, rebaseYear, chartStart } = require('../site/trend.js');
+const { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, leaders, rebaseYear, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -60,4 +60,14 @@ test('arrow colour: green better, red worse, stronger for bigger changes, capped
   assert.equal(arrowColor(0), 'rgba(0, 120, 45, 0.40)');
   assert.equal(arrowColor(-0.05), 'rgba(190, 20, 20, 0.70)');
   assert.equal(arrowColor(0.3), 'rgba(0, 120, 45, 1.00)');
+});
+
+test('versus the benchmark: most days and the end, each by more than 1 point', () => {
+  const name = gaps => versusGroup(gaps)?.name;
+  assert.equal(name([0.02, 0.03, 0.05]), 'Beating');
+  assert.equal(name([-0.02, -0.03, 0, 0.05]), 'Late jump');
+  assert.equal(name([0.02, 0.03, 0.04, -0.01]), 'Faded');
+  assert.equal(name([0.005, 0.01, 0.005]), 'Lagging');  // tracks it
+  assert.equal(name([0.02, -0.02]), 'Lagging');  // half the days is not most
+  assert.equal(versusGroup(undefined), null);
 });

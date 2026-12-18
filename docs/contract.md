@@ -89,6 +89,13 @@ How `pipeline/method.py` computes them, so the browser can reproduce them exactl
 - Rank inside a theme, eligible funds only, sorted by: `score` descending, then `net_assets` descending, then `ticker` ascending (string order). Rank 1 = first.
 - Gates, windows and percentiles are fixed by the pipeline; only the weights change in the browser.
 
+## Theme vs benchmark file (SPEC 6.8)
+
+Path: `site/data/versus.json`, compact. `{"dates": {period: [date, ...]}, "gaps": {theme: {period: [number, ...]}}}`, periods `1m`, `3m`, `6m`, `ytd`, `1y`.
+
+- `gaps`: the theme's return minus the benchmark's on each benchmark trading day after the period's start, both since that start, as a fraction. Theme return = median of its eligible funds, leaving out those younger than the period. Same length as `dates[period]`.
+- Keys are themes in `themes`. A period is missing when no fund is old enough; both objects hold no periods when `benchmark` is `null`. Display only, never scored. The site hides the comparison when the file is missing.
+
 ## Price files (for charts, #6)
 
 Path: `site/data/prices/<TICKER>.json`, one per fund that has at least one adjusted close, plus the benchmark and each reference fund.
