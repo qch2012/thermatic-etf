@@ -97,7 +97,16 @@ function versusGroup(gaps) {
   return { name: ahead > 0.5 ? (end > 0.01 ? 'Beating' : 'Faded') : (end > 0.01 ? 'Late jump' : 'Lagging'), ahead, end };
 }
 
-if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+// How many of a theme's funds ended the period ahead of the benchmark (by more than 1 point). Split = at least a third of them on
+// each side, so the median describes neither. null without a benchmark or with fewer than 2 funds old enough.
+function fundSplit(funds, benchmarkTrend, key) {
+  const values = funds.map(f => f.trend?.[key]).filter(v => v != null), total = values.length;
+  if (benchmarkTrend?.[key] == null || total < 2) return null;
+  const ahead = values.filter(v => v - benchmarkTrend[key] > 0.01).length;
+  return { ahead, total, split: Math.min(ahead, total - ahead) * 3 >= total };
+}
+
+if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -150,7 +159,30 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   let versus = null;  // versus.json: each theme's daily gap to the benchmark; null when missing
   const versusText = v => `ahead of ${benchmark} on ${Math.round(v.ahead * 100)}% of days, ended ${Math.abs(v.end * 100).toFixed(1)} points ${v.end >= 0 ? 'ahead' : 'behind'}`;
   const versusWhy = name => `${name} vs ${benchmark}: ${VERSUS_GROUPS.find(g => g[0] === name)[1]} Ahead = by more than 1 point since the period began.`;
-  const renderVersus = (box, theme) => {
+  const splitText = s => `${s.ahead} of ${s.total} funds ended ahead of ${benchmark}${s.split ? '. Split: the funds disagree, so the theme number describes neither side well' : ''}.`;
+  // Each fund's own group, from its price file, measured on the same days as versus.json.
+  const renderFundGroups = async (box, funds) => {
+    const load = t => loadPrices(t).catch(() => null);
+    const [base, ...files] = await Promise.all([benchmark, ...funds.map(f => f.ticker)].map(load));
+    if (!base) return;
+    const end = base.dates.at(-1), start = periodStart(end, box.dataset.period);  // not `period`: it may have changed while loading
+    const line = f => f && rebaseYear(f.dates, f.adjusted_close, end, start);
+    const zero = line(base);
+    if (!zero) return;
+    const results = files.map((f, i) => {
+      const own = line(f);
+      return own && { ticker: funds[i].ticker, ...versusGroup(gapTo(zero, own).values.slice(1).map(v => -v / 100)) };
+    }).filter(r => r?.name);
+    for (const [name] of VERSUS_GROUPS) {
+      const inGroup = results.filter(r => r.name === name);
+      if (!inGroup.length) continue;
+      const row = el('div');
+      row.append(Object.assign(el('b', name), { title: versusWhy(name) }));
+      for (const r of inGroup) row.append(Object.assign(el('span', r.ticker), { title: `${r.ticker}: ${versusText(r)}.` }));
+      box.append(row);
+    }
+  };
+  const renderVersus = (box, theme, funds) => {
     const gaps = versus?.gaps[theme]?.[period], v = versusGroup(gaps);
     if (!v) return box.replaceChildren();
     const name = CHART_PERIODS.find(p => p[0] === period)[1], dates = versus.dates[period];
@@ -169,7 +201,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       { ticker: theme, dates, values: gaps.map(g => g * 100), color: LINE_COLORS[0], area: true },
       { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true },
     ], null, null, summary, false, Math.max(56, 12 + theme.length * 6.5));
-    box.prepend(el('h3', `Performance vs ${benchmark}`), stats);
+    const split = fundSplit(funds, benchmarkTrend, period), each = el('div', null, 'versus-funds');
+    if (split) stats.append(Object.assign(el('span', `${split.split ? '◐ ' : ''}${split.ahead}/${split.total} funds`), { title: splitText(split) }));
+    each.dataset.period = period;
+    if (split) renderFundGroups(each, funds);
+    box.prepend(el('h3', `Performance vs ${benchmark}`), stats, each);
   };
   const renderChart = async (box, funds, benchmark, label) => {
     redrawChart = () => renderChart(box, funds, benchmark, label);
@@ -313,7 +349,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const holdings = el('div', null, 'snapshot-box');
     holdings.append(el('p', 'Loading holdings…', 'note'));
     const versusBox = el('div', null, 'trend-chart');
-    redrawVersus = () => renderVersus(versusBox, theme);
+    redrawVersus = () => renderVersus(versusBox, theme, all);
     detail.replaceChildren(table, chart, versusBox, snapshot, holdings);
     const loading = loadHoldings(all);
     loading.then(files => renderHoldings(holdings, all, files));
@@ -445,7 +481,9 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const groups = ranked.map(r => versusGroup(versus?.gaps[r.theme]?.[period]));
     ranked.forEach((r, i) => {
       if (versusFilter && groups.some(Boolean) && groups[i]?.name !== versusFilter) return;
-      const node = tile(`${i + 1}. ${r.theme}`, r.trend, null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
+      const split = fundSplit(r.members, benchmarkTrend, period);
+      const node = tile(`${i + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
+      if (split?.split) node.querySelector('.tag').title = splitText(split);
       if (groups[i]) node.title = `${groups[i].name}: ${versusText(groups[i])}. ${node.title}`;
       list.append(node);
     });
