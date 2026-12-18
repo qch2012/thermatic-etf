@@ -373,6 +373,41 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // Leaders: every theme in one list, best return first, for the chosen period. The buttons re-sort it in place
   // and redraw the chart in the side panel over the same period.
+  // Chart under the Leaders tiles: each shown theme's daily gap to the benchmark (dashed, flat at zero). The first 5 are coloured and
+  // labelled, with the same colour on the tile's edge; the rest are grey. Hovering a tile or a line highlights both; a line opens its theme.
+  const leadersChart = tiles => {
+    const box = el('div', null, 'trend-chart leaders-chart');
+    const shown = tiles.filter(t => versus?.gaps[t.dataset.theme]?.[period]);
+    if (!shown.length) return box;
+    const dates = versus.dates[period];
+    const colors = ['#00599b', '#c2570c', '#0e9f8e', '#8e1b57', '#8f7bea'];  // validated: all pairs tell apart, colour-blind too
+    const series = shown.map((t, i) => ({ ticker: t.dataset.theme, dates, values: versus.gaps[t.dataset.theme][period].map(g => g * 100), color: colors[i] ?? OTHER_COLOR }));
+    const named = series.slice(0, colors.length), others = series.length - named.length;
+    named.forEach((s, i) => { shown[i].style.borderLeft = `4px solid ${s.color}`; });
+    const zero = { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true };
+    const summary = `Gap to ${benchmark} in points since the period began, for ${series.length} theme${series.length === 1 ? '' : 's'}.`;
+    box.innerHTML = chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, null, summary, false,
+      Math.max(56, 12 + 6.5 * Math.max(...named.map(s => s.ticker.length))));
+    box.prepend(el('h3', `Gap to ${benchmark}, in points`));
+    if (others) box.append(el('p', `Grey: the other ${others}. Hover over a theme to find its line.`, 'note'));
+    const svg = box.querySelector('svg');
+    for (const t of shown) {
+      const line = [...svg.querySelectorAll('polyline')].find(p => p.dataset.ticker === t.dataset.theme);
+      const hit = line.cloneNode();  // wide and invisible, since a thin line is hard to hit
+      hit.setAttribute('class', 'hit');
+      hit.append(document.createElementNS(svg.namespaceURI, 'title'));
+      hit.firstChild.textContent = t.dataset.theme;
+      svg.append(hit);
+      const hot = on => () => [svg, line, t].forEach(n => n.classList.toggle('hot', on));
+      for (const node of [t, hit]) {
+        node.addEventListener('mouseenter', hot(true));
+        node.addEventListener('mouseleave', hot(false));
+      }
+      hit.addEventListener('click', () => t.click());
+    }
+    return box;
+  };
+
   // The second row filters by how the theme did against the benchmark over the whole period; ranks stay those of the full list.
   let versusFilter = null;
   const renderLeaders = (rows, box = el('section', null, 'bucket bucket-leaders')) => {
@@ -411,7 +446,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
     box.replaceChildren(el('h3', `Leaders: ${up} of ${ranked.length} themes up over ${label}`),
       el('p', 'All themes ranked by their return over the chosen period, best first. Many themes up at once means a broad rise; few means only some are leading.', 'why'),
-      buttons, filter, list);
+      buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
     return box;
   };
 
