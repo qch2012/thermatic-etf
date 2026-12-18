@@ -1,27 +1,27 @@
 {
   "ticker": "WELD",
   "as_of": "2026-12-16",
-  "fetched_at": "2026-12-17T02:48:10.785720+00:00",
+  "fetched_at": "2026-12-18T01:45:50.242693+00:00",
   "stale": false,
   "source": "https://temaetfs.com/hubfs/Website/Holdings/WELD-holdings-{mdy}.csv",
   "holdings": [
     {
-      "name": "PARKER-HANNIFIN CORP",
-      "ticker": "PH",
-      "asset_type": "Equity",
-      "weight": 0.0733,
-      "cusip": "701094104",
-      "location": "United States",
-      "company": "cusip:701094104"
-    },
-    {
       "name": "TIMKEN CO/THE",
       "ticker": "TKR",
       "asset_type": "Equity",
-      "weight": 0.0727,
+      "weight": 0.0726,
       "cusip": "887389104",
       "location": "United States",
       "company": "cusip:887389104"
+    },
+    {
+      "name": "PARKER-HANNIFIN CORP",
+      "ticker": "PH",
+      "asset_type": "Equity",
+      "weight": 0.0726,
+      "cusip": "701094104",
+      "location": "United States",
+      "company": "cusip:701094104"
     },
     {
       "name": "GATES INDUSTRIAL CORP LTD",
@@ -36,7 +36,7 @@
       "name": "APPLIED INDUSTRIAL TECHNOLOGIES INC",
       "ticker": "AIT",
       "asset_type": "Equity",
-      "weight": 0.0663,
+      "weight": 0.0659,
       "cusip": "03820C105",
       "location": "United States",
       "company": "cusip:03820C105"
@@ -45,7 +45,7 @@
       "name": "COGNEX CORP",
       "ticker": "CGNX",
       "asset_type": "Equity",
-      "weight": 0.0647,
+      "weight": 0.0653,
       "cusip": "192422103",
       "location": "United States",
       "company": "cusip:192422103"
@@ -54,7 +54,7 @@
       "name": "INGERSOLL RAND INC",
       "ticker": "IR",
       "asset_type": "Equity",
-      "weight": 0.0625,
+      "weight": 0.0609,
       "cusip": "45687V106",
       "location": "United States",
       "company": "cusip:45687V106"
@@ -63,7 +63,7 @@
       "name": "TEREX CORP",
       "ticker": "TEX",
       "asset_type": "Equity",
-      "weight": 0.0601,
+      "weight": 0.0603,
       "cusip": "880779103",
       "location": "United States",
       "company": "cusip:880779103"
@@ -72,7 +72,7 @@
       "name": "ROCKWELL AUTOMATION INC",
       "ticker": "ROK",
       "asset_type": "Equity",
-      "weight": 0.06,
+      "weight": 0.0598,
       "cusip": "773903109",
       "location": "United States",
       "company": "cusip:773903109"
@@ -81,82 +81,73 @@
       "name": "CATERPILLAR INC",
       "ticker": "CAT",
       "asset_type": "Equity",
-      "weight": 0.0569,
+      "weight": 0.0579,
       "cusip": "149123101",
       "location": "United States",
       "company": "cusip:149123101"
     },
     {
-      "name": "ATI INC",
-      "ticker": "ATI",
-      "asset_type": "Equity",
-      "weight": 0.0549,
-      "cusip": "01741R102",
-      "location": "United States",
-      "company": "cusip:01741R102"
-    },
-    {
-      "name": "NOVANTA INC",
-      "ticker": "NOVT",
-      "asset_type": "Equity",
-      "weight": 0.0544,
-      "cusip": "67000B104",
-      "location": "Canada",
-      "company": "cusip:67000B104"
-    },
-    {
-      "name": "AMETEK INC",
-      "ticker": "AME",
-      "asset_type": "Equity",
-      "weight": 0.0481,
-      "cusip": "031100100",
-      "location": "United States",
-      "company": "cusip:031100100"
-    },
-    {
-      "name": "POWELL INDUSTRIES INC",
-      "ticker": "POWL",
-      "asset_type": "Equity",
-      "weight": 0.0481,
-      "cusip": "739128106",
-      "location": "United States",
-      "company": "cusip:739128106"
-    },
-    {
       "name": "EATON CORP PLC",
       "ticker": "ETN",
       "asset_type": "Equity",
-      "weight": 0.044,
+      "weight": 0.0562,
       "cusip": "G29183103",
       "location": "Ireland",
       "company": "cusip:G29183103"
     },
     {
-      "name": "LINDE PLC",
-      "ticker": "LIN",
+      "name": "NOVANTA INC",
+      "ticker": "NOVT",
       "asset_type": "Equity",
-      "weight": 0.0286,
-      "cusip": "G54950103",
-      "location": "Ireland",
-      "company": "cusip:G54950103"
+      "weight": 0.0549,
+      "cusip": "67000B104",
+      "location": "Canada",
+      "company": "cusip:67000B104"
     },
     {
-      "name": "API GROUP CORP",
-      "ticker": "APG",
+      "name": "ATI INC",
+      "ticker": "ATI",
       "asset_type": "Equity",
-      "weight": 0.0253,
-      "cusip": "00187Y100",
+      "weight": 0.0548,
+      "cusip": "01741R102",
       "location": "United States",
-      "company": "cusip:00187Y100"
+      "company": "cusip:01741R102"
+    },
+    {
+      "name": "POWELL INDUSTRIES INC",
+      "ticker": "POWL",
+      "asset_type": "Equity",
+      "weight": 0.0489,
+      "cusip": "739128106",
+      "location": "United States",
+      "company": "cusip:739128106"
+    },
+    {
+      "name": "AMETEK INC",
+      "ticker": "AME",
+      "asset_type": "Equity",
+      "weight": 0.0479,
+      "cusip": "031100100",
+      "location": "United States",
+      "company": "cusip:031100100"
     },
     {
       "name": "UNITED RENTALS INC",
       "ticker": "URI",
       "asset_type": "Equity",
-      "weight": 0.025,
+      "weight": 0.0252,
       "cusip": "911363109",
       "location": "United States",
       "company": "cusip:911363109"
+    },
+    {
+      "name": "API GROUP CORP",
+      "ticker": "APG",
+      "asset_type": "Equity",
+      "weight": 0.0249,
+      "cusip": "00187Y100",
+      "location": "United States",
+      "company": "cusip:00187Y100"
     },
     {
       "name": "SPX TECHNOLOGIES INC",
@@ -171,16 +162,25 @@
       "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0149,
+      "weight": 0.0155,
       "cusip": "874039100",
       "location": "Taiwan",
       "company": "cusip:874039100"
     },
     {
+      "name": "LINDE PLC",
+      "ticker": "LIN",
+      "asset_type": "Equity",
+      "weight": 0.0147,
+      "cusip": "G54950103",
+      "location": "Ireland",
+      "company": "cusip:G54950103"
+    },
+    {
       "name": "EMERSON ELECTRIC CO",
       "ticker": "EMR",
       "asset_type": "Equity",
-      "weight": 0.0126,
+      "weight": 0.0125,
       "cusip": "291011104",
       "location": "United States",
       "company": "cusip:291011104"
@@ -198,7 +198,7 @@
       "name": "ABB LTD",
       "ticker": "ABBNY",
       "asset_type": "Equity",
-      "weight": 0.0109,
+      "weight": 0.0108,
       "cusip": "000375204",
       "location": "Switzerland",
       "company": "cusip:000375204"
@@ -207,7 +207,7 @@
       "name": "PACCAR INC",
       "ticker": "PCAR",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.01,
       "cusip": "693718108",
       "location": "United States",
       "company": "cusip:693718108"
@@ -216,7 +216,7 @@
       "name": "CASH & CASH EQUIVALENTS",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0044,
+      "weight": 0.0065,
       "company": null
     }
   ]
