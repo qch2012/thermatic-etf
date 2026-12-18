@@ -77,10 +77,10 @@ function leaders(rows, key) {
 // Theme vs the benchmark over the whole period, from its daily gaps (versus.json). A day, or the end, counts as ahead only when
 // the gap is over 1 point, so a theme that just tracks the benchmark is Lagging. null without gaps.
 const VERSUS_GROUPS = [
-  ['Beating', 'Ahead on most days and at the end.'],
-  ['Late jump', 'Behind or level on most days, but ahead at the end.'],
-  ['Faded', 'Ahead on most days, but not at the end.'],
-  ['Lagging', 'Behind or level on most days and at the end.'],
+  ['Beating', 'Ahead on more than half the days, and still ahead at the end.'],
+  ['Late jump', 'Ahead at the end, but not on most days. The lead came late.'],
+  ['Faded', 'Ahead on more than half the days, but not at the end. It lost its lead.'],
+  ['Lagging', 'Not ahead on most days, and not at the end. Includes themes that only track it.'],
 ];
 function versusGroup(gaps) {
   if (!gaps?.length) return null;
@@ -139,6 +139,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   let redrawVersus = null;  // the open theme's gap chart, redrawn along with the chart above it; null for the defensive sectors
   let versus = null;  // versus.json: each theme's daily gap to the benchmark; null when missing
   const versusText = v => `ahead of ${benchmark} on ${Math.round(v.ahead * 100)}% of days, ended ${Math.abs(v.end * 100).toFixed(1)} points ${v.end >= 0 ? 'ahead' : 'behind'}`;
+  const versusWhy = name => `${name} vs ${benchmark}: ${VERSUS_GROUPS.find(g => g[0] === name)[1]} Ahead = by more than 1 point since the period began.`;
   const renderVersus = (box, theme) => {
     const gaps = versus?.gaps[theme]?.[period], v = versusGroup(gaps);
     if (!v) return box.replaceChildren();
@@ -148,7 +149,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       { ticker: 'Theme', dates, values: gaps.map(g => g * 100), color: LINE_COLORS[0] },
       { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true },
     ], null, null, summary);
-    box.prepend(el('h3', `${v.name} vs ${benchmark}`));
+    box.prepend(Object.assign(el('h3', `${v.name} vs ${benchmark}`), { title: versusWhy(v.name) }));
     box.append(el('p', summary, 'note'));
   };
   const renderChart = async (box, funds, benchmark, label) => {
@@ -389,10 +390,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!list.children.length) list.append(el('p', 'None right now.', 'why'));
     const filter = el('div', null, 'periods');
     if (groups.some(Boolean)) {
-      filter.append(el('span', `vs ${benchmark}`, 'note'));
-      for (const [name, why] of [[null, 'Every theme.'], ...VERSUS_GROUPS]) {
+      filter.append(Object.assign(el('span', `vs ${benchmark}`, 'note'), { title: `How each theme did against ${benchmark} on every day of the period, not just at the end.` }));
+      for (const name of [null, ...VERSUS_GROUPS.map(g => g[0])]) {
         const count = name ? groups.filter(g => g?.name === name).length : ranked.length;
-        const button = Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button', title: why });
+        const button = Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button', title: name ? versusWhy(name) : 'Every theme, no filter.' });
         button.setAttribute('aria-pressed', String(name === versusFilter));
         button.addEventListener('click', () => { versusFilter = name; renderLeaders(rows, box); });
         filter.append(button);
