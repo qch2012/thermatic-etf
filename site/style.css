@@ -214,6 +214,9 @@ a.snapshot-ticker:hover { border-color: var(--color-accent); }
 .snapshot-note { margin: var(--space-3xs) 0 0; font-size: var(--text-xs); color: var(--color-ink-2); }
 .trend-chart svg.chart { max-height: 20rem; }
 .trend-chart svg.chart polyline { stroke-width: 2.5; }
+.trend-chart svg.chart:has(.bold) polyline { stroke-width: 2; }
+.trend-chart svg.chart polyline.bold { stroke-width: 5; stroke-linejoin: round; }
+svg.chart text.bold { font-weight: 700; }
 .leaders-chart svg.chart polyline[stroke="#7d8a96"] { stroke-width: 1; stroke-opacity: .6; }
 .leaders-chart svg.hot polyline:not(.hot, .hit) { stroke-opacity: .2; }
 .leaders-chart svg.chart polyline.hot { stroke-width: 4; stroke-opacity: 1; }

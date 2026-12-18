@@ -17,13 +17,16 @@ function trendShade(value, cap) {
   return value >= 0 ? `rgba(26, 140, 60, ${alpha.toFixed(2)})` : `rgba(200, 40, 40, ${alpha.toFixed(2)})`;
 }
 
+const median = values => {
+  const sorted = [...values].sort((a, b) => a - b), mid = sorted.length >> 1;
+  return !sorted.length ? null : sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+};
+
 // Theme return per period = median of its funds, so one wild fund can't drag the whole theme.
 function themeTrend(funds) {
   const out = {};
   for (const key of [...TREND_PERIODS.flatMap(p => [p[0], `${p[0]}_prev`]), '1w']) {
-    const values = funds.map(f => f.trend?.[key]).filter(v => v != null).sort((a, b) => a - b);
-    const mid = values.length >> 1;
-    out[key] = !values.length ? null : values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
+    out[key] = median(funds.map(f => f.trend?.[key]).filter(v => v != null));
   }
   return out;
 }
@@ -146,14 +149,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // Chart over the chosen period (1M, 3M, 6M, YTD or 1Y) (or since the funds' first shared date, if one is younger), of some funds plus
   // the benchmark (dashed), each labelled at its end; no other lines. Lines are gaps to the benchmark, so it is flat at zero; without
   // a benchmark price file they are rebased to 100 instead. Used for a theme's top 3 and for the defensive sectors.
-  // With `theme` ({name, funds}) it also draws the theme's median gap, shaded, and lists every fund by its own result.
+  // With `theme` ({name, funds}) it also draws the theme's median gap, thick and shaded, and lists every fund by its own result.
+  // When no fund covers the period, the median is taken from the chart's start instead, and the results are left out.
   // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
   // and the choice carries over to the next chart opened.
   // Drawing, price loading and live ranks are the Funds tab's (app.js loadPrices / chartSvg / rankOf, shared globals),
   // so the top 3 follow the score-weight sliders.
   const BENCHMARK_COLOR = '#18232c';
   const LINE_COLORS = ['#00599b', '#c2570c', '#0e9f8e', '#8e1b57', '#8f7bea'];  // validated: all pairs tell apart, colour-blind too
-  const THEME_COLOR = '#56616b';
+  const THEME_COLOR = BENCHMARK_COLOR;  // thick and solid, against the benchmark's thin dashes
   const short = name => name.split(/,| & /)[0];  // "Genomics & gene editing" -> "Genomics", for the line ends
   const points = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
   let benchmark = null, benchmarkTrend = null;  // screen.json `benchmark` (QQQ) and its `benchmark_trend`
@@ -204,7 +208,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const gaps = theme && versus?.gaps[theme.name]?.[period], result = versusGroup(gaps);
     const tickers = funds.concat(benchmark ? [benchmark] : []);
     const files = (await Promise.allSettled(tickers.map(loadPrices))).map(r => r.status === 'fulfilled' ? r.value : null);
-    const peers = result ? await Promise.all(theme.funds.map(f => loadPrices(f.ticker).catch(() => null))) : [];
+    const peers = theme && benchmark ? await Promise.all(theme.funds.map(f => loadPrices(f.ticker).catch(() => null))) : [];
     if (box.dataset.token !== token) return;
     const end = files.filter(Boolean).map(f => f.dates.at(-1)).sort().at(-1);
     // The theme's median covers the whole period, so next to it a younger fund is left out instead of shortening the chart.
@@ -219,16 +223,23 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!series.length) return box.replaceChildren(el('p', `No chart: ${notes.join('; ')}.`, 'note'));
     const base = series.find(s => s.dash);
     const lines = base ? series.map(s => ({ ...s, ...gapTo(s, base) })) : series;
-    const full = result && base, own = lines.filter(s => !s.dash);
-    if (full && theme.funds.length === 1 && own.length) own[0].area = true;  // one fund: it is the median
-    else if (full) lines.unshift({ ticker: theme.name, short: short(theme.name), color: THEME_COLOR, area: true,
-      dates: [base.dates[0], ...versus.dates[period]], values: [0, ...gaps.map(g => g * 100)] });
+    const own = lines.filter(s => !s.dash), only = theme?.funds.length === 1;
+    const peerLines = !base ? [] : peers.map((f, i) => f && { ticker: theme.funds[i].ticker, ...rebaseYear(f.dates, f.adjusted_close, end, start) }).filter(l => l?.dates);
+    if (peerLines.length) {
+      if (only) lines.splice(lines.indexOf(own[0]), 1);  // the fund is the median: one line, not two on top of each other
+      const peerGaps = peerLines.map(l => gapTo(base, l).values);  // benchmark minus fund, on the benchmark's days
+      lines.unshift({ ticker: theme.name, short: short(theme.name), color: THEME_COLOR, area: true, bold: true, ...(result
+        ? { dates: [base.dates[0], ...versus.dates[period]], values: [0, ...gaps.map(g => g * 100)] }
+        : { dates: base.dates, values: base.dates.map((_, n) => -median(peerGaps.map(g => g[n]))) }) });
+    }
+    const full = result && peerLines.length;
     const name = CHART_PERIODS.find(p => p[0] === period)[1];
     const summary = `${label}${base ? ` minus ${benchmark}` : ''}, ${start === periodStart(end, period) ? (period === 'ytd' ? 'year to date' : `last ${name}`) : `from ${start} (first date all of them share, since one is younger than ${name})`} to ${end}, ${base ? 'in points' : 'rebased to 100'}.${notes.length ? ` ${notes.join('; ')}.` : ''}`;
     // Legend carries each line's end value, since the lines have no labels of their own.
     const ending = v => base ? points(v) : v.toFixed(0);
-    const legend = lines.filter(s => !full || !own.includes(s)).map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}`}"></i>`
-      + `${esc(s.ticker)}${s.dash ? ' (benchmark)' : full ? ' (median fund)' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
+    const legend = lines.filter(s => !full || !own.includes(s)).map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}${s.bold ? ';height:5px' : ''}`}"></i>`
+      + (s.bold ? `<b>${esc(s.ticker)}</b> ${only ? `(only fund: ${esc(theme.funds[0].ticker)})` : `(median of ${peerLines.length} fund${peerLines.length === 1 ? '' : 's'})`}` : esc(s.ticker))
+      + `${s.dash ? ' (benchmark)' : full ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
     const buttons = el('div', null, 'periods');
     for (const [key, text] of CHART_PERIODS) {
       const button = el('button', text);
@@ -237,12 +248,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label, theme); redrawLeaders?.(); });
       buttons.append(button);
     }
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, null, base ? null : 100, summary, false, full ? Math.max(56, 12 + short(theme.name).length * 6.5) : 56)}`;
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, null, base ? null : 100, summary, false, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
     box.prepend(buttons, ...(base ? [el('h3', `Performance vs ${benchmark}, in points`)] : []));
     if (full) {
-      const peerLines = peers.map((f, i) => f && { ticker: theme.funds[i].ticker, ...rebaseYear(f.dates, f.adjusted_close, end, start) }).filter(l => l?.dates);
       box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period)),
-        versusFunds(peerLines, base, new Map(own.map(s => [s.ticker, s.color]))));
+        versusFunds(peerLines, base, new Map(own.map(s => [s.ticker, only ? THEME_COLOR : s.color]))));
     }
     box.append(el('p', summary, 'note'));
   };

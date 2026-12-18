@@ -309,7 +309,8 @@ function chartSvg(series, shade, baseline, label, rank = false, right = 56) {
         out.push(`<polygon class="area-${side}" points="${x(Date.parse(s.dates[0]) / DAY).toFixed(1)},${y(0).toFixed(1)} ${edge} ${x(Date.parse(s.dates.at(-1)) / DAY).toFixed(1)},${y(0).toFixed(1)}"/>`);
       }
     }
-    out.push(`<polyline data-ticker="${esc(s.ticker)}" points="${points}" fill="none" stroke="${s.color}" stroke-width="${s.color === OTHER_COLOR ? 1 : 2}"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`);
+    const bold = s.bold ? ' class="bold"' : '';
+    out.push(`<polyline${bold} data-ticker="${esc(s.ticker)}" points="${points}" fill="none" stroke="${s.color}" stroke-width="${s.color === OTHER_COLOR ? 1 : 2}"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`);
     if (rank) s.values.forEach((v, i) => out.push(`<circle cx="${x(Date.parse(s.dates[i]) / DAY).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.5" fill="${s.color}"/>`));
   }
   // direct labels on the colored lines, nudged apart so they don't overlap
@@ -317,7 +318,7 @@ function chartSvg(series, shade, baseline, label, rank = false, right = 56) {
   series.filter(s => s.color !== OTHER_COLOR && !s.noLabel).map(s => ({ s, y: y(s.values.at(-1)) }))
     .sort((a, b) => a.y - b.y).forEach(item => {
       lastY = Math.max(item.y, lastY + 13);
-      out.push(`<text x="${x(Date.parse(item.s.dates.at(-1)) / DAY) + 5}" y="${lastY + 4}" fill="${item.s.color}">${esc(item.s.short ?? item.s.ticker)}</text>`);
+      out.push(`<text${item.s.bold ? ' class="bold"' : ''} x="${x(Date.parse(item.s.dates.at(-1)) / DAY) + 5}" y="${lastY + 4}" fill="${item.s.color}">${esc(item.s.short ?? item.s.ticker)}</text>`);
     });
   out.push('</svg>');
   return out.join('');
