@@ -152,14 +152,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const fill = el('i');
     fill.style.width = `${days}%`;
     bar.append(fill);
-    stats.append(Object.assign(el('h3', v.name), { title: versusWhy(v.name) }), bar, el('span', `${days}%`),
+    stats.append(Object.assign(el('b', v.name), { title: versusWhy(v.name) }), bar, el('span', `${days}%`),
       Object.assign(el('b', `${{ up: '▲', down: '▼', level: '≈' }[side]} ${end > 0 ? '+' : ''}${end.toFixed(1)}`, `versus-${side}`),
         { title: `Ended ${Math.abs(end).toFixed(1)} points ${end >= 0 ? 'ahead of' : 'behind'} ${benchmark}${side === 'level' ? ' (within 1 point: level)' : ''}.` }));
     box.innerHTML = chartSvg([
       { ticker: theme, dates, values: gaps.map(g => g * 100), color: LINE_COLORS[0], area: true },
       { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true },
     ], null, null, summary, false, Math.max(56, 12 + theme.length * 6.5));
-    box.prepend(stats);
+    box.prepend(el('h3', `Performance vs ${benchmark}`), stats);
   };
   const renderChart = async (box, funds, benchmark, label) => {
     redrawChart = () => renderChart(box, funds, benchmark, label);
