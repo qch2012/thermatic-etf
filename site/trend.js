@@ -374,22 +374,24 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // Leaders: every theme in one list, best return first, for the chosen period. The buttons re-sort it in place
   // and redraw the chart in the side panel over the same period.
   // Chart under the Leaders tiles: each shown theme's daily gap to the benchmark (dashed, flat at zero). The first 5 are coloured and
-  // labelled, with the same colour on the tile's edge; the rest are grey. Hovering a tile or a line highlights both; a line opens its theme.
+  // named in the legend, with the same colour on the tile's edge; the rest are grey. Hovering a tile or a line highlights both; a line opens its theme.
   const leadersChart = tiles => {
     const box = el('div', null, 'trend-chart leaders-chart');
     const shown = tiles.filter(t => versus?.gaps[t.dataset.theme]?.[period]);
     if (!shown.length) return box;
     const dates = versus.dates[period];
     const colors = ['#00599b', '#c2570c', '#0e9f8e', '#8e1b57', '#8f7bea'];  // validated: all pairs tell apart, colour-blind too
-    const series = shown.map((t, i) => ({ ticker: t.dataset.theme, dates, values: versus.gaps[t.dataset.theme][period].map(g => g * 100), color: colors[i] ?? OTHER_COLOR }));
+    const series = shown.map((t, i) => ({ ticker: t.dataset.theme, dates, values: versus.gaps[t.dataset.theme][period].map(g => g * 100), color: colors[i] ?? OTHER_COLOR, noLabel: true }));
     const named = series.slice(0, colors.length), others = series.length - named.length;
     named.forEach((s, i) => { shown[i].style.borderLeft = `4px solid ${s.color}`; });
-    const zero = { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true };
+    const zero = { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true, noLabel: true };
     const summary = `Gap to ${benchmark} in points since the period began, for ${series.length} theme${series.length === 1 ? '' : 's'}.`;
-    box.innerHTML = chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, null, summary, false,
-      Math.max(56, 12 + 6.5 * Math.max(...named.map(s => s.ticker.length))));
+    const legend = named.map(s => `<li><i style="background:${s.color}"></i>${esc(s.ticker)}</li>`).join('')
+      + `<li><i style="border-top:2px dashed ${zero.color};height:0"></i>${esc(benchmark)}</li>`
+      + (others ? `<li><i style="background:${OTHER_COLOR}"></i>${others} other${others === 1 ? '' : 's'}</li>` : '');
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, null, summary, false, 12)}`;
     box.prepend(el('h3', `Gap to ${benchmark}, in points`));
-    if (others) box.append(el('p', `Grey: the other ${others}. Hover over a theme to find its line.`, 'note'));
+    if (others) box.append(el('p', 'Hover over a theme to find its line.', 'note'));
     const svg = box.querySelector('svg');
     for (const t of shown) {
       const line = [...svg.querySelectorAll('polyline')].find(p => p.dataset.ticker === t.dataset.theme);
