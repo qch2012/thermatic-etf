@@ -104,6 +104,10 @@ html { scroll-padding-top: 4rem; }
 .lede { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 details.how { margin: var(--space-2xs) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 details.how p { max-width: 60rem; }
+details.how dl { display: grid; grid-template-columns: max-content minmax(0, 44rem); gap: var(--space-2xs) var(--space-sm); margin: var(--space-xs) 0; }
+details.how dt { font-weight: 650; color: var(--color-ink); }
+details.how dd { margin: 0; }
+@media (max-width: 40rem) { details.how dl { grid-template-columns: 1fr; gap: 0; } details.how dd { margin-bottom: var(--space-2xs); } }
 details > summary { cursor: pointer; color: var(--color-accent); font-size: var(--text-sm); width: fit-content; }
 
 /* ---- Fund table toolbar + weights ------------------------------------------------------------ */
