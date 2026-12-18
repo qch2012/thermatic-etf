@@ -149,7 +149,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // Chart over the chosen period (1M, 3M, 6M, YTD or 1Y) (or since the funds' first shared date, if one is younger), of some funds plus
   // the benchmark (dashed), each labelled at its end; no other lines. Lines are gaps to the benchmark, so it is flat at zero; without
   // a benchmark price file they are rebased to 100 instead. Used for a theme's top 3 and for the defensive sectors.
-  // With `theme` ({name, funds}) it also draws the theme's median gap, thick and shaded, and lists every fund by its own result.
+  // With `theme` ({name, funds}) it also draws the theme's median gap, thick and shaded, and marks how every fund did.
   // When no fund covers the period, the median is taken from the chart's start instead, and the results are left out.
   // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
   // and the choice carries over to the next chart opened.
@@ -169,7 +169,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const splitText = s => `${s.ahead} of ${s.total} funds ended ahead of ${benchmark}${s.split ? '. Split: the funds disagree, so the theme number describes neither side well' : ''}.`;
   // The theme's result as symbols: group name, share of days ahead as a bar (tick = half), where it ended, how many funds agree.
   // The words are in the tooltips.
-  const versusStats = (v, split) => {
+  const versusStats = (v, split, dots) => {
     const days = Math.round(v.ahead * 100), end = v.end * 100, side = end > 1 ? 'up' : end < -1 ? 'down' : 'level';
     const stats = el('div', null, 'versus-stats');
     const bar = Object.assign(el('span', null, 'versus-bar'), { title: `Ahead of ${benchmark} on ${days}% of days. The tick marks half.` });
@@ -179,27 +179,20 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     stats.append(Object.assign(el('b', v.name), { title: versusWhy(v.name) }), bar, el('span', `${days}%`),
       Object.assign(el('b', `${{ up: '▲', down: '▼', level: '≈' }[side]} ${points(end)}`, `versus-${side}`),
         { title: `Ended ${Math.abs(end).toFixed(1)} points ${end >= 0 ? 'ahead of' : 'behind'} ${benchmark}${side === 'level' ? ' (within 1 point: level)' : ''}.` }));
-    if (split) stats.append(Object.assign(el('span', `${split.split ? '◐ ' : ''}${split.ahead}/${split.total} funds`), { title: splitText(split) }));
+    if (split) {
+      dots.append(Object.assign(el('span', `${split.split ? '◐ ' : ''}${split.ahead}/${split.total}`), { title: splitText(split) }));
+      stats.append(dots);
+    }
     return stats;
   };
-  // Every fund under its own group with its end gap, worked out on the same days as versus.json. Charted funds (`colors`: ticker ->
-  // line colour) carry their line's colour, so this is also the chart's legend.
-  const versusFunds = (lines, base, colors) => {
-    const list = el('div', null, 'versus-funds');
-    const results = lines.map(l => ({ ticker: l.ticker, ...versusGroup(gapTo(base, l).values.slice(1).map(v => -v / 100)) })).filter(r => r.name);
-    for (const [name] of VERSUS_GROUPS) {
-      const inGroup = results.filter(r => r.name === name);
-      if (!inGroup.length) continue;
-      const row = el('div');
-      row.append(Object.assign(el('b', name), { title: versusWhy(name) }));
-      for (const r of inGroup) {
-        const item = Object.assign(el('span', `${r.ticker} ${points(r.end * 100)}`), { title: `${r.ticker}: ${versusText(r)}.` });
-        if (colors.has(r.ticker)) item.prepend(Object.assign(el('i'), { style: `background:${colors.get(r.ticker)}` }));
-        row.append(item);
-      }
-      list.append(row);
-    }
-    return list;
+  // One dot per fund, best first: ended ahead (green), level within 1 point (hollow) or behind (red). Ticker and numbers on hover.
+  const versusDots = (lines, base) => {
+    const results = lines.map(l => ({ ticker: l.ticker, ...versusGroup(gapTo(base, l).values.slice(1).map(v => -v / 100)) }))
+      .filter(r => r.name).sort((a, b) => b.end - a.end);
+    const dots = el('span', null, 'versus-dots');
+    dots.append(...results.map(r => Object.assign(el('i', null, r.end > 0.01 ? 'dot-up' : r.end < -0.01 ? 'dot-down' : 'dot-level'),
+      { title: `${r.ticker}: ${r.name}, ${versusText(r)}.` })));
+    return dots;
   };
   const renderChart = async (box, funds, benchmark, label, theme = null) => {
     redrawChart = () => renderChart(box, funds, benchmark, label, theme);
@@ -235,11 +228,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const full = result && peerLines.length;
     const name = CHART_PERIODS.find(p => p[0] === period)[1];
     const summary = `${label}${base ? ` minus ${benchmark}` : ''}, ${start === periodStart(end, period) ? (period === 'ytd' ? 'year to date' : `last ${name}`) : `from ${start} (first date all of them share, since one is younger than ${name})`} to ${end}, ${base ? 'in points' : 'rebased to 100'}.${notes.length ? ` ${notes.join('; ')}.` : ''}`;
-    // Legend carries each line's end value, since the lines have no labels of their own.
+    // Themes: names only, the end value is in the result line above (or here when there is none). Defensive sectors: each end value.
     const ending = v => base ? points(v) : v.toFixed(0);
-    const legend = lines.filter(s => !full || !own.includes(s)).map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}${s.bold ? ';height:5px' : ''}`}"></i>`
+    const legend = lines.map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}${s.bold ? ';height:5px' : ''}`}"></i>`
       + (s.bold ? `<b>${esc(s.ticker)}</b> ${only ? `(only fund: ${esc(theme.funds[0].ticker)})` : `(median of ${peerLines.length} fund${peerLines.length === 1 ? '' : 's'})`}` : esc(s.ticker))
-      + `${s.dash ? ' (benchmark)' : full ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
+      + `${s.dash ? ' (benchmark)' : theme && (full || !s.bold) ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
     const buttons = el('div', null, 'periods');
     for (const [key, text] of CHART_PERIODS) {
       const button = el('button', text);
@@ -251,8 +244,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, null, base ? null : 100, summary, false, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
     box.prepend(buttons, ...(base ? [el('h3', `Performance vs ${benchmark}, in points`)] : []));
     if (full) {
-      box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period)),
-        versusFunds(peerLines, base, new Map(own.map(s => [s.ticker, only ? THEME_COLOR : s.color]))));
+      box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period), versusDots(peerLines, base)));
     }
     box.append(el('p', summary, 'note'));
   };

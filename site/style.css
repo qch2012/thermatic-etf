@@ -181,14 +181,14 @@ svg.chart .window { fill: var(--color-accent); fill-opacity: .08; }
 .trend-chart { margin-top: var(--space-sm); }
 .trend-chart h3 { margin: 0; font-size: var(--text-base); }
 .versus-stats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3xs) var(--space-xs); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.versus-bar { position: relative; width: 7rem; height: 0.6rem; border-radius: var(--radius-sm); background: var(--color-rule); overflow: hidden; }
+.versus-bar { position: relative; width: 5rem; height: 0.6rem; border-radius: var(--radius-sm); background: var(--color-rule); overflow: hidden; }
 .versus-bar i { display: block; height: 100%; background: var(--color-up); }
 .versus-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--color-ink); }
-.versus-funds { margin: var(--space-3xs) 0; font-size: var(--text-xs); }
-.versus-funds div { display: flex; flex-wrap: wrap; gap: 0 var(--space-2xs); }
-.versus-funds b { min-width: 4.5rem; }
-.versus-funds span { white-space: nowrap; margin-right: var(--space-2xs); font-variant-numeric: tabular-nums; }
-.versus-funds i { display: inline-block; width: 1rem; height: 3px; margin-right: var(--space-3xs); vertical-align: middle; }
+.versus-dots { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.versus-dots span { margin-left: var(--space-3xs); white-space: nowrap; }
+.versus-dots i { width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 2px solid var(--color-ink-2); }
+.versus-dots .dot-up { background: var(--color-up); border-color: var(--color-up); }
+.versus-dots .dot-down { background: var(--color-down); border-color: var(--color-down); }
 .versus-up { color: var(--color-up); }
 .versus-down { color: var(--color-down); }
 svg.chart .area-up { fill: var(--color-up); fill-opacity: .2; }
@@ -307,7 +307,7 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 .trend-chart svg.chart text { font-size: 12px; }
 .heatmap tr.benchmark td { border-top: 2px solid currentColor; font-weight: 600; }
 .periods { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs); margin-bottom: var(--space-2xs); }
-.periods span[title], .versus-stats [title], .versus-funds [title] { cursor: help; }
+.periods span[title], .versus-stats [title] { cursor: help; }
 .periods button { font: inherit; font-size: var(--text-xs); cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-sm); background: var(--color-surface); }
 .periods button[aria-pressed=true] { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); font-weight: 700; }
 
