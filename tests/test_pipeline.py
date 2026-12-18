@@ -12,7 +12,7 @@ import urllib.error
 
 import yaml
 
-from pipeline.__main__ import ROOT, run, trend
+from pipeline.__main__ import ROOT, run, trend, versus
 from pipeline.method import classify, gate, percentiles, score
 from pipeline.sources import create
 from pipeline.sources.directory import parse
@@ -177,12 +177,25 @@ class PipelineTests(unittest.TestCase):
         prices = [{"date": d, "adjusted_close": c} for d, c in
                   [("2025-01-01", 50), ("2025-12-01", 80), ("2026-03-01", 90), ("2026-03-02", 99), ("2026-04-01", 100)]]
         # 1w: last close on or before 2026-03-25 is 99. 1m_prev: that 99 over the close on or before 2026-02-23 (80).
-        # 1m: last close on or before 2026-03-02 is 99; 3m (2026-01-01): 80; 6m (2025-10-01) and 1y: 50.
+        # 1m: last close on or before 2026-03-02 is 99; 3m (2026-01-01): 80; 6m (2025-10-01) and 1y: 50; ytd (2025-12-31): 80.
         self.assertEqual({k: round(v, 4) for k, v in trend(prices).items()},
-                         {"1m": 0.0101, "3m": 0.25, "6m": 1.0, "1y": 1.0, "1w": 0.0101, "1m_prev": 0.2375})
+                         {"1m": 0.0101, "3m": 0.25, "6m": 1.0, "1y": 1.0, "ytd": 0.25, "1w": 0.0101, "1m_prev": 0.2375,
+                          "3m_prev": 0.2375, "6m_prev": 0.98, "1y_prev": 0.98, "ytd_prev": 0.2375})
         self.assertEqual(trend(prices[-2:])["3m"], None)  # too young
         self.assertEqual(trend(prices[-2:])["1m_prev"], None)
 
+
+    def test_versus_benchmark(self):
+        def file(*rows):
+            return {"dates": [d for d, _ in rows], "adjusted_close": [c for _, c in rows]}
+        files = {"QQQ": file(("2026-02-27", 100), ("2026-03-30", 110), ("2026-03-31", 120)),
+                 "AAA": file(("2026-02-27", 10), ("2026-03-30", 12), ("2026-03-31", 12)),
+                 "BBB": file(("2026-02-26", 10), ("2026-03-31", 14)),  # no close on 03-30: its last one counts
+                 "NEW": file(("2026-03-30", 10), ("2026-03-31", 50))}  # younger than 1M: left out
+        out = versus({"T": ["AAA", "BBB", "NEW"], "Young": ["NEW"]}, files, "QQQ")
+        self.assertEqual(out, {"dates": {"1m": ["2026-03-30", "2026-03-31"]},
+                               "gaps": {"T": {"1m": [0.0, 0.1]}, "Young": {}}})
+        self.assertEqual(versus({"T": ["AAA"]}, files, None), {"dates": {}, "gaps": {"T": {}}})
 
     def test_directory(self):
         self.assertEqual([f["ticker"] for f in parse(DIRECTORY)], ["AAA", "BBB", "CCC"])
@@ -236,11 +249,12 @@ class PipelineTests(unittest.TestCase):
             path = Path(tmp)
             result = run({"data_source": "stub", "reference": {"XLU": "Utilities"}, "benchmark": "QQQ"}, path / "screen.json", path / "cache", DIRECTORY)
             self.assertEqual(result["benchmark"], "QQQ")
-            self.assertEqual(set(result["benchmark_trend"]), {"1m", "3m", "6m", "1y", "1w", "1m_prev"})
+            self.assertEqual(set(result["benchmark_trend"]), {"1m", "3m", "6m", "1y", "ytd", "1w", "1m_prev", "3m_prev", "6m_prev", "1y_prev", "ytd_prev"})
             self.assertEqual([(r["ticker"], r["label"], set(r["trend"])) for r in result["reference"]],
-                             [("XLU", "Utilities", {"1m", "3m", "6m", "1y", "1w", "1m_prev"})])
+                             [("XLU", "Utilities", {"1m", "3m", "6m", "1y", "ytd", "1w", "1m_prev", "3m_prev", "6m_prev", "1y_prev", "ytd_prev"})])
             # Stub prices run 2022-01-03 to Fri 2026-01-02; last 3 calendar years = 785 weekdays from 2023-01-02.
             self.assertEqual(result["data_as_of"], "2026-01-02")
+            self.assertEqual(set(json.loads((path / "versus.json").read_text())["gaps"]["Semiconductors"]), {"1m", "3m", "6m", "ytd", "1y"})
             prices = json.loads((path / "prices/AAA.json").read_text())
             self.assertEqual(set(prices), {"ticker", "dates", "adjusted_close"})
             self.assertEqual(prices["ticker"], "AAA")

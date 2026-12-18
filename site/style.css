@@ -104,6 +104,11 @@ html { scroll-padding-top: 4rem; }
 .lede { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 details.how { margin: var(--space-2xs) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
 details.how p { max-width: 60rem; }
+details.how dl, dl.steps { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2xs) var(--space-sm); margin: var(--space-xs) 0; }
+dl.steps { font-size: var(--text-sm); }
+details.how dt, dl.steps dt { font-weight: 650; color: var(--color-ink); }
+details.how dd, dl.steps dd { margin: 0; }
+@media (max-width: 40rem) { details.how dl, dl.steps { grid-template-columns: 1fr; gap: 0; } details.how dd, dl.steps dd { margin-bottom: var(--space-2xs); } }
 details > summary { cursor: pointer; color: var(--color-accent); font-size: var(--text-sm); width: fit-content; }
 
 /* ---- Fund table toolbar + weights ------------------------------------------------------------ */
@@ -179,6 +184,24 @@ svg.chart .window { fill: var(--color-accent); fill-opacity: .08; }
 }
 .trend-side table.heatmap { width: 100%; }
 .trend-chart { margin-top: var(--space-sm); }
+.trend-chart h3 { margin: 0; font-size: var(--text-base); }
+.versus-stats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3xs) var(--space-xs); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.versus-bar { position: relative; width: 5rem; height: 0.6rem; border-radius: var(--radius-sm); background: var(--color-rule); overflow: hidden; }
+.versus-bar i { display: block; height: 100%; background: var(--color-up); }
+.versus-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--color-ink); }
+.versus-dots { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.versus-dots span { margin-left: var(--space-3xs); white-space: nowrap; }
+.versus-dots i { width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 2px solid var(--color-ink-2); }
+.versus-dots i { position: relative; }
+.versus-dots i::after { content: ""; position: absolute; inset: -7px -4px; }  /* bigger hover target than the dot */
+.versus-dots i:hover { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.tip { position: fixed; z-index: 50; max-width: min(20rem, calc(100vw - 16px)); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-sm); background: var(--color-ink); color: #fff; font-size: var(--text-xs); line-height: 1.4; pointer-events: none; }
+.versus-dots .dot-up { background: var(--color-up); border-color: var(--color-up); }
+.versus-dots .dot-down { background: var(--color-down); border-color: var(--color-down); }
+.versus-up { color: var(--color-up); }
+.versus-down { color: var(--color-down); }
+svg.chart .area-up { fill: var(--color-up); fill-opacity: .2; }
+svg.chart .area-down { fill: var(--color-down); fill-opacity: .2; }
 .trend-side button.chart-link[aria-pressed=true] { font-weight: 700; text-decoration-color: currentColor; }
 
 /* Fund snapshot (momentum side panel) */
@@ -200,6 +223,16 @@ a.snapshot-ticker:hover { border-color: var(--color-accent); }
 .snapshot-note { margin: var(--space-3xs) 0 0; font-size: var(--text-xs); color: var(--color-ink-2); }
 .trend-chart svg.chart { max-height: 20rem; }
 .trend-chart svg.chart polyline { stroke-width: 2.5; }
+.trend-chart svg.chart:has(.bold) polyline { stroke-width: 2; }
+.trend-chart svg.chart polyline.bold { stroke-width: 5; stroke-linejoin: round; }
+svg.chart text.bold { font-weight: 700; }
+.leaders-chart svg.chart polyline[stroke="#7d8a96"] { stroke-width: 1; stroke-opacity: .6; }
+.leaders-chart svg.hot polyline:not(.hot, .hit) { stroke-opacity: .2; }
+.leaders-chart svg.chart polyline.hot { stroke-width: 4; stroke-opacity: 1; }
+.leaders-chart svg.chart polyline.hit { stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: pointer; }
+.leaders-chart svg.chart text[fill] { font-weight: 650; }
+.bucket .leaders-chart h3::before { content: none; }
+.tile.hot { border-color: var(--color-ink-2); box-shadow: 0 0 0 1px var(--color-ink-2); }
 .trend-chart .legend b { font-variant-numeric: tabular-nums; }
 .trend-side table.heatmap th, .trend-side table.heatmap td { padding: var(--space-3xs) var(--space-2xs); }
 .trend-side table.heatmap td:nth-child(n+3) { min-width: 4rem; }
@@ -259,13 +292,6 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 #overlap-pair { font-size: var(--text-sm); }
 
 /* ---- Method ---------------------------------------------------------------------------------- */
-.method > * { max-width: 52rem; }
-.method > p:first-of-type { color: var(--color-ink-2); font-size: var(--text-sm); }
-.method h3 { margin-top: var(--space-md); }
-.rules { list-style: none; margin: var(--space-2xs) 0; padding: 0; font-size: var(--text-sm); }
-.rules li { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-rule); }
-.rules p { margin: 0; }
-.rules .why { margin-top: var(--space-3xs); padding-left: var(--space-xs); border-left: 2px solid var(--color-rule-strong); font-size: var(--text-sm); }
 
 /* ---- Small screens --------------------------------------------------------------------------- */
 @media (max-width: 40rem) {
@@ -282,7 +308,8 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 }
 .trend-chart svg.chart text { font-size: 12px; }
 .heatmap tr.benchmark td { border-top: 2px solid currentColor; font-weight: 600; }
-.periods { display: flex; align-items: baseline; gap: var(--space-2xs); margin-bottom: var(--space-2xs); }
+.periods { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs); margin-bottom: var(--space-2xs); }
+.periods span[data-tip], .versus-stats [data-tip] { cursor: help; }
 .periods button { font: inherit; font-size: var(--text-xs); cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-sm); background: var(--color-surface); }
 .periods button[aria-pressed=true] { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); font-weight: 700; }
 

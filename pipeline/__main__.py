@@ -1,8 +1,10 @@
 import argparse
+from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
 import json
 import logging
 from pathlib import Path
+from statistics import median
 import sys
 import tempfile
 
@@ -35,14 +37,47 @@ TREND_DAYS = {"1m": 30, "3m": 91, "6m": 182, "1y": 365}
 
 def trend(prices):
     """Return over each period: last close / last close on or before (last date - days) - 1. None if too young.
-    Plus `1w` (last 7 days) and `1m_prev` (what `1m` was 7 days earlier), to show whether a move is getting better or worse."""
+    Plus `ytd` (since the previous year's last close, on or before Dec 31), `1w` (last 7 days) and `<period>_prev` for each
+    period (what it was 7 days earlier, to show whether a move is getting better or worse; `ytd_prev` keeps the same Dec 31
+    start, so it is None in the year's first week)."""
     last = date.fromisoformat(prices[-1]["date"])
 
     def change(days, ago=0):
         end, base = ([p["adjusted_close"] for p in prices if p["date"] <= (last - timedelta(days=d)).isoformat()][-1:] for d in (ago, ago + days))
         return end[0] / base[0] - 1 if base else None
 
-    return {**{key: change(days) for key, days in TREND_DAYS.items()}, "1w": change(7), "1m_prev": change(TREND_DAYS["1m"], ago=7)}
+    ytd = (last - date(last.year - 1, 12, 31)).days
+    return {**{key: change(days) for key, days in TREND_DAYS.items()}, "ytd": change(ytd), "1w": change(7),
+            **{f"{key}_prev": change(days, ago=7) for key, days in TREND_DAYS.items()}, "ytd_prev": change(ytd - 7, ago=7) if ytd > 7 else None}
+
+
+def versus(members, price_files, benchmark):
+    """SPEC 6.8, display only: each theme's daily gap to the benchmark per trend period, both measured from the period's start.
+    `members`: theme -> tickers. Theme return on a day = median of its funds, leaving out those younger than the period (as in `trend`).
+    Returns {"dates": {period: [...]}, "gaps": {theme: {period: [...]}}}, one gap per benchmark trading day after the start."""
+    def returns(ticker, start, days):  # None if it has no close on or before start; a missing day uses the last close before it
+        dates, closes = price_files[ticker]["dates"], price_files[ticker]["adjusted_close"]
+        base = bisect_right(dates, start) - 1
+        return [closes[bisect_right(dates, day) - 1] / closes[base] - 1 for day in days] if base >= 0 else None
+
+    out = {"dates": {}, "gaps": {theme: {} for theme in members}}
+    if benchmark not in price_files:
+        return out
+    trading = price_files[benchmark]["dates"]
+    last = date.fromisoformat(trading[-1])
+    starts = {**{key: last - timedelta(days=days) for key, days in TREND_DAYS.items()}, "ytd": date(last.year - 1, 12, 31)}
+    for key, start in starts.items():
+        start = start.isoformat()
+        days = [day for day in trading if day > start]
+        base = returns(benchmark, start, days)
+        if base is None:
+            continue
+        out["dates"][key] = days
+        for theme, tickers in members.items():
+            lines = [line for line in (returns(t, start, days) for t in tickers if t in price_files) if line]
+            if lines:
+                out["gaps"][theme][key] = [round(median(values) - b, 4) for values, b in zip(zip(*lines), base)]
+    return out
 
 
 def three_years_before(day):
@@ -194,6 +229,8 @@ def run(settings, output, cache_dir, directory_text=None):
         dates = sorted(data["as_of"] for data in files.values())
         stocks = {"generated_at": result["generated_at"], "holdings_as_of": [dates[0], dates[-1]],
                   "stocks": build_stocks(result["funds"], files, listings(directory_text))}
+    gaps = versus({t["theme"]: [f["ticker"] for f in funds if f["theme"] == t["theme"] and f["status"] == "Eligible"] for t in summaries},
+                  price_files, benchmark)
     # Publish: price files, then drop files of tickers not in this run, then the main file.
     for ticker, prices in price_files.items():
         write_json(output.parent / "prices" / f"{ticker}.json", prices)
@@ -205,6 +242,7 @@ def run(settings, output, cache_dir, directory_text=None):
             old.unlink()
     if stocks:
         write_json(output.parent / "stocks.json", stocks)
+    write_json(output.parent / "versus.json", gaps, compact=True)
     write_history(output.parent / "history", result)
     write_json(output, result)
     return result

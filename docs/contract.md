@@ -69,7 +69,7 @@ Always present:
 | `score` | number or `null` | 0–100, within theme only. `null` unless eligible. |
 | `cumulative_return`, `annualized_return`, `volatility`, `ratio` | number or `null` | SPEC 5.4, over the theme's window. `null` unless the fund is measured. |
 
-Present when the fund has price data: `age` (years), `dollar_volume` (mean close × volume, last 63 days), `trend` `{1m, 3m, 6m, 1y}` (price return over the last 30, 91, 182, 365 days, measured from the last close on or before that day; `null` when the fund is younger than the period; display only, never scored). Optional in `trend` (older files lack them): `1w` (last 7 days) and `1m_prev` (the `1m` return as it was 7 days earlier).
+Present when the fund has price data: `age` (years), `dollar_volume` (mean close × volume, last 63 days), `trend` `{1m, 3m, 6m, 1y}` (price return over the last 30, 91, 182, 365 days, measured from the last close on or before that day; `null` when the fund is younger than the period; display only, never scored). Optional in `trend` (older files lack them): `ytd` (since the previous year's last close on or before Dec 31), `1w` (last 7 days) and `1m_prev`, `3m_prev`, `6m_prev`, `1y_prev`, `ytd_prev` (that return as it was 7 days earlier; `ytd_prev` keeps the same Dec 31 start, so it is `null` in the year's first week).
 
 Present only when `status == "Eligible"`: `percentiles` `{size, cost, performance}` (each 0–1; 0.5 = neutral for a missing fee or unmeasured performance) and `performance_unmeasured` (bool, the † flag). Score = 100 × (0.4 × size + 0.2 × cost + 0.4 × performance); the live-weights slider can recompute from these.
 
@@ -88,6 +88,13 @@ How `pipeline/method.py` computes them, so the browser can reproduce them exactl
 - `score = 100 * (w.size * percentiles.size + w.cost * percentiles.cost + w.performance * percentiles.performance)`, computed in that order (floating point; ties depend on it).
 - Rank inside a theme, eligible funds only, sorted by: `score` descending, then `net_assets` descending, then `ticker` ascending (string order). Rank 1 = first.
 - Gates, windows and percentiles are fixed by the pipeline; only the weights change in the browser.
+
+## Theme vs benchmark file (SPEC 6.8)
+
+Path: `site/data/versus.json`, compact. `{"dates": {period: [date, ...]}, "gaps": {theme: {period: [number, ...]}}}`, periods `1m`, `3m`, `6m`, `ytd`, `1y`.
+
+- `gaps`: the theme's return minus the benchmark's on each benchmark trading day after the period's start, both since that start, as a fraction. Theme return = median of its eligible funds, leaving out those younger than the period. Same length as `dates[period]`.
+- Keys are themes in `themes`. A period is missing when no fund is old enough; both objects hold no periods when `benchmark` is `null`. Display only, never scored. The site hides the comparison when the file is missing.
 
 ## Price files (for charts, #6)
 

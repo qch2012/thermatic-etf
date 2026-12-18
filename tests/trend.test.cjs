@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trendShade, themeTrend, bucket, improvement, arrowColor, leaders, rebaseYear, chartStart } = require('../site/trend.js');
+const { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -53,10 +53,36 @@ test('improvement: change in the 1M return over a week, null when unknown', () =
   assert.equal(improvement(t).toFixed(3), '0.090');
   assert.equal(t['1w'], 0.02);
   assert.equal(improvement(themeTrend([{ trend: { '1m': -0.01 } }])), null);
+  assert.equal(improvement(themeTrend([{ trend: { '3m': 0.2, '3m_prev': 0.25 } }]), '3m').toFixed(3), '-0.050');
 });
 
 test('arrow colour: green better, red worse, stronger for bigger changes, capped at 10 points', () => {
   assert.equal(arrowColor(0), 'rgba(0, 120, 45, 0.40)');
   assert.equal(arrowColor(-0.05), 'rgba(190, 20, 20, 0.70)');
   assert.equal(arrowColor(0.3), 'rgba(0, 120, 45, 1.00)');
+});
+
+test('versus the benchmark: most days and the end, each by more than 1 point', () => {
+  const name = gaps => versusGroup(gaps)?.name;
+  assert.equal(name([0.02, 0.03, 0.05]), 'Beating');
+  assert.equal(name([-0.02, -0.03, 0, 0.05]), 'Late jump');
+  assert.equal(name([0.02, 0.03, 0.04, -0.01]), 'Faded');
+  assert.equal(name([0.005, 0.01, 0.005]), 'Lagging');  // tracks it
+  assert.equal(name([0.02, -0.02]), 'Lagging');  // half the days is not most
+  assert.equal(versusGroup(undefined), null);
+});
+
+test('gapTo: minus the benchmark on each day, using its last close before a day it lacks; the benchmark itself is flat at 0', () => {
+  const base = { dates: ['2026-01-01', '2026-01-02', '2026-01-05'], values: [100, 110, 90] };
+  assert.deepEqual(gapTo({ dates: ['2025-12-31', '2026-01-02', '2026-01-03', '2026-01-05'], values: [100, 105, 120, 95] }, base).values, [0, -5, 10, 5]);
+  assert.deepEqual(gapTo(base, base).values, [0, 0, 0]);
+});
+
+test('fundSplit: split when at least a third of the funds are on each side of the benchmark', () => {
+  const funds = (...r) => r.map(v => ({ trend: { '1m': v } }));
+  assert.deepEqual(fundSplit(funds(-0.037, -0.014), { '1m': -0.034 }, '1m'), { ahead: 1, total: 2, split: true });
+  assert.deepEqual(fundSplit(funds(0.1, 0.1, 0.1, 0), { '1m': 0 }, '1m'), { ahead: 3, total: 4, split: false });
+  assert.deepEqual(fundSplit(funds(0.1, 0.005, null, 0), { '1m': 0 }, '1m'), { ahead: 1, total: 3, split: true });  // level is not ahead; too young is left out
+  assert.equal(fundSplit(funds(0.1), { '1m': 0 }, '1m'), null);
+  assert.equal(fundSplit(funds(0.1, 0.2), null, '1m'), null);
 });
