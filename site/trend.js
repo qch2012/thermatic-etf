@@ -89,10 +89,10 @@ function leaders(rows, key) {
 // Theme vs the benchmark over the whole period, from its daily gaps (versus.json). A day, or the end, counts as ahead only when
 // the gap is over 1 point, so a theme that just tracks the benchmark is Lagging. null without gaps.
 const VERSUS_GROUPS = [
-  ['Beating', 'Ahead on more than half the days, and still ahead at the end.'],
-  ['Late jump', 'Ahead at the end, but not on most days. The end number alone looks better than the period was.'],
-  ['Faded', 'Ahead on more than half the days, but not at the end. It lost its lead.'],
-  ['Lagging', 'Not ahead on most days, and not at the end. Includes themes that only track it.'],
+  ['Beating', 'Ahead most days and at the end'],
+  ['Late jump', 'Ahead at the end, but not most days'],
+  ['Faded', 'Ahead most days, but not at the end'],
+  ['Lagging', 'Behind or level most days and at the end'],
 ];
 function versusGroup(gaps) {
   if (!gaps?.length) return null;
@@ -132,7 +132,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // Tooltip that shows at once, and on tap: the browser's own (title) needs the mouse held still, too slow for small targets.
-  const tip = (node, text) => { node.dataset.tip = text; return node; };
+  // `strong`: a bold start.
+  const tip = (node, text, strong = '') => { node.dataset.tip = text; node.dataset.strong = strong; return node; };
   const tipBox = el('div', null, 'tip');
   tipBox.hidden = true;
   tipBox.setAttribute('role', 'tooltip');
@@ -141,7 +142,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const node = event.target.closest?.('[data-tip]');
     tipBox.hidden = !node?.isConnected;  // a click can redraw the button it was on
     if (tipBox.hidden) return;
-    tipBox.textContent = node.dataset.tip;
+    tipBox.replaceChildren(el('b', node.dataset.strong), node.dataset.tip);
     const at = node.getBoundingClientRect(), box = tipBox.getBoundingClientRect();
     tipBox.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - box.width - 8))}px`;
     tipBox.style.top = `${at.bottom + box.height + 14 > innerHeight ? at.top - box.height - 8 : at.bottom + 8}px`;
@@ -184,20 +185,20 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   let redrawChart = null, redrawLeaders = null;  // the chart and Leaders list on the page, to follow a period change
   let versus = null;  // versus.json: each theme's daily gap to the benchmark; null when missing
   const versusText = v => `ahead of ${benchmark} on ${Math.round(v.ahead * 100)}% of days, ended ${Math.abs(v.end * 100).toFixed(1)} points ${v.end >= 0 ? 'ahead' : 'behind'}`;
-  const versusWhy = name => `${name} vs ${benchmark}: ${VERSUS_GROUPS.find(g => g[0] === name)[1]} Ahead = by more than 1 point since the period began.`;
-  const splitText = s => `${s.ahead} of ${s.total} funds ended ahead of ${benchmark}${s.split ? '. Split: the funds disagree, so the theme number describes neither side well' : ''}.`;
+  const versusWhy = name => VERSUS_GROUPS.find(g => g[0] === name)[1];
+  const splitText = s => `${s.ahead} of ${s.total} funds ahead${s.split ? ' · split' : ''}`;
   // The theme's result as symbols: group name, share of days ahead as a bar (tick = half), where it ended, how many funds agree.
   // The words are in the tooltips.
   const versusStats = (v, split, dots) => {
     const days = Math.round(v.ahead * 100), end = v.end * 100, side = end > 1 ? 'up' : end < -1 ? 'down' : 'level';
     const stats = el('div', null, 'versus-stats');
-    const bar = tip(el('span', null, 'versus-bar'), `Ahead of ${benchmark} on ${days}% of days. The tick marks half.`);
+    const bar = tip(el('span', null, 'versus-bar'), `Ahead of ${benchmark} ${days}% of days`);
     const fill = el('i');
     fill.style.width = `${days}%`;
     bar.append(fill);
     stats.append(tip(el('b', v.name), versusWhy(v.name)), bar, el('span', `${days}%`),
       tip(el('b', `${{ up: '▲', down: '▼', level: '≈' }[side]} ${points(end)}`, `versus-${side}`),
-        `Ended ${Math.abs(end).toFixed(1)} points ${end >= 0 ? 'ahead of' : 'behind'} ${benchmark}${side === 'level' ? ' (within 1 point: level)' : ''}.`));
+        `Ended ${points(end)} vs ${benchmark}${side === 'level' ? ' (level)' : ''}`));
     if (split) {
       dots.append(tip(el('span', `${split.split ? '◐ ' : ''}${split.ahead}/${split.total}`), splitText(split)));
       stats.append(dots);
@@ -210,7 +211,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       .filter(r => r.name).sort((a, b) => b.end - a.end);
     const dots = el('span', null, 'versus-dots');
     dots.append(...results.map(r => tip(el('i', null, r.end > 0.01 ? 'dot-up' : r.end < -0.01 ? 'dot-down' : 'dot-level'),
-      `${r.ticker}: ${r.name}, ${versusText(r)}.`)));
+      ` · ${r.name}`, `${r.ticker} ${points(r.end * 100)}`)));
     return dots;
   };
   const renderChart = async (box, funds, benchmark, label, theme = null) => {
@@ -508,10 +509,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!list.children.length) list.append(el('p', 'None right now.', 'why'));
     const filter = el('div', null, 'periods');
     if (groups.some(Boolean)) {
-      filter.append(tip(el('span', `vs ${benchmark}`, 'note'), `How each theme did against ${benchmark} on every day of the period, not just at the end.`));
+      filter.append(tip(el('span', `vs ${benchmark}`, 'note'), 'Compared every day, not just at the end'));
       for (const name of [null, ...VERSUS_GROUPS.map(g => g[0])]) {
         const count = name ? groups.filter(g => g?.name === name).length : ranked.length;
-        const button = tip(Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button' }), name ? versusWhy(name) : 'Every theme, no filter.');
+        const button = tip(Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button' }), name ? versusWhy(name) : 'Every theme');
         button.setAttribute('aria-pressed', String(name === versusFilter));
         button.addEventListener('click', () => { versusFilter = name; renderLeaders(rows, box); });
         filter.append(button);
