@@ -317,7 +317,7 @@ function chartSvg(series, shade, baseline, label, rank = false, right = 56) {
   series.filter(s => s.color !== OTHER_COLOR && !s.noLabel).map(s => ({ s, y: y(s.values.at(-1)) }))
     .sort((a, b) => a.y - b.y).forEach(item => {
       lastY = Math.max(item.y, lastY + 13);
-      out.push(`<text x="${x(Date.parse(item.s.dates.at(-1)) / DAY) + 5}" y="${lastY + 4}" fill="${item.s.color}">${esc(item.s.ticker)}</text>`);
+      out.push(`<text x="${x(Date.parse(item.s.dates.at(-1)) / DAY) + 5}" y="${lastY + 4}" fill="${item.s.color}">${esc(item.s.short ?? item.s.ticker)}</text>`);
     });
   out.push('</svg>');
   return out.join('');

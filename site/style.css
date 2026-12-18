@@ -213,6 +213,7 @@ a.snapshot-ticker:hover { border-color: var(--color-accent); }
 .leaders-chart svg.hot polyline:not(.hot, .hit) { stroke-opacity: .2; }
 .leaders-chart svg.chart polyline.hot { stroke-width: 4; stroke-opacity: 1; }
 .leaders-chart svg.chart polyline.hit { stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: pointer; }
+.leaders-chart svg.chart text[fill] { font-weight: 650; }
 .bucket .leaders-chart h3::before { content: none; }
 .tile.hot { border-color: var(--color-ink-2); box-shadow: 0 0 0 1px var(--color-ink-2); }
 .trend-chart .legend b { font-variant-numeric: tabular-nums; }
