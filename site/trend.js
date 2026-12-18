@@ -385,13 +385,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const series = shown.map((t, i) => ({ ticker: t.dataset.theme, short: short(t.dataset.theme), dates, values: versus.gaps[t.dataset.theme][period].map(g => g * 100), color: colors[i] ?? OTHER_COLOR }));
     const named = series.slice(0, colors.length), others = series.length - named.length;
     named.forEach((s, i) => { shown[i].style.borderLeft = `4px solid ${s.color}`; });
-    const zero = { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true, noLabel: true };
+    const zero = { ticker: benchmark, dates: [dates[0], dates.at(-1)], values: [0, 0], color: BENCHMARK_COLOR, dash: true };
     const summary = `Gap to ${benchmark} in points since the period began, for ${series.length} theme${series.length === 1 ? '' : 's'}.`;
     const legend = named.map(s => `<li><i style="background:${s.color}"></i>${esc(s.ticker)}</li>`).join('')
       + `<li><i style="border-top:2px dashed ${zero.color};height:0"></i>${esc(benchmark)}</li>`
       + (others ? `<li><i style="background:${OTHER_COLOR}"></i>${others} other${others === 1 ? '' : 's'}</li>` : '');
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, null, summary, false,
-      Math.max(...named.map(s => 14 + 7 * s.short.length)))}`;
+      Math.max(56, ...named.map(s => 14 + 7 * s.short.length)))}`;
     box.prepend(el('h3', `Gap to ${benchmark}, in points`));
     if (others) box.append(el('p', 'Hover over a theme to find its line.', 'note'));
     const svg = box.querySelector('svg');
