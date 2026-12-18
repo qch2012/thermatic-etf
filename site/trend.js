@@ -299,7 +299,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // One clickable tile; `onClick` fills the detail table below the board.
   // `key` / `cap`: which return the number and colour show (1M unless the Leaders list picks another period).
-  const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1) => {
+  // `inline`: the arrow sits on the name line with the week-ago numbers in its tooltip (Leaders, to keep the list short).
+  const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1, inline = false) => {
     const button = el('button', null, 'tile');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
@@ -310,8 +311,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     line.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
     if (extra) line.append(el('span', extra, 'tag'));
     button.append(line);
-    if (change) {
-      button.title = `${change.text} ${button.title}`;
+    if (change) button.title = `${change.text} ${button.title}`;
+    if (change && inline) {
+      change.arrow.title = `${change.arrow.textContent} from ${pct(trend['1m_prev'])} · 1W ${pct(trend['1w'])}`;
+      line.append(change.arrow);
+    } else if (change) {
       const move = el('span', null, 'tag');
       move.append(change.arrow, ` from ${pct(trend['1m_prev'])} · 1W ${pct(trend['1w'])}`);
       button.append(move);
@@ -345,7 +349,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     const list = el('div', null, 'tiles');
     ranked.forEach((r, i) => list.append(tile(`${i + 1}. ${r.theme}`, r.trend, null,
-      () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap)));
+      () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap, true)));
     list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
     box.replaceChildren(el('h3', `Leaders: ${up} of ${ranked.length} themes up over ${label}`),
       el('p', 'All themes ranked by their return over the chosen period, best first. Many themes up at once means a broad rise; few means only some are leading.', 'why'),
