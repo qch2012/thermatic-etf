@@ -1,52 +1,60 @@
 {
   "ticker": "NCLD",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-18T23:07:10.904723+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-19T01:38:00.957416+00:00",
   "stale": false,
   "source": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_{mdy}.csv",
   "holdings": [
     {
+      "name": "Elice Inc",
+      "ticker": "0158S0 KS",
+      "asset_type": "Equity",
+      "weight": 0.0048,
+      "sedol": "C05M452",
+      "company": "name:elice"
+    },
+    {
       "name": "COREWEAVE, INC.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.1004,
+      "weight": 0.0761,
       "company": null
     },
     {
       "name": "CoreWeave, Inc. SWAP NM",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.1127,
+      "weight": 0.0886,
       "company": null
+    },
+    {
+      "name": "Sakura Internet Inc",
+      "ticker": "3778 JP",
+      "asset_type": "Equity",
+      "weight": 0.0083,
+      "sedol": "B0JZCW1",
+      "company": "name:sakura internet"
     },
     {
       "name": "United States Treasury Bill 03/04/2027",
       "ticker": "912797WD5",
       "asset_type": "Treasury",
-      "weight": 0.6702,
+      "weight": 0.6332,
       "company": null
     },
     {
       "name": "Applied Digital Corp",
       "ticker": "APLD",
       "asset_type": "Equity",
-      "weight": 0.0302,
+      "weight": 0.0388,
       "cusip": "038169207",
       "company": "cusip:038169207"
-    },
-    {
-      "name": "Boost Run Inc",
-      "ticker": "BRUN",
-      "asset_type": "Equity",
-      "weight": 0.0026,
-      "cusip": "09940T100",
-      "company": "cusip:09940T100"
     },
     {
       "name": "Cipher Digital Inc",
       "ticker": "CIFR",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.0361,
       "cusip": "17253J106",
       "company": "cusip:17253J106"
     },
@@ -54,7 +62,7 @@
       "name": "Cleanspark Inc",
       "ticker": "CLSK",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.0141,
       "cusip": "18452B209",
       "company": "cusip:18452B209"
     },
@@ -62,7 +70,7 @@
       "name": "Core Scientific Inc",
       "ticker": "CORZ",
       "asset_type": "Equity",
-      "weight": 0.0341,
+      "weight": 0.042,
       "cusip": "21874A106",
       "company": "cusip:21874A106"
     },
@@ -70,7 +78,7 @@
       "name": "CoreWeave Inc",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0852,
+      "weight": 0.0865,
       "cusip": "21873S108",
       "company": "cusip:21873S108"
     },
@@ -78,14 +86,14 @@
       "name": "First American Government Obligations Fund 12/01/2031",
       "ticker": "FGXXX",
       "asset_type": "Money Market",
-      "weight": 0.0848,
+      "weight": 0.0806,
       "company": null
     },
     {
       "name": "Galaxy Digital Inc",
       "ticker": "GLXY",
       "asset_type": "Equity",
-      "weight": 0.0391,
+      "weight": 0.0418,
       "cusip": "36317J209",
       "company": "cusip:36317J209"
     },
@@ -93,7 +101,7 @@
       "name": "HUT 8 CORP",
       "ticker": "HUT",
       "asset_type": "Equity",
-      "weight": 0.0709,
+      "weight": 0.0824,
       "cusip": "44812J104",
       "company": "cusip:44812J104"
     },
@@ -101,7 +109,7 @@
       "name": "IREN Ltd",
       "ticker": "IREN",
       "asset_type": "Equity",
-      "weight": 0.0489,
+      "weight": 0.0617,
       "cusip": "Q4982L109",
       "company": "cusip:Q4982L109"
     },
@@ -109,7 +117,7 @@
       "name": "Keel Infrastructure Corp",
       "ticker": "KEEL",
       "asset_type": "Equity",
-      "weight": 0.0075,
+      "weight": 0.0091,
       "cusip": "486917107",
       "company": "cusip:486917107"
     },
@@ -117,21 +125,21 @@
       "name": "NEBIUS GROUP N.V.-SWAP-GOLD-L",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.094,
+      "weight": 0.0741,
       "company": null
     },
     {
       "name": "Nebius Group N.V. SWAP NM",
       "ticker": null,
       "asset_type": "Swap",
-      "weight": 0.109,
+      "weight": 0.0888,
       "company": null
     },
     {
       "name": "Nebius Group NV",
       "ticker": "NBIS",
       "asset_type": "Equity",
-      "weight": 0.0811,
+      "weight": 0.0795,
       "cusip": "N97284108",
       "company": "cusip:N97284108"
     },
@@ -139,7 +147,7 @@
       "name": "Riot Platforms Inc",
       "ticker": "RIOT",
       "asset_type": "Equity",
-      "weight": 0.058,
+      "weight": 0.0747,
       "cusip": "767292105",
       "company": "cusip:767292105"
     },
@@ -147,7 +155,7 @@
       "name": "RUM Group Inc",
       "ticker": "RUM",
       "asset_type": "Equity",
-      "weight": 0.0158,
+      "weight": 0.0255,
       "cusip": "78137L105",
       "company": "cusip:78137L105"
     },
@@ -155,7 +163,7 @@
       "name": "SharonAI Holdings Inc",
       "ticker": "SHAZ",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0102,
       "cusip": "778920306",
       "company": "cusip:778920306"
     },
@@ -163,23 +171,15 @@
       "name": "Terawulf Inc",
       "ticker": "WULF",
       "asset_type": "Equity",
-      "weight": 0.0472,
+      "weight": 0.0559,
       "cusip": "88080T104",
       "company": "cusip:88080T104"
-    },
-    {
-      "name": "Whitefiber Inc",
-      "ticker": "WYFI",
-      "asset_type": "Equity",
-      "weight": 0.0038,
-      "cusip": "G96115103",
-      "company": "cusip:G96115103"
     },
     {
       "name": "Cash & Other",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.7444,
+      "weight": -0.7195,
       "company": null
     }
   ]
