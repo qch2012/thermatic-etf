@@ -59,11 +59,27 @@ test('mount point is filled from data/screen.json; banner is added when stale', 
 
 test('Fear & Greed chip: shown only at Extreme fear, the only reading the backtest found useful', () => {
   const g = { as_of: '2026-12-21', score: 20, label: 'Extreme fear', week_ago: 30, parts: { Momentum: 13, Volatility: 9, 'Safe haven': 10, 'Junk bonds': 58 } };
-  const chip = fearGreed(data({ fear_greed: g }));
-  assert.equal(chip.text, 'Extreme fear 20');
-  assert.equal(chip.className, 'fear-greed fg-extreme-fear');
-  assert.match(chip.title, /Not CNN's index\. A week ago: 30\. Momentum 13 · Volatility 9 · Safe haven 10 · Junk bonds 58\. As of 2026-12-21\./);
-  assert.match(chip.title, /Shown only under 25/);
+  // Older files have no sigma or backwardation: score only, no bar.
+  const old = fearGreed(data({ fear_greed: g }));
+  assert.equal(old.text, '● Extreme fear 20');
+  assert.equal(old.fill, null);
+  assert.equal(old.className, 'fear-greed fg-extreme-fear');
+  assert.match(old.title, /not CNN's index\. Score 20 of 100, a week ago 30\. Momentum 13 · Volatility 9 · Safe haven 10 · Junk bonds 58\. As of 2026-12-21\./);
+  assert.match(old.title, /Shown only at Extreme fear/);
   for (const label of ['Fear', 'Neutral', 'Greed', 'Extreme greed']) assert.equal(fearGreed(data({ fear_greed: { ...g, score: 50, label } })), null);
   assert.equal(fearGreed(data()), null);
+});
+
+test('Fear & Greed chip: depth in σ on a 1.5σ–6σ bar, and ●● when VIX is in backwardation', () => {
+  const g = { as_of: '2026-12-21', score: 10, label: 'Extreme fear', week_ago: 30, parts: { Momentum: 5 }, sigma: -2.5, backwardation: false };
+  const one = fearGreed(data({ fear_greed: g }));
+  assert.equal(one.text, '● Extreme fear · 2.5σ');
+  assert.equal(one.fill.toFixed(3), (1 / 4.5).toFixed(3));
+  assert.doesNotMatch(one.title, /backwardation/);
+  const both = fearGreed(data({ fear_greed: { ...g, sigma: -5.8, backwardation: true } }));
+  assert.equal(both.text, '●● Extreme fear · 5.8σ');
+  assert.equal(both.className, 'fear-greed fg-extreme-fear fg-backwardation');
+  assert.match(both.title, /backwardation/);
+  assert.equal(fearGreed(data({ fear_greed: { ...g, sigma: -9 } })).fill, 1);    // past 6σ: a full bar
+  assert.equal(fearGreed(data({ fear_greed: { ...g, sigma: -1.2 } })).fill, 0);  // the cap can leave it under 1.5σ
 });

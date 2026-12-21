@@ -6,11 +6,14 @@ Why not a rank: a rank puts any scare at the bottom of its year near 0, so a mil
 crash. On a σ scale a crash still goes further than a scare, and the score moves about half as much week to week.
 Four use market funds (SPY, VIX, TLT, HYG, LQD); two, Breadth and Strength, use our screened ETFs. It follows the idea
 of CNN's index with the parts we can build; it is not CNN's number.
+Two extras for the top bar's Extreme fear chip, display only: `sigma`, the signals' average σ without the 0–100 cap, so a
+crash keeps reading deeper than the cap allows; and `backwardation`, VIX above VIX3M (the 3-month VIX), a second sign of panic.
 """
 from collections import deque
 from statistics import fmean, pstdev
 
-TICKERS = ("SPY", "^VIX", "TLT", "HYG", "LQD")
+MARKET = ("SPY", "^VIX", "TLT", "HYG", "LQD")
+TICKERS = MARKET + ("^VIX3M",)  # VIX3M only for `backwardation`
 YEAR = 252  # trading days in the 52-week window for highs and lows
 WINDOW = 504  # two years: the history each signal is compared with
 SPREAD = 3  # σ from the average that reads as 0 or 100
@@ -20,8 +23,8 @@ BANDS = [(25, "Extreme fear"), (45, "Fear"), (56, "Neutral"), (76, "Greed"), (10
 
 def _market(closes):
     """{signal: {date: value}} from the market funds, higher = greedier. `closes`: {ticker: {date: adjusted close}}."""
-    dates = sorted(set.intersection(*(set(closes[t]) for t in TICKERS)))
-    spy, vix, tlt, hyg, lqd = ([closes[t][d] for d in dates] for t in TICKERS)
+    dates = sorted(set.intersection(*(set(closes[t]) for t in MARKET)))
+    spy, vix, tlt, hyg, lqd = ([closes[t][d] for d in dates] for t in MARKET)
     def ret(series, i, n=20):
         return series[i] / series[i - n] - 1
     out = {"Momentum": {}, "Volatility": {}, "Safe haven": {}, "Junk bonds": {}}
@@ -62,11 +65,15 @@ def _funds(funds):
             "Strength": {d: (highs[d] - lows[d]) / n for d, n in full.items() if n >= MIN_FUNDS}}
 
 
-def _place(values, i):
-    """Day i against the WINDOW values up to and including it: 50 + 50 × (σ from their average) / SPREAD, kept to 0–100."""
+def _sigma(values, i):
+    """Day i in standard deviations (σ) from the average of the WINDOW values up to and including it."""
     window = values[i - WINDOW + 1:i + 1]
-    sigmas = (values[i] - fmean(window)) / (pstdev(window) or 1)
-    return 50 + 50 * max(-1, min(1, sigmas / SPREAD))
+    return (values[i] - fmean(window)) / (pstdev(window) or 1)
+
+
+def _place(values, i):
+    """Day i on 0–100: 50 + 50 × σ / SPREAD, kept to 0–100."""
+    return 50 + 50 * max(-1, min(1, _sigma(values, i) / SPREAD))
 
 
 def _label(score):
@@ -74,8 +81,9 @@ def _label(score):
 
 
 def gauge(closes, funds):
-    """{as_of, score, label, week_ago, parts: {signal: 0–100}} on the last date every signal has; None with under WINDOW days.
-    `closes`: {ticker: {date: close}} for TICKERS; `funds`: the same for the screened ETFs. Breadth or Strength is left
+    """{as_of, score, label, week_ago, parts: {signal: 0–100}, sigma, backwardation} on the last date every signal has; None
+    with under WINDOW days. `sigma`: the signals' average σ, uncapped, negative = fearful. `backwardation`: VIX above VIX3M
+    that day (None without a VIX3M close). `closes`: {ticker: {date: close}} for TICKERS; `funds`: the same for the screened ETFs. Breadth or Strength is left
     out when too few funds have the history for it, rather than losing the whole gauge."""
     signals = _market(closes)
     signals.update({name: s for name, s in _funds(funds).items() if len(s) >= WINDOW + 5})
@@ -87,5 +95,8 @@ def gauge(closes, funds):
         return round(fmean(_place(v, i) for v in series.values()))
     last = len(dates) - 1
     now = score(last)
-    return {"as_of": dates[last], "score": now, "label": _label(now), "week_ago": score(last - 5),
-            "parts": {name: round(_place(v, last)) for name, v in series.items()}}
+    day, vix3m = dates[last], closes["^VIX3M"].get(dates[last])
+    return {"as_of": day, "score": now, "label": _label(now), "week_ago": score(last - 5),
+            "parts": {name: round(_place(v, last)) for name, v in series.items()},
+            "sigma": round(fmean(_sigma(v, last) for v in series.values()), 2),
+            "backwardation": closes["^VIX"][day] > vix3m if vix3m else None}

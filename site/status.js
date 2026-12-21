@@ -26,17 +26,24 @@ function describe(data, now) {
 
 // Our Fear & Greed gauge (SPEC 6.10, pipeline/gauge.py), for the top bar: shown only at Extreme fear, the one reading
 // with an edge in the backtest (docs/fear-greed-backtest.md); null otherwise, or when the run has none.
+// Depth in σ, drawn on a bar from BAR_FROM (where Extreme fear starts) to BAR_TO; `fill` is 0–1, null for older files.
+const BAR_FROM = 1.5, BAR_TO = 6;
 function fearGreed(data) {
   const g = data.fear_greed;
   if (g?.label !== 'Extreme fear') return null;
   const parts = Object.entries(g.parts).map(([name, value]) => `${name} ${value}`).join(' · ');
+  const depth = g.sigma == null ? null : -g.sigma;
   return {
-    text: `Extreme fear ${g.score}`,
-    title: `Our own gauge from ${Object.keys(g.parts).length} market signals, each compared with its last two years (50 = its average, 0 or 100 = 3 standard deviations fearful or greedy). Not CNN's index. `
-      + `A week ago: ${g.week_ago}. ${parts}. As of ${g.as_of}. `
-      + 'Shown only under 25: in our backtest QQQ then rose 12% on average over the next 3 months '
-      + '(5 scares since 2021, up 89% of the time, against 4% on an average day). Other readings showed no edge.',
-    className: 'fear-greed fg-extreme-fear',
+    text: `${g.backwardation ? '●●' : '●'} Extreme fear ${depth == null ? g.score : `· ${depth.toFixed(1)}σ`}`,
+    fill: depth == null ? null : Math.max(0, Math.min(1, (depth - BAR_FROM) / (BAR_TO - BAR_FROM))),
+    title: (depth == null ? '' : `How far its signals are from normal: ${depth.toFixed(1)}σ, i.e. ${depth.toFixed(1)} typical moves more fearful than their last two years. `
+      + 'Extreme fear starts at 1.5σ. The bar runs from 1.5σ to 6σ. The tick is at 4σ: in all 7 scares since 2010 that went past it, QQQ\'s low came within 9 trading days of the peak. '
+      + 'The end mark is COVID, 5.8σ on 16 Mar 2020. You only know the peak afterwards: COVID went on from 4σ to 5.8σ. ')
+      + (g.backwardation ? '●● = VIX is also above VIX3M (backwardation): short-term fear above 3-month fear. Since 2010, QQQ rose 13% on average over the 3 months after such days, against 8% after Extreme fear alone. ' : '')
+      + 'Shown only at Extreme fear: in our backtest QQQ then rose 11% on average over the next 3 months, against 5% on an average day, '
+      + 'but it often fell further first. Other readings showed no edge. '
+      + `Our own gauge from ${Object.keys(g.parts).length} market signals, not CNN's index. Score ${g.score} of 100, a week ago ${g.week_ago}. ${parts}. As of ${g.as_of}.`,
+    className: `fear-greed fg-extreme-fear${g.backwardation ? ' fg-backwardation' : ''}`,
   };
 }
 
@@ -57,7 +64,15 @@ async function showStatus() {
     const { line, title, banner } = describe(data, new Date());
     const gauge = fearGreed(data);
     // data-tip: the site's instant tooltip (trend.js); the browser's own title waits for a still mouse.
-    if (gauge) Object.assign(document.querySelector('#fear-greed'), { textContent: gauge.text, className: gauge.className }).dataset.tip = gauge.title;
+    if (gauge) {
+      const chip = Object.assign(document.querySelector('#fear-greed'), { textContent: gauge.text, className: gauge.className });
+      chip.dataset.tip = gauge.title;
+      if (gauge.fill != null) {
+        const bar = mount(chip, 'span', '');
+        bar.className = 'fg-bar';
+        bar.style.setProperty('--fill', `${(gauge.fill * 100).toFixed(1)}%`);
+      }
+    }
     if (banner) mount(root, 'p', banner, 'alert').className = 'banner';
     top.textContent = line;
     top.dataset.tip = title;

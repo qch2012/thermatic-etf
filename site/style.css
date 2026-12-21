@@ -78,6 +78,13 @@ input[type=checkbox] { accent-color: var(--color-accent); }
 /* Fear & Greed chip: shown only at Extreme fear, the only reading with an edge in the backtest. */
 .fear-greed { font-size: var(--text-xs); font-weight: 650; white-space: nowrap; padding: 0 var(--space-2xs); border-radius: var(--radius-sm); cursor: help; font-variant-numeric: tabular-nums; }
 .fg-extreme-fear { background: var(--color-down); color: #fff; }
+.fg-backwardation { background: oklch(40% 0.15 27); }  /* ●●: Extreme fear and VIX backwardation, a darker red */
+/* Depth bar, 1.5σ to 6σ: white fill; ticks at 4σ (past lows came near here) and 5.8σ (COVID). */
+.fg-bar { display: inline-block; vertical-align: middle; width: 3.5rem; height: 0.45rem; margin-left: var(--space-2xs); border-radius: 2px;
+  background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.3) var(--fill)); position: relative; }
+.fg-bar::before, .fg-bar::after { content: ""; position: absolute; top: -2px; bottom: -2px; width: 1px; background: currentColor; }
+.fg-bar::before { left: calc(100% * 2.5 / 4.5); }
+.fg-bar::after { left: calc(100% * 4.3 / 4.5); opacity: 0.6; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-sm); }
 .topbar nav a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); font-weight: 550; white-space: nowrap; padding: var(--space-3xs) 0; }
 .topbar nav a:hover { color: var(--color-ink); }

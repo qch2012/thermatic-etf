@@ -81,3 +81,32 @@ The scripts were scratch files, not kept in the repo:
 1. **`fetch.py`.** Downloads the data above. For Yahoo it uses `period1=0&period2=1900000000&interval=1d`, because `range=max` returns monthly bars.
 2. **`bt.py`.** Scores every day with the gauge's functions and groups QQQ's later returns by label.
 3. **`cmp.py`.** Repeats that for ours and CNN's on the days both have data.
+
+## Follow-up, 2026-12-21: depth, backwardation and when to buy
+
+For the top-bar chip (SPEC 6.10). Uses the 4 market signals only (Result 1 shows they give nearly the same numbers), QQQ, 2010-05 to 2026-12. Scratch scripts, not kept.
+
+**When to buy.** The table above averages every Extreme fear day. Buying on a given day gives:
+
+| Buy QQQ when… | 1 month later | 3 months later |
+|---|---|---|
+| Extreme fear first appears (23 scares) | +2.7% (65% up) | +5.7% (86% up) |
+| The score leaves Extreme fear, every exit (63) | +2.4% (68% up) | +7.5% (88% up) |
+| Any day | +1.5% (67% up) | +4.8% (76% up) |
+
+An earlier count that used only each scare's *last* exit looked far better (+7.4% after a month, up 22 of 22), but that exit is only known afterwards: in 34 of 63 exits Extreme fear came back within 10 days. So the chip has no "fear easing" state.
+
+**Depth.** Extreme fear days by score: 17–24 → +8.4% over 3 months (91% up, 125 days); 9–16 → +12.8% (95%, 62 days); 0–8 → +18.8% (100%, 43 days, about 5 scares). Without the 0–100 cap, the signals' average reached 5.8σ in COVID (16 Mar 2020, QQQ's lowest close). In all 7 scares that passed 4σ (Aug 2011, Oct 2014, Aug 2015, Dec 2018, Mar 2020, Aug 2024, Apr 2025), QQQ's low came 0–9 trading days after the σ peak. Mild scares (up to 2.5σ) were mixed: the low came up to 93 trading days later (2022).
+
+**VIX backwardation** (VIX above VIX3M). Every day in the state, QQQ over the next 3 months:
+
+| | Days | 3 months later |
+|---|---|---|
+| Extreme fear and backwardation | 156 | +13.2% (94% up) |
+| Extreme fear only | 74 | +8.1% (93% up) |
+| Backwardation only | 169 | +7.7% (77% up) |
+| Neither | 3,787 | +4.3% (75% up) |
+
+Backwardation alone did little better than an average day (its worst cases were in the 2022 bear market), and buying on the day it starts or ends matched an average day, so it is shown only as ●● on the Extreme fear chip.
+
+**Limits.** As above: few scares, a rising market, and the 2022 bear market is where all of these did worst.
