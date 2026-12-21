@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { describe, tradingDaysSince } = require('../site/status.js');
+const { describe, tradingDaysSince, fearGreed } = require('../site/status.js');
 
 const data = (over = {}) => ({
   data_as_of: '2026-10-16', generated_at: '2026-10-16T22:48:31+00:00', funds: new Array(364).fill({}),
@@ -54,4 +54,15 @@ test('mount point is filled from data/screen.json; banner is added when stale', 
   assert.equal((await run(data({ data_as_of: '2026-10-20' }))).length, 0);
   const missing = await run(null);
   assert.match(missing[0][2], /^Stale data: cannot read/);
+});
+
+test('Fear & Greed chip: score, label, week-ago arrow and the parts in the tooltip; nothing without a gauge', () => {
+  const g = { as_of: '2026-12-21', score: 63, label: 'Greed', week_ago: 5, parts: { Momentum: 13, Volatility: 90, 'Safe haven': 90, 'Junk bonds': 58 } };
+  const chip = fearGreed(data({ fear_greed: g }));
+  assert.equal(chip.text, 'Fear & Greed 63 Greed ▲');
+  assert.equal(chip.className, 'fear-greed fg-greed');
+  assert.match(chip.title, /Not CNN's index\. A week ago: 5\. Momentum 13 · Volatility 90 · Safe haven 90 · Junk bonds 58\. As of 2026-12-21\./);
+  assert.equal(fearGreed(data({ fear_greed: { ...g, score: 20, label: 'Extreme fear', week_ago: 30 } })).text, 'Fear & Greed 20 Extreme fear ▼');
+  assert.equal(fearGreed(data({ fear_greed: { ...g, label: 'Extreme greed' } })).className, 'fear-greed fg-extreme-greed');
+  assert.equal(fearGreed(data()), null);
 });

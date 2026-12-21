@@ -24,6 +24,20 @@ function describe(data, now) {
   return { line, title, banner };
 }
 
+// Our Fear & Greed gauge (SPEC 6.10, pipeline/gauge.py), for the top bar; null when the run has none.
+function fearGreed(data) {
+  const g = data.fear_greed;
+  if (!g) return null;
+  const arrow = g.score > g.week_ago ? ' ▲' : g.score < g.week_ago ? ' ▼' : '';
+  const parts = Object.entries(g.parts).map(([name, value]) => `${name} ${value}`).join(' · ');
+  return {
+    text: `Fear & Greed ${g.score} ${g.label}${arrow}`,
+    title: `Our own gauge from 4 market signals, each ranked against its last year (0 = most fearful, 100 = most greedy). Not CNN's index. `
+      + `A week ago: ${g.week_ago}. ${parts}. As of ${g.as_of}.`,
+    className: `fear-greed fg-${g.label.toLowerCase().replace(' ', '-')}`,
+  };
+}
+
 function mount(parent, tag, text, role) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -37,7 +51,10 @@ async function showStatus() {
   try {
     const response = await fetch('data/screen.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { line, title, banner } = describe(await response.json(), new Date());
+    const data = await response.json();
+    const { line, title, banner } = describe(data, new Date());
+    const gauge = fearGreed(data);
+    if (gauge) Object.assign(document.querySelector('#fear-greed'), { textContent: gauge.text, title: gauge.title, className: gauge.className });
     if (banner) mount(root, 'p', banner, 'alert').className = 'banner';
     top.textContent = line;
     top.title = title;
@@ -46,5 +63,5 @@ async function showStatus() {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { describe, tradingDaysSince };
+if (typeof module !== 'undefined') module.exports = { describe, tradingDaysSince, fearGreed };
 else showStatus();

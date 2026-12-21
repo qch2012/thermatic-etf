@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-21j">
+  <link rel="stylesheet" href="style.css?v=2026-12-21k">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-21c" defer></script>
-  <script src="status.js?v=2026-12-21a" defer></script>
+  <script src="status.js?v=2026-12-21b" defer></script>
   <script src="tabs.js?v=2026-12-21b" defer></script>
 </head>
 <body>
@@ -16,6 +16,7 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">Thematic ETF screen</a>
       <span id="data-line" class="data-line"></span>
+      <span id="fear-greed"></span>
       <nav aria-label="Page sections">
         <a href="#trend">Momentum</a>
         <a href="#stocks">Stocks</a>
@@ -90,6 +91,7 @@
           <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Bold = best in the row.</dd>
           <dt>Overlap</dt><dd>How much of two funds is the same companies (the smaller weight of each shared stock, summed). Two funds with high overlap are nearly one bet, so owning both adds little. Click a pair for the shared stocks, again to hide them.</dd>
           <dt>Common holdings</dt><dd>Average weight across the ticked funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
+          <dt>Fear &amp; Greed</dt><dd>Our own gauge in the top bar, 0 to 100, from four signals: the S&amp;P 500 against its 125-day average, VIX against its 50-day average, stocks against Treasuries and junk against safer bonds over 20 days. Each is ranked against its own last year, so a steady trend reads middling and sudden moves read as fear or greed. It is built from data we already fetch, so it never goes missing, but it is not CNN's number. ▲ ▼ = higher or lower than a week ago.</dd>
           <dt>Defensive sectors</dt><dd>For comparison. If they rise while themes fall, investors may be playing it safe.</dd>
         </dl>
       <p class="note">For reading only: none of this changes scores or ranks.</p>
