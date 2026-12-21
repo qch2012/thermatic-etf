@@ -34,7 +34,7 @@ test('stale banner appears only after more than 2 trading days', () => {
 });
 
 test('mount point is filled from data/screen.json; banner is added when stale', async () => {
-  class El { constructor(t) { this.tagName = t; this.children = []; this.attributes = {}; this.textContent = ''; }
+  class El { constructor(t) { this.tagName = t; this.children = []; this.attributes = {}; this.dataset = {}; this.textContent = ''; }
     append(...c) { this.children.push(...c); } replaceChildren(...c) { this.children = c; } setAttribute(k, v) { this.attributes[k] = v; } }
   const mount = new El('div'), line = new El('span');
   const run = async json => {
@@ -51,18 +51,19 @@ test('mount point is filled from data/screen.json; banner is added when stale', 
   assert.deepEqual(stale[0].slice(0, 2), ['p', 'alert']);
   assert.match(stale[0][2], /^Stale data/);
   assert.match(line.textContent, /^Data 2026-10-16/);
+  assert.match(line.dataset.tip, /^Last run 2026-10-16/); // the site's instant tooltip, not title
   assert.equal((await run(data({ data_as_of: '2026-10-20' }))).length, 0);
   const missing = await run(null);
   assert.match(missing[0][2], /^Stale data: cannot read/);
 });
 
-test('Fear & Greed chip: score, label, week-ago arrow and the parts in the tooltip; nothing without a gauge', () => {
-  const g = { as_of: '2026-12-21', score: 63, label: 'Greed', week_ago: 5, parts: { Momentum: 13, Volatility: 90, 'Safe haven': 90, 'Junk bonds': 58 } };
+test('Fear & Greed chip: shown only at Extreme fear, the only reading the backtest found useful', () => {
+  const g = { as_of: '2026-12-21', score: 20, label: 'Extreme fear', week_ago: 30, parts: { Momentum: 13, Volatility: 9, 'Safe haven': 10, 'Junk bonds': 58 } };
   const chip = fearGreed(data({ fear_greed: g }));
-  assert.equal(chip.text, 'Fear & Greed 63 Greed ▲');
-  assert.equal(chip.className, 'fear-greed fg-greed');
-  assert.match(chip.title, /Not CNN's index\. A week ago: 5\. Momentum 13 · Volatility 90 · Safe haven 90 · Junk bonds 58\. As of 2026-12-21\./);
-  assert.equal(fearGreed(data({ fear_greed: { ...g, score: 20, label: 'Extreme fear', week_ago: 30 } })).text, 'Fear & Greed 20 Extreme fear ▼');
-  assert.equal(fearGreed(data({ fear_greed: { ...g, label: 'Extreme greed' } })).className, 'fear-greed fg-extreme-greed');
+  assert.equal(chip.text, 'Extreme fear 20');
+  assert.equal(chip.className, 'fear-greed fg-extreme-fear');
+  assert.match(chip.title, /Not CNN's index\. A week ago: 30\. Momentum 13 · Volatility 9 · Safe haven 10 · Junk bonds 58\. As of 2026-12-21\./);
+  assert.match(chip.title, /Shown only under 25/);
+  for (const label of ['Fear', 'Neutral', 'Greed', 'Extreme greed']) assert.equal(fearGreed(data({ fear_greed: { ...g, score: 50, label } })), null);
   assert.equal(fearGreed(data()), null);
 });

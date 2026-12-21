@@ -75,13 +75,9 @@ input[type=checkbox] { accent-color: var(--color-accent); }
 }
 .brand { font-weight: 700; font-size: var(--text-lg); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
 .data-line { font-size: var(--text-xs); color: var(--color-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* Fear & Greed chip: red for fear, green for greed, plain for neutral. */
+/* Fear & Greed chip: shown only at Extreme fear, the only reading with an edge in the backtest. */
 .fear-greed { font-size: var(--text-xs); font-weight: 650; white-space: nowrap; padding: 0 var(--space-2xs); border-radius: var(--radius-sm); cursor: help; font-variant-numeric: tabular-nums; }
 .fg-extreme-fear { background: var(--color-down); color: #fff; }
-.fg-fear { background: color-mix(in srgb, var(--color-down) 22%, var(--color-surface)); }
-.fg-neutral { background: var(--color-sunken); }
-.fg-greed { background: color-mix(in srgb, var(--color-up) 22%, var(--color-surface)); }
-.fg-extreme-greed { background: var(--color-up); color: #fff; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-sm); }
 .topbar nav a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); font-weight: 550; white-space: nowrap; padding: var(--space-3xs) 0; }
 .topbar nav a:hover { color: var(--color-ink); }

@@ -24,17 +24,19 @@ function describe(data, now) {
   return { line, title, banner };
 }
 
-// Our Fear & Greed gauge (SPEC 6.10, pipeline/gauge.py), for the top bar; null when the run has none.
+// Our Fear & Greed gauge (SPEC 6.10, pipeline/gauge.py), for the top bar: shown only at Extreme fear, the one reading
+// with an edge in the backtest (docs/fear-greed-backtest.md); null otherwise, or when the run has none.
 function fearGreed(data) {
   const g = data.fear_greed;
-  if (!g) return null;
-  const arrow = g.score > g.week_ago ? ' ▲' : g.score < g.week_ago ? ' ▼' : '';
+  if (g?.label !== 'Extreme fear') return null;
   const parts = Object.entries(g.parts).map(([name, value]) => `${name} ${value}`).join(' · ');
   return {
-    text: `Fear & Greed ${g.score} ${g.label}${arrow}`,
+    text: `Extreme fear ${g.score}`,
     title: `Our own gauge from ${Object.keys(g.parts).length} market signals, each compared with its last two years (50 = its average, 0 or 100 = 3 standard deviations fearful or greedy). Not CNN's index. `
-      + `A week ago: ${g.week_ago}. ${parts}. As of ${g.as_of}.`,
-    className: `fear-greed fg-${g.label.toLowerCase().replace(' ', '-')}`,
+      + `A week ago: ${g.week_ago}. ${parts}. As of ${g.as_of}. `
+      + 'Shown only under 25: in our backtest QQQ then rose 12% on average over the next 3 months '
+      + '(5 scares since 2021, up 89% of the time, against 4% on an average day). Other readings showed no edge.',
+    className: 'fear-greed fg-extreme-fear',
   };
 }
 
@@ -54,10 +56,11 @@ async function showStatus() {
     const data = await response.json();
     const { line, title, banner } = describe(data, new Date());
     const gauge = fearGreed(data);
-    if (gauge) Object.assign(document.querySelector('#fear-greed'), { textContent: gauge.text, title: gauge.title, className: gauge.className });
+    // data-tip: the site's instant tooltip (trend.js); the browser's own title waits for a still mouse.
+    if (gauge) Object.assign(document.querySelector('#fear-greed'), { textContent: gauge.text, className: gauge.className }).dataset.tip = gauge.title;
     if (banner) mount(root, 'p', banner, 'alert').className = 'banner';
     top.textContent = line;
-    top.title = title;
+    top.dataset.tip = title;
   } catch (error) {
     mount(root, 'p', `Stale data: cannot read the latest data (${error.message}).`, 'alert');
   }
