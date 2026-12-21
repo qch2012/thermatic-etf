@@ -256,7 +256,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(result["data_as_of"], "2026-01-02")
             # SPEC 6.10: the gauge is published with the run, as of the last common price date.
             self.assertEqual((result["fear_greed"]["as_of"], set(result["fear_greed"]["parts"])),
-                             ("2026-01-02", {"Momentum", "Volatility", "Safe haven", "Junk bonds"}))
+                             ("2026-01-02", {"Momentum", "Volatility", "Safe haven", "Junk bonds"}))  # too few stub funds for Breadth, Strength
             self.assertEqual(set(json.loads((path / "versus.json").read_text())["gaps"]["Semiconductors"]), {"1m", "3m", "6m", "ytd", "1y"})
             prices = json.loads((path / "prices/AAA.json").read_text())
             self.assertEqual(set(prices), {"ticker", "dates", "adjusted_close"})

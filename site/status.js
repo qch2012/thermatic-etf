@@ -32,7 +32,7 @@ function fearGreed(data) {
   const parts = Object.entries(g.parts).map(([name, value]) => `${name} ${value}`).join(' · ');
   return {
     text: `Fear & Greed ${g.score} ${g.label}${arrow}`,
-    title: `Our own gauge from 4 market signals, each ranked against its last year (0 = most fearful, 100 = most greedy). Not CNN's index. `
+    title: `Our own gauge from ${Object.keys(g.parts).length} market signals, each ranked against its last year (0 = most fearful, 100 = most greedy). Not CNN's index. `
       + `A week ago: ${g.week_ago}. ${parts}. As of ${g.as_of}.`,
     className: `fear-greed fg-${g.label.toLowerCase().replace(' ', '-')}`,
   };

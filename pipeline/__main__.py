@@ -202,7 +202,9 @@ def run(settings, output, cache_dir, directory_text=None):
     fear_greed = None  # SPEC 6.10: our own Fear & Greed gauge; display only, never blocks publishing
     try:
         fear_greed = gauge({t: {p["date"]: p["adjusted_close"] for p in source.history(t)["prices"] if p["adjusted_close"]}
-                            for t in GAUGE_TICKERS})
+                            for t in GAUGE_TICKERS},
+                           {f["ticker"]: dict(zip(price_files[f["ticker"]]["dates"], price_files[f["ticker"]]["adjusted_close"]))
+                            for f in funds if f["ticker"] in price_files})  # every screened fund with prices
     except Exception as error:
         logging.warning("fear & greed gauge: %s", error)
     top10 = {f["ticker"]: f.pop("top10", None) for f in funds}  # published only for funds without full holdings
