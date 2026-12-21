@@ -433,13 +433,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       panel.setAttribute('aria-labelledby', `holdings-${key}`);
       panel.dataset.token = '';  // drops a "Beating" load still under way
       redrawBeating = key === 'beating' ? () => renderBeating(panel, fund) : null;
-      if (redrawBeating) redrawBeating(); else renderHoldingsTable(panel, funds, files, fund);
+      return redrawBeating ? redrawBeating() : renderHoldingsTable(panel, funds, files, fund);
     };
     for (const [key, text] of tabs) {
       const button = Object.assign(el('button', text), { type: 'button', id: `holdings-${key}` });
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-controls', panel.id);
-      button.addEventListener('click', () => show(key));
+      button.addEventListener('click', async () => { await show(key); box.scrollIntoView({ block: 'nearest' }); });
       list.append(button);
     }
     list.addEventListener('keydown', event => {  // two tabs, so either arrow goes to the other one
@@ -546,7 +546,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const refresh = (reveal = false) => {
       const funds = all.filter(f => ticked.has(f.ticker));
       for (const [ticker, button] of buttons) button.setAttribute('aria-pressed', String(ticker === picked?.ticker));
-      renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
+      const charted = renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
       renderCompare(compare, funds);
       overlaps.replaceChildren(el('p', 'Loading holdings…', 'note'));
       holdings.replaceChildren(el('p', 'Loading holdings…', 'note'));
@@ -554,7 +554,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         const mine = files.filter(file => ticked.has(file.ticker));
         renderOverlap(overlaps, funds, mine);
         renderHoldings(holdings, funds, mine, picked);
-        if (reveal) holdings.scrollIntoView({ block: 'nearest' });
+        if (reveal) charted.finally(() => holdings.scrollIntoView({ block: 'nearest' }));  // the chart above would push it back down
       });
     };
     const focused = focus && all.find(f => f.ticker === focus);
