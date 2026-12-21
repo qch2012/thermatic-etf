@@ -440,7 +440,7 @@ const daysBefore = (day, n) => new Date(Date.parse(day) - n * DAY).toISOString()
 const snapshotOnOrBefore = (dates, day, n) => dates.filter(d => d <= daysBefore(day, n)).at(-1) ?? null;
 
 async function loadHistory(today) {
-  const history = { today, dates: [], week: null, month: null, base: null };
+  const history = { today, dates: [], week: null, month: null };
   view.history = history;
   try {
     const response = await fetch('data/history/index.json');
@@ -450,7 +450,6 @@ async function loadHistory(today) {
     const pick = async date => { try { return date && { date, funds: await loadSnapshot(date) }; } catch { return null; } };
     history.week = await pick(snapshotOnOrBefore(history.dates, today, 7));
     history.month = await pick(snapshotOnOrBefore(history.dates, today, 30));
-    history.base = history.month ?? await pick(history.dates[0]);  // too little history: oldest snapshot
   } catch { history.dates = []; }
 }
 
@@ -466,28 +465,6 @@ function rankChangeTitle(fund, snapshot, days) {
   const [theme, was] = snapshot.funds[fund.ticker] ?? [];
   const then = !theme ? 'not screened' : theme !== fund.theme ? 'in another theme then' : was == null ? 'unranked' : `rank ${was}`;
   return `Snapshot ${snapshot.date} (nearest on or before ${days} days ago): fund was ${then}. Compares daily-run weights, not the live sliders. ▲ = moved up.`;
-}
-
-// Funds in a theme's top 3 now but not in the snapshot's (entered), and the reverse (left). Top 3 is fixed (SPEC 6.4).
-function top3Moves(funds, snapshot) {
-  const now = {}, was = {};
-  for (const f of funds) if (f.rank != null && f.rank <= 3) (now[f.theme] ??= new Set()).add(f.ticker);
-  for (const [ticker, [theme, rank]] of Object.entries(snapshot.funds)) if (rank != null && rank <= 3) (was[theme] ??= new Set()).add(ticker);
-  const order = [...view.data.themes, ...view.data.no_eligible_themes].map(t => t.theme);
-  return [...new Set([...Object.keys(now), ...Object.keys(was)])].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(theme => ({
-    theme, entered: [...now[theme] ?? []].filter(t => !was[theme]?.has(t)).sort(), left: [...was[theme] ?? []].filter(t => !now[theme]?.has(t)).sort() }))
-    .filter(move => move.entered.length || move.left.length);
-}
-
-function renderMoves() {
-  const { base, month, today } = view.history;
-  if (!base) { $('#moves-body').innerHTML = '<p>No ranking history yet. It builds up with each daily run.</p>'; return; }
-  const days = Math.round((Date.parse(today) - Date.parse(base.date)) / DAY);
-  const moves = top3Moves(view.data.funds, base);
-  $('#moves-body').innerHTML = `<p>Since ${base.date}${base === month ? '' : `; only ${days} days of history so far`}.</p>`
-    + (moves.length ? `<ul>${moves.map(m => `<li><strong>${esc(m.theme)}</strong>: ${[
-      m.entered.length ? `entered the top 3: ${m.entered.map(esc).join(', ')}` : '', m.left.length ? `left the top 3: ${m.left.map(esc).join(', ')}` : ''].filter(Boolean).join('; ')}</li>`).join('')}</ul>`
-      : '<p>No fund entered or left a top 3.</p>');
 }
 
 // Rank-over-time line for one fund: every snapshot before today, plus today's run. Reuses chartSvg (rank axis, 1 at the top).
@@ -525,7 +502,6 @@ async function load() {
     renderHead();
     renderWeights();
     await loadHistory(data.generated_at.slice(0, 10));
-    renderMoves();
     render();
   } catch (error) {
     $('#status').textContent = `Cannot load screen: ${error.message}. Run the pipeline first and serve site/ over HTTP.`;

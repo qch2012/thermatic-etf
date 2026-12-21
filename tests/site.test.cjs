@@ -529,27 +529,6 @@ test('no history, no matching snapshot or no rank gives an em dash and the page 
   assert.deepEqual([week('S1'), week('S2')], ['—', '=']);
 });
 
-test('top 3 entries and exits in the last 30 days, per theme', async () => {
-  const p = await page(FIXTURE, HISTORY);
-  await settle();
-  const html = p.elements['#moves-body'].innerHTML;
-  assert.match(html, /Since 2026-09-10/);
-  assert.match(html, /Semiconductors[\s\S]*entered[\s\S]*S1[\s\S]*left[\s\S]*S4/);
-  assert.doesNotMatch(html, /Cannabis/);  // no move there
-});
-
-test('top 3 moves fall back to the oldest snapshot and say how far back it goes', async () => {
-  const p = await page(FIXTURE, history(snap('2026-10-12', { S1: 4, S2: 2, S3: 1, S4: 3, C1: 1 })));
-  await settle();
-  const html = p.elements['#moves-body'].innerHTML;
-  assert.match(html, /Since 2026-10-12/);
-  assert.match(html, /entered[\s\S]*S1/);
-  assert.match(p.elements['#moves-body'].innerHTML, /only 5 days of history/);
-  const empty = await page(FIXTURE);
-  await settle();
-  assert.match(empty.elements['#moves-body'].innerHTML, /No ranking history yet/);
-});
-
 test('rank over time: the fund chart adds a rank line from every snapshot plus today', async () => {
   const p = await page(FIXTURE, { ...PRICES, ...HISTORY });
   nameButton(p, 'S1').listeners.click();
@@ -572,12 +551,6 @@ test('rank over time with fewer than 2 points shows a sentence, not a line', asy
   await settle();
   assert.doesNotMatch(p.elements['#chart-body'].innerHTML, /class="chart rank"/);
   assert.match(p.elements['#chart-summary'].textContent, /Not enough ranking history/);
-});
-
-test('index.html mounts the moves panel and explains the history rules', () => {
-  const doc = fs.readFileSync('site/index.html', 'utf8');
-  assert.match(doc, /id="moves-body"/);
-  assert.match(strip(doc), /nearest snapshot on or before/);
 });
 
 // Review fixes: theme changes, gaps in the rank line, one bad snapshot, table before history.
@@ -615,7 +588,6 @@ test('one missing snapshot does not disable the rest of the history', async () =
   p.set('#mode', 'value', 'eligible');
   assert.equal(text(cellOf(p, 'S1', 'Rank vs 1 month')), '▲4');
   assert.equal(text(cellOf(p, 'S1', 'Rank vs 1 week')), '—');  // its snapshot is the broken one
-  assert.match(p.elements['#moves-body'].innerHTML, /Since 2026-09-10/);
   nameButton(p, 'S1').listeners.click();
   await settle();
   assert.match(p.elements['#chart-summary'].textContent, /5 on 2026-09-10 to 1 on 2026-10-17/);

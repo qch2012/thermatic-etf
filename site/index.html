@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-18o">
+  <link rel="stylesheet" href="style.css?v=2026-12-21a">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
-  <script src="app.js?v=2026-12-18c" defer></script>
+  <script src="app.js?v=2026-12-21a" defer></script>
   <script src="status.js" defer></script>
   <script src="tabs.js" defer></script>
 </head>
@@ -19,7 +19,6 @@
         <a href="#trend">Momentum</a>
         <a href="#stocks">Stocks</a>
         <a href="#screen">Funds</a>
-        <a href="#moves">Changes</a>
         <a href="#overlap">Overlap</a>
         <a href="#method">Method</a>
       </nav>
@@ -128,16 +127,6 @@
       </div>
     </section>
     <script src="stocks.js?v=2026-12-17d" defer></script>
-
-    <!-- Ranking history (#8) -->
-    <section id="moves" class="panel" aria-labelledby="moves-heading">
-      <div class="section-head">
-        <h2 id="moves-heading">Top 3 changes in the last 30 days</h2>
-        <p class="lede">Funds that entered or left a theme's top 3.</p>
-      </div>
-      <details class="how"><summary>How this works</summary><p>Each daily run saves a snapshot of every fund's rank. "Rank vs 1 week" and "Rank vs 1 month" compare today's rank with the nearest snapshot on or before 7 or 30 days ago (▲ = moved up, = no change, — = no snapshot, or no rank then). If no snapshot is that old, this list uses the oldest one and says how far back it goes. Why: a run can be skipped or fall on a weekend, so the nearest earlier snapshot is the fairest comparison. Why daily-run weights: the live sliders exist only in your browser and history was saved with the default weights, so comparing the two would measure your sliders, not the funds.</p></details>
-      <div id="moves-body"><p>Loading ranking history…</p></div>
-    </section>
 
     <!-- Price charts (#6): sticks to the bottom of the window while the table is in view -->
     <section id="chart-panel" hidden aria-labelledby="chart-title">
