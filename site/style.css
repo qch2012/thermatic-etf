@@ -229,6 +229,8 @@ svg.chart text.bold { font-weight: 700; }
 .bucket .leaders-chart h3::before { content: none; }
 .tile.hot { border-color: var(--color-ink-2); box-shadow: 0 0 0 1px var(--color-ink-2); }
 .trend-chart .legend b { font-variant-numeric: tabular-nums; }
+.trend-chart .legend { gap: var(--space-3xs) var(--space-xs); }
+.trend-chart .legend i { width: 1rem; margin-right: var(--space-3xs); }
 .trend-side table.heatmap th, .trend-side table.heatmap td { padding: var(--space-3xs) var(--space-2xs); }
 .trend-side table.heatmap td:nth-child(n+3) { min-width: 4rem; }
 .trend-side caption { font-size: var(--text-xs); font-weight: 400; color: var(--color-ink-2); }

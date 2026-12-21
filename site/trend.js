@@ -260,8 +260,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     // Themes: names only, the end value is in the result line above (or here when there is none). Defensive sectors: each end value.
     const ending = v => base ? points(v) : v.toFixed(0);
     const legend = lines.map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}${s.bold ? ';height:5px' : ''}`}"></i>`
-      + (s.bold ? `<b>${esc(s.ticker)}</b> ${only ? `(only fund: ${esc(theme.funds[0].ticker)})` : `(median of ${peerLines.length} fund${peerLines.length === 1 ? '' : 's'})`}` : esc(s.ticker))
-      + `${s.dash ? ' (benchmark)' : theme && (full || !s.bold) ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
+      + (s.bold ? `<b title="${esc(s.ticker)}: ${only ? `its only fund, ${esc(theme.funds[0].ticker)}` : `median of ${peerLines.length} fund${peerLines.length === 1 ? '' : 's'}`}">${esc(s.short)}</b>` : esc(s.ticker))
+      + `${s.dash ? '' : theme && (full || !s.bold) ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
     const buttons = el('div', null, 'periods');
     for (const [key, text] of CHART_PERIODS) {
       const button = el('button', text);
@@ -275,7 +275,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (full) {
       box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period), versusDots(peerLines, base)));
     }
-    box.append(el('p', summary, 'note'));
+    const shortened = start !== periodStart(end, period);
+    if (shortened || notes.length) box.append(el('p', `${shortened ? `From ${start}, the first date all of them share. ` : ''}${notes.join('; ')}`.trim(), 'note'));
   };
 
   // Picked funds side by side (SPEC 6.8), one column each, best value per row in bold. Formatting and the issuer link are
@@ -285,12 +286,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     ['Net assets', f => money(f.net_assets), f => f.net_assets],
     ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? -f.expense_ratio : null],
     ['Avg daily $ volume (63 days)', f => money(f.dollar_volume), f => f.dollar_volume],
-    ['Rank (score)', f => `${rankOf(f)} (${number(scoreOf(f), 1)})`, f => rankOf(f) != null ? -rankOf(f) : null],
+    ['Score', f => number(scoreOf(f), 1), f => scoreOf(f)],
   ];
   const renderCompare = (box, funds) => {
     if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
     const table = el('table', null, 'compare');
-    table.append(el('caption', `Compare ${funds.length} fund${funds.length === 1 ? '' : 's'}. Bold: best in the row.`));
+    table.append(el('caption', 'Bold = best in row'));
     const head = el('tr');
     head.append(el('th'));
     for (const fund of funds) {
@@ -320,14 +321,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const share = v => `${(v * 100).toFixed(1)}%`;
     const fileOf = f => files.find(file => file.ticker === f.ticker);
     const have = funds.filter(fileOf), missing = funds.filter(f => !fileOf(f)).map(f => f.ticker);
-    const left = missing.length ? ` Full holdings unavailable: ${missing.join(', ')}.` : '';
-    if (have.length < 2) return box.replaceChildren(el('p', `Overlap needs 2 ticked funds with full holdings.${left}`, 'note'));
+    const left = missing.length ? ` · no holdings: ${missing.join(', ')}` : '';
+    if (have.length < 2) return box.replaceChildren(el('p', `Overlap needs 2 ticked funds with full holdings${left}.`, 'note'));
     const pairs = have.flatMap((fa, i) => have.slice(i + 1).map(fb => {
       const a = fileOf(fa), b = fileOf(fb);
       return { fa, fb, a, b, result: overlap(a, b), gap: daysApart(a, b) > MAX_GAP_DAYS };
     })).sort((x, y) => y.result.value - x.result.value);
     const table = el('table', null, 'compare overlap');
-    table.append(el('caption', `Holdings overlap: how much of two funds is the same companies. Highlighted: ${HIGH * 100}% or more. ⚠: holdings dates more than ${MAX_GAP_DAYS} days apart.${left}`));
+    table.append(el('caption', `Holdings in common · yellow ≥ ${HIGH * 100}% · ⚠ dates ${MAX_GAP_DAYS}+ days apart${left}`));
     const head = el('tr');
     ['Pair', 'Overlap', 'Shared stocks'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
     table.createTHead().append(head);
@@ -381,22 +382,21 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const renderHoldings = (box, funds, files, fund = null) => {
     const share = v => `${(v * 100).toFixed(2)}%`;
     const missing = funds.filter(f => !files.some(file => file.ticker === f.ticker)).map(f => f.ticker);
-    const left = missing.length ? ` Not in the average (no full holdings): ${missing.join(', ')}.` : '';
+    const left = missing.length ? ` · no holdings: ${missing.join(', ')}` : '';
     let stocks, caption, columns, last;
     if (fund) {
       const full = files.find(f => f.ticker === fund.ticker);
       stocks = fundHoldings(full ?? { ticker: fund.ticker, holdings: fund.partial_holdings ?? [] }, files);
       if (!stocks.length) return box.replaceChildren(el('p', `Holdings unavailable for ${fund.ticker}.`, 'note'));
-      caption = `Top ${stocks.length} holdings of ${fund.ticker}${full ? `, as of ${full.as_of}` : ' (from Yahoo, undated, so weights may be old)'}. `
-        + `Ticked avg: average weight across ${files.length} ticked fund${files.length === 1 ? '' : 's'} with full holdings; a fund without the stock counts as 0%.${left}`;
+      caption = `${fund.ticker} top ${stocks.length}, ${full ? full.as_of : 'Yahoo, undated'} · avg of ${files.length} ticked${left}`;
       columns = [`${fund.ticker} weight`, 'Ticked avg'];
       last = s => files.length ? share(s.average) : '—';
     } else {
       stocks = commonHoldings(files);
       if (!stocks.length) return box.replaceChildren(el('p', files.length ? 'No stock is held by 2 or more of these funds.' : 'Full holdings unavailable for these funds.', 'note'));
       caption = files.length > 1
-        ? `Top ${stocks.length} common holdings of the ticked funds, by average weight across ${files.length} funds. A fund without the stock counts as 0%.${left}`
-        : `Top ${stocks.length} holdings of ${files[0].ticker}, the only ticked fund with full holdings.${left}`;
+        ? `Top ${stocks.length} common holdings · avg of ${files.length} ticked${left}`
+        : `${files[0].ticker} top ${stocks.length}, the only ticked fund with holdings${left}`;
       columns = [files.length > 1 ? 'Avg weight' : 'Weight', 'Held by'];
       last = s => `${s.held} of ${files.length}`;
     }
@@ -423,7 +423,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const ticked = new Set(all.slice(0, 3).map(f => f.ticker));
     let picked = null;
     const table = el('table', null, 'heatmap');
-    table.append(el('caption', `${theme}: ${eligibleCount} eligible fund${eligibleCount === 1 ? '' : 's'}. Highlighted: top 3 by score. Tick up to ${MAX_PICKED} to compare.`));
+    table.append(el('caption', `${theme} · ${eligibleCount} fund${eligibleCount === 1 ? '' : 's'} · tick up to ${MAX_PICKED} to compare`));
     const head = el('tr');
     ['Rank', 'Fund', ...TREND_PERIODS.map(p => p[1])].forEach(t => head.append(el('th', t)));
     table.createTHead().append(head);
