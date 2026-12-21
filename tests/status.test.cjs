@@ -19,11 +19,12 @@ test('trading days count weekdays after the as-of date, through today', () => {
   assert.equal(tradingDaysSince('2026-10-16', at('2026-10-21')), 3);
 });
 
-test('status line shows as-of, last run, fund count and failed fetches', () => {
+test('status line: as-of and fund count, failed fetches only when some failed; last run in the tooltip', () => {
   const failed = [{ ticker: 'AAA', error: 'x' }, { ticker: 'BBB', error: 'y' }];
-  const { line } = describe(data({ failed_fetches: failed }), at('2026-10-17'));
-  assert.equal(line, 'Data as of 2026-10-16 · Last run 2026-10-16 22:48 UTC · 364 funds · 2 failed fetches (AAA, BBB)');
-  assert.match(describe(data(), at('2026-10-17')).line, /0 failed fetches$/);
+  const { line, title } = describe(data({ failed_fetches: failed }), at('2026-10-17'));
+  assert.equal(line, 'Data 2026-10-16 · 364 funds · 2 failed');
+  assert.equal(title, 'Last run 2026-10-16 22:48 UTC · 2 failed fetches (AAA, BBB)');
+  assert.equal(describe(data(), at('2026-10-17')).line, 'Data 2026-10-16 · 364 funds');
 });
 
 test('stale banner appears only after more than 2 trading days', () => {
@@ -35,21 +36,22 @@ test('stale banner appears only after more than 2 trading days', () => {
 test('mount point is filled from data/screen.json; banner is added when stale', async () => {
   class El { constructor(t) { this.tagName = t; this.children = []; this.attributes = {}; this.textContent = ''; }
     append(...c) { this.children.push(...c); } replaceChildren(...c) { this.children = c; } setAttribute(k, v) { this.attributes[k] = v; } }
-  const mount = new El('div');
+  const mount = new El('div'), line = new El('span');
   const run = async json => {
     mount.children = [];
-    const document = { querySelector: () => mount, createElement: t => new El(t) };
+    line.textContent = '';
+    const document = { querySelector: id => (id === '#data-line' ? line : mount), createElement: t => new El(t) };
     const fetch = async () => (json ? { ok: true, json: async () => json } : { ok: false, status: 404 });
     vm.runInNewContext(fs.readFileSync('site/status.js', 'utf8'), { document, fetch, Date: class extends Date { constructor(...a) { super(...(a.length ? a : ['2026-10-21T12:00:00Z'])); } } });
     await new Promise(resolve => setImmediate(resolve));
     return mount.children.map(c => [c.tagName, c.attributes.role, c.textContent]);
   };
   const stale = await run(data());
-  assert.equal(stale.length, 2);
+  assert.equal(stale.length, 1);
   assert.deepEqual(stale[0].slice(0, 2), ['p', 'alert']);
   assert.match(stale[0][2], /^Stale data/);
-  assert.match(stale[1][2], /^Data as of 2026-10-16/);
-  assert.equal((await run(data({ data_as_of: '2026-10-20' }))).length, 1);
+  assert.match(line.textContent, /^Data 2026-10-16/);
+  assert.equal((await run(data({ data_as_of: '2026-10-20' }))).length, 0);
   const missing = await run(null);
   assert.match(missing[0][2], /^Stale data: cannot read/);
 });

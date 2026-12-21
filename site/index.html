@@ -5,28 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-21g">
+  <link rel="stylesheet" href="style.css?v=2026-12-21h">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
-  <script src="app.js?v=2026-12-21b" defer></script>
-  <script src="status.js" defer></script>
-  <script src="tabs.js?v=2026-12-21a" defer></script>
+  <script src="app.js?v=2026-12-21c" defer></script>
+  <script src="status.js?v=2026-12-21a" defer></script>
+  <script src="tabs.js?v=2026-12-21b" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">Thematic ETF screen</a>
+      <span id="data-line" class="data-line"></span>
       <nav aria-label="Page sections">
         <a href="#trend">Momentum</a>
         <a href="#stocks">Stocks</a>
-        <a href="#screen">Funds</a>
-        <a href="#overlap">Overlap</a>
-        <a href="#method">Method</a>
+        <a href="#help">Help</a>
       </nav>
     </div>
   </header>
   <main id="top">
     <div id="data-status" class="status-line"></div>
-    <p id="status" role="status">Loading screen…</p>
 
     <!-- Momentum board (SPEC 6.8) -->
     <section id="trend" class="panel" aria-labelledby="trend-title">
@@ -34,72 +32,12 @@
         <h2 id="trend-title">Momentum</h2>
         <p class="lede">Themes sorted by last month against the last 3 months. Click a tile for its funds.</p>
       </div>
-      <details class="how"><summary>How this works</summary>
-        <dl>
-          <dt>Number, colour</dt><dd>The theme's return: the median of its funds, so one wild fund can't skew it.</dd>
-          <dt>▲ ▼</dt><dd>Better or worse than a week ago. Hover for the last 7 days, as an old bad week dropping out also gives a ▲.</dd>
-          <dt>Buckets</dt><dd>Last month against the last 3 months, to show the trend and whether it is turning.</dd>
-          <dt>vs QQQ</dt><dd>Compared every day, as one good week can flatter the end. Ahead = by over 1 point, since tracking isn't beating.</dd>
-          <dt>Results</dt><dd><b>Beating</b>: ahead most days and at the end. <b>Late jump</b>: only at the end. <b>Faded</b>: only most days. <b>Lagging</b>: neither.</dd>
-          <dt>◐ 1/2</dt><dd>The funds disagree: 1 of 2 ended ahead of QQQ. Which fund you pick matters more than the theme.</dd>
-          <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose.</dd>
-          <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
-          <dt>Dots</dt><dd>One per fund: green ended ahead of QQQ, hollow level, red behind.</dd>
-          <dt>Tick boxes</dt><dd>Pick up to 5 funds; the chart, Compare, Overlap and Common holdings follow them. The top 3 by score start ticked, as those are the theme's best candidates. 5 at most, so every line keeps a colour you can tell apart.</dd>
-          <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Bold = best in the row.</dd>
-          <dt>Overlap</dt><dd>How much of two funds is the same companies (the smaller weight of each shared stock, summed). Two funds with high overlap are nearly one bet, so owning both adds little. Click a number for the shared stocks.</dd>
-          <dt>Common holdings</dt><dd>Average weight across the ticked funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
-          <dt>Defensive sectors</dt><dd>For comparison. If they rise while themes fall, investors may be playing it safe.</dd>
-        </dl>
-        <p>For reading only: none of this changes scores or ranks.</p></details>
       <div class="trend-layout">
         <div id="trend-body"><p>Loading…</p></div>
         <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
       </div>
     </section>
-    <script src="trend.js?v=2026-12-21f" defer></script>
-
-    <!-- Fund table (SPEC 6.1) and live weights (#5) -->
-    <section id="screen" class="panel" aria-labelledby="funds-title">
-      <div class="section-head">
-        <h2 id="funds-title">Funds</h2>
-        <p class="lede">Scores (0–100) rank funds within one theme only. They are not comparable across themes: a 70 in one theme and a 70 in another mean different things. Dollar volume is shown, not scored.</p>
-      </div>
-      <form class="controls" onsubmit="return false">
-      <label>Show <select id="mode">
-        <option value="top3">Top 3 per theme</option>
-        <option value="eligible">All eligible</option>
-        <option value="all">All screened (with gate status)</option>
-      </select></label>
-      <label>Group <select id="group"></select></label>
-      <label>Theme <select id="theme"></select></label>
-      <label>Search <input id="search" type="search" placeholder="Ticker or name"></label>
-      <label><input id="new-only" type="checkbox"> 🆕 only</label>
-      <label><input id="hide-small" type="checkbox"> Hide under $50M</label>
-    </form>
-      <details class="weights-panel">
-        <summary id="weights-heading">Scoring weights</summary>
-        <section id="weights" aria-labelledby="weights-heading">
-          <div class="sliders">
-        <label for="w-size">Size <input id="w-size" type="range" min="0" max="100" step="1"> <output id="w-size-out" for="w-size"></output></label>
-        <label for="w-cost">Cost <input id="w-cost" type="range" min="0" max="100" step="1"> <output id="w-cost-out" for="w-cost"></output></label>
-        <label for="w-performance">Performance <input id="w-performance" type="range" min="0" max="100" step="1"> <output id="w-performance-out" for="w-performance"></output></label>
-        <label for="top-n">Top N per theme <input id="top-n" type="range" min="1" max="10" step="1"> <output id="top-n-out" for="top-n"></output></label>
-        <button id="weights-reset" type="button">Reset to default</button>
-      </div>
-          <p id="weights-state" role="status"></p>
-          <p class="note">Weights are normalized to 100%. Gates and performance windows stay as the pipeline computed them; only the score weights and the ranks they produce change here.</p>
-        </section>
-      </details>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Fund table, scroll horizontally for more columns">
-      <table>
-        <caption>Funds by group and theme. Select a column heading to sort within each theme.</caption>
-        <thead><tr id="head"></tr></thead>
-        <tbody id="funds"></tbody>
-      </table>
-    </div>
-      <p class="note">Select a fund name for its adjusted-close chart, or a theme heading to compare its measured funds. * Net assets use a fallback source (hover for which). † Performance is unmeasured and receives neutral credit. 🆕 Fund is under six months old. Stale: this run's fetch failed and the last good data is shown.</p>
-    </section>
+    <script src="trend.js?v=2026-12-21g" defer></script>
 
     <!-- Stocks held across themes (SPEC 6.9) -->
     <section id="stocks" class="panel" aria-labelledby="stocks-title">
@@ -131,37 +69,30 @@
     </section>
     <script src="stocks.js?v=2026-12-17d" defer></script>
 
-    <!-- Price charts (#6): sticks to the bottom of the window while the table is in view -->
-    <section id="chart-panel" hidden aria-labelledby="chart-title">
-      <div class="chart-head">
-        <h2 id="chart-title"></h2>
-        <button id="chart-close" type="button">Close chart</button>
-      </div>
-      <div id="chart-body"></div>
-      <p id="chart-summary" role="status"></p>
-    </section>
+    <script src="overlap.js?v=2026-12-21a" defer></script>
 
-    <!-- Overlap (#9) -->
-    <section id="overlap" class="panel" aria-labelledby="overlap-title">
-      <div class="section-head">
-        <h2 id="overlap-title">Holdings overlap</h2>
-        <p class="lede">How much of two funds is the same companies. Highlighted: 30% or more.</p>
-      </div>
-      <details class="how"><summary>How this works</summary><p>Overlap of two funds = the sum, over companies both hold, of the smaller of the two weights. It uses each issuer's full holdings file, because a top-10 list makes overlap look too low. Different listings of one company (for example a London share and its US ADR) count as the same company, because they are the same business. Cash and derivatives are left out. Funds without an issuer file show "full holdings unavailable".</p></details>
-      <label>Theme <select id="overlap-theme"></select></label>
-      <div id="overlap-matrix" class="table-scroll" tabindex="0" role="region" aria-label="Overlap matrix"></div>
-      <h3>Compare two funds</h3>
-      <form class="controls" onsubmit="return false">
-        <label>Fund A <select id="overlap-a"></select></label>
-        <label>Fund B <select id="overlap-b"></select></label>
-      </form>
-      <div id="overlap-pair" role="status"></div>
-    </section>
-    <script src="overlap.js" defer></script>
-
-    <!-- Method panel (#12): wording follows SPEC section 5; every rule has its reason beside it -->
-    <section id="method" class="panel method" aria-labelledby="method-heading">
-      <h2 id="method-heading">Method</h2>
+    <!-- Help: how to read Momentum, then the method (SPEC section 5 in five steps, each with its reason) -->
+    <section id="help" class="panel method" aria-labelledby="help-heading">
+      <h2 id="help-heading">Help</h2>
+      <h3>Momentum</h3>
+      <dl class="steps">
+          <dt>Number, colour</dt><dd>The theme's return: the median of its funds, so one wild fund can't skew it.</dd>
+          <dt>▲ ▼</dt><dd>Better or worse than a week ago. Hover for the last 7 days, as an old bad week dropping out also gives a ▲.</dd>
+          <dt>Buckets</dt><dd>Last month against the last 3 months, to show the trend and whether it is turning.</dd>
+          <dt>vs QQQ</dt><dd>Compared every day, as one good week can flatter the end. Ahead = by over 1 point, since tracking isn't beating.</dd>
+          <dt>Results</dt><dd><b>Beating</b>: ahead most days and at the end. <b>Late jump</b>: only at the end. <b>Faded</b>: only most days. <b>Lagging</b>: neither.</dd>
+          <dt>◐ 1/2</dt><dd>The funds disagree: 1 of 2 ended ahead of QQQ. Which fund you pick matters more than the theme.</dd>
+          <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose.</dd>
+          <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
+          <dt>Dots</dt><dd>One per fund: green ended ahead of QQQ, hollow level, red behind.</dd>
+          <dt>Tick boxes</dt><dd>Pick up to 5 funds; the chart, Compare, Overlap and Common holdings follow them. The top 3 by score start ticked, as those are the theme's best candidates. 5 at most, so every line keeps a colour you can tell apart.</dd>
+          <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Bold = best in the row.</dd>
+          <dt>Overlap</dt><dd>How much of two funds is the same companies (the smaller weight of each shared stock, summed). Two funds with high overlap are nearly one bet, so owning both adds little. Click a pair for the shared stocks, again to hide them.</dd>
+          <dt>Common holdings</dt><dd>Average weight across the ticked funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
+          <dt>Defensive sectors</dt><dd>For comparison. If they rise while themes fall, investors may be playing it safe.</dd>
+        </dl>
+      <p class="note">For reading only: none of this changes scores or ranks.</p>
+      <h3>Method</h3>
       <dl class="steps">
         <dt>1. Collect</dt><dd>Every US-listed ETF whose name matches a theme. Leveraged, bond and crypto funds are out, as they don't compare.</dd>
         <dt>2. Filter</dt><dd>At least $100M ($25M if under 3 years old) and $0.5M traded a day, as tiny funds tend to close.</dd>

@@ -182,8 +182,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // When no fund covers the period, the median is taken from the chart's start instead, and the results are left out.
   // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
   // and the choice carries over to the next chart opened.
-  // Drawing, price loading and live ranks are the Funds tab's (app.js loadPrices / chartSvg / rankOf, shared globals),
-  // so the default top 3 follow the score-weight sliders.
+  // Drawing and price loading are app.js's (loadPrices / chartSvg, shared globals).
   const BENCHMARK_COLOR = '#18232c';
   const LINE_COLORS = ['#00599b', '#c2570c', '#0e9f8e', '#8e1b57', '#8f7bea'];  // validated: all pairs tell apart, colour-blind too
   const THEME_COLOR = BENCHMARK_COLOR;  // thick and solid, against the benchmark's thin dashes
@@ -270,7 +269,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label, theme); redrawLeaders?.(); });
       buttons.append(button);
     }
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, null, base ? null : 100, summary, false, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, base ? null : 100, summary, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
     box.prepend(buttons, ...(base ? [el('h3', `Performance vs ${benchmark}, in points`)] : []));
     if (full) {
       box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period), versusDots(peerLines, base)));
@@ -280,13 +279,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // Picked funds side by side (SPEC 6.8), one column each, best value per row in bold. Formatting and the issuer link are
-  // the Funds tab's (app.js money / percent / tickerCell, shared globals), so numbers read the same on both tabs.
+  // app.js's (money / percent / tickerCell, shared globals).
   const COMPARE_ROWS = [
     ['Launched', f => f.first_trade_date ?? '—', f => f.first_trade_date ? -Date.parse(f.first_trade_date) : null],
     ['Net assets', f => money(f.net_assets), f => f.net_assets],
     ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? -f.expense_ratio : null],
     ['Avg daily $ volume (63 days)', f => money(f.dollar_volume), f => f.dollar_volume],
-    ['Score', f => number(scoreOf(f), 1), f => scoreOf(f)],
+    ['Score', f => number(f.score, 1), f => f.score],
   ];
   const renderCompare = (box, funds) => {
     if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
@@ -416,7 +415,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // The ticked funds (top 3 by score at first, at most MAX_PICKED) drive the chart, the compare and overlap tables and the holdings.
   // Clicking a ticker ticks it and shows its own top 10. `focus`: a fund to select on opening.
   const renderDetail = (theme, all, eligibleCount, trend, focus = null) => {
-    all = all.filter(f => f.status === 'Eligible').sort((a, b) => rankOf(a) - rankOf(b));
+    all = all.filter(f => f.status === 'Eligible').sort((a, b) => a.rank - b.rank);
     const detail = document.getElementById('trend-detail');
     const ticked = new Set(all.slice(0, 3).map(f => f.ticker));
     let picked = null;
@@ -446,8 +445,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       return true;
     };
     for (const fund of all) {
-      const row = el('tr', null, rankOf(fund) <= 3 ? 'top' : '');
-      row.append(el('td', rankOf(fund)));
+      const row = el('tr', null, fund.rank <= 3 ? 'top' : '');
+      row.append(el('td', fund.rank));
       const box = Object.assign(el('input'), { type: 'checkbox', checked: ticked.has(fund.ticker) });
       box.setAttribute('aria-label', `Compare ${fund.ticker}`);
       box.addEventListener('change', () => { setTick(fund, box.checked); refresh(); });
@@ -561,7 +560,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const legend = named.map(s => `<li><i style="background:${s.color}"></i>${esc(s.ticker)}</li>`).join('')
       + `<li><i style="border-top:2px dashed ${zero.color};height:0"></i>${esc(benchmark)}</li>`
       + (others ? `<li><i style="background:${OTHER_COLOR}"></i>${others} other${others === 1 ? '' : 's'}</li>` : '');
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, null, summary, false,
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, summary,
       Math.max(56, ...named.map(s => 14 + 7 * s.short.length)))}`;
     box.prepend(el('h3', `Gap to ${benchmark}, in points`));
     if (others) box.append(el('p', 'Hover over a theme to find its line.', 'note'));
