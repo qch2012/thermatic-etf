@@ -220,3 +220,14 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 | `generated_at` | string | Same as screen.json. |
 | `holdings_as_of` | `[date, date]` | Oldest and newest `as_of` among the holdings files used. |
 | `stocks` | array | Stocks held at ≥ 1% by eligible, non-Broad-thematic funds in 2+ themes, most themes first. Each: `name`, `ticker` (US symbol when matched, else the fund's), `country` (or `null`), `direct` (bool), `listing` (why direct or not), `themes` (sorted names), `avg_weight`, `funds` (`{ticker, theme, weight}`, largest weight first), `holders` (`{ticker, weight}`, every eligible fund holding it at any weight, Broad thematic and `partial_holdings` funds included, largest first; used for the top 3 and the chart, not for ranking). |
+
+## beating.json (SPEC 6.8)
+
+`site/data/beating.json`, compact, written by `python -m pipeline.beating` (`stocks.yml`), not by the refresh. Display only.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `generated_at` | string | When the job ran. |
+| `stocks` | number | Companies looked up. |
+| `unpriced` | array | `{name, tickers}` of those without a price. |
+| `funds` | object | Ticker → `{as_of, pool, partial, periods}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return}`, `ticker` being the Yahoo symbol priced. |

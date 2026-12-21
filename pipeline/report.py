@@ -119,7 +119,7 @@ def holdings_section(screen, holdings, today):
     return out
 
 
-def build_report(funds, taxonomy, screen, baseline, overrides, holdings, today, outcome=None):
+def build_report(funds, taxonomy, screen, baseline, overrides, holdings, today, outcome=None, beating=None):
     outcome = outcome or classify_all(funds, taxonomy)
     names = {f["ticker"]: f["name"] for f in funds}
     themes = taxonomy["themes"]
@@ -179,6 +179,8 @@ def build_report(funds, taxonomy, screen, baseline, overrides, holdings, today, 
     out += lines([fund_line(t, v["name"], v["theme"]) for t, v in sorted(base.items()) if v["theme"] and t not in names]) + [""]
 
     out += ["## Holdings", ""] + holdings_section(screen, holdings, today) + [""]
+    out += ["### Stocks without a price in the \"Beating\" tab (for `config/stock_symbols.yaml`)", ""]
+    out += lines([f"- {u['name']} ({', '.join(u['tickers']) or 'no ticker'})" for u in (beating or {}).get("unpriced", [])]) + [""]
     return "\n".join(out)
 
 
@@ -195,6 +197,7 @@ def main():
     parser.add_argument("--directory", type=Path, help="Saved Nasdaq directory for offline use")
     parser.add_argument("--screen", type=Path, default=ROOT / "site/data/screen.json")
     parser.add_argument("--holdings-dir", type=Path, default=ROOT / "site/data/holdings")
+    parser.add_argument("--beating", type=Path, default=ROOT / "site/data/beating.json")
     parser.add_argument("--reports-dir", type=Path, default=ROOT / "reports")
     args = parser.parse_args()
     taxonomy = yaml.safe_load((ROOT / "config/themes.yaml").read_text())
@@ -204,7 +207,8 @@ def main():
     files = {p.stem: json.loads(p.read_text()) for p in args.holdings_dir.glob("*.json")}
     baseline = load_baseline(args.reports_dir, ROOT / "seed", args.date)
     outcome = classify_all(funds, taxonomy)
-    text = build_report(funds, taxonomy, screen, baseline, overrides, files or None, args.date, outcome)
+    text = build_report(funds, taxonomy, screen, baseline, overrides, files or None, args.date, outcome,
+                        json.loads(args.beating.read_text()) if args.beating.exists() else None)
     args.reports_dir.mkdir(parents=True, exist_ok=True)
     (args.reports_dir / f"rescreen-{args.date}.md").write_text(text)
     write_universe(args.reports_dir / f"rescreen-{args.date}.universe.csv", funds, outcome)

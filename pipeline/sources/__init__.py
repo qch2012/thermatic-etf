@@ -10,6 +10,11 @@ class Source(Protocol):
         """net_assets (USD or None), expense_ratio (fraction or None), assets_source; optional warnings list and top10 (holdings rows)."""
         ...
 
+    def stock(self, symbol: str) -> dict:
+        """currency, names (the source's names for it), prices [{date, adjusted_close}] over 2 years. Exchange rates: "JPY=X" is yen
+        per USD. Only pipeline.beating uses it; the stub has none, since made-up prices can't pass its company-name check."""
+        ...
+
 
 def create(name: str) -> Source:
     if name == "yahoo":
