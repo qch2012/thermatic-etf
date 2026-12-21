@@ -587,6 +587,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // (1M vs 3M, the four BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
   // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
   let versusFilter = null, directionFilter = null, order = 'Best';
+  // `rows`: the themes the list would show without the direction filter, so each count is what a click shows.
   const directionGrid = (rows, redraw) => {
     const grid = el('div', null, 'quadrant');
     grid.append(el('span'), el('span', '3M up', 'axis'), el('span', '3M down', 'axis'));
@@ -627,12 +628,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const list = el('div', null, 'tiles');
     const groups = new Map(ranked.map(r => [r, versusGroup(versus?.gaps[r.theme]?.[period])]));
     const hasGroups = [...groups.values()].some(Boolean);
+    // Each filter's counts are over the themes the other filter lets through, so a count matches what its click shows.
+    const passVersus = r => !versusFilter || !hasGroups || groups.get(r)?.name === versusFilter;
+    const passDirection = r => !directionFilter || r.bucket === directionFilter;
     const shown = order === 'Best' ? ranked
       : [...ranked].sort((a, b) => (improvement(b.trend, period) ?? -Infinity) - (improvement(a.trend, period) ?? -Infinity));
     for (const r of shown) {
       const group = groups.get(r);
-      if (versusFilter && hasGroups && group?.name !== versusFilter) continue;
-      if (directionFilter && r.bucket !== directionFilter) continue;
+      if (!passVersus(r) || !passDirection(r)) continue;
       const split = fundSplit(r.members, benchmarkTrend, period);
       const node = tile(`${ranked.indexOf(r) + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
       if (split?.split) node.querySelector('.tag').title = splitText(split);
@@ -645,7 +648,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (hasGroups) {
       filter.append(tip(el('span', `vs ${benchmark}`, 'note'), 'Compared every day, not just at the end'));
       for (const name of [null, ...VERSUS_GROUPS.map(g => g[0])]) {
-        const count = name ? [...groups.values()].filter(g => g?.name === name).length : ranked.length;
+        const pool = ranked.filter(passDirection);
+        const count = name ? pool.filter(r => groups.get(r)?.name === name).length : pool.length;
         const button = tip(Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button' }), name ? versusWhy(name) : 'Every theme');
         button.setAttribute('aria-pressed', String(name === versusFilter));
         button.addEventListener('click', () => { versusFilter = name; redraw(); });
@@ -653,12 +657,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       }
     }
     list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
-    const tooNew = rows.filter(r => !r.bucket).length;
+    const tooNew = ranked.filter(r => !r.bucket).length;
     const head = el('div', null, 'leaders-head');
     const title = el('div');
     title.append(el('h3', `${up} of ${ranked.length} themes up over ${label}`),
       el('p', `Many up at once = a broad rise; few = only some lead. Grid: themes by direction, click to filter.${tooNew ? ` ${tooNew} too new.` : ''}`, 'why'));
-    head.append(title, directionGrid(rows, redraw));
+    head.append(title, directionGrid(ranked.filter(passVersus), redraw));
     box.replaceChildren(head, buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
     if (reference.length) {
       const strip = el('section', null, 'bucket bucket-reference');
