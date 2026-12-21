@@ -162,7 +162,7 @@ All views read static JSON. No server code.
 
 ## 7. Daily refresh job (GitHub Actions)
 
-- Schedule: weekdays 22:30 UTC (after the US close in both EST and EDT), plus manual `workflow_dispatch`.
+- Schedule: weekdays 17:00 UTC (mid-session: 12:00 EST / 13:00 EDT; today's price is the latest trade) and 22:30 UTC (after the US close in both EST and EDT), plus manual `workflow_dispatch`. Both runs share a UTC date, so the evening run replaces the midday history snapshot and rank history stays on closing prices.
 - Steps: fetch directory → classify → fetch data → gate → score → fetch issuer holdings for eligible funds → **checks** → write `site/data/` → commit and push (then `pages.yml` deploys `site/` to GitHub Pages).
 - **Checks before publishing.** If any fails, don't overwrite the latest data. Open a GitHub issue with the reason, and let the site show the stale banner.
   - ≥ 90% of classified funds fetched successfully.
