@@ -512,7 +512,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // One clickable tile; `onClick` fills the detail table below the board.
-  // `key` / `cap`: which return the number and colour show (1M unless the Leaders list picks another period).
+  // `key` / `cap`: which return the number and colour show (the list's chosen period; 1M for the defensive sectors).
   // The arrow sits on the name line with the week-ago numbers in its tooltip, to keep the tiles short.
   const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1) => {
     const button = el('button', null, 'tile');
@@ -583,10 +583,27 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return box;
   };
 
-  // The second row filters by how the theme did against the benchmark over the whole period; ranks stay those of the full list.
-  let versusFilter = null;
-  const renderLeaders = (rows, box = el('section', null, 'bucket bucket-leaders')) => {
-    redrawLeaders = () => renderLeaders(rows, box);
+  // One list of every theme, ranked by the chosen period's return. Above it, a 2×2 grid counts the themes in each direction
+  // (1M vs 3M, the four BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
+  // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
+  let versusFilter = null, directionFilter = null, order = 'Best';
+  const directionGrid = (rows, redraw) => {
+    const grid = el('div', null, 'quadrant');
+    grid.append(el('span'), el('span', '3M up', 'axis'), el('span', '3M down', 'axis'));
+    BUCKETS.forEach(([name, why], i) => {
+      if (i % 2 === 0) grid.append(el('span', i ? '1M down' : '1M up', 'axis'));
+      const count = rows.filter(r => r.bucket === name).length;
+      const cell = tip(Object.assign(el('button', null, `quad bucket-${name.toLowerCase()}`), { type: 'button' }), why, `${name}: `);
+      cell.append(el('b', count), el('span', name));
+      cell.setAttribute('aria-pressed', String(directionFilter === name));
+      cell.addEventListener('click', () => { directionFilter = directionFilter === name ? null : name; redraw(); });
+      grid.append(cell);
+    });
+    return grid;
+  };
+  const renderLeaders = (rows, reference, box = el('section', null, 'bucket bucket-leaders')) => {
+    const redraw = () => renderLeaders(rows, reference, box);
+    redrawLeaders = redraw;
     const selected = box.querySelector('.tile[aria-pressed=true]')?.dataset.theme;
     const [, label, cap] = TREND_PERIODS.find(p => p[0] === period);
     const { ranked, up } = leaders(rows, period);
@@ -595,35 +612,63 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const button = el('button', text);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(key === period));
-      button.addEventListener('click', () => { period = key; renderLeaders(rows, box); redrawChart?.(); });
+      button.addEventListener('click', () => { period = key; redraw(); redrawChart?.(); });
       buttons.append(button);
     }
+    if (ranked.some(r => improvement(r.trend, period) != null)) {
+      buttons.append(tip(el('span', 'Sort', 'note'), 'Most improved: biggest gain in this return over the last week'));
+      for (const name of ['Best', 'Most improved']) {
+        const button = Object.assign(el('button', name), { type: 'button' });
+        button.setAttribute('aria-pressed', String(name === order));
+        button.addEventListener('click', () => { order = name; redraw(); });
+        buttons.append(button);
+      }
+    }
     const list = el('div', null, 'tiles');
-    const groups = ranked.map(r => versusGroup(versus?.gaps[r.theme]?.[period]));
-    ranked.forEach((r, i) => {
-      if (versusFilter && groups.some(Boolean) && groups[i]?.name !== versusFilter) return;
+    const groups = new Map(ranked.map(r => [r, versusGroup(versus?.gaps[r.theme]?.[period])]));
+    const hasGroups = [...groups.values()].some(Boolean);
+    const shown = order === 'Best' ? ranked
+      : [...ranked].sort((a, b) => (improvement(b.trend, period) ?? -Infinity) - (improvement(a.trend, period) ?? -Infinity));
+    for (const r of shown) {
+      const group = groups.get(r);
+      if (versusFilter && hasGroups && group?.name !== versusFilter) continue;
+      if (directionFilter && r.bucket !== directionFilter) continue;
       const split = fundSplit(r.members, benchmarkTrend, period);
-      const node = tile(`${i + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
+      const node = tile(`${ranked.indexOf(r) + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
       if (split?.split) node.querySelector('.tag').title = splitText(split);
-      if (groups[i]) node.title = `${groups[i].name}: ${versusText(groups[i])}. ${node.title}`;
+      if (group) node.title = `${group.name}: ${versusText(group)}. ${node.title}`;
+      if (r.bucket) node.querySelector('.line').prepend(Object.assign(el('i', null, `dir bucket-${r.bucket.toLowerCase()}`), { title: r.bucket }));
       list.append(node);
-    });
+    }
     if (!list.children.length) list.append(el('p', 'None right now.', 'why'));
     const filter = el('div', null, 'periods');
-    if (groups.some(Boolean)) {
+    if (hasGroups) {
       filter.append(tip(el('span', `vs ${benchmark}`, 'note'), 'Compared every day, not just at the end'));
       for (const name of [null, ...VERSUS_GROUPS.map(g => g[0])]) {
-        const count = name ? groups.filter(g => g?.name === name).length : ranked.length;
+        const count = name ? [...groups.values()].filter(g => g?.name === name).length : ranked.length;
         const button = tip(Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button' }), name ? versusWhy(name) : 'Every theme');
         button.setAttribute('aria-pressed', String(name === versusFilter));
-        button.addEventListener('click', () => { versusFilter = name; renderLeaders(rows, box); });
+        button.addEventListener('click', () => { versusFilter = name; redraw(); });
         filter.append(button);
       }
     }
     list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
-    box.replaceChildren(el('h3', `Leaders: ${up} of ${ranked.length} themes up over ${label}`),
-      el('p', 'All themes ranked by their return over the chosen period, best first. Many themes up at once means a broad rise; few means only some are leading.', 'why'),
-      buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
+    const tooNew = rows.filter(r => !r.bucket).length;
+    const head = el('div', null, 'leaders-head');
+    const title = el('div');
+    title.append(el('h3', `${up} of ${ranked.length} themes up over ${label}`),
+      el('p', `Many up at once = a broad rise; few = only some lead. Grid: themes by direction, click to filter.${tooNew ? ` ${tooNew} too new.` : ''}`, 'why'));
+    head.append(title, directionGrid(rows, redraw));
+    box.replaceChildren(head, buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
+    if (reference.length) {
+      const strip = el('section', null, 'bucket bucket-reference');
+      strip.append(el('h3', 'Defensive sectors (reference)'),
+        el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its direction. Not scored.', 'why'));
+      const refs = el('div', null, 'tiles');
+      for (const r of reference) refs.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference)));
+      strip.append(refs);
+      box.append(strip);
+    }
     return box;
   };
 
@@ -638,66 +683,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       .filter(r => r.members.length)
       .sort((a, b) => b.trend['1m'] - a.trend['1m']);
 
-    const board = el('div', null, 'board');
-    const lists = [];
-    for (const [name, why] of BUCKETS) {
-      const inBucket = rows.filter(r => r.bucket === name);
-      const box = el('section', null, `bucket bucket-${name.toLowerCase()}`);
-      box.append(el('h3', `${name} (${inBucket.length})`), el('p', why, 'why'));
-      const list = el('div', null, 'tiles');
-      const tiles = new Map(inBucket.map(r => [r, tile(r.theme, r.trend, null, () => renderDetail(r.theme, r.all, r.members.length, r.trend))]));
-      list.append(...tiles.values());
-      lists.push({ list, tiles });
-      if (!inBucket.length) list.append(el('p', 'None right now.', 'why'));
-      box.append(list);
-      board.append(box);
-    }
-    const tooNew = rows.filter(r => !r.bucket).map(r => r.theme);
-    const parts = [];
-    if (reference.length) {
-      const strip = el('section', null, 'bucket bucket-reference');
-      strip.append(el('h3', 'Defensive sectors (reference)'),
-        el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its bucket. Not scored.', 'why'));
-      const list = el('div', null, 'tiles');
-      for (const r of reference) list.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference)));
-      strip.append(list);
-      parts.push(strip);
-    }
-    if (rows.some(r => improvement(r.trend) != null)) {
-      const orders = { 'Best 1M': r => r.trend['1m'], 'Most improved': r => improvement(r.trend) };
-      const sorter = el('div', null, 'periods');
-      for (const [name, value] of Object.entries(orders)) {
-        const button = Object.assign(el('button', name), { type: 'button' });
-        button.setAttribute('aria-pressed', String(name === 'Best 1M'));
-        button.addEventListener('click', () => {
-          sorter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-          // Appending a tile already on the page moves it, so the selected theme stays selected.
-          for (const { list, tiles } of lists) list.append(...[...tiles].sort(([a], [b]) => (value(b) ?? -Infinity) - (value(a) ?? -Infinity)).map(t => t[1]));
-        });
-        sorter.append(button);
-      }
-      sorter.prepend(el('span', 'Sort each group by', 'note'));
-      parts.push(sorter);
-    }
-    parts.push(board);
-    if (tooNew.length) parts.push(el('p', `Too new to judge: ${tooNew.join(', ')}.`, 'why'));
-
-    // Two views of the same themes: Buckets (direction) and Leaders (ranked list), switched by buttons so only one shows.
-    const views = { Buckets: parts, Leaders: [renderLeaders(rows)] };
-    const switcher = el('div', null, 'periods');
-    const body = document.getElementById('trend-body');
-    const show = name => {
-      view = name;
-      switcher.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === name)));
-      body.replaceChildren(switcher, ...views[name]);
-    };
-    for (const name of Object.keys(views)) {
-      const button = el('button', name);
-      button.type = 'button';
-      button.addEventListener('click', () => show(name));
-      switcher.append(button);
-    }
-    show(view);
+    document.getElementById('trend-body').replaceChildren(renderLeaders(rows, reference));
 
     // Called from the Stocks tab: switch to this tab with the fund's theme open and the fund selected. Back returns to the search.
     // Runs after tabs.js has shown the tab, since that scrolls to the top.
@@ -712,7 +698,6 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       location.hash = '#trend';
     };
   };
-  let view = 'Buckets';
 
   Promise.all([fetch('data/screen.json').then(r => r.json()),
     fetch('data/versus.json').then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([data, gaps]) => {
