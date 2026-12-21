@@ -222,8 +222,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       ` · ${r.name}`, `${r.ticker} ${points(r.end * 100)}`)));
     return dots;
   };
-  const renderChart = async (box, funds, benchmark, label, theme = null) => {
-    redrawChart = () => renderChart(box, funds, benchmark, label, theme);
+  // `track`: the side panel's chart, redrawn when the list's period changes. The defensive sectors chart in the list is
+  // rebuilt with the list instead, so it doesn't take that slot.
+  const renderChart = async (box, funds, benchmark, label, theme = null, track = true) => {
+    if (track) redrawChart = () => renderChart(box, funds, benchmark, label, theme);
     const token = box.dataset.token = String(Math.random());  // a later click wins over a slow load
     box.replaceChildren(el('p', 'Loading chart…', 'note'));
     const gaps = theme && versus?.gaps[theme.name]?.[period], result = versusGroup(gaps);
@@ -670,8 +672,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its direction. Not scored.', 'why'));
       const refs = el('div', null, 'tiles');
       for (const r of reference) refs.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference)));
-      strip.append(refs);
+      // Always shown, over the list's period: each sector's gap to the benchmark (flat at zero), so a rise against growth shows at once.
+      const chart = el('div', null, 'trend-chart');
+      strip.append(refs, chart);
       box.append(strip);
+      renderChart(chart, reference.map(r => r.ticker), benchmark, 'Defensive sectors', null, false);
     }
     return box;
   };
