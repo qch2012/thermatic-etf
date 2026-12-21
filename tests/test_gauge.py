@@ -1,9 +1,10 @@
+import math
 import unittest
 from datetime import date, timedelta
 
 from pipeline.gauge import gauge, _funds, _label
 
-DAYS = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(600)]
+DAYS = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(900)]
 
 
 def market(spy, vix, tlt, hyg, lqd):
@@ -21,12 +22,12 @@ class GaugeTest(unittest.TestCase):
     def test_a_steady_rally_reads_greed_and_a_late_crash_reads_extreme_fear(self):
         flat = lambda i: 100
         # Calm for a year and a half, then stocks and junk bonds drop while VIX and Treasuries jump.
-        crash = lambda up, down: (lambda i: up(i) if i < 596 else down(i))
-        spy = crash(lambda i: 100 + i * 0.1, lambda i: 100 + 58 - (i - 595) * 3)
+        crash = lambda up, down: (lambda i: up(i) if i < 896 else down(i))
+        spy = crash(lambda i: 100 + i * 0.1, lambda i: 100 + 58 - (i - 895) * 3)
         result = gauge(market(spy=spy,
-                              vix=crash(lambda i: 15 + (i % 7) * 0.1, lambda i: 15 + (i - 595) * 2),
-                              tlt=crash(flat, lambda i: 100 + (i - 595)),
-                              hyg=crash(lambda i: 100 + i * 0.02, lambda i: 112 - (i - 595)),
+                              vix=crash(lambda i: 15 + (i % 7) * 0.1, lambda i: 15 + (i - 895) * 2),
+                              tlt=crash(flat, lambda i: 100 + (i - 895)),
+                              hyg=crash(lambda i: 100 + i * 0.02, lambda i: 112 - (i - 895)),
                               lqd=flat), etfs(spy))
         self.assertEqual(result["as_of"], DAYS[-1])
         self.assertLess(result["score"], 25)
@@ -36,16 +37,28 @@ class GaugeTest(unittest.TestCase):
 
         # The mirror image: a sudden surge reads greed. A steady trend reads middling, since each signal is ranked
         # against its own year and a steady trend is that year's normal.
-        spy = crash(lambda i: 100 + (i % 7), lambda i: 106 + (i - 595) * 3)
+        spy = crash(lambda i: 100 + (i % 7), lambda i: 106 + (i - 895) * 3)
         surge = gauge(market(spy=spy,
-                             vix=crash(lambda i: 20 + (i % 5) * 0.2, lambda i: 20 - (i - 595) * 1.5),
-                             tlt=crash(flat, lambda i: 100 - (i - 595)),
-                             hyg=crash(flat, lambda i: 100 + (i - 595)),
+                             vix=crash(lambda i: 20 + (i % 5) * 0.2, lambda i: 20 - (i - 895) * 1.5),
+                             tlt=crash(flat, lambda i: 100 - (i - 895)),
+                             hyg=crash(flat, lambda i: 100 + (i - 895)),
                              lqd=flat), etfs(spy))
         self.assertGreaterEqual(surge["score"], 76)
         self.assertEqual(surge["label"], "Extreme greed")
 
-    def test_under_a_year_of_signals_gives_none(self):
+    def test_a_crash_reads_lower_than_a_mild_scare(self):
+        # Two years of ordinary ups and downs, then a 9-day drop: mild, or six times deeper. A rank put both near 0.
+        def shock(size):
+            wave = lambda i, a: a * math.sin(i / 12)
+            spy = lambda i: 100 + wave(i, 4) if i < 891 else 100 + wave(890, 4) - (i - 890) * size
+            vix = lambda i: 18 - wave(i, 3) if i < 891 else 18 - wave(890, 3) + (i - 890) * size
+            hyg = lambda i: 100 + wave(i, 1) if i < 891 else 100 + wave(890, 1) - (i - 890) * size / 4
+            return gauge(market(spy=spy, vix=vix, tlt=lambda i: 100, hyg=hyg, lqd=lambda i: 100), etfs(spy))["score"]
+        mild, crash = shock(0.5), shock(3)
+        self.assertGreater(mild, crash + 10)
+        self.assertLess(crash, 25)
+
+    def test_under_two_years_of_signals_gives_none(self):
         short = {t: dict(list(c.items())[:300]) for t, c in market(*(lambda i: 100,) * 5).items()}
         self.assertIsNone(gauge(short, etfs(lambda i: 100)))
 

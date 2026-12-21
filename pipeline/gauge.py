@@ -1,14 +1,19 @@
 """Fear & Greed gauge (SPEC 6.10): our own market-mood score from Yahoo daily prices. Display only, never scored.
 
-Six signals, each ranked against its own last year (0 = most fearful day of the year, 100 = most greedy), then averaged.
+Six signals, each placed against its own last two years: how many standard deviations (σ) from its two-year average,
+on a straight line from 0 (3σ fearful or more) through 50 (average) to 100 (3σ greedy or more). The score is their average.
+Why not a rank: a rank puts any scare at the bottom of its year near 0, so a mild scare after a calm year read as low as a
+crash. On a σ scale a crash still goes further than a scare, and the score moves about half as much week to week.
 Four use market funds (SPY, VIX, TLT, HYG, LQD); two, Breadth and Strength, use our screened ETFs. It follows the idea
 of CNN's index with the parts we can build; it is not CNN's number.
 """
 from collections import deque
-from statistics import fmean
+from statistics import fmean, pstdev
 
 TICKERS = ("SPY", "^VIX", "TLT", "HYG", "LQD")
-YEAR = 252  # trading days a signal is ranked against, and the 52-week window for highs and lows
+YEAR = 252  # trading days in the 52-week window for highs and lows
+WINDOW = 504  # two years: the history each signal is compared with
+SPREAD = 3  # σ from the average that reads as 0 or 100
 MIN_FUNDS = 20  # a breadth or strength day needs this many funds with enough history
 BANDS = [(25, "Extreme fear"), (45, "Fear"), (56, "Neutral"), (76, "Greed"), (101, "Extreme greed")]
 
@@ -57,10 +62,11 @@ def _funds(funds):
             "Strength": {d: (highs[d] - lows[d]) / n for d, n in full.items() if n >= MIN_FUNDS}}
 
 
-def _rank(values, i):
-    """Share of the last YEAR values, up to and including day i, at or below day i's value, as 0–100."""
-    window = values[max(0, i - YEAR + 1):i + 1]
-    return 100 * sum(v <= values[i] for v in window) / len(window)
+def _place(values, i):
+    """Day i against the WINDOW values up to and including it: 50 + 50 × (σ from their average) / SPREAD, kept to 0–100."""
+    window = values[i - WINDOW + 1:i + 1]
+    sigmas = (values[i] - fmean(window)) / (pstdev(window) or 1)
+    return 50 + 50 * max(-1, min(1, sigmas / SPREAD))
 
 
 def _label(score):
@@ -68,18 +74,18 @@ def _label(score):
 
 
 def gauge(closes, funds):
-    """{as_of, score, label, week_ago, parts: {signal: 0–100}} on the last date every signal has; None with under a year.
+    """{as_of, score, label, week_ago, parts: {signal: 0–100}} on the last date every signal has; None with under WINDOW days.
     `closes`: {ticker: {date: close}} for TICKERS; `funds`: the same for the screened ETFs. Breadth or Strength is left
     out when too few funds have the history for it, rather than losing the whole gauge."""
     signals = _market(closes)
-    signals.update({name: s for name, s in _funds(funds).items() if len(s) >= YEAR + 5})
+    signals.update({name: s for name, s in _funds(funds).items() if len(s) >= WINDOW + 5})
     dates = sorted(set.intersection(*(set(s) for s in signals.values())))
-    if len(dates) < YEAR + 5:
+    if len(dates) < WINDOW + 5:
         return None
     series = {name: [s[d] for d in dates] for name, s in signals.items()}
     def score(i):
-        return round(fmean(_rank(v, i) for v in series.values()))
+        return round(fmean(_place(v, i) for v in series.values()))
     last = len(dates) - 1
     now = score(last)
     return {"as_of": dates[last], "score": now, "label": _label(now), "week_ago": score(last - 5),
-            "parts": {name: round(_rank(v, last)) for name, v in series.items()}}
+            "parts": {name: round(_place(v, last)) for name, v in series.items()}}
