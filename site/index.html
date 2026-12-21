@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-21a">
+  <link rel="stylesheet" href="style.css?v=2026-12-21d">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-21a" defer></script>
   <script src="status.js" defer></script>
-  <script src="tabs.js" defer></script>
+  <script src="tabs.js?v=2026-12-21a" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -45,7 +45,10 @@
           <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose.</dd>
           <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
           <dt>Dots</dt><dd>One per fund: green ended ahead of QQQ, hollow level, red behind.</dd>
-          <dt>Common holdings</dt><dd>Average weight across the theme's funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
+          <dt>Tick boxes</dt><dd>Pick up to 5 funds; the chart, Compare, Overlap and Common holdings follow them. The top 3 by score start ticked, as those are the theme's best candidates. 5 at most, so every line keeps a colour you can tell apart.</dd>
+          <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Bold = best in the row.</dd>
+          <dt>Overlap</dt><dd>How much of two funds is the same companies (the smaller weight of each shared stock, summed). Two funds with high overlap are nearly one bet, so owning both adds little. Click a number for the shared stocks.</dd>
+          <dt>Common holdings</dt><dd>Average weight across the ticked funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
           <dt>Defensive sectors</dt><dd>For comparison. If they rise while themes fall, investors may be playing it safe.</dd>
         </dl>
         <p>For reading only: none of this changes scores or ranks.</p></details>
@@ -54,7 +57,7 @@
         <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
       </div>
     </section>
-    <script src="trend.js?v=2026-12-18w" defer></script>
+    <script src="trend.js?v=2026-12-21b" defer></script>
 
     <!-- Fund table (SPEC 6.1) and live weights (#5) -->
     <section id="screen" class="panel" aria-labelledby="funds-title">

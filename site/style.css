@@ -204,23 +204,19 @@ svg.chart .area-up { fill: var(--color-up); fill-opacity: .2; }
 svg.chart .area-down { fill: var(--color-down); fill-opacity: .2; }
 .trend-side button.chart-link[aria-pressed=true] { font-weight: 700; text-decoration-color: currentColor; }
 
-/* Fund snapshot (momentum side panel) */
+/* Compare and overlap of the ticked funds (momentum side panel) */
 .snapshot-box { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
-.snapshot { background: var(--color-sunken); border-radius: var(--radius-md); padding: var(--space-sm); }
-.snapshot header { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-xs); align-items: baseline; }
-.snapshot-ticker {
-  grid-row: span 2; align-self: start; font-family: var(--font-mono); font-weight: 700; font-size: var(--text-sm);
-  background: var(--color-surface); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm);
-  padding: var(--space-3xs) var(--space-2xs); text-decoration: none; color: var(--color-accent);
-}
-a.snapshot-ticker:hover { border-color: var(--color-accent); }
-.snapshot h3 { margin: 0; font-size: var(--text-base); line-height: 1.3; overflow-wrap: anywhere; }
-.snapshot-sub { margin: var(--space-3xs) 0 0; font-size: var(--text-xs); color: var(--color-ink-2); }
-.snapshot-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xs); margin: var(--space-sm) 0 0; }
-.snapshot-stats > div { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-sm); padding: var(--space-2xs) var(--space-xs); }
-.snapshot-stats dt { font-size: var(--text-xs); color: var(--color-ink-2); }
-.snapshot-stats dd { margin: var(--space-3xs) 0 0; font-size: var(--text-lg); font-weight: 650; font-variant-numeric: tabular-nums; }
-.snapshot-note { margin: var(--space-3xs) 0 0; font-size: var(--text-xs); color: var(--color-ink-2); }
+.trend-side td.pick { white-space: nowrap; }
+.trend-side td.pick input { margin: 0 var(--space-3xs) 0 0; vertical-align: middle; }
+table.compare { width: 100%; font-size: var(--text-sm); }
+table.compare th, table.compare td { padding: var(--space-3xs) var(--space-2xs); vertical-align: top; white-space: nowrap; }
+table.compare thead th { font-family: var(--font-mono); text-align: right; }
+table.compare tbody th { text-align: left; font-weight: 600; color: var(--color-ink-2); white-space: normal; }
+table.compare thead th:first-child { text-align: left; }
+table.compare td { text-align: right; font-variant-numeric: tabular-nums; }
+table.compare td:first-child { text-align: left; white-space: normal; }
+table.compare td small { display: block; font-size: var(--text-xs); color: var(--color-ink-2); }
+table.compare td.best > span { font-weight: 700; }
 .trend-chart svg.chart { max-height: 20rem; }
 .trend-chart svg.chart polyline { stroke-width: 2.5; }
 .trend-chart svg.chart:has(.bold) polyline { stroke-width: 2; }

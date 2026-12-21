@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -85,4 +85,11 @@ test('fundSplit: split when at least a third of the funds are on each side of th
   assert.deepEqual(fundSplit(funds(0.1, 0.005, null, 0), { '1m': 0 }, '1m'), { ahead: 1, total: 3, split: true });  // level is not ahead; too young is left out
   assert.equal(fundSplit(funds(0.1), { '1m': 0 }, '1m'), null);
   assert.equal(fundSplit(funds(0.1, 0.2), null, '1m'), null);
+});
+
+test('compare: best value per row, ties all bold, nothing bold with fewer than 2 values', () => {
+  assert.deepEqual(bestOf([3, 9, 9, null]), [1, 2]);
+  assert.deepEqual(bestOf([-0.0075, -0.0035]), [1]);  // expense ratios are negated, so the cheaper one wins
+  assert.deepEqual(bestOf([5, null]), []);
+  assert.deepEqual(bestOf([]), []);
 });

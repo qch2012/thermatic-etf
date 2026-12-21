@@ -109,7 +109,16 @@ function fundSplit(funds, benchmarkTrend, key) {
   return { ahead, total, split: Math.min(ahead, total - ahead) * 3 >= total };
 }
 
-if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+// Indexes of the best values (higher is better; null = no value). Empty when fewer than 2 funds have a value, since one has nothing to beat.
+function bestOf(values) {
+  const known = values.filter(v => v != null);
+  if (known.length < 2) return [];
+  const top = Math.max(...known);
+  return values.flatMap((v, i) => v === top ? [i] : []);
+}
+const MAX_PICKED = 5;  // the chart has 5 line colours that all tell apart
+
+if (typeof module !== 'undefined') module.exports = { bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -168,13 +177,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // Chart over the chosen period (1M, 3M, 6M, YTD or 1Y) (or since the funds' first shared date, if one is younger), of some funds plus
   // the benchmark (dashed), each labelled at its end; no other lines. Lines are gaps to the benchmark, so it is flat at zero; without
-  // a benchmark price file they are rebased to 100 instead. Used for a theme's top 3 and for the defensive sectors.
+  // a benchmark price file they are rebased to 100 instead. Used for a theme's ticked funds and for the defensive sectors.
   // With `theme` ({name, funds}) it also draws the theme's median gap, thick and shaded, and marks how every fund did.
   // When no fund covers the period, the median is taken from the chart's start instead, and the results are left out.
   // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
   // and the choice carries over to the next chart opened.
   // Drawing, price loading and live ranks are the Funds tab's (app.js loadPrices / chartSvg / rankOf, shared globals),
-  // so the top 3 follow the score-weight sliders.
+  // so the default top 3 follow the score-weight sliders.
   const BENCHMARK_COLOR = '#18232c';
   const LINE_COLORS = ['#00599b', '#c2570c', '#0e9f8e', '#8e1b57', '#8f7bea'];  // validated: all pairs tell apart, colour-blind too
   const THEME_COLOR = BENCHMARK_COLOR;  // thick and solid, against the benchmark's thin dashes
@@ -269,27 +278,94 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.append(el('p', summary, 'note'));
   };
 
-  // Snapshot of one fund under the chart. Formatting and the issuer link are the Funds tab's (app.js money / percent /
-  // tickerCell, shared globals), so numbers read the same on both tabs.
-  const renderSnapshot = (box, fund) => {
-    const card = el('article', null, 'snapshot');
-    const head = el('header');
-    head.append(el('h3', fund.name), el('p', `${fund.theme} · rank ${rankOf(fund)} of eligible · score ${number(scoreOf(fund), 1)}`, 'snapshot-sub'));
-    const link = tickerCell(fund);
-    head.prepend(typeof link === 'string' ? el('span', link, 'snapshot-ticker') : Object.assign(link, { className: 'snapshot-ticker', title: 'Issuer fund page' }));
-    const stats = el('dl', null, 'snapshot-stats');
-    const stat = (label, value, note) => {
-      const item = el('div');
-      item.append(el('dt', label), el('dd', value));
-      if (note) item.append(el('p', note, 'snapshot-note'));
-      stats.append(item);
-    };
-    stat('Launched', fund.first_trade_date ?? '—', fund.age != null ? `${fund.age.toFixed(1)} years old` : null);
-    stat('Net assets', money(fund.net_assets), `${fund.assets_source} · ${fund.assets_as_of}`);
-    stat('Expense ratio', percent(fund.expense_ratio), fund.expense_ratio != null ? `$${Math.round(fund.expense_ratio * 10000)} a year per $10,000 held` : null);
-    stat('Avg daily $ volume', money(fund.dollar_volume), 'Close × volume, last 63 trading days');
-    card.append(head, stats);
-    box.replaceChildren(card);
+  // Picked funds side by side (SPEC 6.8), one column each, best value per row in bold. Formatting and the issuer link are
+  // the Funds tab's (app.js money / percent / tickerCell, shared globals), so numbers read the same on both tabs.
+  const COMPARE_ROWS = [
+    ['Launched', f => f.first_trade_date ?? '—', f => f.age != null ? `${f.age.toFixed(1)} yrs` : null, f => f.first_trade_date ? -Date.parse(f.first_trade_date) : null],
+    ['Net assets', f => money(f.net_assets), f => f.assets_as_of, f => f.net_assets],
+    ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? `$${Math.round(f.expense_ratio * 10000)}/yr per $10k` : null, f => f.expense_ratio != null ? -f.expense_ratio : null],
+    ['Avg daily $ volume', f => money(f.dollar_volume), () => '63-day avg', f => f.dollar_volume],
+    ['Rank in theme', f => `${rankOf(f)} · score ${number(scoreOf(f), 1)}`, () => null, f => rankOf(f) != null ? -rankOf(f) : null],
+  ];
+  const renderCompare = (box, funds) => {
+    if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
+    const table = el('table', null, 'compare');
+    table.append(el('caption', `Compare ${funds.length} fund${funds.length === 1 ? '' : 's'}. Bold: best in the row.`));
+    const head = el('tr');
+    head.append(el('th'));
+    for (const fund of funds) {
+      const th = Object.assign(el('th'), { scope: 'col', title: fund.name });
+      th.append(tickerCell(fund));
+      head.append(th);
+    }
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    for (const [label, value, note, score] of COMPARE_ROWS) {
+      const row = el('tr');
+      row.append(Object.assign(el('th', label), { scope: 'row' }));
+      const best = bestOf(funds.map(score));
+      funds.forEach((fund, i) => {
+        const cell = el('td', null, best.includes(i) ? 'best' : '');
+        cell.append(el('span', value(fund)));
+        if (note(fund)) cell.append(el('small', note(fund)));
+        row.append(cell);
+      });
+      body.append(row);
+    }
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    box.replaceChildren(scroll);
+  };
+
+  // Overlap of every pair of picked funds (overlap.js overlap / daysApart, shared globals). Clicking a number lists the shared companies.
+  const renderOverlap = (box, funds, files) => {
+    const share = v => `${(v * 100).toFixed(1)}%`;
+    const fileOf = f => files.find(file => file.ticker === f.ticker);
+    const have = funds.filter(fileOf), missing = funds.filter(f => !fileOf(f)).map(f => f.ticker);
+    const left = missing.length ? ` Full holdings unavailable: ${missing.join(', ')}.` : '';
+    if (have.length < 2) return box.replaceChildren(el('p', `Overlap needs 2 ticked funds with full holdings.${left}`, 'note'));
+    const table = el('table', null, 'compare overlap');
+    table.append(el('caption', `Holdings overlap: how much of two funds is the same companies. Highlighted: ${HIGH * 100}% or more. ⚠: holdings dates more than ${MAX_GAP_DAYS} days apart.${left}`));
+    const head = el('tr');
+    head.append(el('th'), ...have.map(f => Object.assign(el('th', f.ticker), { scope: 'col' })));
+    table.createTHead().append(head);
+    const body = table.createTBody(), pair = el('div');
+    pair.append(el('p', 'Click a number for the shared companies.', 'note'));
+    have.forEach((fa, i) => {
+      const row = el('tr');
+      row.append(Object.assign(el('th', fa.ticker), { scope: 'row' }));
+      have.forEach((fb, j) => {
+        if (i === j) return row.append(el('td', '—'));
+        const a = fileOf(fa), b = fileOf(fb), result = overlap(a, b), gap = daysApart(a, b) > MAX_GAP_DAYS;
+        const cell = el('td', null, result.value >= HIGH ? 'high' : '');
+        const button = Object.assign(el('button', `${share(result.value)}${gap ? ' ⚠' : ''}`, 'chart-link'), { type: 'button' });
+        if (gap) button.title = `Holdings as of ${a.as_of} and ${b.as_of}`;
+        button.addEventListener('click', () => renderShared(pair, fa, fb, result));
+        cell.append(button);
+        row.append(cell);
+      });
+      body.append(row);
+    });
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    box.replaceChildren(scroll, pair);
+  };
+  const renderShared = (box, fa, fb, { value, shared }) => {
+    const share = v => `${(v * 100).toFixed(2)}%`;
+    const table = el('table', null, 'compare');
+    table.append(el('caption', `${fa.ticker} and ${fb.ticker}: ${share(value)} overlap across ${shared.length} shared companies. The smaller of the two weights counts.`));
+    const head = el('tr');
+    ['Company', fa.ticker, fb.ticker, 'Counted'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    for (const x of shared) {
+      const row = el('tr');
+      [x.name, share(x.a), share(x.b), share(x.min)].forEach(t => row.append(el('td', t)));
+      body.append(row);
+    }
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    box.replaceChildren(scroll);
   };
 
   // Holdings under the chart: the theme's top 10 shared ones, or with `fund` that fund's own top 10 next to the theme average.
@@ -307,15 +383,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       stocks = fundHoldings(full ?? { ticker: fund.ticker, holdings: fund.partial_holdings ?? [] }, files);
       if (!stocks.length) return box.replaceChildren(el('p', `Holdings unavailable for ${fund.ticker}.`, 'note'));
       caption = `Top ${stocks.length} holdings of ${fund.ticker}${full ? `, as of ${full.as_of}` : ' (from Yahoo, undated, so weights may be old)'}. `
-        + `Theme avg: average weight across ${files.length} fund${files.length === 1 ? '' : 's'}; a fund without the stock counts as 0%.${left}`;
-      columns = [`${fund.ticker} weight`, 'Theme avg'];
+        + `Ticked avg: average weight across ${files.length} ticked fund${files.length === 1 ? '' : 's'} with full holdings; a fund without the stock counts as 0%.${left}`;
+      columns = [`${fund.ticker} weight`, 'Ticked avg'];
       last = s => files.length ? share(s.average) : '—';
     } else {
       stocks = commonHoldings(files);
       if (!stocks.length) return box.replaceChildren(el('p', files.length ? 'No stock is held by 2 or more of these funds.' : 'Full holdings unavailable for these funds.', 'note'));
       caption = files.length > 1
-        ? `Top ${stocks.length} common holdings, by average weight across ${files.length} funds. A fund without the stock counts as 0%.${left}`
-        : `Top ${stocks.length} holdings of ${files[0].ticker}, the only fund here with full holdings.${left}`;
+        ? `Top ${stocks.length} common holdings of the ticked funds, by average weight across ${files.length} funds. A fund without the stock counts as 0%.${left}`
+        : `Top ${stocks.length} holdings of ${files[0].ticker}, the only ticked fund with full holdings.${left}`;
       columns = [files.length > 1 ? 'Avg weight' : 'Weight', 'Held by'];
       last = s => `${s.held} of ${files.length}`;
     }
@@ -333,13 +409,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.replaceChildren(table);
   };
 
-  // Breakdown for one theme: the eligible-fund median, then its eligible funds by rank (top 3 highlighted), then the chart.
-  // Clicking a fund shows its snapshot and adds it to the chart when it is not in the top 3. `focus`: a fund to select on opening.
+  // Breakdown for one theme: the eligible-fund median, then its eligible funds by rank (top 3 highlighted), each with a tick box.
+  // The ticked funds (top 3 by score at first, at most MAX_PICKED) drive the chart, the compare and overlap tables and the holdings.
+  // Clicking a ticker ticks it and shows its own top 10. `focus`: a fund to select on opening.
   const renderDetail = (theme, all, eligibleCount, trend, focus = null) => {
     all = all.filter(f => f.status === 'Eligible').sort((a, b) => rankOf(a) - rankOf(b));
     const detail = document.getElementById('trend-detail');
+    const ticked = new Set(all.slice(0, 3).map(f => f.ticker));
+    let picked = null;
     const table = el('table', null, 'heatmap');
-    table.append(el('caption', `${theme}: ${eligibleCount} eligible fund${eligibleCount === 1 ? '' : 's'}. Highlighted: top 3 by score.`));
+    table.append(el('caption', `${theme}: ${eligibleCount} eligible fund${eligibleCount === 1 ? '' : 's'}. Highlighted: top 3 by score. Tick up to ${MAX_PICKED} to compare.`));
     const head = el('tr');
     ['Rank', 'Fund', ...TREND_PERIODS.map(p => p[1])].forEach(t => head.append(el('th', t)));
     table.createTHead().append(head);
@@ -348,40 +427,60 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     median.append(el('td'), el('td', 'Median (eligible)'));
     returnCells(median, trend);
     body.append(median);
+    const boxes = new Map(), buttons = new Map();
+    const limit = el('p', null, 'note');
+    // Returns false when the limit stops the tick.
+    const setTick = (fund, on) => {
+      limit.textContent = '';
+      if (on && !ticked.has(fund.ticker) && ticked.size >= MAX_PICKED) {
+        limit.textContent = `Up to ${MAX_PICKED} funds: untick one first.`;
+        boxes.get(fund.ticker).checked = false;
+        return false;
+      }
+      if (on) ticked.add(fund.ticker); else ticked.delete(fund.ticker);
+      if (!on && picked === fund) picked = null;
+      boxes.get(fund.ticker).checked = on;
+      return true;
+    };
     for (const fund of all) {
       const row = el('tr', null, rankOf(fund) <= 3 ? 'top' : '');
       row.append(el('td', rankOf(fund)));
-      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: show snapshot and holdings, add to chart` });
+      const box = Object.assign(el('input'), { type: 'checkbox', checked: ticked.has(fund.ticker) });
+      box.setAttribute('aria-label', `Compare ${fund.ticker}`);
+      box.addEventListener('change', () => { setTick(fund, box.checked); refresh(); });
+      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: compare and show its top 10 holdings` });
       pick.setAttribute('aria-pressed', 'false');
-      pick.addEventListener('click', () => {
-        table.querySelectorAll('button[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-        pick.setAttribute('aria-pressed', 'true');
-        renderSnapshot(snapshot, fund);
-        drawChart(fund.ticker);
-        loading.then(files => renderHoldings(holdings, all, files, fund));
-      });
-      const cell = el('td');
-      cell.append(pick);
+      pick.addEventListener('click', () => { if (setTick(fund, true)) { picked = fund; refresh(); } });
+      boxes.set(fund.ticker, box);
+      buttons.set(fund.ticker, pick);
+      const cell = el('td', null, 'pick');
+      cell.append(box, pick);
       row.append(cell);
       returnCells(row, fund.trend);
       body.append(row);
     }
     const chart = el('div', null, 'trend-chart');
-    const snapshot = el('div', null, 'snapshot-box');
-    snapshot.append(el('p', 'Click a fund name above for its snapshot and top 10 holdings, and to add it to the chart.', 'note'));
+    const compare = el('div', null, 'snapshot-box');
+    const overlaps = el('div', null, 'snapshot-box');
     const holdings = el('div', null, 'snapshot-box');
-    holdings.append(el('p', 'Loading holdings…', 'note'));
-    detail.replaceChildren(table, chart, snapshot, holdings);
+    detail.replaceChildren(table, limit, chart, compare, overlaps, holdings);
     const loading = loadHoldings(all);
-    loading.then(files => renderHoldings(holdings, all, files));
-    const charted = all.slice(0, 3).map(f => f.ticker);
-    const drawChart = picked => {
-      const extra = picked && !charted.includes(picked);
-      renderChart(chart, extra ? [...charted, picked] : charted, benchmark, `Top 3 by score${extra ? `, ${picked}` : ''}`, { name: theme, funds: all });
+    const refresh = () => {
+      const funds = all.filter(f => ticked.has(f.ticker));
+      for (const [ticker, button] of buttons) button.setAttribute('aria-pressed', String(ticker === picked?.ticker));
+      renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
+      renderCompare(compare, funds);
+      overlaps.replaceChildren(el('p', 'Loading holdings…', 'note'));
+      holdings.replaceChildren(el('p', 'Loading holdings…', 'note'));
+      loading.then(files => {
+        const mine = files.filter(file => ticked.has(file.ticker));
+        renderOverlap(overlaps, funds, mine);
+        renderHoldings(holdings, funds, mine, picked);
+      });
     };
-    const focused = focus && [...table.querySelectorAll('button.chart-link')].find(b => b.textContent === focus);
-    if (focused) focused.click();
-    else drawChart();
+    const focused = focus && all.find(f => f.ticker === focus);
+    if (focused && setTick(focused, true)) picked = focused;
+    refresh();
   };
 
   // Defensive sector funds (config/settings.yaml `reference`): compared against the themes, never scored.
