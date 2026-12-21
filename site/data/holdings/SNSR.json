@@ -1,31 +1,86 @@
 {
   "ticker": "SNSR",
-  "as_of": "2026-12-16",
-  "fetched_at": "2026-12-18T01:45:40.499925+00:00",
+  "as_of": "2026-12-17",
+  "fetched_at": "2026-12-19T01:38:16.343250+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/snsr_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "LEGRAND SA",
-      "ticker": "LR FP",
+      "name": "POWERFLEET INC",
+      "ticker": "AIOT",
       "asset_type": "Equity",
-      "weight": 0.0083,
-      "sedol": "B11ZRK9",
-      "company": "cusip:F56196185"
+      "weight": 0.0014,
+      "sedol": "BKLX9J9",
+      "company": "cusip:73931J109"
     },
     {
-      "name": "HMS NETWORKS AB",
-      "ticker": "HMS SS",
+      "name": "RESIDEO TECHNOLOGIES INC",
+      "ticker": "REZI",
       "asset_type": "Equity",
-      "weight": 0.0079,
-      "sedol": "BZ30ML6",
-      "company": "name:hms networks"
+      "weight": 0.0013,
+      "sedol": "BFD1TJ6",
+      "company": "cusip:76118Y104"
+    },
+    {
+      "name": "WEEBIT NANO LTD",
+      "ticker": "WBT AU",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BD82NL0",
+      "company": "name:weebit nano"
+    },
+    {
+      "name": "ONDAS INC",
+      "ticker": "ONDS",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BMD2S79",
+      "company": "cusip:68236H204"
+    },
+    {
+      "name": "PATEO CONNECT TECHNOLOGY S-H",
+      "ticker": "2889 HK",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "BSRJ298",
+      "company": "name:pateo connect technology"
+    },
+    {
+      "name": "OWLET INC",
+      "ticker": "OWLT",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BMFF8M1",
+      "company": "name:owlet"
+    },
+    {
+      "name": "ZEPP HEALTH CORP-ADR",
+      "ticker": "ZEPP",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BQ95T22",
+      "company": "name:zepp health"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0003,
+      "company": null
+    },
+    {
+      "name": "IRIDIUM COMMUNICATIONS INC",
+      "ticker": "IRDM",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "B2QH310",
+      "company": "cusip:46269C102"
     },
     {
       "name": "BLACKBERRY LTD",
       "ticker": "BB",
       "asset_type": "Equity",
-      "weight": 0.0078,
+      "weight": 0.0077,
       "sedol": "BCBHZ42",
       "company": "cusip:09228F103"
     },
@@ -38,28 +93,35 @@
       "company": "cusip:253798102"
     },
     {
-      "name": "HONEYWELL INTERNATIONAL INC",
-      "ticker": "HON",
-      "asset_type": "Equity",
-      "weight": 0.0073,
-      "sedol": "BN7RHC5",
-      "company": "cusip:438516205"
-    },
-    {
       "name": "RENESAS ELECTRONICS CORP",
       "ticker": "6723 JP",
       "asset_type": "Equity",
-      "weight": 0.0072,
+      "weight": 0.0073,
       "sedol": "6635677",
       "company": "cusip:J4881V107"
+    },
+    {
+      "name": "HONEYWELL INTERNATIONAL INC",
+      "ticker": "HON",
+      "asset_type": "Equity",
+      "weight": 0.0072,
+      "sedol": "BN7RHC5",
+      "company": "cusip:438516205"
     },
     {
       "name": "AMS-OSRAM AG",
       "ticker": "AMS SW",
       "asset_type": "Equity",
-      "weight": 0.0063,
+      "weight": 0.0067,
       "sedol": "BQPGGN9",
       "company": "name:ams osram"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0065,
+      "company": null
     },
     {
       "name": "LANDIS + GYR GROUP AG",
@@ -73,40 +135,41 @@
       "name": "KAROOOOO LTD",
       "ticker": "KARO",
       "asset_type": "Equity",
-      "weight": 0.0059,
+      "weight": 0.0058,
       "sedol": "BMG5DG9",
       "company": "name:karooooo"
-    },
-    {
-      "name": "INNOSCIENCE SUZHOU TECHNOL-H",
-      "ticker": "2577 HK",
-      "asset_type": "Equity",
-      "weight": 0.0054,
-      "sedol": "BRT4261",
-      "company": "isin:CNE100006QG5"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0054,
-      "company": null
-    },
-    {
-      "name": "PTC INC",
-      "ticker": "PTC",
-      "asset_type": "Equity",
-      "weight": 0.0053,
-      "sedol": "B95N910",
-      "company": "cusip:69370C100"
     },
     {
       "name": "BETA BIONICS INC",
       "ticker": "BBNX",
       "asset_type": "Equity",
-      "weight": 0.0051,
+      "weight": 0.0052,
       "sedol": "BSPRWL6",
       "company": "cusip:08659B102"
+    },
+    {
+      "name": "INNOSCIENCE SUZHOU TECHNOL-H",
+      "ticker": "2577 HK",
+      "asset_type": "Equity",
+      "weight": 0.0051,
+      "sedol": "BRT4261",
+      "company": "isin:CNE100006QG5"
+    },
+    {
+      "name": "PTC INC",
+      "ticker": "PTC",
+      "asset_type": "Equity",
+      "weight": 0.0051,
+      "sedol": "B95N910",
+      "company": "cusip:69370C100"
+    },
+    {
+      "name": "GLOBALFOUNDRIES INC",
+      "ticker": "GFS",
+      "asset_type": "Equity",
+      "weight": 0.0049,
+      "sedol": "BMW7F63",
+      "company": "cusip:G39387108"
     },
     {
       "name": "ARLO TECHNOLOGIES INC",
@@ -115,14 +178,6 @@
       "weight": 0.0049,
       "sedol": "BYWPZY9",
       "company": "cusip:04206A101"
-    },
-    {
-      "name": "GLOBALFOUNDRIES INC",
-      "ticker": "GFS",
-      "asset_type": "Equity",
-      "weight": 0.0048,
-      "sedol": "BMW7F63",
-      "company": "cusip:G39387108"
     },
     {
       "name": "AMBARELLA INC",
@@ -144,7 +199,7 @@
       "name": "LG CNS CO LTD",
       "ticker": "064400 KS",
       "asset_type": "Equity",
-      "weight": 0.0039,
+      "weight": 0.004,
       "sedol": "BRBQWR6",
       "company": "name:lg cns"
     },
@@ -152,7 +207,7 @@
       "name": "AXERA SEMICONDUCTOR CO LTD-H",
       "ticker": "600 HK",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0034,
       "sedol": "BQFPNP7",
       "company": "name:axera semiconductor"
     },
@@ -160,7 +215,7 @@
       "name": "GLOBALSTAR INC",
       "ticker": "GSAT",
       "asset_type": "Equity",
-      "weight": 0.0035,
+      "weight": 0.0034,
       "sedol": "BRJMM32",
       "company": "cusip:378973507"
     },
@@ -168,7 +223,7 @@
       "name": "SEMTECH CORP",
       "ticker": "SMTC",
       "asset_type": "Equity",
-      "weight": 0.0032,
+      "weight": 0.0033,
       "sedol": "2795542",
       "company": "cusip:816850101"
     },
@@ -176,7 +231,7 @@
       "name": "NVE CORP",
       "ticker": "NVEC",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.0029,
       "sedol": "2072126",
       "company": "cusip:629445206"
     },
@@ -184,7 +239,7 @@
       "name": "PLEJD AB",
       "ticker": "PLEJD SS",
       "asset_type": "Equity",
-      "weight": 0.0026,
+      "weight": 0.0025,
       "sedol": "BD879L7",
       "company": "name:plejd"
     },
@@ -192,17 +247,9 @@
       "name": "IDEC CORP",
       "ticker": "6652 JP",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.0024,
       "sedol": "6456737",
       "company": "name:idec"
-    },
-    {
-      "name": "OPTEX GROUP CO LTD",
-      "ticker": "6914 JP",
-      "asset_type": "Equity",
-      "weight": 0.0024,
-      "sedol": "6660914",
-      "company": "name:optex group"
     },
     {
       "name": "NETGEAR INC",
@@ -216,31 +263,39 @@
       "name": "NEXCOM INTERNATIONAL CO LTD",
       "ticker": "8234 TT",
       "asset_type": "Equity",
-      "weight": 0.0023,
+      "weight": 0.0024,
       "sedol": "B02PY88",
       "company": "name:nexcom international"
     },
     {
-      "name": "SMARTRENT INC",
-      "ticker": "SMRT",
+      "name": "OPTEX GROUP CO LTD",
+      "ticker": "6914 JP",
       "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "BPCHD26",
-      "company": "name:smartrent"
+      "weight": 0.0024,
+      "sedol": "6660914",
+      "company": "name:optex group"
     },
     {
       "name": "SERCOMM CORPORATION",
       "ticker": "5388 TT",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0021,
       "sedol": "6156770",
       "company": "name:sercomm"
+    },
+    {
+      "name": "SMARTRENT INC",
+      "ticker": "SMRT",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "BPCHD26",
+      "company": "name:smartrent"
     },
     {
       "name": "NIPPON CERAMIC CO LTD",
       "ticker": "6929 JP",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.002,
       "sedol": "6646561",
       "company": "name:nippon ceramic"
     },
@@ -253,10 +308,18 @@
       "company": "cusip:45867G101"
     },
     {
+      "name": "CATAPULT SPORTS LTD",
+      "ticker": "CAT AU",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BTL0Y76",
+      "company": "name:catapult sports"
+    },
+    {
       "name": "LATTICE SEMICONDUCTOR CORP",
       "ticker": "LSCC",
       "asset_type": "Equity",
-      "weight": 0.0768,
+      "weight": 0.0789,
       "sedol": "2506658",
       "company": "cusip:518415104"
     },
@@ -264,7 +327,7 @@
       "name": "STMICROELECTRONICS NV",
       "ticker": "STMPA FP",
       "asset_type": "Equity",
-      "weight": 0.0615,
+      "weight": 0.0642,
       "sedol": "5962332",
       "company": "cusip:861012102"
     },
@@ -272,7 +335,7 @@
       "name": "ADVANTECH CO LTD",
       "ticker": "2395 TT",
       "asset_type": "Equity",
-      "weight": 0.0589,
+      "weight": 0.0584,
       "sedol": "6202673",
       "company": "cusip:Y0017P108"
     },
@@ -280,7 +343,7 @@
       "name": "GARMIN LTD",
       "ticker": "GRMN",
       "asset_type": "Equity",
-      "weight": 0.0546,
+      "weight": 0.0528,
       "sedol": "B3Z5T14",
       "company": "cusip:H2906T109"
     },
@@ -288,7 +351,7 @@
       "name": "DEXCOM INC",
       "ticker": "DXCM",
       "asset_type": "Equity",
-      "weight": 0.0529,
+      "weight": 0.0522,
       "sedol": "B0796X4",
       "company": "cusip:252131107"
     },
@@ -296,7 +359,7 @@
       "name": "SAMSARA INC-CL A",
       "ticker": "IOT",
       "asset_type": "Equity",
-      "weight": 0.0476,
+      "weight": 0.0486,
       "sedol": "BPK3058",
       "company": "cusip:79589L106"
     },
@@ -304,7 +367,7 @@
       "name": "SHANGHAI SUNMI TECHNOLOGY -H",
       "ticker": "6810 HK",
       "asset_type": "Equity",
-      "weight": 0.0419,
+      "weight": 0.0446,
       "sedol": "BNNM6S3",
       "company": "name:shanghai sunmi technology"
     },
@@ -312,7 +375,7 @@
       "name": "SKYWORKS SOLUTIONS INC",
       "ticker": "SWKS",
       "asset_type": "Equity",
-      "weight": 0.0414,
+      "weight": 0.0398,
       "sedol": "2961053",
       "company": "cusip:83088M102"
     },
@@ -320,7 +383,7 @@
       "name": "RAMBUS INC",
       "ticker": "RMBS",
       "asset_type": "Equity",
-      "weight": 0.0312,
+      "weight": 0.0327,
       "sedol": "2721967",
       "company": "cusip:750917106"
     },
@@ -328,23 +391,23 @@
       "name": "MEDIATEK INC",
       "ticker": "2454 TT",
       "asset_type": "Equity",
-      "weight": 0.0305,
+      "weight": 0.0302,
       "sedol": "6372480",
       "company": "cusip:Y5945U103"
     },
     {
-      "name": "EMEMORY TECHNOLOGY INC",
-      "ticker": "3529 TT",
+      "name": "CISCO SYSTEMS INC",
+      "ticker": "CSCO",
       "asset_type": "Equity",
-      "weight": 0.0259,
-      "sedol": "B2PXYH2",
-      "company": "name:ememory technology"
+      "weight": 0.0243,
+      "sedol": "2198163",
+      "company": "cusip:17275R102"
     },
     {
       "name": "ADT INC",
       "ticker": "ADT",
       "asset_type": "Equity",
-      "weight": 0.025,
+      "weight": 0.0242,
       "sedol": "BFWCP81",
       "company": "cusip:00090Q103"
     },
@@ -352,23 +415,23 @@
       "name": "SILICON LABORATORIES INC",
       "ticker": "SLAB",
       "asset_type": "Equity",
-      "weight": 0.0244,
+      "weight": 0.0236,
       "sedol": "2568131",
       "company": "cusip:826919102"
     },
     {
-      "name": "CISCO SYSTEMS INC",
-      "ticker": "CSCO",
+      "name": "EMEMORY TECHNOLOGY INC",
+      "ticker": "3529 TT",
       "asset_type": "Equity",
-      "weight": 0.0241,
-      "sedol": "2198163",
-      "company": "cusip:17275R102"
+      "weight": 0.0226,
+      "sedol": "B2PXYH2",
+      "company": "name:ememory technology"
     },
     {
       "name": "IMPINJ INC",
       "ticker": "PI",
       "asset_type": "Equity",
-      "weight": 0.0193,
+      "weight": 0.02,
       "sedol": "BYYGJZ9",
       "company": "cusip:453204109"
     },
@@ -376,7 +439,7 @@
       "name": "QUALCOMM INC",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0184,
+      "weight": 0.019,
       "sedol": "2714923",
       "company": "cusip:747525103"
     },
@@ -384,7 +447,7 @@
       "name": "EMERSON ELECTRIC CO",
       "ticker": "EMR",
       "asset_type": "Equity",
-      "weight": 0.0177,
+      "weight": 0.0173,
       "sedol": "2313405",
       "company": "cusip:291011104"
     },
@@ -392,65 +455,57 @@
       "name": "SENSATA TECHNOLOGIES HOLDPLC",
       "ticker": "ST",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0173,
       "sedol": "BFMBMT8",
       "company": "cusip:G8060N102"
-    },
-    {
-      "name": "INTL BUSINESS MACHINES CORP",
-      "ticker": "IBM",
-      "asset_type": "Equity",
-      "weight": 0.0167,
-      "sedol": "2005973",
-      "company": "cusip:459200101"
     },
     {
       "name": "ANALOG DEVICES INC",
       "ticker": "ADI",
       "asset_type": "Equity",
-      "weight": 0.0165,
+      "weight": 0.0171,
       "sedol": "2032067",
       "company": "cusip:032654105"
+    },
+    {
+      "name": "INTL BUSINESS MACHINES CORP",
+      "ticker": "IBM",
+      "asset_type": "Equity",
+      "weight": 0.0163,
+      "sedol": "2005973",
+      "company": "cusip:459200101"
     },
     {
       "name": "JOHNSON CONTROLS INTERNATION",
       "ticker": "JCI",
       "asset_type": "Equity",
-      "weight": 0.016,
+      "weight": 0.0158,
       "sedol": "BY7QL61",
       "company": "cusip:G51502105"
-    },
-    {
-      "name": "SYNAPTICS INC",
-      "ticker": "SYNA",
-      "asset_type": "Equity",
-      "weight": 0.0149,
-      "sedol": "2839268",
-      "company": "cusip:87157D109"
-    },
-    {
-      "name": "BADGER METER INC",
-      "ticker": "BMI",
-      "asset_type": "Equity",
-      "weight": 0.0148,
-      "sedol": "2069128",
-      "company": "cusip:056525108"
-    },
-    {
-      "name": "ITRON INC",
-      "ticker": "ITRI",
-      "asset_type": "Equity",
-      "weight": 0.0146,
-      "sedol": "2471949",
-      "company": "cusip:465741106"
     },
     {
       "name": "NXP SEMICONDUCTORS NV",
       "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0145,
+      "weight": 0.0151,
       "sedol": "B505PN7",
       "company": "cusip:N6596X109"
+    },
+    {
+      "name": "SYNAPTICS INC",
+      "ticker": "SYNA",
+      "asset_type": "Equity",
+      "weight": 0.0145,
+      "sedol": "2839268",
+      "company": "cusip:87157D109"
+    },
+    {
+      "name": "ITRON INC",
+      "ticker": "ITRI",
+      "asset_type": "Equity",
+      "weight": 0.0144,
+      "sedol": "2471949",
+      "company": "cusip:465741106"
     },
     {
       "name": "ABB LTD-REG",
@@ -459,6 +514,14 @@
       "weight": 0.0144,
       "sedol": "7108899",
       "company": "cusip:000375204"
+    },
+    {
+      "name": "BADGER METER INC",
+      "ticker": "BMI",
+      "asset_type": "Equity",
+      "weight": 0.0143,
+      "sedol": "2069128",
+      "company": "cusip:056525108"
     },
     {
       "name": "SCHNEIDER ELECTRIC SE",
@@ -488,7 +551,7 @@
       "name": "ALARM.COM HOLDINGS INC",
       "ticker": "ALRM",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0101,
       "sedol": "BYN7H26",
       "company": "cusip:011642105"
     },
@@ -496,80 +559,25 @@
       "name": "ROCKWELL AUTOMATION INC",
       "ticker": "ROK",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0096,
       "sedol": "2754060",
       "company": "cusip:773903109"
     },
     {
-      "name": "ZEPP HEALTH CORP-ADR",
-      "ticker": "ZEPP",
+      "name": "LEGRAND SA",
+      "ticker": "LR FP",
       "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BQ95T22",
-      "company": "name:zepp health"
+      "weight": 0.0083,
+      "sedol": "B11ZRK9",
+      "company": "cusip:F56196185"
     },
     {
-      "name": "CATAPULT SPORTS LTD",
-      "ticker": "CAT AU",
+      "name": "HMS NETWORKS AB",
+      "ticker": "HMS SS",
       "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "BTL0Y76",
-      "company": "name:catapult sports"
-    },
-    {
-      "name": "POWERFLEET INC",
-      "ticker": "AIOT",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BKLX9J9",
-      "company": "cusip:73931J109"
-    },
-    {
-      "name": "RESIDEO TECHNOLOGIES INC",
-      "ticker": "REZI",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BFD1TJ6",
-      "company": "cusip:76118Y104"
-    },
-    {
-      "name": "WEEBIT NANO LTD",
-      "ticker": "WBT AU",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BD82NL0",
-      "company": "name:weebit nano"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "company": null
-    },
-    {
-      "name": "ONDAS INC",
-      "ticker": "ONDS",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "BMD2S79",
-      "company": "cusip:68236H204"
-    },
-    {
-      "name": "PATEO CONNECT TECHNOLOGY S-H",
-      "ticker": "2889 HK",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "sedol": "BSRJ298",
-      "company": "name:pateo connect technology"
-    },
-    {
-      "name": "OWLET INC",
-      "ticker": "OWLT",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BMFF8M1",
-      "company": "name:owlet"
+      "weight": 0.0079,
+      "sedol": "BZ30ML6",
+      "company": "name:hms networks"
     }
   ]
 }
