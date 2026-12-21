@@ -1,4 +1,4 @@
-// Status bar and stale banner (SPEC 6.6). Reads data/screen.json on its own; app.js is not involved.
+// Status line in the top bar and stale banner (SPEC 6.6). Reads data/screen.json on its own; app.js is not involved.
 // "Trading days" = weekdays (no holiday calendar). Stale = more than 2 of them since the latest price date.
 const STALE_AFTER = 2;
 
@@ -15,11 +15,13 @@ function tradingDaysSince(asOf, now) {
 function describe(data, now) {
   const failed = data.failed_fetches;
   const names = failed.length ? ` (${failed.slice(0, 10).map(f => f.ticker).join(', ')}${failed.length > 10 ? ', …' : ''})` : '';
-  const line = `Data as of ${data.data_as_of ?? 'unknown'} · Last run ${data.generated_at.slice(0, 16).replace('T', ' ')} UTC · ${data.funds.length} funds · ${failed.length} failed fetches${names}`;
+  // Short, to fit beside the title; the run time and failed tickers are in its tooltip.
+  const line = `Data ${data.data_as_of ?? 'unknown'} · ${data.funds.length} funds${failed.length ? ` · ${failed.length} failed` : ''}`;
+  const title = `Last run ${data.generated_at.slice(0, 16).replace('T', ' ')} UTC · ${failed.length} failed fetches${names}`;
   const days = data.data_as_of ? tradingDaysSince(data.data_as_of, now) : null;
   const banner = days != null && days <= STALE_AFTER ? null
     : `Stale data: ${days == null ? 'there are no prices' : `the latest prices are from ${data.data_as_of}, ${days} trading days ago`}. The last daily refresh may have failed.`;
-  return { line, banner };
+  return { line, title, banner };
 }
 
 function mount(parent, tag, text, role) {
@@ -31,13 +33,14 @@ function mount(parent, tag, text, role) {
 }
 
 async function showStatus() {
-  const root = document.querySelector('#data-status');
+  const root = document.querySelector('#data-status'), top = document.querySelector('#data-line');
   try {
     const response = await fetch('data/screen.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { line, banner } = describe(await response.json(), new Date());
+    const { line, title, banner } = describe(await response.json(), new Date());
     if (banner) mount(root, 'p', banner, 'alert').className = 'banner';
-    mount(root, 'p', line);
+    top.textContent = line;
+    top.title = title;
   } catch (error) {
     mount(root, 'p', `Stale data: cannot read the latest data (${error.message}).`, 'alert');
   }

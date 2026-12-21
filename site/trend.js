@@ -109,7 +109,16 @@ function fundSplit(funds, benchmarkTrend, key) {
   return { ahead, total, split: Math.min(ahead, total - ahead) * 3 >= total };
 }
 
-if (typeof module !== 'undefined') module.exports = { trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+// Indexes of the best values (higher is better; null = no value). Empty when fewer than 2 funds have a value, since one has nothing to beat.
+function bestOf(values) {
+  const known = values.filter(v => v != null);
+  if (known.length < 2) return [];
+  const top = Math.max(...known);
+  return values.flatMap((v, i) => v === top ? [i] : []);
+}
+const MAX_PICKED = 5;  // the chart has 5 line colours that all tell apart
+
+if (typeof module !== 'undefined') module.exports = { bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -168,13 +177,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // Chart over the chosen period (1M, 3M, 6M, YTD or 1Y) (or since the funds' first shared date, if one is younger), of some funds plus
   // the benchmark (dashed), each labelled at its end; no other lines. Lines are gaps to the benchmark, so it is flat at zero; without
-  // a benchmark price file they are rebased to 100 instead. Used for a theme's top 3 and for the defensive sectors.
+  // a benchmark price file they are rebased to 100 instead. Used for a theme's ticked funds and for the defensive sectors.
   // With `theme` ({name, funds}) it also draws the theme's median gap, thick and shaded, and marks how every fund did.
   // When no fund covers the period, the median is taken from the chart's start instead, and the results are left out.
   // The period buttons redraw it. `period` is shared with the Leaders list: picking one in either place changes both,
   // and the choice carries over to the next chart opened.
-  // Drawing, price loading and live ranks are the Funds tab's (app.js loadPrices / chartSvg / rankOf, shared globals),
-  // so the top 3 follow the score-weight sliders.
+  // Drawing and price loading are app.js's (loadPrices / chartSvg, shared globals).
   const BENCHMARK_COLOR = '#18232c';
   const LINE_COLORS = ['#00599b', '#c2570c', '#0e9f8e', '#8e1b57', '#8f7bea'];  // validated: all pairs tell apart, colour-blind too
   const THEME_COLOR = BENCHMARK_COLOR;  // thick and solid, against the benchmark's thin dashes
@@ -251,8 +259,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     // Themes: names only, the end value is in the result line above (or here when there is none). Defensive sectors: each end value.
     const ending = v => base ? points(v) : v.toFixed(0);
     const legend = lines.map(s => `<li><i style="${s.dash ? `border-top:2px dashed ${s.color};height:0` : `background:${s.color}${s.bold ? ';height:5px' : ''}`}"></i>`
-      + (s.bold ? `<b>${esc(s.ticker)}</b> ${only ? `(only fund: ${esc(theme.funds[0].ticker)})` : `(median of ${peerLines.length} fund${peerLines.length === 1 ? '' : 's'})`}` : esc(s.ticker))
-      + `${s.dash ? ' (benchmark)' : theme && (full || !s.bold) ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
+      + (s.bold ? `<b title="${esc(s.ticker)}: ${only ? `its only fund, ${esc(theme.funds[0].ticker)}` : `median of ${peerLines.length} fund${peerLines.length === 1 ? '' : 's'}`}">${esc(s.short)}</b>` : esc(s.ticker))
+      + `${s.dash ? '' : theme && (full || !s.bold) ? '' : ` <b>${ending(s.values.at(-1))}</b>`}</li>`).join('');
     const buttons = el('div', null, 'periods');
     for (const [key, text] of CHART_PERIODS) {
       const button = el('button', text);
@@ -261,35 +269,106 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label, theme); redrawLeaders?.(); });
       buttons.append(button);
     }
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, null, base ? null : 100, summary, false, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, base ? null : 100, summary, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
     box.prepend(buttons, ...(base ? [el('h3', `Performance vs ${benchmark}, in points`)] : []));
     if (full) {
       box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period), versusDots(peerLines, base)));
     }
-    box.append(el('p', summary, 'note'));
+    const shortened = start !== periodStart(end, period);
+    if (shortened || notes.length) box.append(el('p', `${shortened ? `From ${start}, the first date all of them share. ` : ''}${notes.join('; ')}`.trim(), 'note'));
   };
 
-  // Snapshot of one fund under the chart. Formatting and the issuer link are the Funds tab's (app.js money / percent /
-  // tickerCell, shared globals), so numbers read the same on both tabs.
-  const renderSnapshot = (box, fund) => {
-    const card = el('article', null, 'snapshot');
-    const head = el('header');
-    head.append(el('h3', fund.name), el('p', `${fund.theme} · rank ${rankOf(fund)} of eligible · score ${number(scoreOf(fund), 1)}`, 'snapshot-sub'));
-    const link = tickerCell(fund);
-    head.prepend(typeof link === 'string' ? el('span', link, 'snapshot-ticker') : Object.assign(link, { className: 'snapshot-ticker', title: 'Issuer fund page' }));
-    const stats = el('dl', null, 'snapshot-stats');
-    const stat = (label, value, note) => {
-      const item = el('div');
-      item.append(el('dt', label), el('dd', value));
-      if (note) item.append(el('p', note, 'snapshot-note'));
-      stats.append(item);
-    };
-    stat('Launched', fund.first_trade_date ?? '—', fund.age != null ? `${fund.age.toFixed(1)} years old` : null);
-    stat('Net assets', money(fund.net_assets), `${fund.assets_source} · ${fund.assets_as_of}`);
-    stat('Expense ratio', percent(fund.expense_ratio), fund.expense_ratio != null ? `$${Math.round(fund.expense_ratio * 10000)} a year per $10,000 held` : null);
-    stat('Avg daily $ volume', money(fund.dollar_volume), 'Close × volume, last 63 trading days');
-    card.append(head, stats);
-    box.replaceChildren(card);
+  // Picked funds side by side (SPEC 6.8), one column each, best value per row in bold. Formatting and the issuer link are
+  // app.js's (money / percent / tickerCell, shared globals).
+  const COMPARE_ROWS = [
+    ['Launched', f => f.first_trade_date ?? '—', f => f.first_trade_date ? -Date.parse(f.first_trade_date) : null],
+    ['Net assets', f => money(f.net_assets), f => f.net_assets],
+    ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? -f.expense_ratio : null],
+    ['Avg daily $ volume (63 days)', f => money(f.dollar_volume), f => f.dollar_volume],
+    ['Score', f => number(f.score, 1), f => f.score],
+  ];
+  const renderCompare = (box, funds) => {
+    if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
+    const table = el('table', null, 'compare');
+    table.append(el('caption', 'Bold = best in row'));
+    const head = el('tr');
+    head.append(el('th'));
+    for (const fund of funds) {
+      const th = Object.assign(el('th'), { scope: 'col', title: fund.name });
+      th.append(tickerCell(fund));
+      head.append(th);
+    }
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    for (const [label, value, score] of COMPARE_ROWS) {
+      const row = el('tr');
+      row.append(Object.assign(el('th', label), { scope: 'row' }));
+      const best = bestOf(funds.map(score));
+      funds.forEach((fund, i) => {
+        row.append(el('td', value(fund), best.includes(i) ? 'best' : ''));
+      });
+      body.append(row);
+    }
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    box.replaceChildren(scroll);
+  };
+
+  // Overlap of each pair of ticked funds, highest first (overlap.js overlap / daysApart, shared globals): one row per pair,
+  // as a matrix would show each number twice. Clicking a pair lists the shared companies.
+  const renderOverlap = (box, funds, files) => {
+    const share = v => `${(v * 100).toFixed(1)}%`;
+    const fileOf = f => files.find(file => file.ticker === f.ticker);
+    const have = funds.filter(fileOf), missing = funds.filter(f => !fileOf(f)).map(f => f.ticker);
+    const left = missing.length ? ` · no holdings: ${missing.join(', ')}` : '';
+    if (have.length < 2) return box.replaceChildren(el('p', `Overlap needs 2 ticked funds with full holdings${left}.`, 'note'));
+    const pairs = have.flatMap((fa, i) => have.slice(i + 1).map(fb => {
+      const a = fileOf(fa), b = fileOf(fb);
+      return { fa, fb, a, b, result: overlap(a, b), gap: daysApart(a, b) > MAX_GAP_DAYS };
+    })).sort((x, y) => y.result.value - x.result.value);
+    const table = el('table', null, 'compare overlap');
+    table.append(el('caption', `Holdings in common · yellow ≥ ${HIGH * 100}% · ⚠ dates ${MAX_GAP_DAYS}+ days apart${left}`));
+    const head = el('tr');
+    ['Pair', 'Overlap', 'Shared stocks'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
+    table.createTHead().append(head);
+    const body = table.createTBody(), detail = el('div');
+    for (const { fa, fb, a, b, result, gap } of pairs) {
+      const row = el('tr', null, result.value >= HIGH ? 'high' : '');
+      const button = Object.assign(el('button', `${fa.ticker} · ${fb.ticker}`, 'chart-link'), { type: 'button', title: 'Show or hide the shared companies' });
+      button.setAttribute('aria-pressed', 'false');
+      // A second click on the open pair hides its list again.
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-pressed') === 'true';
+        table.querySelectorAll('button[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        if (open) return detail.replaceChildren();
+        button.setAttribute('aria-pressed', 'true');
+        renderShared(detail, fa, fb, result);
+      });
+      const name = el('td');
+      name.append(button);
+      const value = el('td', `${share(result.value)}${gap ? ' ⚠' : ''}`);
+      if (gap) value.title = `Holdings as of ${a.as_of} and ${b.as_of}`;
+      row.append(name, value, el('td', result.shared.length));
+      body.append(row);
+    }
+    box.replaceChildren(table, detail);
+  };
+  const renderShared = (box, fa, fb, { value, shared }) => {
+    const share = v => `${(v * 100).toFixed(2)}%`;
+    const table = el('table', null, 'compare');
+    table.append(el('caption', `${fa.ticker} and ${fb.ticker}: ${share(value)} overlap across ${shared.length} shared companies. The smaller of the two weights counts.`));
+    const head = el('tr');
+    ['Company', fa.ticker, fb.ticker, 'Counted'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    for (const x of shared) {
+      const row = el('tr');
+      [x.name, share(x.a), share(x.b), share(x.min)].forEach(t => row.append(el('td', t)));
+      body.append(row);
+    }
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    box.replaceChildren(scroll);
   };
 
   // Holdings under the chart: the theme's top 10 shared ones, or with `fund` that fund's own top 10 next to the theme average.
@@ -300,22 +379,21 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const renderHoldings = (box, funds, files, fund = null) => {
     const share = v => `${(v * 100).toFixed(2)}%`;
     const missing = funds.filter(f => !files.some(file => file.ticker === f.ticker)).map(f => f.ticker);
-    const left = missing.length ? ` Not in the average (no full holdings): ${missing.join(', ')}.` : '';
+    const left = missing.length ? ` · no holdings: ${missing.join(', ')}` : '';
     let stocks, caption, columns, last;
     if (fund) {
       const full = files.find(f => f.ticker === fund.ticker);
       stocks = fundHoldings(full ?? { ticker: fund.ticker, holdings: fund.partial_holdings ?? [] }, files);
       if (!stocks.length) return box.replaceChildren(el('p', `Holdings unavailable for ${fund.ticker}.`, 'note'));
-      caption = `Top ${stocks.length} holdings of ${fund.ticker}${full ? `, as of ${full.as_of}` : ' (from Yahoo, undated, so weights may be old)'}. `
-        + `Theme avg: average weight across ${files.length} fund${files.length === 1 ? '' : 's'}; a fund without the stock counts as 0%.${left}`;
-      columns = [`${fund.ticker} weight`, 'Theme avg'];
+      caption = `${fund.ticker} top ${stocks.length}, ${full ? full.as_of : 'Yahoo, undated'} · avg of ${files.length} ticked${left}`;
+      columns = [`${fund.ticker} weight`, 'Ticked avg'];
       last = s => files.length ? share(s.average) : '—';
     } else {
       stocks = commonHoldings(files);
       if (!stocks.length) return box.replaceChildren(el('p', files.length ? 'No stock is held by 2 or more of these funds.' : 'Full holdings unavailable for these funds.', 'note'));
       caption = files.length > 1
-        ? `Top ${stocks.length} common holdings, by average weight across ${files.length} funds. A fund without the stock counts as 0%.${left}`
-        : `Top ${stocks.length} holdings of ${files[0].ticker}, the only fund here with full holdings.${left}`;
+        ? `Top ${stocks.length} common holdings · avg of ${files.length} ticked${left}`
+        : `${files[0].ticker} top ${stocks.length}, the only ticked fund with holdings${left}`;
       columns = [files.length > 1 ? 'Avg weight' : 'Weight', 'Held by'];
       last = s => `${s.held} of ${files.length}`;
     }
@@ -333,13 +411,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.replaceChildren(table);
   };
 
-  // Breakdown for one theme: the eligible-fund median, then its eligible funds by rank (top 3 highlighted), then the chart.
-  // Clicking a fund shows its snapshot and adds it to the chart when it is not in the top 3. `focus`: a fund to select on opening.
+  // Breakdown for one theme: the eligible-fund median, then its eligible funds by rank (top 3 highlighted), each with a tick box.
+  // The ticked funds (top 3 by score at first, at most MAX_PICKED) drive the chart, the compare and overlap tables and the holdings.
+  // Clicking a ticker ticks it and shows its own top 10. `focus`: a fund to select on opening.
   const renderDetail = (theme, all, eligibleCount, trend, focus = null) => {
-    all = all.filter(f => f.status === 'Eligible').sort((a, b) => rankOf(a) - rankOf(b));
+    all = all.filter(f => f.status === 'Eligible').sort((a, b) => a.rank - b.rank);
     const detail = document.getElementById('trend-detail');
+    const ticked = new Set(all.slice(0, 3).map(f => f.ticker));
+    let picked = null;
     const table = el('table', null, 'heatmap');
-    table.append(el('caption', `${theme}: ${eligibleCount} eligible fund${eligibleCount === 1 ? '' : 's'}. Highlighted: top 3 by score.`));
+    table.append(el('caption', `${theme} · ${eligibleCount} fund${eligibleCount === 1 ? '' : 's'} · tick up to ${MAX_PICKED} to compare`));
     const head = el('tr');
     ['Rank', 'Fund', ...TREND_PERIODS.map(p => p[1])].forEach(t => head.append(el('th', t)));
     table.createTHead().append(head);
@@ -348,40 +429,61 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     median.append(el('td'), el('td', 'Median (eligible)'));
     returnCells(median, trend);
     body.append(median);
+    const boxes = new Map(), buttons = new Map();
+    const limit = el('p', null, 'note');
+    // Returns false when the limit stops the tick.
+    const setTick = (fund, on) => {
+      limit.textContent = '';
+      if (on && !ticked.has(fund.ticker) && ticked.size >= MAX_PICKED) {
+        limit.textContent = `Up to ${MAX_PICKED} funds: untick one first.`;
+        boxes.get(fund.ticker).checked = false;
+        return false;
+      }
+      if (on) ticked.add(fund.ticker); else ticked.delete(fund.ticker);
+      if (!on && picked === fund) picked = null;
+      boxes.get(fund.ticker).checked = on;
+      return true;
+    };
     for (const fund of all) {
-      const row = el('tr', null, rankOf(fund) <= 3 ? 'top' : '');
-      row.append(el('td', rankOf(fund)));
-      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: show snapshot and holdings, add to chart` });
+      const row = el('tr', null, fund.rank <= 3 ? 'top' : '');
+      row.append(el('td', fund.rank));
+      const box = Object.assign(el('input'), { type: 'checkbox', checked: ticked.has(fund.ticker) });
+      box.setAttribute('aria-label', `Compare ${fund.ticker}`);
+      box.addEventListener('change', () => { setTick(fund, box.checked); refresh(); });
+      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: compare and show its top 10 holdings` });
       pick.setAttribute('aria-pressed', 'false');
-      pick.addEventListener('click', () => {
-        table.querySelectorAll('button[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-        pick.setAttribute('aria-pressed', 'true');
-        renderSnapshot(snapshot, fund);
-        drawChart(fund.ticker);
-        loading.then(files => renderHoldings(holdings, all, files, fund));
-      });
-      const cell = el('td');
-      cell.append(pick);
+      pick.addEventListener('click', () => { if (setTick(fund, true)) { picked = fund; refresh(true); } });
+      boxes.set(fund.ticker, box);
+      buttons.set(fund.ticker, pick);
+      const cell = el('td', null, 'pick');
+      cell.append(box, pick);
       row.append(cell);
       returnCells(row, fund.trend);
       body.append(row);
     }
     const chart = el('div', null, 'trend-chart');
-    const snapshot = el('div', null, 'snapshot-box');
-    snapshot.append(el('p', 'Click a fund name above for its snapshot and top 10 holdings, and to add it to the chart.', 'note'));
+    const compare = el('div', null, 'snapshot-box');
+    const overlaps = el('div', null, 'snapshot-box');
     const holdings = el('div', null, 'snapshot-box');
-    holdings.append(el('p', 'Loading holdings…', 'note'));
-    detail.replaceChildren(table, chart, snapshot, holdings);
+    detail.replaceChildren(table, limit, chart, compare, overlaps, holdings);
     const loading = loadHoldings(all);
-    loading.then(files => renderHoldings(holdings, all, files));
-    const charted = all.slice(0, 3).map(f => f.ticker);
-    const drawChart = picked => {
-      const extra = picked && !charted.includes(picked);
-      renderChart(chart, extra ? [...charted, picked] : charted, benchmark, `Top 3 by score${extra ? `, ${picked}` : ''}`, { name: theme, funds: all });
+    const refresh = (reveal = false) => {
+      const funds = all.filter(f => ticked.has(f.ticker));
+      for (const [ticker, button] of buttons) button.setAttribute('aria-pressed', String(ticker === picked?.ticker));
+      renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
+      renderCompare(compare, funds);
+      overlaps.replaceChildren(el('p', 'Loading holdings…', 'note'));
+      holdings.replaceChildren(el('p', 'Loading holdings…', 'note'));
+      loading.then(files => {
+        const mine = files.filter(file => ticked.has(file.ticker));
+        renderOverlap(overlaps, funds, mine);
+        renderHoldings(holdings, funds, mine, picked);
+        if (reveal) holdings.scrollIntoView({ block: 'nearest' });
+      });
     };
-    const focused = focus && [...table.querySelectorAll('button.chart-link')].find(b => b.textContent === focus);
-    if (focused) focused.click();
-    else drawChart();
+    const focused = focus && all.find(f => f.ticker === focus);
+    if (focused && setTick(focused, true)) picked = focused;
+    refresh();
   };
 
   // Defensive sector funds (config/settings.yaml `reference`): compared against the themes, never scored.
@@ -410,7 +512,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // One clickable tile; `onClick` fills the detail table below the board.
-  // `key` / `cap`: which return the number and colour show (1M unless the Leaders list picks another period).
+  // `key` / `cap`: which return the number and colour show (the list's chosen period; 1M for the defensive sectors).
   // The arrow sits on the name line with the week-ago numbers in its tooltip, to keep the tiles short.
   const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1) => {
     const button = el('button', null, 'tile');
@@ -458,7 +560,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const legend = named.map(s => `<li><i style="background:${s.color}"></i>${esc(s.ticker)}</li>`).join('')
       + `<li><i style="border-top:2px dashed ${zero.color};height:0"></i>${esc(benchmark)}</li>`
       + (others ? `<li><i style="background:${OTHER_COLOR}"></i>${others} other${others === 1 ? '' : 's'}</li>` : '');
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, null, summary, false,
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, summary,
       Math.max(56, ...named.map(s => 14 + 7 * s.short.length)))}`;
     box.prepend(el('h3', `Gap to ${benchmark}, in points`));
     if (others) box.append(el('p', 'Hover over a theme to find its line.', 'note'));
@@ -481,10 +583,28 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return box;
   };
 
-  // The second row filters by how the theme did against the benchmark over the whole period; ranks stay those of the full list.
-  let versusFilter = null;
-  const renderLeaders = (rows, box = el('section', null, 'bucket bucket-leaders')) => {
-    redrawLeaders = () => renderLeaders(rows, box);
+  // One list of every theme, ranked by the chosen period's return. Above it, a 2×2 grid counts the themes in each direction
+  // (1M vs 3M, the four BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
+  // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
+  let versusFilter = null, directionFilter = null, order = 'Best';
+  // `rows`: the themes the list would show without the direction filter, so each count is what a click shows.
+  const directionGrid = (rows, redraw) => {
+    const grid = el('div', null, 'quadrant');
+    grid.append(el('span'), el('span', '3M up', 'axis'), el('span', '3M down', 'axis'));
+    BUCKETS.forEach(([name, why], i) => {
+      if (i % 2 === 0) grid.append(el('span', i ? '1M down' : '1M up', 'axis'));
+      const count = rows.filter(r => r.bucket === name).length;
+      const cell = tip(Object.assign(el('button', null, `quad bucket-${name.toLowerCase()}`), { type: 'button' }), why, `${name}: `);
+      cell.append(el('b', count), el('span', name));
+      cell.setAttribute('aria-pressed', String(directionFilter === name));
+      cell.addEventListener('click', () => { directionFilter = directionFilter === name ? null : name; redraw(); });
+      grid.append(cell);
+    });
+    return grid;
+  };
+  const renderLeaders = (rows, reference, box = el('section', null, 'bucket bucket-leaders')) => {
+    const redraw = () => renderLeaders(rows, reference, box);
+    redrawLeaders = redraw;
     const selected = box.querySelector('.tile[aria-pressed=true]')?.dataset.theme;
     const [, label, cap] = TREND_PERIODS.find(p => p[0] === period);
     const { ranked, up } = leaders(rows, period);
@@ -493,35 +613,66 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const button = el('button', text);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(key === period));
-      button.addEventListener('click', () => { period = key; renderLeaders(rows, box); redrawChart?.(); });
+      button.addEventListener('click', () => { period = key; redraw(); redrawChart?.(); });
       buttons.append(button);
     }
+    if (ranked.some(r => improvement(r.trend, period) != null)) {
+      buttons.append(tip(el('span', 'Sort', 'note'), 'Most improved: biggest gain in this return over the last week'));
+      for (const name of ['Best', 'Most improved']) {
+        const button = Object.assign(el('button', name), { type: 'button' });
+        button.setAttribute('aria-pressed', String(name === order));
+        button.addEventListener('click', () => { order = name; redraw(); });
+        buttons.append(button);
+      }
+    }
     const list = el('div', null, 'tiles');
-    const groups = ranked.map(r => versusGroup(versus?.gaps[r.theme]?.[period]));
-    ranked.forEach((r, i) => {
-      if (versusFilter && groups.some(Boolean) && groups[i]?.name !== versusFilter) return;
+    const groups = new Map(ranked.map(r => [r, versusGroup(versus?.gaps[r.theme]?.[period])]));
+    const hasGroups = [...groups.values()].some(Boolean);
+    // Each filter's counts are over the themes the other filter lets through, so a count matches what its click shows.
+    const passVersus = r => !versusFilter || !hasGroups || groups.get(r)?.name === versusFilter;
+    const passDirection = r => !directionFilter || r.bucket === directionFilter;
+    const shown = order === 'Best' ? ranked
+      : [...ranked].sort((a, b) => (improvement(b.trend, period) ?? -Infinity) - (improvement(a.trend, period) ?? -Infinity));
+    for (const r of shown) {
+      const group = groups.get(r);
+      if (!passVersus(r) || !passDirection(r)) continue;
       const split = fundSplit(r.members, benchmarkTrend, period);
-      const node = tile(`${i + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
+      const node = tile(`${ranked.indexOf(r) + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
       if (split?.split) node.querySelector('.tag').title = splitText(split);
-      if (groups[i]) node.title = `${groups[i].name}: ${versusText(groups[i])}. ${node.title}`;
+      if (group) node.title = `${group.name}: ${versusText(group)}. ${node.title}`;
+      if (r.bucket) node.querySelector('.line').prepend(Object.assign(el('i', null, `dir bucket-${r.bucket.toLowerCase()}`), { title: r.bucket }));
       list.append(node);
-    });
+    }
     if (!list.children.length) list.append(el('p', 'None right now.', 'why'));
     const filter = el('div', null, 'periods');
-    if (groups.some(Boolean)) {
+    if (hasGroups) {
       filter.append(tip(el('span', `vs ${benchmark}`, 'note'), 'Compared every day, not just at the end'));
       for (const name of [null, ...VERSUS_GROUPS.map(g => g[0])]) {
-        const count = name ? groups.filter(g => g?.name === name).length : ranked.length;
+        const pool = ranked.filter(passDirection);
+        const count = name ? pool.filter(r => groups.get(r)?.name === name).length : pool.length;
         const button = tip(Object.assign(el('button', `${name ?? 'All'} ${count}`), { type: 'button' }), name ? versusWhy(name) : 'Every theme');
         button.setAttribute('aria-pressed', String(name === versusFilter));
-        button.addEventListener('click', () => { versusFilter = name; renderLeaders(rows, box); });
+        button.addEventListener('click', () => { versusFilter = name; redraw(); });
         filter.append(button);
       }
     }
     list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
-    box.replaceChildren(el('h3', `Leaders: ${up} of ${ranked.length} themes up over ${label}`),
-      el('p', 'All themes ranked by their return over the chosen period, best first. Many themes up at once means a broad rise; few means only some are leading.', 'why'),
-      buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
+    const tooNew = ranked.filter(r => !r.bucket).length;
+    const head = el('div', null, 'leaders-head');
+    const title = el('div');
+    title.append(el('h3', `${up} of ${ranked.length} themes up over ${label}`),
+      el('p', `Many up at once = a broad rise; few = only some lead. Grid: themes by direction, click to filter.${tooNew ? ` ${tooNew} too new.` : ''}`, 'why'));
+    head.append(title, directionGrid(ranked.filter(passVersus), redraw));
+    box.replaceChildren(head, buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
+    if (reference.length) {
+      const strip = el('section', null, 'bucket bucket-reference');
+      strip.append(el('h3', 'Defensive sectors (reference)'),
+        el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its direction. Not scored.', 'why'));
+      const refs = el('div', null, 'tiles');
+      for (const r of reference) refs.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference)));
+      strip.append(refs);
+      box.append(strip);
+    }
     return box;
   };
 
@@ -536,66 +687,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       .filter(r => r.members.length)
       .sort((a, b) => b.trend['1m'] - a.trend['1m']);
 
-    const board = el('div', null, 'board');
-    const lists = [];
-    for (const [name, why] of BUCKETS) {
-      const inBucket = rows.filter(r => r.bucket === name);
-      const box = el('section', null, `bucket bucket-${name.toLowerCase()}`);
-      box.append(el('h3', `${name} (${inBucket.length})`), el('p', why, 'why'));
-      const list = el('div', null, 'tiles');
-      const tiles = new Map(inBucket.map(r => [r, tile(r.theme, r.trend, null, () => renderDetail(r.theme, r.all, r.members.length, r.trend))]));
-      list.append(...tiles.values());
-      lists.push({ list, tiles });
-      if (!inBucket.length) list.append(el('p', 'None right now.', 'why'));
-      box.append(list);
-      board.append(box);
-    }
-    const tooNew = rows.filter(r => !r.bucket).map(r => r.theme);
-    const parts = [];
-    if (reference.length) {
-      const strip = el('section', null, 'bucket bucket-reference');
-      strip.append(el('h3', 'Defensive sectors (reference)'),
-        el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its bucket. Not scored.', 'why'));
-      const list = el('div', null, 'tiles');
-      for (const r of reference) list.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference)));
-      strip.append(list);
-      parts.push(strip);
-    }
-    if (rows.some(r => improvement(r.trend) != null)) {
-      const orders = { 'Best 1M': r => r.trend['1m'], 'Most improved': r => improvement(r.trend) };
-      const sorter = el('div', null, 'periods');
-      for (const [name, value] of Object.entries(orders)) {
-        const button = Object.assign(el('button', name), { type: 'button' });
-        button.setAttribute('aria-pressed', String(name === 'Best 1M'));
-        button.addEventListener('click', () => {
-          sorter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-          // Appending a tile already on the page moves it, so the selected theme stays selected.
-          for (const { list, tiles } of lists) list.append(...[...tiles].sort(([a], [b]) => (value(b) ?? -Infinity) - (value(a) ?? -Infinity)).map(t => t[1]));
-        });
-        sorter.append(button);
-      }
-      sorter.prepend(el('span', 'Sort each group by', 'note'));
-      parts.push(sorter);
-    }
-    parts.push(board);
-    if (tooNew.length) parts.push(el('p', `Too new to judge: ${tooNew.join(', ')}.`, 'why'));
-
-    // Two views of the same themes: Buckets (direction) and Leaders (ranked list), switched by buttons so only one shows.
-    const views = { Buckets: parts, Leaders: [renderLeaders(rows)] };
-    const switcher = el('div', null, 'periods');
-    const body = document.getElementById('trend-body');
-    const show = name => {
-      view = name;
-      switcher.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === name)));
-      body.replaceChildren(switcher, ...views[name]);
-    };
-    for (const name of Object.keys(views)) {
-      const button = el('button', name);
-      button.type = 'button';
-      button.addEventListener('click', () => show(name));
-      switcher.append(button);
-    }
-    show(view);
+    document.getElementById('trend-body').replaceChildren(renderLeaders(rows, reference));
 
     // Called from the Stocks tab: switch to this tab with the fund's theme open and the fund selected. Back returns to the search.
     // Runs after tabs.js has shown the tab, since that scrolls to the top.
@@ -610,7 +702,6 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       location.hash = '#trend';
     };
   };
-  let view = 'Buckets';
 
   Promise.all([fetch('data/screen.json').then(r => r.json()),
     fetch('data/versus.json').then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([data, gaps]) => {

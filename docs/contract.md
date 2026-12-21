@@ -71,23 +71,22 @@ Always present:
 
 Present when the fund has price data: `age` (years), `dollar_volume` (mean close × volume, last 63 days), `trend` `{1m, 3m, 6m, 1y}` (price return over the last 30, 91, 182, 365 days, measured from the last close on or before that day; `null` when the fund is younger than the period; display only, never scored). Optional in `trend` (older files lack them): `ytd` (since the previous year's last close on or before Dec 31), `1w` (last 7 days) and `1m_prev`, `3m_prev`, `6m_prev`, `1y_prev`, `ytd_prev` (that return as it was 7 days earlier; `ytd_prev` keeps the same Dec 31 start, so it is `null` in the year's first week).
 
-Present only when `status == "Eligible"`: `percentiles` `{size, cost, performance}` (each 0–1; 0.5 = neutral for a missing fee or unmeasured performance) and `performance_unmeasured` (bool, the † flag). Score = 100 × (0.4 × size + 0.2 × cost + 0.4 × performance); the live-weights slider can recompute from these.
+Present only when `status == "Eligible"`: `percentiles` `{size, cost, performance}` (each 0–1; 0.5 = neutral for a missing fee or unmeasured performance) and `performance_unmeasured` (bool, the † flag). Score = 100 × (0.4 × size + 0.2 × cost + 0.4 × performance).
 
 Fund with no data: a fund that failed to fetch and has no last-good data is still published, with `status: "No price data"`, `first_trade_date: null`, `fetched_at: null`, `net_assets: null`, `expense_ratio: null`, `assets_source: "Fetch failed"`, `assets_stale: true`, `assets_as_of` = today, `stale: false`, `new: false`, no `age`, and no price file. It is listed in `failed_fetches`.
 
 Optional: `warnings` (array of string), non-fatal data-source problems.
 
-Written by #9: `top_holdings`, array of up to 3 `{name: string, weight: number}` (weight is a fraction of the fund), largest first; derivation under "Holdings files". Absent = no holdings file; Overlap shows "full holdings unavailable" (never Yahoo's top 10, SPEC 4.1).
+Written by #9: `top_holdings`, array of up to 3 `{name: string, weight: number}` (weight is a fraction of the fund), largest first; derivation under "Holdings files". Absent = no holdings file; the Momentum overlap names it as having no holdings (never Yahoo's top 10, SPEC 4.1).
 
-Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search, the "Top 3 holdings" column and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or for which stocks stocks.json lists and how they rank (only its `holders`).
+Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or for which stocks stocks.json lists and how they rank (only its `holders`).
 
-## Score and rank (for live weights, #5)
+## Score and rank
 
-How `pipeline/method.py` computes them, so the browser can reproduce them exactly with the default weights:
+How `pipeline/method.py` computes them (the site shows them as written; the live-weight sliders were removed 2026-12-21):
 
 - `score = 100 * (w.size * percentiles.size + w.cost * percentiles.cost + w.performance * percentiles.performance)`, computed in that order (floating point; ties depend on it).
 - Rank inside a theme, eligible funds only, sorted by: `score` descending, then `net_assets` descending, then `ticker` ascending (string order). Rank 1 = first.
-- Gates, windows and percentiles are fixed by the pipeline; only the weights change in the browser.
 
 ## Theme vs benchmark file (SPEC 6.8)
 
@@ -133,18 +132,14 @@ Snapshot shape (compact, no indentation): `{"date": "2026-10-17", "funds": {"MJ"
 
 - One entry per fund in `screen.json`: `[theme, rank, score, net_assets]` (SPEC 6.4). `rank` and `score` are `null` unless eligible. Score rounded to 2 decimals, net assets to whole dollars.
 
-## Method panel (#12)
+## Help tab (#12)
 
-The Method panel takes gate thresholds, window rules and weights from the SPEC 5 wording, not from this JSON. This file carries results, not rules (the one exception is `weights`, for the sliders).
+The Help tab's Method steps take gate thresholds, window rules and weights from the SPEC 5 wording, not from this JSON. This file carries results, not rules (`weights` records the defaults used).
 
-## How the site reads it (`site/app.js`)
+## How the site reads it
 
-- 🆕 (flag and "🆕 only" filter) = `new && age != null`. A "No price data" fund has `new: false` and no `age`, so it gets no 🆕.
-- `*` marker = `assets_source != "Yahoo totalAssets"`; the cell's tooltip names the source.
-- Window column = the theme's `window` dates, shown only for funds with a `cumulative_return` (measured funds).
-- "Hide under $50M" hides `net_assets < 50e6` and funds with `net_assets: null` (size unknown; Andy, 2026-10-17).
-- Ticker links use `issuer_url` only (resolved by the pipeline from `config/issuer_links.json`; https only; an unparsable URL shows the plain ticker).
-- Top 3 = `status == "Eligible"` and live rank <= N (N = 3 by default, set by the top-N slider); All eligible = `status == "Eligible"`; All screened = every fund. Rank and score shown are recomputed in the browser from `percentiles` and the slider weights (equal to `rank`/`score` at the default weights). Themes in `no_eligible_themes`: Top 3 lists theme names only, with a count; All eligible and All screened list all their candidates (from `funds`), under the same columns.
+- Ticker links use `issuer_url` only (resolved by the pipeline from `config/issuer_links.json`; https only; an unparsable URL shows the plain ticker). They open in a new tab.
+- Ranks and scores are shown as written (`rank`, `score`); Top 3 = `status == "Eligible"` and `rank <= 3`.
 
 ## Example fund
 
