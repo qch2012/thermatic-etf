@@ -118,7 +118,22 @@ function bestOf(values) {
 }
 const MAX_PICKED = 5;  // the chart has 5 line colours that all tell apart
 
-if (typeof module !== 'undefined') module.exports = { bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+// A holding beats its fund consistently when it is ahead in all of the fund's periods but one at most, and in 3 or more.
+// `gaps`: its lead per period, null when it is too young for one, which counts as not ahead.
+function consistent(gaps, periods) {
+  const ahead = gaps.filter(g => g > 0).length;
+  return ahead >= Math.max(3, periods - 1);
+}
+
+// "CEREBRAS SYSTEMS INC CLASS A" -> "CEREBRAS SYSTEMS": without share class, listing type and legal form, so it fits on one line.
+function shortStock(name) {
+  const tail = /[\s,.\-]+(class [a-z]|cl(ass)?[ -][a-z]|[a-z] shares?|shs|adrs?( rep.*)?|ads|gdr|american depositary.*|depositary.*|spon(sored)?|unspon(sored)?|common( stock)?|ordinary( shares)?|ord|reg|npv|inc|incorporated|corp|corporation|co|company|plc|ltd|limited|llc|ag|se|sa|s\.a|spa|s\.p\.a|nv|n\.v|ab|asa|oyj)[.,]*$/i;
+  let out = name.replace(/\s*\(.*?\)/g, '').trim();
+  while (tail.test(out)) out = out.replace(tail, '');
+  return out || name;
+}
+
+if (typeof module !== 'undefined') module.exports = { consistent, shortStock, bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -378,11 +393,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const loadHoldings = async funds => (await Promise.all(funds.filter(f => f.top_holdings).map(f =>
     fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
 
+  // A holding's name on one line; the full name is in the tooltip.
+  const stockName = name => Object.assign(el('td', shortStock(name), 'stock-name'), { title: name });
+
   // One fund's holdings that did better than it over the chosen period, ranked by the pipeline (beating.json). Loaded on first use.
   let beating = null;
   const renderBeating = async (panel, fund) => {
     const token = panel.dataset.token = String(Math.random());  // a later click wins over a slow load
-    beating ??= fetch('data/beating.json').then(r => (r.ok ? r.json() : null)).catch(() => null);
+    panel.replaceChildren(el('p', 'Loading stock returns…', 'note'));  // never leave the other tab's table under this one
+    beating ??= fetch('data/beating.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
     const data = await beating;
     if (panel.dataset.token !== token) return;
     const note = text => panel.replaceChildren(el('p', text, 'note'));
@@ -395,16 +414,27 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!now.priced) return note(`No ${name} prices for the ${from} holdings of ${fund.ticker}.`);
     const caption = `${now.ahead} of ${now.priced} stocks beat ${fund.ticker}'s ${pct(now.fund)} over ${name}`;
     if (!now.top.length) return note(caption);
-    const table = el('table', null, 'heatmap');
+    const table = el('table', null, 'heatmap beating');
     table.append(el('caption', caption));
     const head = el('tr');
-    ['#', 'Stock', 'Ticker', 'Weight', name, fund.ticker, 'Gap'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
-    head.lastChild.title = `Points ahead of ${fund.ticker}`;
+    ['#', 'Stock', 'Ticker', 'Weight', name, 'Gap', 'Ahead'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
+    head.children[5].title = `Points ahead of ${fund.ticker}`;
+    head.children[6].title = `Ahead of ${fund.ticker} over ${CHART_PERIODS.map(p => p[1]).join(', ')}; highlighted = in nearly all of them`;
+    const periods = Object.keys(result.periods).length;
     table.createTHead().append(head);
     const body = table.createTBody();
     now.top.forEach((s, i) => {
-      const row = el('tr');
-      [i + 1, s.name, s.ticker, `${(s.weight * 100).toFixed(2)}%`, pct(s.return), pct(now.fund), points((s.return - now.fund) * 100)].forEach(t => row.append(el('td', t)));
+      const gaps = s.gaps ?? CHART_PERIODS.map(() => null);  // a data file from before the dots
+      const row = el('tr', null, consistent(gaps, periods) ? 'top' : '');
+      [i + 1, stockName(s.name), s.ticker, `${(s.weight * 100).toFixed(2)}%`, pct(s.return), points((s.return - now.fund) * 100)].forEach(t => row.append(t.nodeType ? t : el('td', t)));
+      const dots = el('span', null, 'versus-dots');
+      dots.append(...gaps.map(g => el('i', null, g == null ? 'dot-none' : g > 0 ? 'dot-up' : 'dot-level')));
+      const words = gaps.map((g, k) => `${CHART_PERIODS[k][1]} ${g == null ? 'no data' : points(g * 100)}`).join(' · ');
+      dots.setAttribute('role', 'img');
+      dots.setAttribute('aria-label', `Points vs ${fund.ticker}: ${words}`);
+      const cell = el('td');
+      cell.append(tip(dots, words, `vs ${fund.ticker}, points: `));
+      row.append(cell);
       body.append(row);
     });
     const scroll = el('div', null, 'table-scroll');
@@ -481,7 +511,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const body = table.createTBody();
     stocks.forEach((s, i) => {
       const row = el('tr');
-      row.append(el('td', i + 1), el('td', s.name), el('td', s.ticker ?? '—'), el('td', share(s.weight)), el('td', last(s)));
+      row.append(el('td', i + 1), stockName(s.name), el('td', s.ticker ?? '—'), el('td', share(s.weight)), el('td', last(s)));
       body.append(row);
     });
     box.replaceChildren(table);

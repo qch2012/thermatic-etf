@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -92,4 +92,19 @@ test('compare: best value per row, ties all bold, nothing bold with fewer than 2
   assert.deepEqual(bestOf([-0.0075, -0.0035]), [1]);  // expense ratios are negated, so the cheaper one wins
   assert.deepEqual(bestOf([5, null]), []);
   assert.deepEqual(bestOf([]), []);
+});
+
+test('consistent: ahead in all but one of the fund\'s periods, and in 3 or more; too young counts as not ahead', () => {
+  assert.equal(consistent([1, 1, -1, 1, 1], 5), true);
+  assert.equal(consistent([1, 1, -1, 1, 0], 5), false);
+  assert.equal(consistent([1, 1, 1, null, null], 5), false);
+  assert.equal(consistent([1, 1, 1, null, null], 3), true);
+  assert.equal(consistent([1, 1, null, null, null], 2), false);
+});
+
+test('shortStock drops share class, listing type and legal form, never the whole name', () => {
+  for (const [name, short] of [['CEREBRAS SYSTEMS INC CLASS A', 'CEREBRAS SYSTEMS'], ['ASE TECHNOLOGY HOLDING ADR REPRESE', 'ASE TECHNOLOGY HOLDING'],
+    ['Netskope, Inc. (Class A)', 'Netskope'], ['ARM HOLDINGS AMERICAN DEPOSITARY S', 'ARM HOLDINGS'], ['Thales S.A.', 'Thales'], ['ENTEGRIS INC', 'ENTEGRIS'], ['SAP SE', 'SAP'], ['Costco', 'Costco']]) {
+    assert.equal(shortStock(name), short);
+  }
 });

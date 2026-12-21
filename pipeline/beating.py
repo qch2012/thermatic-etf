@@ -201,7 +201,8 @@ def build(funds, rows_of, source, overrides):
                     cache[company, end] = returns_to(series, end)
                 result = cache[company, end]
                 if result and result[period] is not None:
-                    stocks.append({"name": name, "ticker": symbol, "weight": round(weight, 6), "return": round(result[period], 6)})
+                    gaps = [None if result[p] is None or own[p] is None else round(result[p] - own[p], 4) for p in PERIODS]
+                    stocks.append({"name": name, "ticker": symbol, "weight": round(weight, 6), "return": round(result[period], 6), "gaps": gaps})
             ahead = sorted((s for s in stocks if s["return"] > own[period]), key=lambda s: (-s["return"], s["name"]))
             periods[period] = {"fund": round(own[period], 6), "priced": len(stocks), "ahead": len(ahead), "top": ahead[:SHOWN]}
         out[ticker] = {"as_of": end, "pool": len(pools[ticker]), "partial": bool(f.get("partial_holdings")), "periods": periods}

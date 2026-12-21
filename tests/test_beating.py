@@ -60,6 +60,7 @@ class BeatingTest(unittest.TestCase):
         month = build([fund()], {"F": rows}, source, {})["funds"]["F"]["periods"]["1m"]
         self.assertEqual([s["ticker"] for s in month["top"]], ["B", "A"])  # Delta only equals the fund
         self.assertEqual((month["priced"], month["ahead"]), (4, 2))
+        self.assertEqual(month["top"][0]["gaps"], [0.4] * 5)
 
     def test_returns_are_in_usd(self):
         # The stock gains 50% in yen while the yen halves (100 to 200 per USD): 25% down in USD.
@@ -78,6 +79,7 @@ class BeatingTest(unittest.TestCase):
         broken = [{**p, "adjusted_close": p["adjusted_close"] / (10 if i < 400 else 1)} for i, p in enumerate(series(0.2))]
         periods = build([fund()], {"F": [row("Alpha", "A")]}, Source({"A": (["Alpha"], "USD", broken)}), {})["funds"]["F"]["periods"]
         self.assertEqual((periods["1m"]["priced"], periods["1y"]["priced"]), (1, 0))
+        self.assertEqual(periods["1m"]["top"][0]["gaps"][-1], None)
 
     def test_top_five_funds_each_stock_fetched_once_and_overrides_skip_the_name_check(self):
         funds = [fund(f"F{i}", rank=i) for i in range(1, 7)] + [{"ticker": "X", "status": "Too small", "rank": None}]

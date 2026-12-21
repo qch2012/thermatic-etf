@@ -199,6 +199,10 @@ svg.chart text.bold { font-weight: 700; }
 .trend-chart .legend i { width: 1rem; margin-right: var(--space-3xs); }
 .trend-side table.heatmap th, .trend-side table.heatmap td { padding: var(--space-3xs) var(--space-2xs); }
 .trend-side table.heatmap td:nth-child(n+3) { min-width: 4rem; }
+.trend-side table.beating td:nth-child(n+3) { min-width: 0; white-space: nowrap; }
+.trend-side table.heatmap td.stock-name { width: 100%; min-width: 7rem; max-width: 0;  /* the space the other columns leave */ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.versus-dots .dot-none { border-style: dotted; }
+.trend-side td .versus-dots { flex-wrap: nowrap; }
 .trend-side caption { font-size: var(--text-xs); font-weight: 400; color: var(--color-ink-2); padding: var(--space-3xs) 0; }
 @media (max-width: 64rem) {
   .trend-layout { grid-template-columns: minmax(0, 1fr); }
