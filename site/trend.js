@@ -333,17 +333,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     ['Pair', 'Overlap', 'Shared stocks'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
     table.createTHead().append(head);
     const body = table.createTBody(), detail = el('div');
-    const hint = el('p', 'Click a pair for the shared companies; click it again to hide them.', 'note');
-    detail.append(hint);
     for (const { fa, fb, a, b, result, gap } of pairs) {
       const row = el('tr', null, result.value >= HIGH ? 'high' : '');
-      const button = Object.assign(el('button', `${fa.ticker} · ${fb.ticker}`, 'chart-link'), { type: 'button' });
+      const button = Object.assign(el('button', `${fa.ticker} · ${fb.ticker}`, 'chart-link'), { type: 'button', title: 'Show or hide the shared companies' });
       button.setAttribute('aria-pressed', 'false');
       // A second click on the open pair hides its list again.
       button.addEventListener('click', () => {
         const open = button.getAttribute('aria-pressed') === 'true';
         table.querySelectorAll('button[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false'));
-        if (open) return detail.replaceChildren(hint);
+        if (open) return detail.replaceChildren();
         button.setAttribute('aria-pressed', 'true');
         renderShared(detail, fa, fb, result);
       });
@@ -455,7 +453,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       box.addEventListener('change', () => { setTick(fund, box.checked); refresh(); });
       const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: compare and show its top 10 holdings` });
       pick.setAttribute('aria-pressed', 'false');
-      pick.addEventListener('click', () => { if (setTick(fund, true)) { picked = fund; refresh(); } });
+      pick.addEventListener('click', () => { if (setTick(fund, true)) { picked = fund; refresh(true); } });
       boxes.set(fund.ticker, box);
       buttons.set(fund.ticker, pick);
       const cell = el('td', null, 'pick');
@@ -470,7 +468,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const holdings = el('div', null, 'snapshot-box');
     detail.replaceChildren(table, limit, chart, compare, overlaps, holdings);
     const loading = loadHoldings(all);
-    const refresh = () => {
+    const refresh = (reveal = false) => {
       const funds = all.filter(f => ticked.has(f.ticker));
       for (const [ticker, button] of buttons) button.setAttribute('aria-pressed', String(ticker === picked?.ticker));
       renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
@@ -481,6 +479,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         const mine = files.filter(file => ticked.has(file.ticker));
         renderOverlap(overlaps, funds, mine);
         renderHoldings(holdings, funds, mine, picked);
+        if (reveal) holdings.scrollIntoView({ block: 'nearest' });
       });
     };
     const focused = focus && all.find(f => f.ticker === focus);
