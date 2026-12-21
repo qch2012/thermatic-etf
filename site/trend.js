@@ -332,13 +332,17 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     ['Pair', 'Overlap', 'Shared stocks'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
     table.createTHead().append(head);
     const body = table.createTBody(), detail = el('div');
-    detail.append(el('p', 'Click a pair for the shared companies.', 'note'));
+    const hint = el('p', 'Click a pair for the shared companies; click it again to hide them.', 'note');
+    detail.append(hint);
     for (const { fa, fb, a, b, result, gap } of pairs) {
       const row = el('tr', null, result.value >= HIGH ? 'high' : '');
       const button = Object.assign(el('button', `${fa.ticker} · ${fb.ticker}`, 'chart-link'), { type: 'button' });
       button.setAttribute('aria-pressed', 'false');
+      // A second click on the open pair hides its list again.
       button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-pressed') === 'true';
         table.querySelectorAll('button[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        if (open) return detail.replaceChildren(hint);
         button.setAttribute('aria-pressed', 'true');
         renderShared(detail, fa, fb, result);
       });
