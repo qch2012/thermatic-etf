@@ -1,9 +1,10 @@
-# Daily refresh (SPEC 7). Checks run inside `python -m pipeline`: if one fails, nothing is written,
+# Refresh twice a weekday (SPEC 7). Checks run inside `python -m pipeline`: if one fails, nothing is written,
 # the job fails, and the last step opens (or comments on) a GitHub issue. The site then goes stale.
 name: refresh
 on:
   schedule:
-    - cron: "30 22 * * 1-5"   # weekdays, after the US close in both EST and EDT
+    - cron: "0 17 * * 1-5"    # mid-session: 12:00 EST / 13:00 EDT (prices are partial for the day)
+    - cron: "30 22 * * 1-5"   # after the US close in both EST and EDT; overwrites the midday history snapshot
   workflow_dispatch:
 permissions:
   contents: write
