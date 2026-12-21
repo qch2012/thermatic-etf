@@ -76,6 +76,8 @@ function tickerCell(fund) {
   const link = document.createElement('a');
   link.href = url.href;
   link.textContent = fund.ticker;
+  link.target = '_blank';  // the issuer page opens in a new tab, so the screen keeps its place
+  link.rel = 'noopener';
   return link;
 }
 

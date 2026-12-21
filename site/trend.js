@@ -281,11 +281,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // Picked funds side by side (SPEC 6.8), one column each, best value per row in bold. Formatting and the issuer link are
   // the Funds tab's (app.js money / percent / tickerCell, shared globals), so numbers read the same on both tabs.
   const COMPARE_ROWS = [
-    ['Launched', f => f.first_trade_date ?? '—', f => f.age != null ? `${f.age.toFixed(1)} yrs` : null, f => f.first_trade_date ? -Date.parse(f.first_trade_date) : null],
-    ['Net assets', f => money(f.net_assets), f => f.assets_as_of, f => f.net_assets],
-    ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? `$${Math.round(f.expense_ratio * 10000)}/yr per $10k` : null, f => f.expense_ratio != null ? -f.expense_ratio : null],
-    ['Avg daily $ volume', f => money(f.dollar_volume), () => '63-day avg', f => f.dollar_volume],
-    ['Rank in theme', f => `${rankOf(f)} · score ${number(scoreOf(f), 1)}`, () => null, f => rankOf(f) != null ? -rankOf(f) : null],
+    ['Launched', f => f.first_trade_date ?? '—', f => f.first_trade_date ? -Date.parse(f.first_trade_date) : null],
+    ['Net assets', f => money(f.net_assets), f => f.net_assets],
+    ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? -f.expense_ratio : null],
+    ['Avg daily $ volume (63 days)', f => money(f.dollar_volume), f => f.dollar_volume],
+    ['Rank (score)', f => `${rankOf(f)} (${number(scoreOf(f), 1)})`, f => rankOf(f) != null ? -rankOf(f) : null],
   ];
   const renderCompare = (box, funds) => {
     if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
@@ -300,15 +300,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     table.createTHead().append(head);
     const body = table.createTBody();
-    for (const [label, value, note, score] of COMPARE_ROWS) {
+    for (const [label, value, score] of COMPARE_ROWS) {
       const row = el('tr');
       row.append(Object.assign(el('th', label), { scope: 'row' }));
       const best = bestOf(funds.map(score));
       funds.forEach((fund, i) => {
-        const cell = el('td', null, best.includes(i) ? 'best' : '');
-        cell.append(el('span', value(fund)));
-        if (note(fund)) cell.append(el('small', note(fund)));
-        row.append(cell);
+        row.append(el('td', value(fund), best.includes(i) ? 'best' : ''));
       });
       body.append(row);
     }
@@ -317,38 +314,42 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.replaceChildren(scroll);
   };
 
-  // Overlap of every pair of picked funds (overlap.js overlap / daysApart, shared globals). Clicking a number lists the shared companies.
+  // Overlap of each pair of ticked funds, highest first (overlap.js overlap / daysApart, shared globals): one row per pair,
+  // as a matrix would show each number twice. Clicking a pair lists the shared companies.
   const renderOverlap = (box, funds, files) => {
     const share = v => `${(v * 100).toFixed(1)}%`;
     const fileOf = f => files.find(file => file.ticker === f.ticker);
     const have = funds.filter(fileOf), missing = funds.filter(f => !fileOf(f)).map(f => f.ticker);
     const left = missing.length ? ` Full holdings unavailable: ${missing.join(', ')}.` : '';
     if (have.length < 2) return box.replaceChildren(el('p', `Overlap needs 2 ticked funds with full holdings.${left}`, 'note'));
+    const pairs = have.flatMap((fa, i) => have.slice(i + 1).map(fb => {
+      const a = fileOf(fa), b = fileOf(fb);
+      return { fa, fb, a, b, result: overlap(a, b), gap: daysApart(a, b) > MAX_GAP_DAYS };
+    })).sort((x, y) => y.result.value - x.result.value);
     const table = el('table', null, 'compare overlap');
     table.append(el('caption', `Holdings overlap: how much of two funds is the same companies. Highlighted: ${HIGH * 100}% or more. ⚠: holdings dates more than ${MAX_GAP_DAYS} days apart.${left}`));
     const head = el('tr');
-    head.append(el('th'), ...have.map(f => Object.assign(el('th', f.ticker), { scope: 'col' })));
+    ['Pair', 'Overlap', 'Shared stocks'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
     table.createTHead().append(head);
-    const body = table.createTBody(), pair = el('div');
-    pair.append(el('p', 'Click a number for the shared companies.', 'note'));
-    have.forEach((fa, i) => {
-      const row = el('tr');
-      row.append(Object.assign(el('th', fa.ticker), { scope: 'row' }));
-      have.forEach((fb, j) => {
-        if (i === j) return row.append(el('td', '—'));
-        const a = fileOf(fa), b = fileOf(fb), result = overlap(a, b), gap = daysApart(a, b) > MAX_GAP_DAYS;
-        const cell = el('td', null, result.value >= HIGH ? 'high' : '');
-        const button = Object.assign(el('button', `${share(result.value)}${gap ? ' ⚠' : ''}`, 'chart-link'), { type: 'button' });
-        if (gap) button.title = `Holdings as of ${a.as_of} and ${b.as_of}`;
-        button.addEventListener('click', () => renderShared(pair, fa, fb, result));
-        cell.append(button);
-        row.append(cell);
+    const body = table.createTBody(), detail = el('div');
+    detail.append(el('p', 'Click a pair for the shared companies.', 'note'));
+    for (const { fa, fb, a, b, result, gap } of pairs) {
+      const row = el('tr', null, result.value >= HIGH ? 'high' : '');
+      const button = Object.assign(el('button', `${fa.ticker} · ${fb.ticker}`, 'chart-link'), { type: 'button' });
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => {
+        table.querySelectorAll('button[aria-pressed=true]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        renderShared(detail, fa, fb, result);
       });
+      const name = el('td');
+      name.append(button);
+      const value = el('td', `${share(result.value)}${gap ? ' ⚠' : ''}`);
+      if (gap) value.title = `Holdings as of ${a.as_of} and ${b.as_of}`;
+      row.append(name, value, el('td', result.shared.length));
       body.append(row);
-    });
-    const scroll = el('div', null, 'table-scroll');
-    scroll.append(table);
-    box.replaceChildren(scroll, pair);
+    }
+    box.replaceChildren(table, detail);
   };
   const renderShared = (box, fa, fb, { value, shared }) => {
     const share = v => `${(v * 100).toFixed(2)}%`;

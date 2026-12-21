@@ -177,7 +177,7 @@ svg.chart .window { fill: var(--color-accent); fill-opacity: .08; }
 .legend i { display: inline-block; width: 1.5rem; height: 3px; margin-right: var(--space-2xs); vertical-align: middle; }
 
 /* ---- Momentum board -------------------------------------------------------------------------- */
-.trend-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: var(--space-sm); align-items: start; margin-top: var(--space-sm); }
+.trend-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: var(--space-sm); align-items: start; margin-top: var(--space-sm); }
 .trend-side {
   position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto;
   border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: var(--space-2xs) var(--space-sm); background: var(--color-surface);
@@ -215,8 +215,7 @@ table.compare tbody th { text-align: left; font-weight: 600; color: var(--color-
 table.compare thead th:first-child { text-align: left; }
 table.compare td { text-align: right; font-variant-numeric: tabular-nums; }
 table.compare td:first-child { text-align: left; white-space: normal; }
-table.compare td small { display: block; font-size: var(--text-xs); color: var(--color-ink-2); }
-table.compare td.best > span { font-weight: 700; }
+table.compare td.best { font-weight: 700; }
 .trend-chart svg.chart { max-height: 20rem; }
 .trend-chart svg.chart polyline { stroke-width: 2.5; }
 .trend-chart svg.chart:has(.bold) polyline { stroke-width: 2; }
