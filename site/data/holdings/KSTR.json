@@ -1,7 +1,7 @@
 {
   "ticker": "KSTR",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:54.204221+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-21T19:51:55.697474+00:00",
   "stale": false,
   "source": "https://kraneshares.com/csv/{m_d_y}_kstr_holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "CAMBRICON TECHNOLOGIES-A",
       "ticker": "688256",
       "asset_type": "Equity",
-      "weight": 0.0958,
+      "weight": 0.0949,
       "isin": "CNE1000041R8",
       "company": "isin:CNE1000041R8"
     },
@@ -17,7 +17,7 @@
       "name": "CXMT CORP-A",
       "ticker": "688825",
       "asset_type": "Equity",
-      "weight": 0.0743,
+      "weight": 0.0757,
       "sedol": "BTMTQT8",
       "company": "isin:CNE100007WP2"
     },
@@ -25,7 +25,7 @@
       "name": "ADVANCED MICRO-FABRICATION-A",
       "ticker": "688012",
       "asset_type": "Equity",
-      "weight": 0.0704,
+      "weight": 0.0713,
       "isin": "CNE100003MM9",
       "company": "isin:CNE100003MM9"
     },
@@ -33,7 +33,7 @@
       "name": "HYGON INFORMATION TECHNOLO-A",
       "ticker": "688041",
       "asset_type": "Equity",
-      "weight": 0.0665,
+      "weight": 0.0672,
       "isin": "CNE100005PT2",
       "company": "isin:CNE100005PT2"
     },
@@ -41,7 +41,7 @@
       "name": "MONTAGE TECHNOLOGY CO LTD-A",
       "ticker": "688008",
       "asset_type": "Equity",
-      "weight": 0.0645,
+      "weight": 0.0642,
       "isin": "CNE100003MN7",
       "company": "cusip:Y6S3M5108"
     },
@@ -57,31 +57,31 @@
       "name": "SKYVERSE TECHNOLOGY CO LTD-A",
       "ticker": "688361",
       "asset_type": "Equity",
-      "weight": 0.033,
+      "weight": 0.0328,
       "isin": "CNE100005ZD5",
       "company": "cusip:Y806WC101"
-    },
-    {
-      "name": "YUANJIE SEMICONDUCTOR TECH-A",
-      "ticker": "688498",
-      "asset_type": "Equity",
-      "weight": 0.0301,
-      "isin": "CNE100005VF9",
-      "company": "isin:CNE100005VF9"
     },
     {
       "name": "HWATSING TECHNOLOGY CO LTD-A",
       "ticker": "688120",
       "asset_type": "Equity",
-      "weight": 0.0289,
+      "weight": 0.0296,
       "isin": "CNE100005QL7",
       "company": "isin:CNE100005QL7"
+    },
+    {
+      "name": "YUANJIE SEMICONDUCTOR TECH-A",
+      "ticker": "688498",
+      "asset_type": "Equity",
+      "weight": 0.0296,
+      "isin": "CNE100005VF9",
+      "company": "isin:CNE100005VF9"
     },
     {
       "name": "HUA HONG GRACE SEMICONDUCT-A",
       "ticker": "688347",
       "asset_type": "Equity",
-      "weight": 0.0267,
+      "weight": 0.0279,
       "isin": "CNE100006M90",
       "company": "cusip:Y372A7109"
     },
@@ -89,7 +89,7 @@
       "name": "BIWIN STORAGE TECHNOLOGY C-A",
       "ticker": "688525",
       "asset_type": "Equity",
-      "weight": 0.0259,
+      "weight": 0.0255,
       "isin": "CNE100005VN3",
       "company": "isin:CNE100005VN3"
     },
@@ -97,7 +97,7 @@
       "name": "SHANGHAI UNITED IMAGING HE-A",
       "ticker": "688271",
       "asset_type": "Equity",
-      "weight": 0.0218,
+      "weight": 0.022,
       "isin": "CNE100005PN5",
       "company": "isin:CNE100005PN5"
     },
@@ -113,7 +113,7 @@
       "name": "BEIJING KINGSOFT OFFICE SO-A",
       "ticker": "688111",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.018,
       "isin": "CNE100003PM2",
       "company": "isin:CNE100003PM2"
     },
@@ -121,7 +121,7 @@
       "name": "VERISILICON MICROELECTRONI-A",
       "ticker": "688521",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.0179,
       "isin": "CNE100004413",
       "company": "isin:CNE100004413"
     },
@@ -129,7 +129,7 @@
       "name": "RAYTRON TECHNOLOGY CO LTD-A",
       "ticker": "688002",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0174,
       "isin": "CNE100003MX6",
       "company": "cusip:Y7S9BW106"
     },
@@ -144,17 +144,9 @@
       "name": "AMLOGIC SHANGHAI INC-A",
       "ticker": "688099",
       "asset_type": "Equity",
-      "weight": 0.0144,
+      "weight": 0.0141,
       "isin": "CNE100003LZ3",
       "company": "isin:CNE100003LZ3"
-    },
-    {
-      "name": "BEIJING HUAFENG TEST & CON-A",
-      "ticker": "688200",
-      "asset_type": "Equity",
-      "weight": 0.0142,
-      "isin": "CNE100003RC9",
-      "company": "isin:CNE100003RC9"
     },
     {
       "name": "ACM RESEARCH SHANGHAI I-A",
@@ -165,10 +157,18 @@
       "company": "cusip:Y002HF107"
     },
     {
+      "name": "BEIJING HUAFENG TEST & CON-A",
+      "ticker": "688200",
+      "asset_type": "Equity",
+      "weight": 0.0141,
+      "isin": "CNE100003RC9",
+      "company": "isin:CNE100003RC9"
+    },
+    {
       "name": "SUPCON TECHNOLOGY CO-A",
       "ticker": "688777",
       "asset_type": "Equity",
-      "weight": 0.0141,
+      "weight": 0.0136,
       "isin": "CNE100005D92",
       "company": "isin:CNE100005D92"
     },
@@ -176,9 +176,17 @@
       "name": "BEIJING E-TOWN SEMICONDUCT-A",
       "ticker": "688729",
       "asset_type": "Equity",
-      "weight": 0.0132,
+      "weight": 0.0133,
       "isin": "CNE1000074T5",
       "company": "isin:CNE1000074T5"
+    },
+    {
+      "name": "SHENZHEN TRANSSION HOLDING-A",
+      "ticker": "688036",
+      "asset_type": "Equity",
+      "weight": 0.0127,
+      "isin": "CNE100003P74",
+      "company": "isin:CNE100003P74"
     },
     {
       "name": "UNITED NOVA TECHNOLOGY CO-A",
@@ -189,34 +197,26 @@
       "company": "cusip:Y7T7U2104"
     },
     {
-      "name": "SHENZHEN TRANSSION HOLDING-A",
-      "ticker": "688036",
+      "name": "BEIJING YANDONG MICROELECT-A",
+      "ticker": "688172",
       "asset_type": "Equity",
-      "weight": 0.0126,
-      "isin": "CNE100003P74",
-      "company": "isin:CNE100003P74"
+      "weight": 0.0121,
+      "isin": "CNE100005VD4",
+      "company": "isin:CNE100005VD4"
     },
     {
       "name": "HENAN SHIJIA PHOTONS TECHN-A",
       "ticker": "688313",
       "asset_type": "Equity",
-      "weight": 0.0121,
+      "weight": 0.0118,
       "isin": "CNE100004454",
       "company": "isin:CNE100004454"
-    },
-    {
-      "name": "BEIJING YANDONG MICROELECT-A",
-      "ticker": "688172",
-      "asset_type": "Equity",
-      "weight": 0.0119,
-      "isin": "CNE100005VD4",
-      "company": "isin:CNE100005VD4"
     },
     {
       "name": "SJ SEMICONDUCTOR COR-A",
       "ticker": "688820",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0108,
       "isin": "CNE100007WG1",
       "company": "isin:CNE100007WG1"
     },
@@ -224,7 +224,7 @@
       "name": "ADVANCED MICRO-FABRICATION-A",
       "ticker": "688012",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0107,
       "isin": "CNE100003MM9",
       "company": "isin:CNE100003MM9"
     },
@@ -232,7 +232,7 @@
       "name": "NEXCHIP SEMICONDUCTOR CORP-A",
       "ticker": "688249",
       "asset_type": "Equity",
-      "weight": 0.0101,
+      "weight": 0.0103,
       "isin": "CNE1000060L1",
       "company": "isin:CNE1000060L1"
     },
@@ -240,7 +240,7 @@
       "name": "SICHUAN HUAFENG TECHNOLOGY-A",
       "ticker": "688629",
       "asset_type": "Equity",
-      "weight": 0.0101,
+      "weight": 0.0097,
       "isin": "CNE100006KM6",
       "company": "isin:CNE100006KM6"
     },
@@ -248,33 +248,25 @@
       "name": "SHENGYI ELECTRONICS CO LTD-A",
       "ticker": "688183",
       "asset_type": "Equity",
-      "weight": 0.0101,
+      "weight": 0.0095,
       "isin": "CNE100005428",
       "company": "cusip:Y774JL106"
-    },
-    {
-      "name": "SUZHOU CENTEC COMMUNICATIO-A",
-      "ticker": "688702",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "isin": "CNE100006DD0",
-      "company": "isin:CNE100006DD0"
     },
     {
       "name": "CHINA RESOURCES MICROELECT-A",
       "ticker": "688396",
       "asset_type": "Equity",
-      "weight": 0.0094,
+      "weight": 0.0095,
       "isin": "CNE100003S06",
       "company": "isin:CNE100003S06"
     },
     {
-      "name": "QUANTUMCTEK CO LTD-A",
-      "ticker": "688027",
+      "name": "SUZHOU CENTEC COMMUNICATIO-A",
+      "ticker": "688702",
       "asset_type": "Equity",
-      "weight": 0.0082,
-      "isin": "CNE100004231",
-      "company": "isin:CNE100004231"
+      "weight": 0.0094,
+      "isin": "CNE100006DD0",
+      "company": "isin:CNE100006DD0"
     },
     {
       "name": "SHANGHAI ALLIST PHARMACEUT-A",
@@ -285,12 +277,28 @@
       "company": "isin:CNE100005XJ7"
     },
     {
+      "name": "QUANTUMCTEK CO LTD-A",
+      "ticker": "688027",
+      "asset_type": "Equity",
+      "weight": 0.008,
+      "isin": "CNE100004231",
+      "company": "isin:CNE100004231"
+    },
+    {
       "name": "WESTERN SUPERCONDUCTING TE-A",
       "ticker": "688122",
       "asset_type": "Equity",
       "weight": 0.0079,
       "isin": "CNE100003MF3",
       "company": "isin:CNE100003MF3"
+    },
+    {
+      "name": "MOORE THREADS TECHNOLOGY C-A",
+      "ticker": "688795",
+      "asset_type": "Equity",
+      "weight": 0.0075,
+      "isin": "CNE100007D66",
+      "company": "isin:CNE100007D66"
     },
     {
       "name": "SICHUAN BIOKIN PHARMACEUTI-A",
@@ -301,18 +309,10 @@
       "company": "isin:CNE100006FN4"
     },
     {
-      "name": "MOORE THREADS TECHNOLOGY C-A",
-      "ticker": "688795",
-      "asset_type": "Equity",
-      "weight": 0.0072,
-      "isin": "CNE100007D66",
-      "company": "isin:CNE100007D66"
-    },
-    {
       "name": "ARASHI VISION INC-A",
       "ticker": "688775",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.0072,
       "isin": "CNE1000070C9",
       "company": "isin:CNE1000070C9"
     },
@@ -320,7 +320,7 @@
       "name": "LOONGSON TECHNOLOGY CORP L-A",
       "ticker": "688047",
       "asset_type": "Equity",
-      "weight": 0.0064,
+      "weight": 0.0063,
       "isin": "CNE100005QH5",
       "company": "isin:CNE100005QH5"
     },
@@ -344,7 +344,7 @@
       "name": "METAX INTEGRATED CIRCUITS -A",
       "ticker": "688802",
       "asset_type": "Equity",
-      "weight": 0.0059,
+      "weight": 0.0058,
       "isin": "CNE100007D90",
       "company": "isin:CNE100007D90"
     },
@@ -352,7 +352,7 @@
       "name": "JINKO SOLAR CO LTD-A",
       "ticker": "688223",
       "asset_type": "Equity",
-      "weight": 0.0059,
+      "weight": 0.0057,
       "sedol": "BMBSYM6",
       "company": "isin:CNE100005R96"
     },
@@ -368,7 +368,7 @@
       "name": "ZHUZHOU CRRC TIMES ELECTRI-A",
       "ticker": "688187",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0048,
       "isin": "CNE100004QK2",
       "company": "isin:CNE100004QK2"
     },
@@ -384,7 +384,7 @@
       "name": "GEOVIS TECHNOLOGY CO LTD-A",
       "ticker": "688568",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.0041,
       "isin": "CNE100005584",
       "company": "isin:CNE100005584"
     },
@@ -392,7 +392,7 @@
       "name": "XINJIANG DAQO NEW ENERGY C-A",
       "ticker": "688303",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.0041,
       "isin": "CNE100004P24",
       "company": "isin:CNE100004P24"
     },
@@ -416,7 +416,7 @@
       "name": "GUOBO ELECTRONICS CO LTD-A",
       "ticker": "688375",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0036,
       "isin": "CNE100005Q55",
       "company": "cusip:Y2R5GT108"
     },
@@ -424,7 +424,7 @@
       "name": "CSI SOLAR CO LTD-A",
       "ticker": "688472",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0036,
       "sedol": "BMQ7F70",
       "company": "isin:CNE100006KH6"
     },
@@ -456,25 +456,25 @@
       "name": "YUANJIE SEMICONDUCTOR TECH-A",
       "ticker": "688498",
       "asset_type": "Equity",
-      "weight": 0.002,
+      "weight": 0.0019,
       "isin": "CNE100005VF9",
       "company": "isin:CNE100005VF9"
-    },
-    {
-      "name": "SICHUAN HUAFENG TECHNOLOGY-A",
-      "ticker": "688629",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "isin": "CNE100006KM6",
-      "company": "isin:CNE100006KM6"
     },
     {
       "name": "HUA HONG GRACE SEMICONDUCTOR LTD",
       "ticker": "688347",
       "asset_type": "Equity",
-      "weight": 0.0018,
+      "weight": 0.0019,
       "isin": "CNE100006M90",
       "company": "cusip:Y372A7109"
+    },
+    {
+      "name": "SICHUAN HUAFENG TECHNOLOGY-A",
+      "ticker": "688629",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "isin": "CNE100006KM6",
+      "company": "isin:CNE100006KM6"
     },
     {
       "name": "XI'AN ESWIN MATERIAL TECHN-A",
@@ -512,7 +512,7 @@
       "name": "RAYTRON TECHNOLOGY CO LTD-A",
       "ticker": "688002",
       "asset_type": "Equity",
-      "weight": 0.0012,
+      "weight": 0.0011,
       "isin": "CNE100003MX6",
       "company": "cusip:Y7S9BW106"
     },
@@ -549,14 +549,6 @@
       "company": "isin:CNE100004413"
     },
     {
-      "name": "SUPCON TECHNOLOGY CO-A",
-      "ticker": "688777",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "isin": "CNE100005D92",
-      "company": "isin:CNE100005D92"
-    },
-    {
       "name": "ACM RESEARCH SHANGHAI I-A",
       "ticker": "688082",
       "asset_type": "Equity",
@@ -565,12 +557,12 @@
       "company": "cusip:Y002HF107"
     },
     {
-      "name": "UNITED NOVA TECHNOLOGY CO-A",
-      "ticker": "688469",
+      "name": "SUPCON TECHNOLOGY CO-A",
+      "ticker": "688777",
       "asset_type": "Equity",
-      "weight": 0.0008,
-      "isin": "CNE1000060N7",
-      "company": "cusip:Y7T7U2104"
+      "weight": 0.0009,
+      "isin": "CNE100005D92",
+      "company": "isin:CNE100005D92"
     },
     {
       "name": "SHENZHEN TRANSSION HOLDING-A",
@@ -579,6 +571,14 @@
       "weight": 0.0008,
       "isin": "CNE100003P74",
       "company": "isin:CNE100003P74"
+    },
+    {
+      "name": "UNITED NOVA TECHNOLOGY CO-A",
+      "ticker": "688469",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "isin": "CNE1000060N7",
+      "company": "cusip:Y7T7U2104"
     },
     {
       "name": "CXMT CORP-A",
@@ -597,6 +597,14 @@
       "company": "isin:CNE1000060L1"
     },
     {
+      "name": "CHINA RESOURCES MICROELECT-A",
+      "ticker": "688396",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "isin": "CNE100003S06",
+      "company": "isin:CNE100003S06"
+    },
+    {
       "name": "SUZHOU CENTEC COMMUNICATIO-A",
       "ticker": "688702",
       "asset_type": "Equity",
@@ -613,12 +621,12 @@
       "company": "cusip:Y774JL106"
     },
     {
-      "name": "CHINA RESOURCES MICROELECT-A",
-      "ticker": "688396",
+      "name": "SHANGHAI ALLIST PHARMACEUT-A",
+      "ticker": "688578",
       "asset_type": "Equity",
-      "weight": 0.0006,
-      "isin": "CNE100003S06",
-      "company": "isin:CNE100003S06"
+      "weight": 0.0005,
+      "isin": "CNE100005XJ7",
+      "company": "isin:CNE100005XJ7"
     },
     {
       "name": "QUANTUMCTEK CO LTD-A",
@@ -627,14 +635,6 @@
       "weight": 0.0005,
       "isin": "CNE100004231",
       "company": "isin:CNE100004231"
-    },
-    {
-      "name": "SHANGHAI ALLIST PHARMACEUT-A",
-      "ticker": "688578",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "isin": "CNE100005XJ7",
-      "company": "isin:CNE100005XJ7"
     },
     {
       "name": "WESTERN SUPERCONDUCTING TE-A",

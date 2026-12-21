@@ -1,15 +1,23 @@
 {
   "ticker": "ARKG",
-  "as_of": "2026-12-18",
-  "fetched_at": "2026-12-19T01:37:17.853670+00:00",
+  "as_of": "2026-12-21",
+  "fetched_at": "2026-12-21T19:50:31.074648+00:00",
   "stale": false,
   "source": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_GENOMIC_REVOLUTION_ETF_ARKG_HOLDINGS.csv",
   "holdings": [
     {
+      "name": "TWIST BIOSCIENCE CORP",
+      "ticker": "TWST",
+      "asset_type": "Equity",
+      "weight": 0.0882,
+      "cusip": "90184D100",
+      "company": "cusip:90184D100"
+    },
+    {
       "name": "TEMPUS AI INC-CL A",
       "ticker": "TEM",
       "asset_type": "Equity",
-      "weight": 0.0856,
+      "weight": 0.0877,
       "cusip": "88023B103",
       "company": "cusip:88023B103"
     },
@@ -17,23 +25,15 @@
       "name": "10X GENOMICS INC-CLASS A",
       "ticker": "TXG",
       "asset_type": "Equity",
-      "weight": 0.0832,
+      "weight": 0.0842,
       "cusip": "88025U109",
       "company": "cusip:88025U109"
-    },
-    {
-      "name": "TWIST BIOSCIENCE CORP",
-      "ticker": "TWST",
-      "asset_type": "Equity",
-      "weight": 0.0831,
-      "cusip": "90184D100",
-      "company": "cusip:90184D100"
     },
     {
       "name": "ABSCI CORP",
       "ticker": "ABSI",
       "asset_type": "Equity",
-      "weight": 0.0554,
+      "weight": 0.0555,
       "cusip": "00091E109",
       "company": "cusip:00091E109"
     },
@@ -41,7 +41,7 @@
       "name": "GUARDANT HEALTH INC",
       "ticker": "GH",
       "asset_type": "Equity",
-      "weight": 0.0517,
+      "weight": 0.0509,
       "cusip": "40131M109",
       "company": "cusip:40131M109"
     },
@@ -49,71 +49,71 @@
       "name": "CRISPR THERAPEUTICS AG",
       "ticker": "CRSP",
       "asset_type": "Equity",
-      "weight": 0.0496,
+      "weight": 0.0484,
       "cusip": "H17182108",
       "company": "cusip:H17182108"
-    },
-    {
-      "name": "NATERA INC",
-      "ticker": "NTRA",
-      "asset_type": "Equity",
-      "weight": 0.044,
-      "cusip": "632307104",
-      "company": "cusip:632307104"
     },
     {
       "name": "ILLUMINA INC",
       "ticker": "ILMN",
       "asset_type": "Equity",
-      "weight": 0.0427,
+      "weight": 0.0429,
       "cusip": "452327109",
       "company": "cusip:452327109"
     },
     {
-      "name": "BEAM THERAPEUTICS INC",
-      "ticker": "BEAM",
+      "name": "NATERA INC",
+      "ticker": "NTRA",
       "asset_type": "Equity",
-      "weight": 0.0411,
-      "cusip": "07373V105",
-      "company": "cusip:07373V105"
+      "weight": 0.0422,
+      "cusip": "632307104",
+      "company": "cusip:632307104"
     },
     {
       "name": "ELI LILLY & CO",
       "ticker": "LLY",
       "asset_type": "Equity",
-      "weight": 0.0397,
+      "weight": 0.0392,
       "cusip": "532457108",
       "company": "cusip:532457108"
+    },
+    {
+      "name": "BEAM THERAPEUTICS INC",
+      "ticker": "BEAM",
+      "asset_type": "Equity",
+      "weight": 0.0391,
+      "cusip": "07373V105",
+      "company": "cusip:07373V105"
     },
     {
       "name": "COMPASS PATHWAYS PLC",
       "ticker": "CMPS",
       "asset_type": "Equity",
-      "weight": 0.0316,
+      "weight": 0.0315,
       "cusip": "20451W101",
       "company": "cusip:20451W101"
-    },
-    {
-      "name": "CAREDX INC",
-      "ticker": "CDNA",
-      "asset_type": "Equity",
-      "weight": 0.03,
-      "cusip": "14167L103",
-      "company": "cusip:14167L103"
     },
     {
       "name": "VERACYTE INC",
       "ticker": "VCYT",
       "asset_type": "Equity",
-      "weight": 0.0298,
+      "weight": 0.0301,
       "cusip": "92337F107",
       "company": "cusip:92337F107"
+    },
+    {
+      "name": "CAREDX INC",
+      "ticker": "CDNA",
+      "asset_type": "Equity",
+      "weight": 0.0294,
+      "cusip": "14167L103",
+      "company": "cusip:14167L103"
     },
     {
       "name": "ADAPTIVE BIOTECHNOLOGIES",
       "ticker": "ADPT",
       "asset_type": "Equity",
-      "weight": 0.0259,
+      "weight": 0.0264,
       "cusip": "00650F109",
       "company": "cusip:00650F109"
     },
@@ -121,7 +121,7 @@
       "name": "SCHRODINGER INC",
       "ticker": "SDGR",
       "asset_type": "Equity",
-      "weight": 0.0258,
+      "weight": 0.0244,
       "cusip": "80810D103",
       "company": "cusip:80810D103"
     },
@@ -129,25 +129,25 @@
       "name": "RECURSION PHARMACEUTICALS-A",
       "ticker": "RXRX",
       "asset_type": "Equity",
-      "weight": 0.0225,
+      "weight": 0.024,
       "cusip": "75629V104",
       "company": "cusip:75629V104"
+    },
+    {
+      "name": "ANTHROPIC PBC-CL A",
+      "ticker": "ANT",
+      "asset_type": "Equity",
+      "weight": 0.0218,
+      "cusip": "03703U107",
+      "company": "cusip:03703U107"
     },
     {
       "name": "NURIX THERAPEUTICS INC",
       "ticker": "NRIX",
       "asset_type": "Equity",
-      "weight": 0.0217,
+      "weight": 0.0214,
       "cusip": "67080M103",
       "company": "cusip:67080M103"
-    },
-    {
-      "name": "PRIME MEDICINE INC",
-      "ticker": "PRME",
-      "asset_type": "Equity",
-      "weight": 0.0209,
-      "cusip": "74168J101",
-      "company": "cusip:74168J101"
     },
     {
       "name": "IAMBIC THERAPEUTICS INC",
@@ -158,34 +158,26 @@
       "company": "cusip:45076A101"
     },
     {
+      "name": "PRIME MEDICINE INC",
+      "ticker": "PRME",
+      "asset_type": "Equity",
+      "weight": 0.02,
+      "cusip": "74168J101",
+      "company": "cusip:74168J101"
+    },
+    {
       "name": "ALAMAR BIOSCIENCES INC",
       "ticker": "ALMR",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0195,
       "cusip": "010911105",
       "company": "cusip:010911105"
-    },
-    {
-      "name": "ANTHROPIC PBC-CL A",
-      "ticker": "ANT",
-      "asset_type": "Equity",
-      "weight": 0.0194,
-      "cusip": "03703U107",
-      "company": "cusip:03703U107"
-    },
-    {
-      "name": "ARCTURUS THERAPEUTICS HOLDIN",
-      "ticker": "ARCT UQ",
-      "asset_type": "Equity",
-      "weight": 0.0182,
-      "cusip": "03969T109",
-      "company": "cusip:03969T109"
     },
     {
       "name": "BUTTERFLY NETWORK INC",
       "ticker": "BFLY",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.0167,
       "cusip": "124155102",
       "company": "cusip:124155102"
     },
@@ -193,15 +185,23 @@
       "name": "GENEDX HOLDINGS CORP",
       "ticker": "WGS",
       "asset_type": "Equity",
-      "weight": 0.0154,
+      "weight": 0.0165,
       "cusip": "81663L200",
       "company": "cusip:81663L200"
+    },
+    {
+      "name": "ARCTURUS THERAPEUTICS HOLDIN",
+      "ticker": "ARCT UQ",
+      "asset_type": "Equity",
+      "weight": 0.0158,
+      "cusip": "03969T109",
+      "company": "cusip:03969T109"
     },
     {
       "name": "INTELLIA THERAPEUTICS INC",
       "ticker": "NTLA",
       "asset_type": "Equity",
-      "weight": 0.0153,
+      "weight": 0.0148,
       "cusip": "45826J105",
       "company": "cusip:45826J105"
     },
@@ -209,49 +209,41 @@
       "name": "IONIS PHARMACEUTICALS INC",
       "ticker": "IONS",
       "asset_type": "Equity",
-      "weight": 0.0125,
+      "weight": 0.0123,
       "cusip": "462222100",
       "company": "cusip:462222100"
-    },
-    {
-      "name": "GENERATE BIOMEDICINES INC",
-      "ticker": "GENB",
-      "asset_type": "Equity",
-      "weight": 0.011,
-      "cusip": "370920100",
-      "company": "cusip:370920100"
-    },
-    {
-      "name": "CERUS CORP",
-      "ticker": "CERS",
-      "asset_type": "Equity",
-      "weight": 0.0107,
-      "cusip": "157085101",
-      "company": "cusip:157085101"
-    },
-    {
-      "name": "SCRIBE THERAPEUTICS INC",
-      "ticker": "SCTX",
-      "asset_type": "Equity",
-      "weight": 0.0107,
-      "cusip": "811033109",
-      "company": "cusip:811033109"
     },
     {
       "name": "908 DEVICES INC",
       "ticker": "MASS",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0111,
       "cusip": "65443P102",
       "company": "cusip:65443P102"
     },
     {
-      "name": "FREENOME INC",
-      "ticker": "FRNM",
+      "name": "CERUS CORP",
+      "ticker": "CERS",
       "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "35661P100",
-      "company": "cusip:35661P100"
+      "weight": 0.0106,
+      "cusip": "157085101",
+      "company": "cusip:157085101"
+    },
+    {
+      "name": "GENERATE BIOMEDICINES INC",
+      "ticker": "GENB",
+      "asset_type": "Equity",
+      "weight": 0.01,
+      "cusip": "370920100",
+      "company": "cusip:370920100"
+    },
+    {
+      "name": "SCRIBE THERAPEUTICS INC",
+      "ticker": "SCTX",
+      "asset_type": "Equity",
+      "weight": 0.01,
+      "cusip": "811033109",
+      "company": "cusip:811033109"
     },
     {
       "name": "KYMERA THERAPEUTICS INC",
@@ -265,15 +257,23 @@
       "name": "PACIFIC BIOSCIENCES OF CALIF",
       "ticker": "PACB",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.0095,
       "cusip": "69404D108",
       "company": "cusip:69404D108"
+    },
+    {
+      "name": "FREENOME INC",
+      "ticker": "FRNM",
+      "asset_type": "Equity",
+      "weight": 0.009,
+      "cusip": "35661P100",
+      "company": "cusip:35661P100"
     },
     {
       "name": "QUANTUM-SI INC",
       "ticker": "QSI",
       "asset_type": "Equity",
-      "weight": 0.0041,
+      "weight": 0.0042,
       "cusip": "74765K105",
       "company": "cusip:74765K105"
     },

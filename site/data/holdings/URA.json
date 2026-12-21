@@ -1,15 +1,311 @@
 {
   "ticker": "URA",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:38:28.652412+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-21T19:56:29.593184+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/ura_full-holdings_{date}.csv",
   "holdings": [
     {
+      "name": "CAMECO CORP",
+      "ticker": "CCO CN",
+      "asset_type": "Equity",
+      "weight": 0.2278,
+      "sedol": "2166160",
+      "company": "cusip:13321L108"
+    },
+    {
+      "name": "SPROTT PHYSICAL URANIUM TR",
+      "ticker": "U-U CN",
+      "asset_type": "Equity",
+      "weight": 0.0832,
+      "sedol": "BNZKG52",
+      "company": "name:sprott physical uranium tr"
+    },
+    {
+      "name": "NEXGEN ENERGY LTD",
+      "ticker": "NXE CN",
+      "asset_type": "Equity",
+      "weight": 0.0655,
+      "sedol": "B987K72",
+      "company": "cusip:65340P106"
+    },
+    {
+      "name": "NAC KAZATOMPROM JSC-GDR REGS",
+      "ticker": "KAP LI",
+      "asset_type": "Equity",
+      "weight": 0.0504,
+      "sedol": "BGXQL36",
+      "company": "name:nac kazatomprom jsc"
+    },
+    {
+      "name": "OKLO INC",
+      "ticker": "OKLO",
+      "asset_type": "Equity",
+      "weight": 0.0448,
+      "sedol": "BMD78K7",
+      "company": "cusip:02156V109"
+    },
+    {
+      "name": "URANIUM ENERGY CORP",
+      "ticker": "UEC",
+      "asset_type": "Equity",
+      "weight": 0.0373,
+      "sedol": "B0VLLY2",
+      "company": "cusip:916896103"
+    },
+    {
+      "name": "ITOCHU CORP",
+      "ticker": "8001 JP",
+      "asset_type": "Equity",
+      "weight": 0.0305,
+      "sedol": "6467803",
+      "company": "name:itochu"
+    },
+    {
+      "name": "PALADIN ENERGY LTD",
+      "ticker": "PDN AU",
+      "asset_type": "Equity",
+      "weight": 0.0302,
+      "sedol": "6668468",
+      "company": "name:paladin energy"
+    },
+    {
+      "name": "AECON GROUP INC",
+      "ticker": "ARE CN",
+      "asset_type": "Equity",
+      "weight": 0.028,
+      "sedol": "2699547",
+      "company": "name:aecon group"
+    },
+    {
+      "name": "DENISON MINES CORP",
+      "ticker": "DML CN",
+      "asset_type": "Equity",
+      "weight": 0.0259,
+      "sedol": "2003223",
+      "company": "cusip:248356107"
+    },
+    {
+      "name": "SIBANYE STILLWATER LTD",
+      "ticker": "SSW SJ",
+      "asset_type": "Equity",
+      "weight": 0.0248,
+      "sedol": "BL0L913",
+      "company": "name:sibanye stillwater"
+    },
+    {
+      "name": "YELLOW CAKE PLC",
+      "ticker": "YCA LN",
+      "asset_type": "Equity",
+      "weight": 0.0244,
+      "sedol": "BF50RG4",
+      "company": "name:yellow cake"
+    },
+    {
+      "name": "SAMSUNG C&T CORP",
+      "ticker": "028260 KS",
+      "asset_type": "Equity",
+      "weight": 0.0241,
+      "sedol": "BSXN8K7",
+      "company": "name:samsung"
+    },
+    {
+      "name": "BHP GROUP LTD",
+      "ticker": "BHP AU",
+      "asset_type": "Equity",
+      "weight": 0.0236,
+      "sedol": "6144690",
+      "company": "name:bhp group@australia"
+    },
+    {
+      "name": "HYUNDAI ENGINEERING & CONST",
+      "ticker": "000720 KS",
+      "asset_type": "Equity",
+      "weight": 0.0231,
+      "sedol": "6450988",
+      "company": "name:hyundai engineering const"
+    },
+    {
+      "name": "X-ENERGY INC",
+      "ticker": "XE",
+      "asset_type": "Equity",
+      "weight": 0.0231,
+      "sedol": "BW0TQY6",
+      "company": "cusip:98386P102"
+    },
+    {
+      "name": "MITSUBISHI HEAVY INDUSTRIES",
+      "ticker": "7011 JP",
+      "asset_type": "Equity",
+      "weight": 0.0221,
+      "sedol": "6597067",
+      "company": "name:mitsubishi heavy industries@japan"
+    },
+    {
+      "name": "DAEWOO ENGINEERING & CONSTR",
+      "ticker": "047040 KS",
+      "asset_type": "Equity",
+      "weight": 0.0212,
+      "sedol": "6344122",
+      "company": "name:daewoo engineering constr"
+    },
+    {
+      "name": "GS ENGINEERING & CONSTRUCT",
+      "ticker": "006360 KS",
+      "asset_type": "Equity",
+      "weight": 0.0205,
+      "sedol": "6537096",
+      "company": "name:gs engineering construct"
+    },
+    {
+      "name": "DOOSAN ENERBILITY CO LTD",
+      "ticker": "034020 KS",
+      "asset_type": "Equity",
+      "weight": 0.0204,
+      "sedol": "6294670",
+      "company": "name:doosan enerbility"
+    },
+    {
+      "name": "CENTRUS ENERGY CORP-CLASS A",
+      "ticker": "LEU",
+      "asset_type": "Equity",
+      "weight": 0.0203,
+      "sedol": "BQXKDH6",
+      "company": "cusip:15643U104"
+    },
+    {
+      "name": "ENERGY FUELS INC",
+      "ticker": "EFR CN",
+      "asset_type": "Equity",
+      "weight": 0.0202,
+      "sedol": "BFV4XV7",
+      "company": "cusip:292671708"
+    },
+    {
+      "name": "KEPCO ENGINEERING & CONSTRUC",
+      "ticker": "052690 KS",
+      "asset_type": "Equity",
+      "weight": 0.0156,
+      "sedol": "B4LW1M1",
+      "company": "name:kepco engineering construc"
+    },
+    {
+      "name": "NUSCALE POWER CORP",
+      "ticker": "SMR",
+      "asset_type": "Equity",
+      "weight": 0.0146,
+      "sedol": "BNXK803",
+      "company": "cusip:67079K100"
+    },
+    {
+      "name": "CGN MINING CO LTD",
+      "ticker": "1164 HK",
+      "asset_type": "Equity",
+      "weight": 0.0117,
+      "sedol": "B755514",
+      "company": "name:cgn mining"
+    },
+    {
+      "name": "BANNERMAN ENERGY LTD",
+      "ticker": "BMN AU",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "sedol": "B07DXJ1",
+      "company": "name:bannerman energy"
+    },
+    {
+      "name": "SILEX SYSTEMS LTD",
+      "ticker": "SLX AU",
+      "asset_type": "Equity",
+      "weight": 0.0068,
+      "sedol": "6111735",
+      "company": "name:silex systems"
+    },
+    {
+      "name": "DEEP YELLOW LTD",
+      "ticker": "DYL AU",
+      "asset_type": "Equity",
+      "weight": 0.0065,
+      "sedol": "6480275",
+      "company": "name:deep yellow"
+    },
+    {
+      "name": "BOSS ENERGY LTD",
+      "ticker": "BOE AU",
+      "asset_type": "Equity",
+      "weight": 0.0057,
+      "sedol": "B1XLCQ6",
+      "company": "name:boss energy"
+    },
+    {
+      "name": "NANO NUCLEAR ENERGY INC",
+      "ticker": "NNE",
+      "asset_type": "Equity",
+      "weight": 0.0048,
+      "sedol": "BPDH477",
+      "company": "cusip:63010H108"
+    },
+    {
+      "name": "ISOENERGY LTD",
+      "ticker": "ISO CN",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "sedol": "BTTRKM6",
+      "company": "cusip:46500E867"
+    },
+    {
+      "name": "URANIUM ROYALTY CORP",
+      "ticker": "UROY",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "BRJH5C7",
+      "company": "name:uranium royalty"
+    },
+    {
+      "name": "BERKELEY ENERGIA LTD",
+      "ticker": "BKY SM",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BYVQC08",
+      "company": "name:berkeley energia"
+    },
+    {
+      "name": "ATHA ENERGY CORP",
+      "ticker": "SASK CN",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BNQNDF9",
+      "company": "name:atha energy"
+    },
+    {
+      "name": "TERRESTRIAL ENERGY INC",
+      "ticker": "IMSR",
+      "asset_type": "Equity",
+      "weight": 0.0027,
+      "sedol": "BVK6BG7",
+      "company": "name:terrestrial energy"
+    },
+    {
+      "name": "UR-ENERGY INC",
+      "ticker": "URG",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "B0WW4L2",
+      "company": "cusip:91688R108"
+    },
+    {
+      "name": "LIGHTBRIDGE CORP",
+      "ticker": "LTBR",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BKDNG30",
+      "company": "name:lightbridge"
+    },
+    {
       "name": "MEGA URANIUM LTD",
       "ticker": "MGA CN",
       "asset_type": "Equity",
-      "weight": 0.0015,
+      "weight": 0.0014,
       "sedol": "2817833",
       "company": "name:mega uranium"
     },
@@ -22,12 +318,12 @@
       "company": "name:global atomic"
     },
     {
-      "name": "ALLIGATOR ENERGY LTD",
-      "ticker": "AGE AU",
+      "name": "ATOMIC EAGLE LTD",
+      "ticker": "AEU AU",
       "asset_type": "Equity",
       "weight": 0.0012,
-      "sedol": "B55ZH25",
-      "company": "name:alligator energy"
+      "sedol": "BSQM0M7",
+      "company": "name:atomic eagle"
     },
     {
       "name": "ENCORE ENERGY CORP",
@@ -35,23 +331,23 @@
       "asset_type": "Equity",
       "weight": 0.0012,
       "sedol": "BN48958",
-      "company": "cusip:29259W700"
-    },
-    {
-      "name": "ATOMIC EAGLE LTD",
-      "ticker": "AEU AU",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BSQM0M7",
-      "company": "name:atomic eagle"
+      "company": "name:encore energy"
     },
     {
       "name": "ELEVATE URANIUM LTD",
       "ticker": "EL8 AU",
       "asset_type": "Equity",
-      "weight": 0.001,
+      "weight": 0.0011,
       "sedol": "BM8ZH21",
       "company": "name:elevate uranium"
+    },
+    {
+      "name": "ALLIGATOR ENERGY LTD",
+      "ticker": "AGE AU",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "B55ZH25",
+      "company": "name:alligator energy"
     },
     {
       "name": "CASH",
@@ -72,17 +368,9 @@
       "name": "LOTUS RESOURCES LTD",
       "ticker": "LOT AU",
       "asset_type": "Equity",
-      "weight": 0.0007,
+      "weight": 0.0008,
       "sedol": "BK6XLC1",
       "company": "name:lotus resources"
-    },
-    {
-      "name": "SKYHARBOUR RESOURCES LTD",
-      "ticker": "SYH CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BDFGHL3",
-      "company": "name:skyharbour resources"
     },
     {
       "name": "AURA ENERGY LTD",
@@ -101,12 +389,12 @@
       "company": "name:asarian energy"
     },
     {
-      "name": "TERRA INNOVATUM GLOBAL NV",
-      "ticker": "NKLR",
+      "name": "SKYHARBOUR RESOURCES LTD",
+      "ticker": "SYH CN",
       "asset_type": "Equity",
       "weight": 0.0006,
-      "sedol": "BVBQSY3",
-      "company": "name:terra innovatum global"
+      "sedol": "BDFGHL3",
+      "company": "name:skyharbour resources"
     },
     {
       "name": "PENINSULA ENERGY LTD",
@@ -117,12 +405,12 @@
       "company": "name:peninsula energy"
     },
     {
-      "name": "AMERICAN LITHIUM CORP",
-      "ticker": "LI CN",
+      "name": "TERRA INNOVATUM GLOBAL NV",
+      "ticker": "NKLR",
       "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BF4XHL9",
-      "company": "name:american lithium"
+      "weight": 0.0005,
+      "sedol": "BVBQSY3",
+      "company": "name:terra innovatum global"
     },
     {
       "name": "CANALASKA URANIUM LTD",
@@ -133,10 +421,26 @@
       "company": "name:canalaska uranium"
     },
     {
+      "name": "AMERICAN LITHIUM CORP",
+      "ticker": "LI CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BF4XHL9",
+      "company": "name:american lithium"
+    },
+    {
+      "name": "F3 URANIUM CORP",
+      "ticker": "FUU CN",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BMW5VG9",
+      "company": "name:f3 uranium"
+    },
+    {
       "name": "CAULDRON ENERGY LTD",
       "ticker": "CXU AU",
       "asset_type": "Equity",
-      "weight": 0.0005,
+      "weight": 0.0004,
       "sedol": "B04D4W4",
       "company": "name:cauldron energy"
     },
@@ -147,14 +451,6 @@
       "weight": 0.0004,
       "sedol": "BSRFLX3",
       "company": "name:eagle nuclear energy"
-    },
-    {
-      "name": "F3 URANIUM CORP",
-      "ticker": "FUU CN",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BMW5VG9",
-      "company": "name:f3 uranium"
     },
     {
       "name": "ANFIELD ENERGY INC",
@@ -193,302 +489,6 @@
       "asset_type": "Cash",
       "weight": -0.0003,
       "company": null
-    },
-    {
-      "name": "BANNERMAN ENERGY LTD",
-      "ticker": "BMN AU",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "B07DXJ1",
-      "company": "name:bannerman energy"
-    },
-    {
-      "name": "SILEX SYSTEMS LTD",
-      "ticker": "SLX AU",
-      "asset_type": "Equity",
-      "weight": 0.0063,
-      "sedol": "6111735",
-      "company": "name:silex systems"
-    },
-    {
-      "name": "DEEP YELLOW LTD",
-      "ticker": "DYL AU",
-      "asset_type": "Equity",
-      "weight": 0.0061,
-      "sedol": "6480275",
-      "company": "name:deep yellow"
-    },
-    {
-      "name": "BOSS ENERGY LTD",
-      "ticker": "BOE AU",
-      "asset_type": "Equity",
-      "weight": 0.0057,
-      "sedol": "B1XLCQ6",
-      "company": "name:boss energy"
-    },
-    {
-      "name": "ISOENERGY LTD",
-      "ticker": "ISO CN",
-      "asset_type": "Equity",
-      "weight": 0.0046,
-      "sedol": "BTTRKM6",
-      "company": "name:isoenergy"
-    },
-    {
-      "name": "NANO NUCLEAR ENERGY INC",
-      "ticker": "NNE",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "BPDH477",
-      "company": "cusip:63010H108"
-    },
-    {
-      "name": "URANIUM ROYALTY CORP",
-      "ticker": "UROY",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "BRJH5C7",
-      "company": "name:uranium royalty"
-    },
-    {
-      "name": "BERKELEY ENERGIA LTD",
-      "ticker": "BKY SM",
-      "asset_type": "Equity",
-      "weight": 0.0029,
-      "sedol": "BYVQC08",
-      "company": "name:berkeley energia"
-    },
-    {
-      "name": "ATHA ENERGY CORP",
-      "ticker": "SASK CN",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BNQNDF9",
-      "company": "name:atha energy"
-    },
-    {
-      "name": "TERRESTRIAL ENERGY INC",
-      "ticker": "IMSR",
-      "asset_type": "Equity",
-      "weight": 0.0025,
-      "sedol": "BVK6BG7",
-      "company": "name:terrestrial energy"
-    },
-    {
-      "name": "UR-ENERGY INC",
-      "ticker": "URG",
-      "asset_type": "Equity",
-      "weight": 0.002,
-      "sedol": "B0WW4L2",
-      "company": "cusip:91688R108"
-    },
-    {
-      "name": "LIGHTBRIDGE CORP",
-      "ticker": "LTBR",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "BKDNG30",
-      "company": "name:lightbridge"
-    },
-    {
-      "name": "CAMECO CORP",
-      "ticker": "CCO CN",
-      "asset_type": "Equity",
-      "weight": 0.2316,
-      "sedol": "2166160",
-      "company": "cusip:13321L108"
-    },
-    {
-      "name": "SPROTT PHYSICAL URANIUM TR",
-      "ticker": "U-U CN",
-      "asset_type": "Equity",
-      "weight": 0.0888,
-      "sedol": "BNZKG52",
-      "company": "name:sprott physical uranium tr"
-    },
-    {
-      "name": "NEXGEN ENERGY LTD",
-      "ticker": "NXE CN",
-      "asset_type": "Equity",
-      "weight": 0.0651,
-      "sedol": "B987K72",
-      "company": "cusip:65340P106"
-    },
-    {
-      "name": "NAC KAZATOMPROM JSC-GDR REGS",
-      "ticker": "KAP LI",
-      "asset_type": "Equity",
-      "weight": 0.0518,
-      "sedol": "BGXQL36",
-      "company": "name:nac kazatomprom jsc"
-    },
-    {
-      "name": "OKLO INC",
-      "ticker": "OKLO",
-      "asset_type": "Equity",
-      "weight": 0.0422,
-      "sedol": "BMD78K7",
-      "company": "cusip:02156V109"
-    },
-    {
-      "name": "URANIUM ENERGY CORP",
-      "ticker": "UEC",
-      "asset_type": "Equity",
-      "weight": 0.0367,
-      "sedol": "B0VLLY2",
-      "company": "cusip:916896103"
-    },
-    {
-      "name": "ITOCHU CORP",
-      "ticker": "8001 JP",
-      "asset_type": "Equity",
-      "weight": 0.0304,
-      "sedol": "6467803",
-      "company": "name:itochu"
-    },
-    {
-      "name": "PALADIN ENERGY LTD",
-      "ticker": "PDN AU",
-      "asset_type": "Equity",
-      "weight": 0.0301,
-      "sedol": "6668468",
-      "company": "name:paladin energy"
-    },
-    {
-      "name": "AECON GROUP INC",
-      "ticker": "ARE CN",
-      "asset_type": "Equity",
-      "weight": 0.0281,
-      "sedol": "2699547",
-      "company": "name:aecon group"
-    },
-    {
-      "name": "SIBANYE STILLWATER LTD",
-      "ticker": "SSW SJ",
-      "asset_type": "Equity",
-      "weight": 0.0257,
-      "sedol": "BL0L913",
-      "company": "name:sibanye stillwater"
-    },
-    {
-      "name": "DENISON MINES CORP",
-      "ticker": "DML CN",
-      "asset_type": "Equity",
-      "weight": 0.0255,
-      "sedol": "2003223",
-      "company": "cusip:248356107"
-    },
-    {
-      "name": "SAMSUNG C&T CORP",
-      "ticker": "028260 KS",
-      "asset_type": "Equity",
-      "weight": 0.0242,
-      "sedol": "BSXN8K7",
-      "company": "name:samsung"
-    },
-    {
-      "name": "YELLOW CAKE PLC",
-      "ticker": "YCA LN",
-      "asset_type": "Equity",
-      "weight": 0.0241,
-      "sedol": "BF50RG4",
-      "company": "name:yellow cake"
-    },
-    {
-      "name": "BHP GROUP LTD",
-      "ticker": "BHP AU",
-      "asset_type": "Equity",
-      "weight": 0.0235,
-      "sedol": "6144690",
-      "company": "name:bhp group@australia"
-    },
-    {
-      "name": "HYUNDAI ENGINEERING & CONST",
-      "ticker": "000720 KS",
-      "asset_type": "Equity",
-      "weight": 0.0222,
-      "sedol": "6450988",
-      "company": "name:hyundai engineering const"
-    },
-    {
-      "name": "MITSUBISHI HEAVY INDUSTRIES",
-      "ticker": "7011 JP",
-      "asset_type": "Equity",
-      "weight": 0.0219,
-      "sedol": "6597067",
-      "company": "name:mitsubishi heavy industries@japan"
-    },
-    {
-      "name": "X-ENERGY INC",
-      "ticker": "XE",
-      "asset_type": "Equity",
-      "weight": 0.0217,
-      "sedol": "BW0TQY6",
-      "company": "cusip:98386P102"
-    },
-    {
-      "name": "DAEWOO ENGINEERING & CONSTR",
-      "ticker": "047040 KS",
-      "asset_type": "Equity",
-      "weight": 0.0212,
-      "sedol": "6344122",
-      "company": "name:daewoo engineering constr"
-    },
-    {
-      "name": "GS ENGINEERING & CONSTRUCT",
-      "ticker": "006360 KS",
-      "asset_type": "Equity",
-      "weight": 0.0205,
-      "sedol": "6537096",
-      "company": "name:gs engineering construct"
-    },
-    {
-      "name": "DOOSAN ENERBILITY CO LTD",
-      "ticker": "034020 KS",
-      "asset_type": "Equity",
-      "weight": 0.02,
-      "sedol": "6294670",
-      "company": "name:doosan enerbility"
-    },
-    {
-      "name": "ENERGY FUELS INC",
-      "ticker": "EFR CN",
-      "asset_type": "Equity",
-      "weight": 0.0195,
-      "sedol": "BFV4XV7",
-      "company": "cusip:292671708"
-    },
-    {
-      "name": "CENTRUS ENERGY CORP-CLASS A",
-      "ticker": "LEU",
-      "asset_type": "Equity",
-      "weight": 0.0192,
-      "sedol": "BQXKDH6",
-      "company": "cusip:15643U104"
-    },
-    {
-      "name": "KEPCO ENGINEERING & CONSTRUC",
-      "ticker": "052690 KS",
-      "asset_type": "Equity",
-      "weight": 0.0157,
-      "sedol": "B4LW1M1",
-      "company": "name:kepco engineering construc"
-    },
-    {
-      "name": "NUSCALE POWER CORP",
-      "ticker": "SMR",
-      "asset_type": "Equity",
-      "weight": 0.0128,
-      "sedol": "BNXK803",
-      "company": "cusip:67079K100"
-    },
-    {
-      "name": "CGN MINING CO LTD",
-      "ticker": "1164 HK",
-      "asset_type": "Equity",
-      "weight": 0.0119,
-      "sedol": "B755514",
-      "company": "name:cgn mining"
     }
   ]
 }

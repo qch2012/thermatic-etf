@@ -1,143 +1,87 @@
 {
   "ticker": "IDRV",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:47.750400+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-21T19:51:40.346003+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/307332/ishares-self-driving-ev-and-tech-etf/latest-holdings.csv",
   "holdings": [
     {
+      "name": "LG CHEM LTD",
+      "ticker": "051910",
+      "asset_type": "Equity",
+      "weight": 0.0473,
+      "location": "Korea (South)",
+      "company": "name:lg chem@south korea"
+    },
+    {
       "name": "LG ENERGY SOLUTION LTD",
       "ticker": "373220",
       "asset_type": "Equity",
-      "weight": 0.0582,
+      "weight": 0.0445,
       "location": "Korea (South)",
       "company": "name:lg energy solution@south korea"
     },
     {
-      "name": "TESLA INC",
-      "ticker": "TSLA",
+      "name": "XPENG CLASS A",
+      "ticker": "9868",
       "asset_type": "Equity",
-      "weight": 0.0573,
-      "location": "United States",
-      "company": "cusip:88160R101"
+      "weight": 0.0433,
+      "location": "China",
+      "company": "cusip:98422D105"
     },
     {
       "name": "SAMSUNG SDI LTD",
       "ticker": "006400",
       "asset_type": "Equity",
-      "weight": 0.0561,
+      "weight": 0.0409,
       "location": "Korea (South)",
       "company": "cusip:Y74866107"
-    },
-    {
-      "name": "LG CHEM LTD",
-      "ticker": "051910",
-      "asset_type": "Equity",
-      "weight": 0.0511,
-      "location": "Korea (South)",
-      "company": "name:lg chem@south korea"
-    },
-    {
-      "name": "LI AUTO CLASS A",
-      "ticker": "2015",
-      "asset_type": "Equity",
-      "weight": 0.0458,
-      "location": "China",
-      "company": "cusip:50202M102"
     },
     {
       "name": "RIVIAN AUTOMOTIVE CLASS A",
       "ticker": "RIVN",
       "asset_type": "Equity",
-      "weight": 0.0431,
+      "weight": 0.0405,
       "location": "United States",
       "company": "cusip:76954A103"
-    },
-    {
-      "name": "CONTINENTAL AG",
-      "ticker": "CON",
-      "asset_type": "Equity",
-      "weight": 0.0417,
-      "location": "Germany",
-      "company": "name:continental@germany"
-    },
-    {
-      "name": "AUTOLIV",
-      "ticker": "ALV",
-      "asset_type": "Equity",
-      "weight": 0.0416,
-      "location": "United States",
-      "company": "name:autoliv@united states"
-    },
-    {
-      "name": "VOLKSWAGEN NON-VOTING PREF AG",
-      "ticker": "VOW3",
-      "asset_type": "Equity",
-      "weight": 0.0405,
-      "location": "Germany",
-      "company": "name:volkswagen non voting pref@germany"
-    },
-    {
-      "name": "RENAULT SA",
-      "ticker": "RNO",
-      "asset_type": "Equity",
-      "weight": 0.0386,
-      "location": "France",
-      "company": "name:renault@france"
-    },
-    {
-      "name": "ABB LTD",
-      "ticker": "ABBN",
-      "asset_type": "Equity",
-      "weight": 0.037,
-      "location": "Switzerland",
-      "company": "cusip:000375204"
     },
     {
       "name": "BYD H",
       "ticker": "1211",
       "asset_type": "Equity",
-      "weight": 0.0362,
+      "weight": 0.0398,
       "location": "China",
       "company": "cusip:Y1023R104"
     },
     {
-      "name": "ALBEMARLE",
-      "ticker": "ALB",
+      "name": "RENAULT SA",
+      "ticker": "RNO",
       "asset_type": "Equity",
-      "weight": 0.0315,
-      "location": "United States",
-      "company": "cusip:012653101"
+      "weight": 0.0398,
+      "location": "France",
+      "company": "name:renault@france"
     },
     {
-      "name": "HYUNDAI MOBIS LTD",
-      "ticker": "012330",
+      "name": "VOLKSWAGEN NON-VOTING PREF AG",
+      "ticker": "VOW3",
       "asset_type": "Equity",
-      "weight": 0.0315,
-      "location": "Korea (South)",
-      "company": "name:hyundai mobis@south korea"
-    },
-    {
-      "name": "XPENG CLASS A INC",
-      "ticker": "9868",
-      "asset_type": "Equity",
-      "weight": 0.0313,
-      "location": "China",
-      "company": "cusip:98422D105"
-    },
-    {
-      "name": "PORSCHE AUTOMOBIL HOLDING PREF",
-      "ticker": "PAH3",
-      "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0397,
       "location": "Germany",
-      "company": "name:porsche automobil holding pref@germany"
+      "company": "name:volkswagen non voting pref@germany"
+    },
+    {
+      "name": "LI AUTO CLASS A",
+      "ticker": "2015",
+      "asset_type": "Equity",
+      "weight": 0.0396,
+      "location": "China",
+      "company": "cusip:50202M102"
     },
     {
       "name": "NIO CLASS A",
       "ticker": "9866",
       "asset_type": "Equity",
-      "weight": 0.0266,
+      "weight": 0.0393,
       "location": "China",
       "company": "cusip:62914V106"
     },
@@ -145,95 +89,167 @@
       "name": "CONTEMPORARY AMPEREX TECHNOLOGY CL",
       "ticker": "3750",
       "asset_type": "Equity",
-      "weight": 0.0249,
+      "weight": 0.0389,
       "location": "China",
       "company": "name:contemporary amperex technology cl@china"
     },
     {
-      "name": "LEAR",
-      "ticker": "LEA",
-      "asset_type": "Equity",
-      "weight": 0.0234,
-      "location": "United States",
-      "company": "cusip:521865204"
+      "name": "EUR CASH",
+      "ticker": "EUR",
+      "asset_type": "Cash",
+      "weight": 0.0381,
+      "location": "European Union",
+      "company": null
     },
     {
-      "name": "PLS GROUP LTD",
-      "ticker": "PLS",
+      "name": "ALBEMARLE",
+      "ticker": "ALB",
       "asset_type": "Equity",
-      "weight": 0.0233,
-      "location": "Australia",
-      "company": "name:pls group@australia"
+      "weight": 0.0381,
+      "location": "United States",
+      "company": "cusip:012653101"
+    },
+    {
+      "name": "TESLA INC",
+      "ticker": "TSLA",
+      "asset_type": "Equity",
+      "weight": 0.038,
+      "location": "United States",
+      "company": "cusip:88160R101"
+    },
+    {
+      "name": "HYUNDAI MOBIS LTD",
+      "ticker": "012330",
+      "asset_type": "Equity",
+      "weight": 0.0371,
+      "location": "Korea (South)",
+      "company": "name:hyundai mobis@south korea"
+    },
+    {
+      "name": "CHF CASH",
+      "ticker": "CHF",
+      "asset_type": "Cash",
+      "weight": 0.0363,
+      "location": "Switzerland",
+      "company": null
+    },
+    {
+      "name": "PORSCHE AUTOMOBIL HOLDING PREF",
+      "ticker": "PAH3",
+      "asset_type": "Equity",
+      "weight": 0.035,
+      "location": "Germany",
+      "company": "name:porsche automobil holding pref@germany"
+    },
+    {
+      "name": "AUTOLIV",
+      "ticker": "ALV",
+      "asset_type": "Equity",
+      "weight": 0.03,
+      "location": "United States",
+      "company": "name:autoliv@united states"
     },
     {
       "name": "AURORA INNOVATION CLASS A",
       "ticker": "AUR",
       "asset_type": "Equity",
-      "weight": 0.0213,
+      "weight": 0.0276,
       "location": "United States",
       "company": "cusip:051774107"
     },
     {
-      "name": "GENTEX",
-      "ticker": "GNTX",
+      "name": "LEAR",
+      "ticker": "LEA",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0255,
       "location": "United States",
-      "company": "cusip:371901109"
+      "company": "cusip:521865204"
     },
     {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.019,
-      "location": "United States",
+      "name": "AUD CASH",
+      "ticker": "AUD",
+      "asset_type": "Cash",
+      "weight": 0.0241,
+      "location": "Australia",
       "company": null
     },
     {
       "name": "GS YUASA",
       "ticker": "6674",
       "asset_type": "Equity",
-      "weight": 0.0183,
+      "weight": 0.024,
       "location": "Japan",
       "company": "cusip:J1770L109"
+    },
+    {
+      "name": "KRW CASH",
+      "ticker": "KRW",
+      "asset_type": "Cash",
+      "weight": 0.0228,
+      "location": "Korea (South)",
+      "company": null
+    },
+    {
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
+      "weight": 0.0223,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "GENTEX",
+      "ticker": "GNTX",
+      "asset_type": "Equity",
+      "weight": 0.0221,
+      "location": "United States",
+      "company": "cusip:371901109"
     },
     {
       "name": "ZHEJIANG LEAPMOTOR TECHNOLOGY LTD",
       "ticker": "9863",
       "asset_type": "Equity",
-      "weight": 0.0169,
+      "weight": 0.0215,
       "location": "China",
       "company": "name:zhejiang leapmotor technology@china"
+    },
+    {
+      "name": "ARCHION CORP",
+      "ticker": "543A",
+      "asset_type": "Equity",
+      "weight": 0.0212,
+      "location": "Japan",
+      "company": "name:archion@japan"
     },
     {
       "name": "NFI GROUP",
       "ticker": "NFI",
       "asset_type": "Equity",
-      "weight": 0.0146,
+      "weight": 0.019,
       "location": "Canada",
       "company": "name:nfi group@canada"
-    },
-    {
-      "name": "VISTEON",
-      "ticker": "VC",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "location": "United States",
-      "company": "cusip:92839U206"
     },
     {
       "name": "QUANTUMSCAPE CLASS A",
       "ticker": "QS",
       "asset_type": "Equity",
-      "weight": 0.0095,
+      "weight": 0.0134,
       "location": "United States",
       "company": "cusip:74767V109"
+    },
+    {
+      "name": "OUSTER",
+      "ticker": "OUST",
+      "asset_type": "Equity",
+      "weight": 0.0116,
+      "location": "United States",
+      "company": "cusip:68989M202"
     },
     {
       "name": "HESAI GROUP CLASS B",
       "ticker": "2525",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0116,
       "location": "China",
       "company": "cusip:428050108"
     },
@@ -241,143 +257,191 @@
       "name": "GANFENG LITHIUM LTD H",
       "ticker": "1772",
       "asset_type": "Equity",
-      "weight": 0.0086,
+      "weight": 0.0114,
       "location": "China",
       "company": "name:ganfeng lithium@china"
-    },
-    {
-      "name": "OUSTER",
-      "ticker": "OUST",
-      "asset_type": "Equity",
-      "weight": 0.0085,
-      "location": "United States",
-      "company": "cusip:68989M202"
-    },
-    {
-      "name": "BLUE BIRD",
-      "ticker": "BLBD",
-      "asset_type": "Equity",
-      "weight": 0.0082,
-      "location": "United States",
-      "company": "cusip:095306106"
-    },
-    {
-      "name": "AUMOVIO N",
-      "ticker": "AMV0",
-      "asset_type": "Equity",
-      "weight": 0.0074,
-      "location": "Germany",
-      "company": "name:aumovio@germany"
     },
     {
       "name": "AMPRIUS TECHNOLOGIES INC",
       "ticker": "AMPX",
       "asset_type": "Equity",
-      "weight": 0.007,
+      "weight": 0.0112,
       "location": "United States",
       "company": "cusip:03214Q108"
     },
     {
-      "name": "FORVIA",
-      "ticker": "FRVIA",
+      "name": "BLUE BIRD",
+      "ticker": "BLBD",
       "asset_type": "Equity",
-      "weight": 0.0066,
-      "location": "France",
-      "company": "name:forvia@france"
+      "weight": 0.011,
+      "location": "United States",
+      "company": "cusip:095306106"
+    },
+    {
+      "name": "VISTEON",
+      "ticker": "VC",
+      "asset_type": "Equity",
+      "weight": 0.0109,
+      "location": "United States",
+      "company": "cusip:92839U206"
+    },
+    {
+      "name": "GENTHERM",
+      "ticker": "THRM",
+      "asset_type": "Equity",
+      "weight": 0.0077,
+      "location": "United States",
+      "company": "cusip:37253A103"
     },
     {
       "name": "LIONTOWN LTD",
       "ticker": "LTR",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0075,
       "location": "Australia",
       "company": "name:liontown@australia"
     },
     {
-      "name": "ADIENT PLC",
-      "ticker": "ADNT",
+      "name": "FORVIA",
+      "ticker": "FRVIA",
       "asset_type": "Equity",
-      "weight": 0.005,
-      "location": "United States",
-      "company": "name:adient@united states"
-    },
-    {
-      "name": "WERIDE INC",
-      "ticker": "800",
-      "asset_type": "Equity",
-      "weight": 0.005,
-      "location": "China",
-      "company": "cusip:950915108"
+      "weight": 0.0074,
+      "location": "France",
+      "company": "name:forvia@france"
     },
     {
       "name": "CALB CLASS H LTD H",
       "ticker": "3931",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0072,
       "location": "China",
       "company": "name:calb@china"
+    },
+    {
+      "name": "WERIDE INC",
+      "ticker": "800",
+      "asset_type": "Equity",
+      "weight": 0.0065,
+      "location": "China",
+      "company": "cusip:950915108"
     },
     {
       "name": "ADVANCED ENERGY SOLUTION HOLDING L",
       "ticker": "6781",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0057,
       "location": "Taiwan",
       "company": "name:advanced energy solution holding@taiwan"
+    },
+    {
+      "name": "ADIENT PLC",
+      "ticker": "ADNT",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "location": "United States",
+      "company": "name:adient@united states"
+    },
+    {
+      "name": "ZAPTEC",
+      "ticker": "ZAP",
+      "asset_type": "Equity",
+      "weight": 0.0053,
+      "location": "Norway",
+      "company": "name:zaptec@norway"
+    },
+    {
+      "name": "TOKAI RIKA",
+      "ticker": "6995",
+      "asset_type": "Equity",
+      "weight": 0.0051,
+      "location": "Japan",
+      "company": "name:tokai rika@japan"
+    },
+    {
+      "name": "TONG YANG INDUSTRY LTD",
+      "ticker": "1319",
+      "asset_type": "Equity",
+      "weight": 0.0049,
+      "location": "Taiwan",
+      "company": "name:tong yang industry@taiwan"
+    },
+    {
+      "name": "PONY AI INC",
+      "ticker": "2026",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "location": "China",
+      "company": "cusip:732908108"
     },
     {
       "name": "TS TECH LTD",
       "ticker": "7313",
       "asset_type": "Equity",
-      "weight": 0.0041,
+      "weight": 0.0046,
       "location": "Japan",
       "company": "name:ts tech@japan"
-    },
-    {
-      "name": "ROBOSENSE TECHNOLOGY LTD",
-      "ticker": "2498",
-      "asset_type": "Equity",
-      "weight": 0.0029,
-      "location": "China",
-      "company": "name:robosense technology@china"
     },
     {
       "name": "LUCID GROUP",
       "ticker": "LCID",
       "asset_type": "Equity",
-      "weight": 0.0029,
+      "weight": 0.0046,
       "location": "United States",
       "company": "cusip:549498202"
     },
     {
-      "name": "ELEVRA LITHIUM LTD",
-      "ticker": "ELV",
+      "name": "ROBOSENSE TECHNOLOGY LTD",
+      "ticker": "2498",
       "asset_type": "Equity",
-      "weight": 0.0024,
-      "location": "Australia",
-      "company": "cusip:805700101"
+      "weight": 0.0037,
+      "location": "China",
+      "company": "name:robosense technology@china"
+    },
+    {
+      "name": "NIPPON SEIKI LTD",
+      "ticker": "7287",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "location": "Japan",
+      "company": "name:nippon seiki@japan"
+    },
+    {
+      "name": "VKTR TEKNOLOGI MOBILITAS",
+      "ticker": "VKTR",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "location": "Indonesia",
+      "company": "name:vktr teknologi mobilitas@indonesia"
+    },
+    {
+      "name": "POLESTAR AUTOMOTIVE HOLDING AMERIC",
+      "ticker": "PSNY",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "location": "Sweden",
+      "company": "cusip:731105409"
+    },
+    {
+      "name": "AEVA TECHNOLOGIES",
+      "ticker": "AEVA",
+      "asset_type": "Equity",
+      "weight": 0.0029,
+      "location": "United States",
+      "company": "cusip:00835Q202"
     },
     {
       "name": "SERES GROUP CLASS H",
       "ticker": "9927",
       "asset_type": "Equity",
-      "weight": 0.0023,
+      "weight": 0.0028,
       "location": "China",
       "company": "name:seres group@china"
-    },
-    {
-      "name": "REPT BATTERO ENERGY H",
-      "ticker": "666",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "location": "China",
-      "company": "name:rept battero energy@china"
     },
     {
       "name": "SOLID POWER CLASS A",
       "ticker": "SLDP",
       "asset_type": "Equity",
-      "weight": 0.002,
+      "weight": 0.0027,
       "location": "United States",
       "company": "cusip:83422N105"
     },
@@ -385,65 +449,49 @@
       "name": "TIANNENG POWER INTERNATIONAL",
       "ticker": "819",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0022,
       "location": "China",
       "company": "name:tianneng power international@china"
+    },
+    {
+      "name": "TIER IV INC",
+      "ticker": "593A",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "location": "Japan",
+      "company": "name:tier iv@japan"
     },
     {
       "name": "COOPER STANDARD HOLDINGS",
       "ticker": "CPS",
       "asset_type": "Equity",
-      "weight": 0.0014,
+      "weight": 0.0016,
       "location": "United States",
       "company": "name:cooper standard holdings@united states"
     },
     {
-      "name": "POLESTAR AUTOMOTIVE HOLDING AMERIC",
-      "ticker": "PSNY",
+      "name": "MOMENTA GLOBAL LTD",
+      "ticker": "6880",
       "asset_type": "Equity",
-      "weight": 0.0012,
-      "location": "Sweden",
-      "company": "cusip:731105409"
+      "weight": 0.0015,
+      "location": "China",
+      "company": "name:momenta global@china"
     },
     {
       "name": "STRATTEC SECURITY CORP",
       "ticker": "STRT",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.0012,
       "location": "United States",
       "company": "name:strattec security@united states"
     },
     {
-      "name": "EVGO INC CLASS A",
-      "ticker": "EVGO",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "location": "United States",
-      "company": "cusip:30052F100"
-    },
-    {
-      "name": "SERVE ROBOTICS",
-      "ticker": "SERV",
+      "name": "BRETON TECHNOLOGY LTD CLASS H",
+      "ticker": "1333",
       "asset_type": "Equity",
       "weight": 0.001,
-      "location": "United States",
-      "company": "cusip:81758H106"
-    },
-    {
-      "name": "AMERICAN BATTERY TECHNOLOGY COMPAN",
-      "ticker": "ABAT",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "location": "United States",
-      "company": "name:american battery technology"
-    },
-    {
-      "name": "HKD CASH",
-      "ticker": "HKD",
-      "asset_type": "Cash",
-      "weight": 0.0004,
-      "location": "Hong Kong",
-      "company": null
+      "location": "China",
+      "company": "name:breton technology@china"
     },
     {
       "name": "CASH COLLATERAL USD HBCFT",
@@ -451,22 +499,6 @@
       "asset_type": "Cash Collateral and Margins",
       "weight": 0.0003,
       "location": "United Kingdom",
-      "company": null
-    },
-    {
-      "name": "KRW CASH",
-      "ticker": "KRW",
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "location": "Korea (South)",
-      "company": null
-    },
-    {
-      "name": "EUR CASH",
-      "ticker": "EUR",
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "location": "European Union",
       "company": null
     },
     {
@@ -478,35 +510,19 @@
       "company": null
     },
     {
-      "name": "TWD CASH",
-      "ticker": "TWD",
-      "asset_type": "Cash",
-      "weight": 0.0002,
-      "location": "Taiwan",
-      "company": null
-    },
-    {
-      "name": "AUD CASH",
-      "ticker": "AUD",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Australia",
-      "company": null
-    },
-    {
-      "name": "CAD CASH",
-      "ticker": "CAD",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Canada",
-      "company": null
-    },
-    {
-      "name": "CHF CASH",
-      "ticker": "CHF",
-      "asset_type": "Cash",
+      "name": "KRW/USD",
+      "ticker": "KRW",
+      "asset_type": "FX",
       "weight": 0.0,
-      "location": "Switzerland",
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "IDR/USD",
+      "ticker": "IDR",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
       "company": null
     },
     {
@@ -542,19 +558,58 @@
       "company": null
     },
     {
-      "name": "JPY CASH",
-      "ticker": "JPY",
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "location": "Japan",
-      "company": null
-    },
-    {
       "name": "MXN CASH",
       "ticker": "MXN",
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Mexico",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "AUD/USD",
+      "ticker": "AUD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CHF/USD",
+      "ticker": "CHF",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "HKD/USD",
+      "ticker": "HKD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "S&P500 EMINI MAR 27",
+      "ticker": "ESH7",
+      "asset_type": "Futures",
+      "weight": 0.0,
       "company": null
     },
     {
@@ -566,18 +621,139 @@
       "company": null
     },
     {
-      "name": "S&P500 EMINI MAR 27",
-      "ticker": "ESH7",
-      "asset_type": "Futures",
+      "name": "AUD/USD",
+      "ticker": "AUD",
+      "asset_type": "FX",
       "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "NOK/USD",
+      "ticker": "NOK",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CHF/USD",
+      "ticker": "CHF",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "NOK/USD",
+      "ticker": "NOK",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "HKD/USD",
+      "ticker": "HKD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "KRW/USD",
+      "ticker": "KRW",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "KRW/USD",
+      "ticker": "KRW",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "IDR CASH",
+      "ticker": "IDR",
+      "asset_type": "Cash",
+      "weight": -0.0035,
+      "location": "Indonesia",
+      "company": null
+    },
+    {
+      "name": "CAD CASH",
+      "ticker": "CAD",
+      "asset_type": "Cash",
+      "weight": -0.0045,
+      "location": "Canada",
+      "company": null
+    },
+    {
+      "name": "NOK CASH",
+      "ticker": "NOK",
+      "asset_type": "Cash",
+      "weight": -0.0052,
+      "location": "Norway",
+      "company": null
+    },
+    {
+      "name": "TWD CASH",
+      "ticker": "TWD",
+      "asset_type": "Cash",
+      "weight": -0.0062,
+      "location": "Taiwan",
       "company": null
     },
     {
       "name": "USD CASH",
       "ticker": "USD",
       "asset_type": "Cash",
-      "weight": -0.0049,
+      "weight": -0.0132,
       "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY CASH",
+      "ticker": "JPY",
+      "asset_type": "Cash",
+      "weight": -0.0377,
+      "location": "Japan",
+      "company": null
+    },
+    {
+      "name": "HKD CASH",
+      "ticker": "HKD",
+      "asset_type": "Cash",
+      "weight": -0.0561,
+      "location": "Hong Kong",
       "company": null
     }
   ]

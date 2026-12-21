@@ -1,7 +1,7 @@
 {
   "ticker": "PBE",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:38:05.818828+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-21T19:52:13.577177+00:00",
   "stale": false,
   "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V787/holdings/fund?idType=cusip&productType=ETF",
   "holdings": [
@@ -9,55 +9,55 @@
       "name": "Biogen Inc",
       "ticker": "BIIB",
       "asset_type": "Equity",
-      "weight": 0.05364252,
+      "weight": 0.05434721,
       "cusip": "09062X103",
       "company": "cusip:09062X103"
-    },
-    {
-      "name": "Moderna Inc",
-      "ticker": "MRNA",
-      "asset_type": "Equity",
-      "weight": 0.05300398,
-      "cusip": "60770K107",
-      "company": "cusip:60770K107"
     },
     {
       "name": "Illumina Inc",
       "ticker": "ILMN",
       "asset_type": "Equity",
-      "weight": 0.05233235,
+      "weight": 0.05311496,
       "cusip": "452327109",
       "company": "cusip:452327109"
+    },
+    {
+      "name": "Moderna Inc",
+      "ticker": "MRNA",
+      "asset_type": "Equity",
+      "weight": 0.05301716,
+      "cusip": "60770K107",
+      "company": "cusip:60770K107"
     },
     {
       "name": "Regeneron Pharmaceuticals Inc",
       "ticker": "REGN",
       "asset_type": "Equity",
-      "weight": 0.05045392,
+      "weight": 0.05104316,
       "cusip": "75886F107",
       "company": "cusip:75886F107"
-    },
-    {
-      "name": "Roivant Sciences Ltd",
-      "ticker": "ROIV",
-      "asset_type": "Equity",
-      "weight": 0.04957007,
-      "cusip": "G76279101",
-      "company": "cusip:G76279101"
     },
     {
       "name": "Amgen Inc",
       "ticker": "AMGN",
       "asset_type": "Equity",
-      "weight": 0.04881065,
+      "weight": 0.04945775,
       "cusip": "031162100",
       "company": "cusip:031162100"
+    },
+    {
+      "name": "Roivant Sciences Ltd",
+      "ticker": "ROIV",
+      "asset_type": "Equity",
+      "weight": 0.04911743,
+      "cusip": "G76279101",
+      "company": "cusip:G76279101"
     },
     {
       "name": "Royalty Pharma PLC",
       "ticker": "RPRX",
       "asset_type": "Equity",
-      "weight": 0.0445653,
+      "weight": 0.04474811,
       "cusip": "G7709Q104",
       "company": "cusip:G7709Q104"
     },
@@ -65,7 +65,7 @@
       "name": "Gilead Sciences Inc",
       "ticker": "GILD",
       "asset_type": "Equity",
-      "weight": 0.04230059,
+      "weight": 0.04308534,
       "cusip": "375558103",
       "company": "cusip:375558103"
     },
@@ -73,15 +73,23 @@
       "name": "Veracyte Inc",
       "ticker": "VCYT",
       "asset_type": "Equity",
-      "weight": 0.03286061,
+      "weight": 0.03345734,
       "cusip": "92337F107",
       "company": "cusip:92337F107"
+    },
+    {
+      "name": "Legend Biotech Corp",
+      "ticker": "LEGN",
+      "asset_type": "Equity",
+      "weight": 0.03139849,
+      "cusip": "52490G102",
+      "company": "cusip:52490G102"
     },
     {
       "name": "Protagonist Therapeutics Inc",
       "ticker": "PTGX",
       "asset_type": "Equity",
-      "weight": 0.03090101,
+      "weight": 0.02999731,
       "cusip": "74366E102",
       "company": "cusip:74366E102"
     },
@@ -89,7 +97,7 @@
       "name": "CareDx Inc",
       "ticker": "CDNA",
       "asset_type": "Equity",
-      "weight": 0.02993618,
+      "weight": 0.02962654,
       "cusip": "14167L103",
       "company": "cusip:14167L103"
     },
@@ -97,103 +105,95 @@
       "name": "Madrigal Pharmaceuticals Inc",
       "ticker": "MDGL",
       "asset_type": "Equity",
-      "weight": 0.0295234,
+      "weight": 0.0290152,
       "cusip": "558868105",
       "company": "cusip:558868105"
-    },
-    {
-      "name": "Legend Biotech Corp",
-      "ticker": "LEGN",
-      "asset_type": "Equity",
-      "weight": 0.02897082,
-      "cusip": "52490G102",
-      "company": "cusip:52490G102"
-    },
-    {
-      "name": "Xencor Inc",
-      "ticker": "XNCR",
-      "asset_type": "Equity",
-      "weight": 0.02885115,
-      "cusip": "98401F105",
-      "company": "cusip:98401F105"
     },
     {
       "name": "Omeros Corp",
       "ticker": "OMER",
       "asset_type": "Equity",
-      "weight": 0.0288117,
+      "weight": 0.02860991,
       "cusip": "682143102",
       "company": "cusip:682143102"
     },
     {
-      "name": "AnaptysBio Inc",
-      "ticker": "ANAB",
+      "name": "Xencor Inc",
+      "ticker": "XNCR",
       "asset_type": "Equity",
-      "weight": 0.02806696,
-      "cusip": "032724106",
-      "company": "cusip:032724106"
-    },
-    {
-      "name": "ACADIA Pharmaceuticals Inc",
-      "ticker": "ACAD",
-      "asset_type": "Equity",
-      "weight": 0.02759656,
-      "cusip": "004225108",
-      "company": "cusip:004225108"
+      "weight": 0.02801051,
+      "cusip": "98401F105",
+      "company": "cusip:98401F105"
     },
     {
       "name": "Halozyme Therapeutics Inc",
       "ticker": "HALO",
       "asset_type": "Equity",
-      "weight": 0.02745587,
+      "weight": 0.02759901,
       "cusip": "40637H109",
       "company": "cusip:40637H109"
-    },
-    {
-      "name": "OPKO Health Inc",
-      "ticker": "OPK",
-      "asset_type": "Equity",
-      "weight": 0.02723134,
-      "cusip": "68375N103",
-      "company": "cusip:68375N103"
     },
     {
       "name": "Vericel Corp",
       "ticker": "VCEL",
       "asset_type": "Equity",
-      "weight": 0.02650366,
+      "weight": 0.02721789,
       "cusip": "92346J108",
       "company": "cusip:92346J108"
+    },
+    {
+      "name": "OPKO Health Inc",
+      "ticker": "OPK",
+      "asset_type": "Equity",
+      "weight": 0.02690643,
+      "cusip": "68375N103",
+      "company": "cusip:68375N103"
     },
     {
       "name": "Repligen Corp",
       "ticker": "RGEN",
       "asset_type": "Equity",
-      "weight": 0.02645358,
+      "weight": 0.02682698,
       "cusip": "759916109",
       "company": "cusip:759916109"
+    },
+    {
+      "name": "ACADIA Pharmaceuticals Inc",
+      "ticker": "ACAD",
+      "asset_type": "Equity",
+      "weight": 0.02662686,
+      "cusip": "004225108",
+      "company": "cusip:004225108"
     },
     {
       "name": "BioMarin Pharmaceutical Inc",
       "ticker": "BMRN",
       "asset_type": "Equity",
-      "weight": 0.02644869,
+      "weight": 0.02660109,
       "cusip": "09061G101",
       "company": "cusip:09061G101"
     },
     {
-      "name": "Precigen Inc",
-      "ticker": "PGEN",
+      "name": "AnaptysBio Inc",
+      "ticker": "ANAB",
       "asset_type": "Equity",
-      "weight": 0.02633296,
-      "cusip": "74017N105",
-      "company": "cusip:74017N105"
+      "weight": 0.02658054,
+      "cusip": "032724106",
+      "company": "cusip:032724106"
+    },
+    {
+      "name": "Exelixis Inc",
+      "ticker": "EXEL",
+      "asset_type": "Equity",
+      "weight": 0.02608328,
+      "cusip": "30161Q104",
+      "company": "cusip:30161Q104"
     },
     {
       "name": "Neurocrine Biosciences Inc",
       "ticker": "NBIX",
       "asset_type": "Equity",
-      "weight": 0.02595978,
+      "weight": 0.02599901,
       "cusip": "64125C109",
       "company": "cusip:64125C109"
     },
@@ -201,47 +201,47 @@
       "name": "TG Therapeutics Inc",
       "ticker": "TGTX",
       "asset_type": "Equity",
-      "weight": 0.02594905,
+      "weight": 0.02588359,
       "cusip": "88322Q108",
       "company": "cusip:88322Q108"
-    },
-    {
-      "name": "Exelixis Inc",
-      "ticker": "EXEL",
-      "asset_type": "Equity",
-      "weight": 0.0257786,
-      "cusip": "30161Q104",
-      "company": "cusip:30161Q104"
-    },
-    {
-      "name": "Incyte Corp",
-      "ticker": "INCY",
-      "asset_type": "Equity",
-      "weight": 0.02554967,
-      "cusip": "45337C102",
-      "company": "cusip:45337C102"
-    },
-    {
-      "name": "BioCryst Pharmaceuticals Inc",
-      "ticker": "BCRX",
-      "asset_type": "Equity",
-      "weight": 0.02539969,
-      "cusip": "09058V103",
-      "company": "cusip:09058V103"
     },
     {
       "name": "United Therapeutics Corp",
       "ticker": "UTHR",
       "asset_type": "Equity",
-      "weight": 0.02527114,
+      "weight": 0.02555814,
       "cusip": "91307C102",
       "company": "cusip:91307C102"
+    },
+    {
+      "name": "Incyte Corp",
+      "ticker": "INCY",
+      "asset_type": "Equity",
+      "weight": 0.02547371,
+      "cusip": "45337C102",
+      "company": "cusip:45337C102"
+    },
+    {
+      "name": "Precigen Inc",
+      "ticker": "PGEN",
+      "asset_type": "Equity",
+      "weight": 0.02482189,
+      "cusip": "74017N105",
+      "company": "cusip:74017N105"
+    },
+    {
+      "name": "BioCryst Pharmaceuticals Inc",
+      "ticker": "BCRX",
+      "asset_type": "Equity",
+      "weight": 0.02461645,
+      "cusip": "09058V103",
+      "company": "cusip:09058V103"
     },
     {
       "name": "Sarepta Therapeutics Inc",
       "ticker": "SRPT",
       "asset_type": "Equity",
-      "weight": 0.02478469,
+      "weight": 0.02447133,
       "cusip": "803607100",
       "company": "cusip:803607100"
     },
@@ -249,14 +249,14 @@
       "name": "Invesco Government & Agency Portfolio",
       "ticker": "AGPXX",
       "asset_type": "Money Market Fund, Taxable",
-      "weight": 0.00067037,
+      "weight": 0.0006742,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "USD",
       "asset_type": "Currency",
-      "weight": 1.308e-05,
+      "weight": 1.316e-05,
       "company": null
     },
     {

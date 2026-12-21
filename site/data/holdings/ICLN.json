@@ -1,7 +1,7 @@
 {
   "ticker": "ICLN",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:46.253478+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-21T19:51:36.946633+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/239738/ishares-global-clean-energy-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "NEXTPOWER INC",
       "ticker": "NXT",
       "asset_type": "Equity",
-      "weight": 0.0788,
+      "weight": 0.0797,
       "location": "United States",
       "company": "cusip:65290E101"
     },
@@ -17,7 +17,7 @@
       "name": "FIRST SOLAR",
       "ticker": "FSLR",
       "asset_type": "Equity",
-      "weight": 0.0753,
+      "weight": 0.0762,
       "location": "United States",
       "company": "cusip:336433107"
     },
@@ -25,7 +25,7 @@
       "name": "IBERDROLA",
       "ticker": "IBE",
       "asset_type": "Equity",
-      "weight": 0.0731,
+      "weight": 0.0736,
       "location": "Spain",
       "company": "cusip:B288C9908"
     },
@@ -33,7 +33,7 @@
       "name": "BLOOM ENERGY CLASS A",
       "ticker": "BE",
       "asset_type": "Equity",
-      "weight": 0.0667,
+      "weight": 0.0671,
       "location": "United States",
       "company": "cusip:093712107"
     },
@@ -41,7 +41,7 @@
       "name": "CHINA YANGTZE POWER LTD A",
       "ticker": "600900",
       "asset_type": "Equity",
-      "weight": 0.0609,
+      "weight": 0.0612,
       "location": "China",
       "company": "name:china yangtze power@china"
     },
@@ -49,7 +49,7 @@
       "name": "AXIA ENERGIA SA",
       "ticker": "AXIA3",
       "asset_type": "Equity",
-      "weight": 0.0422,
+      "weight": 0.042,
       "location": "Brazil",
       "company": "cusip:P22835113"
     },
@@ -57,31 +57,31 @@
       "name": "ORMAT TECH INC",
       "ticker": "ORA",
       "asset_type": "Equity",
-      "weight": 0.0312,
+      "weight": 0.0315,
       "location": "United States",
       "company": "cusip:686688102"
-    },
-    {
-      "name": "VESTAS WIND SYSTEMS",
-      "ticker": "VWS",
-      "asset_type": "Equity",
-      "weight": 0.0292,
-      "location": "Denmark",
-      "company": "name:vestas wind systems@denmark"
     },
     {
       "name": "CHUBU ELECTRIC POWER INC",
       "ticker": "9502",
       "asset_type": "Equity",
-      "weight": 0.0292,
+      "weight": 0.0295,
       "location": "Japan",
       "company": "name:chubu electric power@japan"
+    },
+    {
+      "name": "VESTAS WIND SYSTEMS",
+      "ticker": "VWS",
+      "asset_type": "Equity",
+      "weight": 0.0287,
+      "location": "Denmark",
+      "company": "name:vestas wind systems@denmark"
     },
     {
       "name": "ENLIGHT RENEWABLE ENERGY",
       "ticker": "ENLT",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0272,
       "location": "Israel",
       "company": "cusip:M4056D110"
     },
@@ -89,7 +89,7 @@
       "name": "EDP ENERGIAS DE PORTUGAL",
       "ticker": "EDP",
       "asset_type": "Equity",
-      "weight": 0.0236,
+      "weight": 0.0238,
       "location": "Portugal",
       "company": "cusip:X67925119"
     },
@@ -97,9 +97,17 @@
       "name": "CLEARWAY ENERGY INC CLASS C",
       "ticker": "CWEN",
       "asset_type": "Equity",
-      "weight": 0.0223,
+      "weight": 0.0226,
       "location": "United States",
       "company": "cusip:18539C204"
+    },
+    {
+      "name": "ENPHASE ENERGY",
+      "ticker": "ENPH",
+      "asset_type": "Equity",
+      "weight": 0.0223,
+      "location": "United States",
+      "company": "cusip:29355A107"
     },
     {
       "name": "EQUATORIAL SA",
@@ -110,18 +118,10 @@
       "company": "name:equatorial@brazil"
     },
     {
-      "name": "ENPHASE ENERGY",
-      "ticker": "ENPH",
-      "asset_type": "Equity",
-      "weight": 0.0218,
-      "location": "United States",
-      "company": "cusip:29355A107"
-    },
-    {
       "name": "SUZLON ENERGY",
       "ticker": "SUZLON",
       "asset_type": "Equity",
-      "weight": 0.0187,
+      "weight": 0.0185,
       "location": "India",
       "company": "name:suzlon energy@india"
     },
@@ -129,7 +129,7 @@
       "name": "ORSTED A/S",
       "ticker": "ORSTED",
       "asset_type": "Equity",
-      "weight": 0.0179,
+      "weight": 0.018,
       "location": "Denmark",
       "company": "name:orsted@denmark"
     },
@@ -137,17 +137,9 @@
       "name": "NORDEX",
       "ticker": "NDX1",
       "asset_type": "Equity",
-      "weight": 0.015,
+      "weight": 0.0151,
       "location": "Germany",
       "company": "name:nordex@germany"
-    },
-    {
-      "name": "WAAREE ENERGIES LTD",
-      "ticker": "WAAREEENER",
-      "asset_type": "Equity",
-      "weight": 0.0145,
-      "location": "India",
-      "company": "name:waaree energies@india"
     },
     {
       "name": "HUADIAN NEW ENERGY GROUP A",
@@ -158,6 +150,14 @@
       "company": "name:huadian new energy group@china"
     },
     {
+      "name": "WAAREE ENERGIES LTD",
+      "ticker": "WAAREEENER",
+      "asset_type": "Equity",
+      "weight": 0.0134,
+      "location": "India",
+      "company": "name:waaree energies@india"
+    },
+    {
       "name": "SUNGROW POWER SUPPLY LTD A",
       "ticker": "300274",
       "asset_type": "Equity",
@@ -166,7 +166,7 @@
       "company": "name:sungrow power supply@china"
     },
     {
-      "name": "HUANENG LANCANG RIVER HYDROPOWER I",
+      "name": "HUANENG LANCANG RIVER HYDROPOWER A",
       "ticker": "600025",
       "asset_type": "Equity",
       "weight": 0.0123,
@@ -177,9 +177,17 @@
       "name": "PLUG POWER",
       "ticker": "PLUG",
       "asset_type": "Equity",
-      "weight": 0.0114,
+      "weight": 0.0121,
       "location": "United States",
       "company": "cusip:72919P202"
+    },
+    {
+      "name": "SOLAREDGE TECHNOLOGIES INC",
+      "ticker": "SEDG",
+      "asset_type": "Equity",
+      "weight": 0.0103,
+      "location": "United States",
+      "company": "cusip:83417M104"
     },
     {
       "name": "ENERGISA UNITS",
@@ -198,26 +206,18 @@
       "company": "cusip:B4Q2TX906"
     },
     {
-      "name": "SOLAREDGE TECHNOLOGIES INC",
-      "ticker": "SEDG",
-      "asset_type": "Equity",
-      "weight": 0.0094,
-      "location": "United States",
-      "company": "cusip:83417M104"
-    },
-    {
       "name": "DORAL GROUP RENEWABLE ENERGY RESOU",
       "ticker": "DORL",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.0092,
       "location": "Israel",
-      "company": "cusip:M2841E104"
+      "company": "cusip:FDS18B4V0"
     },
     {
       "name": "SHOALS TECHNOLOGIES GROUP CLASS A",
       "ticker": "SHLS",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0089,
       "location": "United States",
       "company": "cusip:82489W107"
     },
@@ -233,25 +233,33 @@
       "name": "EDP RENEWABLES SA",
       "ticker": "EDPR",
       "asset_type": "Equity",
-      "weight": 0.0086,
+      "weight": 0.0087,
       "location": "Portugal",
       "company": "name:edp renewables@portugal"
-    },
-    {
-      "name": "CHINA THREE GORGES RENEWABLES(GROU",
-      "ticker": "600905",
-      "asset_type": "Equity",
-      "weight": 0.0083,
-      "location": "China",
-      "company": "name:china three gorges renewables grou@china"
     },
     {
       "name": "SICHUAN CHUANTOU ENERGY LTD A",
       "ticker": "600674",
       "asset_type": "Equity",
-      "weight": 0.0082,
+      "weight": 0.0083,
       "location": "China",
       "company": "name:sichuan chuantou energy@china"
+    },
+    {
+      "name": "CHINA THREE GORGES RENEWABLES(GROU",
+      "ticker": "600905",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "location": "China",
+      "company": "name:china three gorges renewables grou@china"
+    },
+    {
+      "name": "BROOKFIELD RENEWABLE SUBORDINATE V",
+      "ticker": "BEPC",
+      "asset_type": "Equity",
+      "weight": 0.0074,
+      "location": "Canada",
+      "company": "cusip:11285B108"
     },
     {
       "name": "LONGI GREEN ENERGY TECHNOLOGY A",
@@ -262,44 +270,20 @@
       "company": "name:longi green energy technology@china"
     },
     {
-      "name": "GREEN PLAINS",
-      "ticker": "GPRE",
-      "asset_type": "Equity",
-      "weight": 0.0072,
-      "location": "United States",
-      "company": "name:green plains@united states"
-    },
-    {
-      "name": "BROOKFIELD RENEWABLE SUBORDINATE V",
-      "ticker": "BEPC",
-      "asset_type": "Equity",
-      "weight": 0.0071,
-      "location": "Canada",
-      "company": "cusip:11285B108"
-    },
-    {
       "name": "DOOSAN FUEL CELL LTD",
       "ticker": "336260",
       "asset_type": "Equity",
-      "weight": 0.007,
+      "weight": 0.0072,
       "location": "Korea (South)",
       "company": "name:doosan fuel cell@south korea"
     },
     {
-      "name": "PREMIER ENERGIES LTD",
-      "ticker": "PREMIERENE",
+      "name": "GREEN PLAINS",
+      "ticker": "GPRE",
       "asset_type": "Equity",
-      "weight": 0.007,
-      "location": "India",
-      "company": "name:premier energies@india"
-    },
-    {
-      "name": "NHPC LTD",
-      "ticker": "NHPC",
-      "asset_type": "Equity",
-      "weight": 0.0066,
-      "location": "India",
-      "company": "name:nhpc@india"
+      "weight": 0.0068,
+      "location": "United States",
+      "company": "name:green plains@united states"
     },
     {
       "name": "ENGIE BRASIL ENERGIA SA",
@@ -310,10 +294,26 @@
       "company": "name:engie brasil energia@brazil"
     },
     {
+      "name": "NHPC LTD",
+      "ticker": "NHPC",
+      "asset_type": "Equity",
+      "weight": 0.0066,
+      "location": "India",
+      "company": "name:nhpc@india"
+    },
+    {
+      "name": "PREMIER ENERGIES LTD",
+      "ticker": "PREMIERENE",
+      "asset_type": "Equity",
+      "weight": 0.0065,
+      "location": "India",
+      "company": "name:premier energies@india"
+    },
+    {
       "name": "CPFL ENERGIA",
       "ticker": "CPFE3",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.006,
       "location": "Brazil",
       "company": "name:cpfl energia@brazil"
     },
@@ -329,9 +329,17 @@
       "name": "VERBUND AG",
       "ticker": "VER",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0052,
       "location": "Austria",
       "company": "cusip:A91460104"
+    },
+    {
+      "name": "O.Y. NOFAR ENERGY",
+      "ticker": "NOFR",
+      "asset_type": "Equity",
+      "weight": 0.005,
+      "location": "Israel",
+      "company": "cusip:M7622L102"
     },
     {
       "name": "XINJIANG GOLDWIND SCIENCE AND TECH",
@@ -342,18 +350,18 @@
       "company": "name:xinjiang goldwind science and tech@china"
     },
     {
-      "name": "O.Y. NOFAR ENERGY",
-      "ticker": "NOFR",
-      "asset_type": "Equity",
-      "weight": 0.0049,
-      "location": "Israel",
-      "company": "cusip:M7622L102"
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
+      "weight": 0.0047,
+      "location": "United States",
+      "company": null
     },
     {
       "name": "ARRAY TECHNOLOGIES INC",
       "ticker": "ARRY",
       "asset_type": "Equity",
-      "weight": 0.0048,
+      "weight": 0.0047,
       "location": "United States",
       "company": "cusip:04271T100"
     },
@@ -377,7 +385,7 @@
       "name": "INOX WIND",
       "ticker": "INOXWIND",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0039,
       "location": "India",
       "company": "name:inox wind@india"
     },
@@ -393,25 +401,33 @@
       "name": "SMA SOLAR TECHNOLOGY AG",
       "ticker": "S92",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0038,
       "location": "Germany",
       "company": "cusip:D7008K108"
-    },
-    {
-      "name": "JINKO SOLAR LTD A",
-      "ticker": "688223",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "location": "China",
-      "company": "isin:CNE100005R96"
     },
     {
       "name": "ENERGIX RENEWABLE ENERGIES LTD",
       "ticker": "ENRG",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0038,
       "location": "Israel",
       "company": "cusip:M4047G115"
+    },
+    {
+      "name": "GUANGXI GUIGUAN ELECTRIC POWER LTD",
+      "ticker": "600236",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "location": "China",
+      "company": "name:guangxi guiguan electric power@china"
+    },
+    {
+      "name": "JINKO SOLAR LTD A",
+      "ticker": "688223",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "location": "China",
+      "company": "isin:CNE100005R96"
     },
     {
       "name": "CENTRAL AI TECHNOLOGY GROUP",
@@ -422,36 +438,12 @@
       "company": "name:central ai technology group@hong kong"
     },
     {
-      "name": "GUANGXI GUIGUAN ELECTRIC POWER LTD",
-      "ticker": "600236",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "location": "China",
-      "company": "name:guangxi guiguan electric power@china"
-    },
-    {
-      "name": "BARITO RENEWABLES ENERGY",
-      "ticker": "BREN",
-      "asset_type": "Equity",
-      "weight": 0.0033,
-      "location": "Indonesia",
-      "company": "name:barito renewables energy@indonesia"
-    },
-    {
       "name": "CHINA SOUTHERN POWER GRID ENERGY S",
       "ticker": "600995",
       "asset_type": "Equity",
-      "weight": 0.0033,
+      "weight": 0.0034,
       "location": "China",
       "company": "name:china southern power grid energy@china"
-    },
-    {
-      "name": "REX AMERICAN RESOURCES",
-      "ticker": "REX",
-      "asset_type": "Equity",
-      "weight": 0.0033,
-      "location": "United States",
-      "company": "cusip:761624105"
     },
     {
       "name": "ERG",
@@ -462,27 +454,35 @@
       "company": "name:erg@italy"
     },
     {
-      "name": "SUZHOU MAXWELL TECHNOLOGIES LTD A",
-      "ticker": "300751",
+      "name": "REX AMERICAN RESOURCES",
+      "ticker": "REX",
       "asset_type": "Equity",
-      "weight": 0.0032,
-      "location": "China",
-      "company": "name:suzhou maxwell technologies@china"
+      "weight": 0.0033,
+      "location": "United States",
+      "company": "cusip:761624105"
     },
     {
       "name": "GEVO",
       "ticker": "GEVO",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0031,
       "location": "United States",
       "company": "cusip:374396406"
     },
     {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.0029,
-      "location": "United States",
+      "name": "SUZHOU MAXWELL TECHNOLOGIES LTD A",
+      "ticker": "300751",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "location": "China",
+      "company": "name:suzhou maxwell technologies@china"
+    },
+    {
+      "name": "IDR CASH",
+      "ticker": "IDR",
+      "asset_type": "Cash",
+      "weight": 0.0031,
+      "location": "Indonesia",
       "company": null
     },
     {
@@ -497,17 +497,9 @@
       "name": "TSEC CORP",
       "ticker": "6443",
       "asset_type": "Equity",
-      "weight": 0.0027,
+      "weight": 0.0028,
       "location": "Taiwan",
       "company": "cusip:Y89777109"
-    },
-    {
-      "name": "HD HYUNDAI ENERGY SOLUTIONS LTD",
-      "ticker": "322000",
-      "asset_type": "Equity",
-      "weight": 0.0025,
-      "location": "Korea (South)",
-      "company": "cusip:Y3R1F3103"
     },
     {
       "name": "AUREN ENERGIA SA",
@@ -516,6 +508,14 @@
       "weight": 0.0025,
       "location": "Brazil",
       "company": "name:auren energia@brazil"
+    },
+    {
+      "name": "HD HYUNDAI ENERGY SOLUTIONS LTD",
+      "ticker": "322000",
+      "asset_type": "Equity",
+      "weight": 0.0025,
+      "location": "Korea (South)",
+      "company": "cusip:Y3R1F3103"
     },
     {
       "name": "NTPC GREEN ENERGY LTD",
@@ -542,22 +542,6 @@
       "company": "name:century iron and steel industrial@taiwan"
     },
     {
-      "name": "SHANGHAI AIKO SOLAR ENERGY LTD A",
-      "ticker": "600732",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "location": "China",
-      "company": "name:shanghai aiko solar energy@china"
-    },
-    {
-      "name": "VERBIO",
-      "ticker": "VBK",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "location": "Germany",
-      "company": "name:verbio@germany"
-    },
-    {
       "name": "CORPORACION ACCIONA ENERGIAS RENOV",
       "ticker": "ANE",
       "asset_type": "Equity",
@@ -569,22 +553,31 @@
       "name": "ENEL AMERICAS SA",
       "ticker": "ENELAM",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.0022,
       "location": "Chile",
       "company": "name:enel americas@chile"
     },
     {
-      "name": "MSCI EMER MKT INDEX (ICE) MAR 27",
-      "ticker": "MESH7",
-      "asset_type": "Futures",
-      "weight": 0.0,
-      "company": null
+      "name": "SHANGHAI AIKO SOLAR ENERGY LTD A",
+      "ticker": "600732",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "location": "China",
+      "company": "name:shanghai aiko solar energy@china"
+    },
+    {
+      "name": "VERBIO",
+      "ticker": "VBK",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "location": "Germany",
+      "company": "name:verbio@germany"
     },
     {
       "name": "MESHEK ENERGY RENEWABLE ENERGIES L",
       "ticker": "MSKE",
       "asset_type": "Equity",
-      "weight": 0.0019,
+      "weight": 0.002,
       "location": "Israel",
       "company": "name:meshek energy renewable energies@israel"
     },
@@ -597,14 +590,6 @@
       "company": "name:energy absolute non voting dr pcl@thailand"
     },
     {
-      "name": "TRINA SOLAR A",
-      "ticker": "688599",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "location": "China",
-      "company": "name:trina solar@china"
-    },
-    {
       "name": "SCATEC SOLAR",
       "ticker": "SCATC",
       "asset_type": "Equity",
@@ -613,12 +598,11 @@
       "company": "cusip:R7562P100"
     },
     {
-      "name": "CECEP WIND-POWER CORP A",
-      "ticker": "601016",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "location": "China",
-      "company": "name:cecep wind power@china"
+      "name": "MSCI EMER MKT INDEX (ICE) MAR 27",
+      "ticker": "MESH7",
+      "asset_type": "Futures",
+      "weight": 0.0,
+      "company": null
     },
     {
       "name": "JINKO HOLDINGS ADS REP",
@@ -629,12 +613,20 @@
       "company": "cusip:47759T100"
     },
     {
-      "name": "SHENZHEN S.C NEW ENERGY TECHNOLOGY",
-      "ticker": "300724",
+      "name": "TRINA SOLAR A",
+      "ticker": "688599",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0017,
       "location": "China",
-      "company": "name:shenzhen sc new energy technology@china"
+      "company": "name:trina solar@china"
+    },
+    {
+      "name": "CECEP WIND-POWER CORP A",
+      "ticker": "601016",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "location": "China",
+      "company": "name:cecep wind power@china"
     },
     {
       "name": "CANADIAN SOLAR",
@@ -643,6 +635,14 @@
       "weight": 0.0016,
       "location": "China",
       "company": "cusip:136635109"
+    },
+    {
+      "name": "SHENZHEN S.C NEW ENERGY TECHNOLOGY",
+      "ticker": "300724",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "location": "China",
+      "company": "name:shenzhen sc new energy technology@china"
     },
     {
       "name": "JA SOLAR TECHNOLOGY LTD A",
@@ -661,14 +661,6 @@
       "company": "name:dajin heavy industry@china"
     },
     {
-      "name": "MING YANG SMART ENERGY GROUP LTD A",
-      "ticker": "601615",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "location": "China",
-      "company": "name:ming yang smart energy group@china"
-    },
-    {
       "name": "CECEP SOLAR ENERGY LTD A",
       "ticker": "000591",
       "asset_type": "Equity",
@@ -677,10 +669,18 @@
       "company": "name:cecep solar energy@china"
     },
     {
+      "name": "MING YANG SMART ENERGY GROUP LTD A",
+      "ticker": "601615",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "location": "China",
+      "company": "name:ming yang smart energy group@china"
+    },
+    {
       "name": "GINLONG TECHNOLOGIES A",
       "ticker": "300763",
       "asset_type": "Equity",
-      "weight": 0.0015,
+      "weight": 0.0014,
       "location": "China",
       "company": "name:ginlong technologies@china"
     },
@@ -696,16 +696,9 @@
       "name": "T1 ENERGY",
       "ticker": "TE",
       "asset_type": "Equity",
-      "weight": 0.0013,
+      "weight": 0.0012,
       "location": "United States",
       "company": "cusip:35834F104"
-    },
-    {
-      "name": "S&P500 EMINI MAR 27",
-      "ticker": "ESH7",
-      "asset_type": "Futures",
-      "weight": 0.0,
-      "company": null
     },
     {
       "name": "GREEN DEVELOPMENT ELECTRICITY GROU",
@@ -714,6 +707,13 @@
       "weight": 0.0012,
       "location": "China",
       "company": "name:green development electricity grou@china"
+    },
+    {
+      "name": "S&P500 EMINI MAR 27",
+      "ticker": "ESH7",
+      "asset_type": "Futures",
+      "weight": 0.0,
+      "company": null
     },
     {
       "name": "ZHEJIANG PROVINCIAL NEW ENERGY INV",
@@ -740,14 +740,6 @@
       "company": "name:titan wind energy suzhou@china"
     },
     {
-      "name": "BRL CASH",
-      "ticker": "BRL",
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "location": "Brazil",
-      "company": null
-    },
-    {
       "name": "JIANGSU GOODWE POWER SUPPLY TECHNO",
       "ticker": "688390",
       "asset_type": "Equity",
@@ -756,20 +748,20 @@
       "company": "name:jiangsu goodwe power supply techno@china"
     },
     {
-      "name": "GCL SYSTEM INTEGRATION TECHNOLOGY",
-      "ticker": "002506",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "location": "China",
-      "company": "name:gcl system integration technology@china"
-    },
-    {
       "name": "JIAZE RENEWABLES CORP LTD A",
       "ticker": "601619",
       "asset_type": "Equity",
       "weight": 0.0009,
       "location": "China",
       "company": "name:jiaze renewables@china"
+    },
+    {
+      "name": "GCL SYSTEM INTEGRATION TECHNOLOGY",
+      "ticker": "002506",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "China",
+      "company": "name:gcl system integration technology@china"
     },
     {
       "name": "SHANGHAI ELECTRIC WIND POWER GROUP",
@@ -783,7 +775,7 @@
       "name": "RISEN ENERGY LTD A",
       "ticker": "300118",
       "asset_type": "Equity",
-      "weight": 0.0008,
+      "weight": 0.0007,
       "location": "China",
       "company": "name:risen energy@china"
     },
@@ -823,17 +815,9 @@
       "name": "CW ENERJI MUHENDISLIK TICARET VE S",
       "ticker": "CWENE.E",
       "asset_type": "Equity",
-      "weight": 0.0007,
+      "weight": 0.0006,
       "location": "Turkey",
       "company": "name:cw enerji muhendislik ticaret ve@turkey"
-    },
-    {
-      "name": "HAINAN DRINDA NEW ENERGY TECHNOLOG",
-      "ticker": "002865",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "location": "China",
-      "company": "name:hainan drinda new energy technolog@china"
     },
     {
       "name": "HOYMILES POWER ELECTRONICS INC A",
@@ -844,20 +828,20 @@
       "company": "name:hoymiles power electronics@china"
     },
     {
-      "name": "EUR CASH",
-      "ticker": "EUR",
+      "name": "BRL CASH",
+      "ticker": "BRL",
       "asset_type": "Cash",
-      "weight": 0.0004,
-      "location": "European Union",
+      "weight": 0.0006,
+      "location": "Brazil",
       "company": null
     },
     {
-      "name": "DKK CASH",
-      "ticker": "DKK",
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "location": "Denmark",
-      "company": null
+      "name": "HAINAN DRINDA NEW ENERGY TECHNOLOG",
+      "ticker": "002865",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "location": "China",
+      "company": "name:hainan drinda new energy technolog@china"
     },
     {
       "name": "CASH COLLATERAL USD HBCFT",
@@ -876,11 +860,11 @@
       "company": null
     },
     {
-      "name": "CAD CASH",
-      "ticker": "CAD",
+      "name": "DKK CASH",
+      "ticker": "DKK",
       "asset_type": "Cash",
-      "weight": 0.0002,
-      "location": "Canada",
+      "weight": 0.0001,
+      "location": "Denmark",
       "company": null
     },
     {
@@ -892,27 +876,11 @@
       "company": "name:margun enerji uretim sanayi tica@turkey"
     },
     {
-      "name": "JPY CASH",
-      "ticker": "JPY",
+      "name": "CAD CASH",
+      "ticker": "CAD",
       "asset_type": "Cash",
       "weight": 0.0001,
-      "location": "Japan",
-      "company": null
-    },
-    {
-      "name": "KRW CASH",
-      "ticker": "KRW",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Korea (South)",
-      "company": null
-    },
-    {
-      "name": "ILS CASH",
-      "ticker": "ILS",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Israel",
+      "location": "Canada",
       "company": null
     },
     {
@@ -932,11 +900,11 @@
       "company": null
     },
     {
-      "name": "CNH CASH",
-      "ticker": "CNH",
+      "name": "KRW CASH",
+      "ticker": "KRW",
       "asset_type": "Cash",
       "weight": 0.0,
-      "location": "China",
+      "location": "Korea (South)",
       "company": null
     },
     {
@@ -996,12 +964,12 @@
       "company": null
     },
     {
-      "name": "BARITO RENEWABLES ENERGY",
-      "ticker": "BREN",
-      "asset_type": "Equity",
+      "name": "KRW/USD",
+      "ticker": "KRW",
+      "asset_type": "FX",
       "weight": 0.0,
-      "location": "Indonesia",
-      "company": "name:barito renewables energy@indonesia"
+      "location": "United States",
+      "company": null
     },
     {
       "name": "ZHEJIANG AKCOME NEW ENERGY TECHNOL",
@@ -1012,11 +980,11 @@
       "company": "name:zhejiang akcome new energy technol@china"
     },
     {
-      "name": "IDR CASH",
-      "ticker": "IDR",
-      "asset_type": "Cash",
+      "name": "BRL/USD",
+      "ticker": "BRL",
+      "asset_type": "FX",
       "weight": 0.0,
-      "location": "Indonesia",
+      "location": "United States",
       "company": null
     },
     {
@@ -1028,10 +996,154 @@
       "company": null
     },
     {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CNH/USD",
+      "ticker": "CNH",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "DKK/USD",
+      "ticker": "DKK",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "ILS/USD",
+      "ticker": "ILS",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "DKK/USD",
+      "ticker": "DKK",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "ILS/USD",
+      "ticker": "ILS",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CNH/USD",
+      "ticker": "CNH",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "BRL/USD",
+      "ticker": "BRL",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY CASH",
+      "ticker": "JPY",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "Japan",
+      "company": null
+    },
+    {
+      "name": "EUR CASH",
+      "ticker": "EUR",
+      "asset_type": "Cash",
+      "weight": -0.0002,
+      "location": "European Union",
+      "company": null
+    },
+    {
+      "name": "ILS CASH",
+      "ticker": "ILS",
+      "asset_type": "Cash",
+      "weight": -0.0002,
+      "location": "Israel",
+      "company": null
+    },
+    {
+      "name": "INR CASH",
+      "ticker": "INR",
+      "asset_type": "Cash",
+      "weight": -0.0002,
+      "location": "India",
+      "company": null
+    },
+    {
+      "name": "CNH CASH",
+      "ticker": "CNH",
+      "asset_type": "Cash",
+      "weight": -0.0007,
+      "location": "China",
+      "company": null
+    },
+    {
       "name": "USD CASH",
       "ticker": "USD",
       "asset_type": "Cash",
-      "weight": -0.0023,
+      "weight": -0.0053,
       "location": "United States",
       "company": null
     }

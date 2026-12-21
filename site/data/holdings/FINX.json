@@ -1,10 +1,474 @@
 {
   "ticker": "FINX",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:41.728859+00:00",
+  "as_of": "2026-12-18",
+  "fetched_at": "2026-12-21T19:51:26.481777+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/finx_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "PAYPAL HOLDINGS INC",
+      "ticker": "PYPL",
+      "asset_type": "Equity",
+      "weight": 0.0789,
+      "sedol": "BYW36M8",
+      "company": "cusip:70450Y103"
+    },
+    {
+      "name": "BLOCK INC",
+      "ticker": "XYZ",
+      "asset_type": "Equity",
+      "weight": 0.0744,
+      "sedol": "BYNZGK1",
+      "company": "cusip:852234103"
+    },
+    {
+      "name": "ROBINHOOD MARKETS INC - A",
+      "ticker": "HOOD",
+      "asset_type": "Equity",
+      "weight": 0.0618,
+      "sedol": "BP0TQN6",
+      "company": "cusip:770700102"
+    },
+    {
+      "name": "FISERV INC",
+      "ticker": "FISV",
+      "asset_type": "Equity",
+      "weight": 0.0521,
+      "sedol": "2342034",
+      "company": "cusip:337738108"
+    },
+    {
+      "name": "GLOBAL PAYMENTS INC",
+      "ticker": "GPN",
+      "asset_type": "Equity",
+      "weight": 0.0507,
+      "sedol": "2712013",
+      "company": "cusip:37940X102"
+    },
+    {
+      "name": "ADYEN NV",
+      "ticker": "ADYEN NA",
+      "asset_type": "Equity",
+      "weight": 0.0414,
+      "sedol": "BZ1HM42",
+      "company": "cusip:N3501V104"
+    },
+    {
+      "name": "AFFIRM HOLDINGS INC",
+      "ticker": "AFRM",
+      "asset_type": "Equity",
+      "weight": 0.0412,
+      "sedol": "BMF9NM8",
+      "company": "cusip:00827B106"
+    },
+    {
+      "name": "SS&C TECHNOLOGIES HOLDINGS",
+      "ticker": "SSNC",
+      "asset_type": "Equity",
+      "weight": 0.0409,
+      "sedol": "B58YSC6",
+      "company": "name:ss c technologies holdings"
+    },
+    {
+      "name": "INTUIT INC",
+      "ticker": "INTU",
+      "asset_type": "Equity",
+      "weight": 0.0404,
+      "sedol": "2459020",
+      "company": "cusip:461202103"
+    },
+    {
+      "name": "TOAST INC-CLASS A",
+      "ticker": "TOST",
+      "asset_type": "Equity",
+      "weight": 0.0356,
+      "sedol": "BP6D7B7",
+      "company": "cusip:888787108"
+    },
+    {
+      "name": "SOFI TECHNOLOGIES INC",
+      "ticker": "SOFI",
+      "asset_type": "Equity",
+      "weight": 0.0345,
+      "sedol": "BM8J4C2",
+      "company": "cusip:83406F102"
+    },
+    {
+      "name": "COINBASE GLOBAL INC -CLASS A",
+      "ticker": "COIN",
+      "asset_type": "Equity",
+      "weight": 0.031,
+      "sedol": "BMC9P69",
+      "company": "cusip:19260Q107"
+    },
+    {
+      "name": "WISE GROUP PLC-CL A",
+      "ticker": "WISE LN",
+      "asset_type": "Equity",
+      "weight": 0.0253,
+      "sedol": "BQKY081",
+      "company": "name:wise group"
+    },
+    {
+      "name": "FIDELITY NATIONAL INFO SERVICES",
+      "ticker": "FIS",
+      "asset_type": "Equity",
+      "weight": 0.0244,
+      "sedol": "2769796",
+      "company": "cusip:31620M106"
+    },
+    {
+      "name": "GUIDEWIRE SOFTWARE INC",
+      "ticker": "GWRE",
+      "asset_type": "Equity",
+      "weight": 0.0234,
+      "sedol": "B7JYSG3",
+      "company": "cusip:40171V100"
+    },
+    {
+      "name": "JACK HENRY & ASSOCIATES INC",
+      "ticker": "JKHY",
+      "asset_type": "Equity",
+      "weight": 0.0226,
+      "sedol": "2469193",
+      "company": "name:jack henry associates"
+    },
+    {
+      "name": "CIRCLE INTERNET GROUP INC",
+      "ticker": "CRCL",
+      "asset_type": "Equity",
+      "weight": 0.0204,
+      "sedol": "BL6K237",
+      "company": "cusip:172573107"
+    },
+    {
+      "name": "XERO LTD",
+      "ticker": "XRO AU",
+      "asset_type": "Equity",
+      "weight": 0.0187,
+      "sedol": "B8P4LP4",
+      "company": "name:xero"
+    },
+    {
+      "name": "PAYPAY CORP",
+      "ticker": "PAYP",
+      "asset_type": "Equity",
+      "weight": 0.0187,
+      "sedol": "BVCHTQ4",
+      "company": "cusip:70450C101"
+    },
+    {
+      "name": "HEALTHEQUITY INC",
+      "ticker": "HQY",
+      "asset_type": "Equity",
+      "weight": 0.0175,
+      "sedol": "BP8XZL1",
+      "company": "cusip:42226A107"
+    },
+    {
+      "name": "HUT 8 CORP",
+      "ticker": "HUT CN",
+      "asset_type": "Equity",
+      "weight": 0.0146,
+      "sedol": "BQQ8805",
+      "company": "cusip:44812J104"
+    },
+    {
+      "name": "RIOT PLATFORMS INC",
+      "ticker": "RIOT",
+      "asset_type": "Equity",
+      "weight": 0.0144,
+      "sedol": "BD9F675",
+      "company": "cusip:767292105"
+    },
+    {
+      "name": "BILL HOLDINGS INC",
+      "ticker": "BILL",
+      "asset_type": "Equity",
+      "weight": 0.0126,
+      "sedol": "BKDS4H5",
+      "company": "cusip:090043100"
+    },
+    {
+      "name": "KLARNA GROUP PLC",
+      "ticker": "KLAR",
+      "asset_type": "Equity",
+      "weight": 0.012,
+      "sedol": "BMHVL51",
+      "company": "cusip:G5279N105"
+    },
+    {
+      "name": "TEMENOS AG - REG",
+      "ticker": "TEMN SW",
+      "asset_type": "Equity",
+      "weight": 0.0119,
+      "sedol": "7147892",
+      "company": "name:temenos ag reg"
+    },
+    {
+      "name": "SEZZLE INC",
+      "ticker": "SEZL",
+      "asset_type": "Equity",
+      "weight": 0.0112,
+      "sedol": "BQC4R22",
+      "company": "name:sezzle"
+    },
+    {
+      "name": "NEXI SPA",
+      "ticker": "NEXI IM",
+      "asset_type": "Equity",
+      "weight": 0.0111,
+      "sedol": "BJ1F880",
+      "company": "name:nexi"
+    },
+    {
+      "name": "VIRTU FINANCIAL INC-CLASS A",
+      "ticker": "VIRT",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "sedol": "BWTVWD4",
+      "company": "name:virtu financial"
+    },
+    {
+      "name": "ACI WORLDWIDE INC",
+      "ticker": "ACIW",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "sedol": "2889155",
+      "company": "cusip:004498101"
+    },
+    {
+      "name": "CORE SCIENTIFIC INC",
+      "ticker": "CORZ",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "sedol": "BN70TG2",
+      "company": "cusip:21874A106"
+    },
+    {
+      "name": "HUB24 LTD",
+      "ticker": "HUB AU",
+      "asset_type": "Equity",
+      "weight": 0.0077,
+      "sedol": "BD4T5X1",
+      "company": "name:hub24"
+    },
+    {
+      "name": "BULLISH",
+      "ticker": "BLSH",
+      "asset_type": "Equity",
+      "weight": 0.0075,
+      "sedol": "BV6KVT6",
+      "company": "cusip:G16910120"
+    },
+    {
+      "name": "KAKAOPAY CORP",
+      "ticker": "377300 KS",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "sedol": "BP8ZCS3",
+      "company": "name:kakaopay"
+    },
+    {
+      "name": "SHIFT4 PAYMENTS INC-CLASS A",
+      "ticker": "FOUR",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "sedol": "BLF0L75",
+      "company": "cusip:82452J109"
+    },
+    {
+      "name": "LEMONADE INC",
+      "ticker": "LMND",
+      "asset_type": "Equity",
+      "weight": 0.0068,
+      "sedol": "BMGNTQ5",
+      "company": "cusip:52567D107"
+    },
+    {
+      "name": "CIPHER DIGITAL INC",
+      "ticker": "CIFR",
+      "asset_type": "Equity",
+      "weight": 0.0065,
+      "sedol": "BMZ8604",
+      "company": "cusip:17253J106"
+    },
+    {
+      "name": "FLYWIRE CORP-VOTING",
+      "ticker": "FLYW",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "sedol": "BMBP1Q0",
+      "company": "cusip:302492103"
+    },
+    {
+      "name": "PAYONEER GLOBAL INC",
+      "ticker": "PAYO",
+      "asset_type": "Equity",
+      "weight": 0.0051,
+      "sedol": "BLSPX60",
+      "company": "cusip:70451X104"
+    },
+    {
+      "name": "PAYMENTUS HOLDINGS INC-A",
+      "ticker": "PAY",
+      "asset_type": "Equity",
+      "weight": 0.0046,
+      "sedol": "BMBP1P9",
+      "company": "cusip:70439P108"
+    },
+    {
+      "name": "DLOCAL LTD",
+      "ticker": "DLO",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "BKVF490",
+      "company": "cusip:G29018101"
+    },
+    {
+      "name": "GALAXY DIGITAL INC-A",
+      "ticker": "GLXY",
+      "asset_type": "Equity",
+      "weight": 0.0043,
+      "sedol": "BV97X10",
+      "company": "cusip:36317J209"
+    },
+    {
+      "name": "NCINO INC",
+      "ticker": "NCNO",
+      "asset_type": "Equity",
+      "weight": 0.0042,
+      "sedol": "BMC8TD1",
+      "company": "name:ncino"
+    },
+    {
+      "name": "MARA HOLDINGS INC",
+      "ticker": "MARA",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "BLR7B52",
+      "company": "cusip:565788106"
+    },
+    {
+      "name": "NAYAX LTD",
+      "ticker": "NYAX IT",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "BMXT7N9",
+      "company": "name:nayax"
+    },
+    {
+      "name": "STONECO LTD-A",
+      "ticker": "STNE",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "BGKG6M3",
+      "company": "cusip:G85158106"
+    },
+    {
+      "name": "UPSTART HOLDINGS INC",
+      "ticker": "UPST",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "sedol": "BL53QN5",
+      "company": "cusip:91680M107"
+    },
+    {
+      "name": "HAPPEN INC",
+      "ticker": "HAPN",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "BK95GR4",
+      "company": "cusip:52603A208"
+    },
+    {
+      "name": "ZIP CO LTD",
+      "ticker": "ZIP AU",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "BPP1Y77",
+      "company": "name:zip@australia"
+    },
+    {
+      "name": "WEBULL CORP",
+      "ticker": "BULL",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BQH7NB7",
+      "company": "cusip:G9572D103"
+    },
+    {
+      "name": "HYPERLIQUID STRATEGIES",
+      "ticker": "PURR",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "sedol": "BVLJ392",
+      "company": "cusip:44916Y106"
+    },
+    {
+      "name": "K BANK CO LTD",
+      "ticker": "279570 KS",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BS2C731",
+      "company": "name:k bank"
+    },
+    {
+      "name": "VERTEX INC - CLASS A",
+      "ticker": "VERX",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BMX6DM1",
+      "company": "name:vertex"
+    },
+    {
+      "name": "PAGSEGURO DIGITAL LTD-CL A",
+      "ticker": "PAGS",
+      "asset_type": "Equity",
+      "weight": 0.0026,
+      "sedol": "BFWK4R7",
+      "company": "cusip:G68707101"
+    },
+    {
+      "name": "PAGAYA TECHNOLOGIES LTD -A",
+      "ticker": "PGY",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "sedol": "BQ5J6B6",
+      "company": "name:pagaya technologies"
+    },
+    {
+      "name": "OSL GROUP LTD",
+      "ticker": "863 HK",
+      "asset_type": "Equity",
+      "weight": 0.0019,
+      "sedol": "BKPSJS9",
+      "company": "name:osl group"
+    },
+    {
+      "name": "KEEL INFRASTRUCTURE CORP",
+      "ticker": "KEEL",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "sedol": "BWFJDH3",
+      "company": "cusip:486917107"
+    },
+    {
+      "name": "ETORO GROUP LTD-A",
+      "ticker": "ETOR",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BS491D8",
+      "company": "cusip:G32089107"
+    },
+    {
+      "name": "MITEK SYSTEMS INC",
+      "ticker": "MITK",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "2597072",
+      "company": "name:mitek systems"
+    },
     {
       "name": "IRESS LTD",
       "ticker": "IRE AU",
@@ -12,14 +476,6 @@
       "weight": 0.0015,
       "sedol": "6297497",
       "company": "name:iress"
-    },
-    {
-      "name": "LUFAX HOLDING LTD-ADR",
-      "ticker": "LU",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "BN4KB14",
-      "company": "name:lufax holding"
     },
     {
       "name": "PRIORITY TECHNOLOGY HOLDINGS",
@@ -30,17 +486,25 @@
       "company": "name:priority technology holdings"
     },
     {
+      "name": "LUFAX HOLDING LTD-ADR",
+      "ticker": "LU",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "sedol": "BN4KB14",
+      "company": "name:lufax holding"
+    },
+    {
       "name": "OTHER PAYABLE & RECEIVABLES",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0013,
+      "weight": 0.0012,
       "company": null
     },
     {
       "name": "HYPOPORT SE",
       "ticker": "HYQ GR",
       "asset_type": "Equity",
-      "weight": 0.0013,
+      "weight": 0.0012,
       "sedol": "B28XLF6",
       "company": "name:hypoport"
     },
@@ -56,7 +520,7 @@
       "name": "LENDINGTREE INC",
       "ticker": "TREE",
       "asset_type": "Equity",
-      "weight": 0.0012,
+      "weight": 0.0011,
       "sedol": "BV8TD84",
       "company": "name:lendingtree"
     },
@@ -80,7 +544,7 @@
       "name": "COINSHARES PLC",
       "ticker": "CSHR",
       "asset_type": "Equity",
-      "weight": 0.0009,
+      "weight": 0.0008,
       "sedol": "BS6SC52",
       "company": "name:coinshares"
     },
@@ -93,20 +557,20 @@
       "company": "cusip:091947101"
     },
     {
-      "name": "CHAINCE DIGITAL HOLDINGS INC",
-      "ticker": "CD",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BQMRYT7",
-      "company": "name:chaince digital holdings"
-    },
-    {
       "name": "REPAY HOLDINGS CORP",
       "ticker": "RPAY",
       "asset_type": "Equity",
       "weight": 0.0006,
       "sedol": "BK5TLP3",
-      "company": "cusip:76029L100"
+      "company": "name:repay holdings"
+    },
+    {
+      "name": "CHAINCE DIGITAL HOLDINGS INC",
+      "ticker": "CD",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BQMRYT7",
+      "company": "name:chaince digital holdings"
     },
     {
       "name": "GREEN WORLD FIN TECH SERVICE",
@@ -170,7 +634,7 @@
       "asset_type": "Equity",
       "weight": 0.0001,
       "sedol": "BT6CC06",
-      "company": "name:gemini space station"
+      "company": "cusip:36866J105"
     },
     {
       "name": "EXODUS MOVEMENT INC - A",
@@ -186,470 +650,6 @@
       "asset_type": "Cash",
       "weight": -0.0006,
       "company": null
-    },
-    {
-      "name": "HUB24 LTD",
-      "ticker": "HUB AU",
-      "asset_type": "Equity",
-      "weight": 0.0076,
-      "sedol": "BD4T5X1",
-      "company": "name:hub24"
-    },
-    {
-      "name": "BULLISH",
-      "ticker": "BLSH",
-      "asset_type": "Equity",
-      "weight": 0.0076,
-      "sedol": "BV6KVT6",
-      "company": "cusip:G16910120"
-    },
-    {
-      "name": "CORE SCIENTIFIC INC",
-      "ticker": "CORZ",
-      "asset_type": "Equity",
-      "weight": 0.0073,
-      "sedol": "BN70TG2",
-      "company": "cusip:21874A106"
-    },
-    {
-      "name": "KAKAOPAY CORP",
-      "ticker": "377300 KS",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "BP8ZCS3",
-      "company": "name:kakaopay"
-    },
-    {
-      "name": "SHIFT4 PAYMENTS INC-CLASS A",
-      "ticker": "FOUR",
-      "asset_type": "Equity",
-      "weight": 0.0066,
-      "sedol": "BLF0L75",
-      "company": "cusip:82452J109"
-    },
-    {
-      "name": "LEMONADE INC",
-      "ticker": "LMND",
-      "asset_type": "Equity",
-      "weight": 0.0065,
-      "sedol": "BMGNTQ5",
-      "company": "cusip:52567D107"
-    },
-    {
-      "name": "CIPHER DIGITAL INC",
-      "ticker": "CIFR",
-      "asset_type": "Equity",
-      "weight": 0.0063,
-      "sedol": "BMZ8604",
-      "company": "cusip:17253J106"
-    },
-    {
-      "name": "FLYWIRE CORP-VOTING",
-      "ticker": "FLYW",
-      "asset_type": "Equity",
-      "weight": 0.0055,
-      "sedol": "BMBP1Q0",
-      "company": "cusip:302492103"
-    },
-    {
-      "name": "PAYONEER GLOBAL INC",
-      "ticker": "PAYO",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "BLSPX60",
-      "company": "cusip:70451X104"
-    },
-    {
-      "name": "PAYMENTUS HOLDINGS INC-A",
-      "ticker": "PAY",
-      "asset_type": "Equity",
-      "weight": 0.0047,
-      "sedol": "BMBP1P9",
-      "company": "cusip:70439P108"
-    },
-    {
-      "name": "DLOCAL LTD",
-      "ticker": "DLO",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "BKVF490",
-      "company": "cusip:G29018101"
-    },
-    {
-      "name": "NCINO INC",
-      "ticker": "NCNO",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "BMC8TD1",
-      "company": "name:ncino"
-    },
-    {
-      "name": "GALAXY DIGITAL INC-A",
-      "ticker": "GLXY",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "BV97X10",
-      "company": "cusip:36317J209"
-    },
-    {
-      "name": "STONECO LTD-A",
-      "ticker": "STNE",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BGKG6M3",
-      "company": "cusip:G85158106"
-    },
-    {
-      "name": "NAYAX LTD",
-      "ticker": "NYAX IT",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BMXT7N9",
-      "company": "name:nayax"
-    },
-    {
-      "name": "MARA HOLDINGS INC",
-      "ticker": "MARA",
-      "asset_type": "Equity",
-      "weight": 0.0038,
-      "sedol": "BLR7B52",
-      "company": "cusip:565788106"
-    },
-    {
-      "name": "UPSTART HOLDINGS INC",
-      "ticker": "UPST",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "BL53QN5",
-      "company": "cusip:91680M107"
-    },
-    {
-      "name": "WEBULL CORP",
-      "ticker": "BULL",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "BQH7NB7",
-      "company": "cusip:G9572D103"
-    },
-    {
-      "name": "HAPPEN INC",
-      "ticker": "HAPN",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "BK95GR4",
-      "company": "cusip:52603A208"
-    },
-    {
-      "name": "ZIP CO LTD",
-      "ticker": "ZIP AU",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "BPP1Y77",
-      "company": "name:zip"
-    },
-    {
-      "name": "HYPERLIQUID STRATEGIES",
-      "ticker": "PURR",
-      "asset_type": "Equity",
-      "weight": 0.0031,
-      "sedol": "BVLJ392",
-      "company": "cusip:44916Y106"
-    },
-    {
-      "name": "VERTEX INC - CLASS A",
-      "ticker": "VERX",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "BMX6DM1",
-      "company": "name:vertex"
-    },
-    {
-      "name": "K BANK CO LTD",
-      "ticker": "279570 KS",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "BS2C731",
-      "company": "name:k bank"
-    },
-    {
-      "name": "PAGSEGURO DIGITAL LTD-CL A",
-      "ticker": "PAGS",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BFWK4R7",
-      "company": "cusip:G68707101"
-    },
-    {
-      "name": "PAGAYA TECHNOLOGIES LTD -A",
-      "ticker": "PGY",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "BQ5J6B6",
-      "company": "name:pagaya technologies"
-    },
-    {
-      "name": "OSL GROUP LTD",
-      "ticker": "863 HK",
-      "asset_type": "Equity",
-      "weight": 0.002,
-      "sedol": "BKPSJS9",
-      "company": "name:osl group"
-    },
-    {
-      "name": "ETORO GROUP LTD-A",
-      "ticker": "ETOR",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "BS491D8",
-      "company": "cusip:G32089107"
-    },
-    {
-      "name": "KEEL INFRASTRUCTURE CORP",
-      "ticker": "KEEL",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "BWFJDH3",
-      "company": "cusip:486917107"
-    },
-    {
-      "name": "MITEK SYSTEMS INC",
-      "ticker": "MITK",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "2597072",
-      "company": "name:mitek systems"
-    },
-    {
-      "name": "PAYPAL HOLDINGS INC",
-      "ticker": "PYPL",
-      "asset_type": "Equity",
-      "weight": 0.0786,
-      "sedol": "BYW36M8",
-      "company": "cusip:70450Y103"
-    },
-    {
-      "name": "BLOCK INC",
-      "ticker": "XYZ",
-      "asset_type": "Equity",
-      "weight": 0.0754,
-      "sedol": "BYNZGK1",
-      "company": "cusip:852234103"
-    },
-    {
-      "name": "ROBINHOOD MARKETS INC - A",
-      "ticker": "HOOD",
-      "asset_type": "Equity",
-      "weight": 0.0622,
-      "sedol": "BP0TQN6",
-      "company": "cusip:770700102"
-    },
-    {
-      "name": "FISERV INC",
-      "ticker": "FISV",
-      "asset_type": "Equity",
-      "weight": 0.0528,
-      "sedol": "2342034",
-      "company": "cusip:337738108"
-    },
-    {
-      "name": "GLOBAL PAYMENTS INC",
-      "ticker": "GPN",
-      "asset_type": "Equity",
-      "weight": 0.0503,
-      "sedol": "2712013",
-      "company": "cusip:37940X102"
-    },
-    {
-      "name": "AFFIRM HOLDINGS INC",
-      "ticker": "AFRM",
-      "asset_type": "Equity",
-      "weight": 0.042,
-      "sedol": "BMF9NM8",
-      "company": "cusip:00827B106"
-    },
-    {
-      "name": "ADYEN NV",
-      "ticker": "ADYEN NA",
-      "asset_type": "Equity",
-      "weight": 0.0416,
-      "sedol": "BZ1HM42",
-      "company": "cusip:N3501V104"
-    },
-    {
-      "name": "INTUIT INC",
-      "ticker": "INTU",
-      "asset_type": "Equity",
-      "weight": 0.0405,
-      "sedol": "2459020",
-      "company": "cusip:461202103"
-    },
-    {
-      "name": "SS&C TECHNOLOGIES HOLDINGS",
-      "ticker": "SSNC",
-      "asset_type": "Equity",
-      "weight": 0.0394,
-      "sedol": "B58YSC6",
-      "company": "name:ss c technologies holdings"
-    },
-    {
-      "name": "TOAST INC-CLASS A",
-      "ticker": "TOST",
-      "asset_type": "Equity",
-      "weight": 0.0354,
-      "sedol": "BP6D7B7",
-      "company": "cusip:888787108"
-    },
-    {
-      "name": "SOFI TECHNOLOGIES INC",
-      "ticker": "SOFI",
-      "asset_type": "Equity",
-      "weight": 0.0337,
-      "sedol": "BM8J4C2",
-      "company": "cusip:83406F102"
-    },
-    {
-      "name": "COINBASE GLOBAL INC -CLASS A",
-      "ticker": "COIN",
-      "asset_type": "Equity",
-      "weight": 0.0312,
-      "sedol": "BMC9P69",
-      "company": "cusip:19260Q107"
-    },
-    {
-      "name": "WISE GROUP PLC-CL A",
-      "ticker": "WISE LN",
-      "asset_type": "Equity",
-      "weight": 0.0257,
-      "sedol": "BQKY081",
-      "company": "name:wise group"
-    },
-    {
-      "name": "FIDELITY NATIONAL INFO SERVICES",
-      "ticker": "FIS",
-      "asset_type": "Equity",
-      "weight": 0.0246,
-      "sedol": "2769796",
-      "company": "cusip:31620M106"
-    },
-    {
-      "name": "GUIDEWIRE SOFTWARE INC",
-      "ticker": "GWRE",
-      "asset_type": "Equity",
-      "weight": 0.0237,
-      "sedol": "B7JYSG3",
-      "company": "cusip:40171V100"
-    },
-    {
-      "name": "JACK HENRY & ASSOCIATES INC",
-      "ticker": "JKHY",
-      "asset_type": "Equity",
-      "weight": 0.0226,
-      "sedol": "2469193",
-      "company": "name:jack henry associates"
-    },
-    {
-      "name": "CIRCLE INTERNET GROUP INC",
-      "ticker": "CRCL",
-      "asset_type": "Equity",
-      "weight": 0.0204,
-      "sedol": "BL6K237",
-      "company": "cusip:172573107"
-    },
-    {
-      "name": "XERO LTD",
-      "ticker": "XRO AU",
-      "asset_type": "Equity",
-      "weight": 0.019,
-      "sedol": "B8P4LP4",
-      "company": "name:xero"
-    },
-    {
-      "name": "PAYPAY CORP",
-      "ticker": "PAYP",
-      "asset_type": "Equity",
-      "weight": 0.0189,
-      "sedol": "BVCHTQ4",
-      "company": "cusip:70450C101"
-    },
-    {
-      "name": "HEALTHEQUITY INC",
-      "ticker": "HQY",
-      "asset_type": "Equity",
-      "weight": 0.0176,
-      "sedol": "BP8XZL1",
-      "company": "cusip:42226A107"
-    },
-    {
-      "name": "HUT 8 CORP",
-      "ticker": "HUT CN",
-      "asset_type": "Equity",
-      "weight": 0.014,
-      "sedol": "BQQ8805",
-      "company": "cusip:44812J104"
-    },
-    {
-      "name": "RIOT PLATFORMS INC",
-      "ticker": "RIOT",
-      "asset_type": "Equity",
-      "weight": 0.0139,
-      "sedol": "BD9F675",
-      "company": "cusip:767292105"
-    },
-    {
-      "name": "BILL HOLDINGS INC",
-      "ticker": "BILL",
-      "asset_type": "Equity",
-      "weight": 0.0128,
-      "sedol": "BKDS4H5",
-      "company": "cusip:090043100"
-    },
-    {
-      "name": "TEMENOS AG - REG",
-      "ticker": "TEMN SW",
-      "asset_type": "Equity",
-      "weight": 0.012,
-      "sedol": "7147892",
-      "company": "name:temenos ag reg"
-    },
-    {
-      "name": "KLARNA GROUP PLC",
-      "ticker": "KLAR",
-      "asset_type": "Equity",
-      "weight": 0.012,
-      "sedol": "BMHVL51",
-      "company": "cusip:G5279N105"
-    },
-    {
-      "name": "NEXI SPA",
-      "ticker": "NEXI IM",
-      "asset_type": "Equity",
-      "weight": 0.0111,
-      "sedol": "BJ1F880",
-      "company": "name:nexi@italy"
-    },
-    {
-      "name": "SEZZLE INC",
-      "ticker": "SEZL",
-      "asset_type": "Equity",
-      "weight": 0.0109,
-      "sedol": "BQC4R22",
-      "company": "name:sezzle"
-    },
-    {
-      "name": "VIRTU FINANCIAL INC-CLASS A",
-      "ticker": "VIRT",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "sedol": "BWTVWD4",
-      "company": "name:virtu financial"
-    },
-    {
-      "name": "ACI WORLDWIDE INC",
-      "ticker": "ACIW",
-      "asset_type": "Equity",
-      "weight": 0.0092,
-      "sedol": "2889155",
-      "company": "cusip:004498101"
     }
   ]
 }
