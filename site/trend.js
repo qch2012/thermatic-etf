@@ -393,7 +393,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!now) return note(`${fund.ticker} is younger than ${name}.`);
     const from = result.partial ? `Yahoo's top ${result.pool}` : `top ${result.pool}`;
     if (!now.priced) return note(`No ${name} prices for the ${from} holdings of ${fund.ticker}.`);
-    const caption = `${now.ahead} of ${now.priced} stocks beat ${fund.ticker}'s ${pct(now.fund)} over ${name} · ${now.priced} of ${from} priced · in USD with dividends, to ${result.as_of}`;
+    const caption = `${now.ahead} of ${now.priced} stocks beat ${fund.ticker}'s ${pct(now.fund)} over ${name}`;
     if (!now.top.length) return note(caption);
     const table = el('table', null, 'heatmap');
     table.append(el('caption', caption));
