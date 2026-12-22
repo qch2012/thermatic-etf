@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { trackRecord, consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -107,4 +107,18 @@ test('shortStock drops share class, listing type and legal form, never the whole
     ['Netskope, Inc. (Class A)', 'Netskope'], ['ARM HOLDINGS AMERICAN DEPOSITARY S', 'ARM HOLDINGS'], ['Thales S.A.', 'Thales'], ['ENTEGRIS INC', 'ENTEGRIS'], ['SAP SE', 'SAP'], ['Costco', 'Costco']]) {
     assert.equal(shortStock(name), short);
   }
+});
+
+test('track record: equal amounts, months compounded, against the median fund', () => {
+  const list = (...values) => values.map(v => ({ ticker: 'X', return: v }));
+  const month = (start, end, leading, common, funds) => ({ date: start, start, end, themes: { T: { leading: list(...leading), common: list(...common), funds: list(...funds) } } });
+  const saved = { date: '2027-03-01', start: null, end: null, themes: { T: { leading: list(null), common: list(null), funds: list(null, null) } } };
+  const r = trackRecord([month('2027-01-05', '2027-02-02', [0.1, 0.3], [0, 0.1], [0.1, 0.05, 0.2]), month('2027-02-02', '2027-03-02', [-0.1, null], [0.02], [0, 0.01]), saved], 'T');
+  assert.deepEqual([r.start, r.end, r.months, r.funds], ['2027-01-05', '2027-03-02', 2, 2]);
+  assert.ok(Math.abs(r.leading.total - (1.2 * 0.9 - 1)) < 1e-12 && r.leading.latest === -0.1);
+  assert.deepEqual([r.leading.ahead, r.leading.beaten, r.common.ahead, r.common.beaten], [1, 0, 1, 2]);
+  assert.ok(Math.abs(r.typical.total - (1.1 * 1.005 - 1)) < 1e-12);
+  assert.equal(trackRecord([month('2027-01-05', '2027-02-02', [], [0.1], [0.1])], 'T').leading.total, null);  // no picks
+  assert.equal(trackRecord([saved], 'T'), null);
+  assert.equal(trackRecord([saved], 'Other'), null);
 });
