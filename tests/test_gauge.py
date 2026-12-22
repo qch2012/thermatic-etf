@@ -7,10 +7,11 @@ from pipeline.gauge import gauge, _funds, _label
 DAYS = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(900)]
 
 
-def market(spy, vix, tlt, hyg, lqd):
-    """Each argument: a function of the day index giving that ticker's close."""
+def market(spy, vix, tlt, hyg, lqd, vix3m=None):
+    """Each argument: a function of the day index giving that ticker's close. VIX3M defaults to 10% above VIX (calm)."""
+    vix3m = vix3m or (lambda i: vix(i) * 1.1)
     return {t: {d: f(i) for i, d in enumerate(DAYS)} for t, f in
-            zip(("SPY", "^VIX", "TLT", "HYG", "LQD"), (spy, vix, tlt, hyg, lqd))}
+            zip(("SPY", "^VIX", "TLT", "HYG", "LQD", "^VIX3M"), (spy, vix, tlt, hyg, lqd, vix3m))}
 
 
 def etfs(f, n=25):
@@ -53,10 +54,21 @@ class GaugeTest(unittest.TestCase):
             spy = lambda i: 100 + wave(i, 4) if i < 891 else 100 + wave(890, 4) - (i - 890) * size
             vix = lambda i: 18 - wave(i, 3) if i < 891 else 18 - wave(890, 3) + (i - 890) * size
             hyg = lambda i: 100 + wave(i, 1) if i < 891 else 100 + wave(890, 1) - (i - 890) * size / 4
-            return gauge(market(spy=spy, vix=vix, tlt=lambda i: 100, hyg=hyg, lqd=lambda i: 100), etfs(spy))["score"]
+            return gauge(market(spy=spy, vix=vix, tlt=lambda i: 100, hyg=hyg, lqd=lambda i: 100), etfs(spy))
         mild, crash = shock(0.5), shock(3)
-        self.assertGreater(mild, crash + 10)
-        self.assertLess(crash, 25)
+        self.assertGreater(mild["score"], crash["score"] + 10)
+        self.assertLess(crash["score"], 25)
+        # Uncapped σ keeps going where the capped score stops: a crash past the 3σ cap reads deeper than -3.
+        self.assertLess(crash["sigma"], -3)
+        self.assertLess(crash["sigma"], mild["sigma"])
+
+    def test_backwardation_is_vix_above_vix3m_on_the_last_day(self):
+        calm = market(*(lambda i: 100 + i % 9,) * 5)
+        self.assertFalse(gauge(calm, {})["backwardation"])
+        panic = market(*(lambda i: 100 + i % 9,) * 5, vix3m=lambda i: 90)
+        self.assertTrue(gauge(panic, {})["backwardation"])
+        del calm["^VIX3M"][DAYS[-1]]  # no VIX3M close that day: unknown, not calm
+        self.assertIsNone(gauge(calm, {})["backwardation"])
 
     def test_under_two_years_of_signals_gives_none(self):
         short = {t: dict(list(c.items())[:300]) for t, c in market(*(lambda i: 100,) * 5).items()}

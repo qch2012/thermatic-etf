@@ -29,6 +29,7 @@
     "fear_greed": {"type": ["object", "null"], "required": ["as_of", "score", "label", "week_ago", "parts"], "properties": {
       "as_of": {"type": "string"}, "score": {"type": "integer", "minimum": 0, "maximum": 100}, "week_ago": {"type": "integer", "minimum": 0, "maximum": 100},
       "label": {"enum": ["Extreme fear", "Fear", "Neutral", "Greed", "Extreme greed"]},
+      "sigma": {"type": "number"}, "backwardation": {"type": ["boolean", "null"]},
       "parts": {"type": "object", "required": ["Momentum", "Volatility", "Safe haven", "Junk bonds"]}}},
     "reference": {"type": "array", "items": {"type": "object", "required": ["ticker", "label", "trend"],
       "properties": {"ticker": {"type": "string"}, "label": {"type": "string"},
