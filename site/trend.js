@@ -302,9 +302,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     ['Net assets', f => money(f.net_assets), f => f.net_assets],
     ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? -f.expense_ratio : null],
     ['Avg daily $ volume (63 days)', f => money(f.dollar_volume), f => f.dollar_volume],
+    // Never bold: more holdings is broader, not better.
+    ['Holdings', (f, file) => file ? companyCount(file) : '—', () => null, 'Companies held, each counted once. Cash and swaps are left out. — = no full holdings list.'],
     ['Score', f => number(f.score, 1), f => f.score],
   ];
-  const renderCompare = (box, funds) => {
+  const renderCompare = (box, funds, files) => {
     if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
     const table = el('table', null, 'compare');
     table.append(el('caption', 'Bold = best in row'));
@@ -317,12 +319,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     table.createTHead().append(head);
     const body = table.createTBody();
-    for (const [label, value, score] of COMPARE_ROWS) {
+    for (const [label, value, score, title = ''] of COMPARE_ROWS) {
       const row = el('tr');
-      row.append(Object.assign(el('th', label), { scope: 'row' }));
+      row.append(Object.assign(el('th', label), { scope: 'row', title }));
       const best = bestOf(funds.map(score));
       funds.forEach((fund, i) => {
-        row.append(el('td', value(fund), best.includes(i) ? 'best' : ''));
+        row.append(el('td', value(fund, files.find(file => file.ticker === fund.ticker)), best.includes(i) ? 'best' : ''));
       });
       body.append(row);
     }
@@ -577,11 +579,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const funds = all.filter(f => ticked.has(f.ticker));
       for (const [ticker, button] of buttons) button.setAttribute('aria-pressed', String(ticker === picked?.ticker));
       const charted = renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
-      renderCompare(compare, funds);
+      compare.replaceChildren(el('p', 'Loading holdings…', 'note'));
       overlaps.replaceChildren(el('p', 'Loading holdings…', 'note'));
       holdings.replaceChildren(el('p', 'Loading holdings…', 'note'));
       loading.then(files => {
         const mine = files.filter(file => ticked.has(file.ticker));
+        renderCompare(compare, funds, mine);
         renderOverlap(overlaps, funds, mine);
         renderHoldings(holdings, funds, mine, picked);
         if (reveal) charted.finally(() => holdings.scrollIntoView({ block: 'nearest' }));  // the chart above would push it back down

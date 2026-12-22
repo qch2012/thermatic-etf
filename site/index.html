@@ -38,7 +38,7 @@
         <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
       </div>
     </section>
-    <script src="trend.js?v=2026-12-21r" defer></script>
+    <script src="trend.js?v=2026-12-21s" defer></script>
 
     <!-- Stocks held across themes (SPEC 6.9) -->
     <section id="stocks" class="panel" aria-labelledby="stocks-title">
@@ -70,7 +70,7 @@
     </section>
     <script src="stocks.js?v=2026-12-17d" defer></script>
 
-    <script src="overlap.js?v=2026-12-21a" defer></script>
+    <script src="overlap.js?v=2026-12-21b" defer></script>
 
     <!-- Help: how to read Momentum, then the method (SPEC section 5 in five steps, each with its reason) -->
     <section id="help" class="panel method" aria-labelledby="help-heading">
@@ -88,7 +88,7 @@
           <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
           <dt>Dots</dt><dd>One per fund: green ended ahead of QQQ, hollow level, red behind.</dd>
           <dt>Tick boxes</dt><dd>Pick up to 5 funds; the chart, Compare, Overlap and Common holdings follow them. The top 3 by score start ticked, as those are the theme's best candidates. 5 at most, so every line keeps a colour you can tell apart.</dd>
-          <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Bold = best in the row.</dd>
+          <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Holdings = companies held, because fewer means each one moves the fund more; cash and swaps aren't counted. Bold = best in the row.</dd>
           <dt>Overlap</dt><dd>How much of two funds is the same companies (the smaller weight of each shared stock, summed). Two funds with high overlap are nearly one bet, so owning both adds little. Click a pair for the shared stocks, again to hide them.</dd>
           <dt>Common holdings</dt><dd>Average weight across the ticked funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
           <dt>Beating (a fund)</dt><dd>Click a fund, then this tab: which of its 50 largest holdings returned more than the fund itself, biggest gap first. Only those 50, as smaller positions barely move the fund. In USD with dividends, like the fund's own return. The five dots are 1M, 3M, 6M, YTD and 1Y: green = ahead of the fund. Highlighted = ahead in all but one at most, and in at least 3, so one lucky month isn't enough. Only each theme's top 5 funds by score, updated each weekday evening, as every stock needs its own price lookup.</dd>
