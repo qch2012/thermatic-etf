@@ -31,24 +31,20 @@ const BAR_FROM = 1.5, BAR_TO = 6;
 function fearGreed(data) {
   const g = data.fear_greed;
   if (!g) return null;
-  const parts = Object.entries(g.parts).map(([name, value]) => `${name} ${value}`).join(' · ');
-  const about = `Our own gauge from ${Object.keys(g.parts).length} market signals, not CNN's index. Score ${g.score} of 100, a week ago ${g.week_ago}. ${parts}. As of ${g.as_of}.`;
+  const about = `Our own gauge, not CNN's. As of ${g.as_of}.`;
   if (g.label !== 'Extreme fear') return {
     text: `○ No signal · ${g.label} ${g.score}`,
     fill: g.sigma == null ? null : 0,
-    title: `No signal. Only Extreme fear (a score under 25) has been followed by better returns; then this chip turns red and the bar fills. ${g.label} showed no edge. ${about}`,
+    title: `No signal. Turns red at Extreme fear (under 25), the only reading followed by better returns. ${about}`,
     className: 'fear-greed fg-quiet',
   };
   const depth = g.sigma == null ? null : -g.sigma;
   return {
     text: `${g.backwardation ? '●●' : '●'} Extreme fear ${depth == null ? g.score : `· ${depth.toFixed(1)}σ`}`,
     fill: depth == null ? null : Math.max(0, Math.min(1, (depth - BAR_FROM) / (BAR_TO - BAR_FROM))),
-    title: (depth == null ? '' : `How far its signals are from normal: ${depth.toFixed(1)}σ, i.e. ${depth.toFixed(1)} typical moves more fearful than their last two years. `
-      + 'Extreme fear starts at 1.5σ. The bar runs from 1.5σ to 6σ. The tick is at 4σ: in all 7 scares since 2010 that went past it, QQQ\'s low came within 9 trading days of the peak. '
-      + 'The end mark is COVID, 5.8σ on 16 Mar 2020. You only know the peak afterwards: COVID went on from 4σ to 5.8σ. ')
-      + (g.backwardation ? '●● = VIX is also above VIX3M (backwardation): short-term fear above 3-month fear. Since 2010, QQQ rose 13% on average over the 3 months after such days, against 8% after Extreme fear alone. ' : '')
-      + 'Red only at Extreme fear: in our backtest QQQ then rose 11% on average over the next 3 months, against 5% on an average day, '
-      + `but it often fell further first. Other readings showed no edge. ${about}`,
+    title: (depth == null ? '' : `${depth.toFixed(1)}σ from normal (Extreme fear starts at 1.5σ). Past lows came near the 4σ tick; COVID reached 5.8σ. `)
+      + (g.backwardation ? '●● = VIX also above VIX3M, deeper panic. ' : '')
+      + `Since 2010, QQQ rose 11% on average over the next 3 months, often after falling further first. ${about}`,
     className: `fear-greed fg-extreme-fear${g.backwardation ? ' fg-backwardation' : ''}`,
   };
 }

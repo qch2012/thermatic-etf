@@ -64,15 +64,15 @@ test('Fear & Greed chip: red only at Extreme fear, the only reading the backtest
   assert.equal(old.text, '● Extreme fear 20');
   assert.equal(old.fill, null);
   assert.equal(old.className, 'fear-greed fg-extreme-fear');
-  assert.match(old.title, /not CNN's index\. Score 20 of 100, a week ago 30\. Momentum 13 · Volatility 9 · Safe haven 10 · Junk bonds 58\. As of 2026-12-21\./);
-  assert.match(old.title, /Red only at Extreme fear/);
+  assert.equal(old.title, "Since 2010, QQQ rose 11% on average over the next 3 months, often after falling further first. Our own gauge, not CNN's. As of 2026-12-21.");
+  assert.doesNotMatch(old.title, /Momentum/);  // no per-signal scores: too much detail
   // Any other reading: a grey "No signal" chip, so its place is always visible; an empty bar when σ is known.
   for (const label of ['Fear', 'Neutral', 'Greed', 'Extreme greed']) {
     const quiet = fearGreed(data({ fear_greed: { ...g, score: 50, label, sigma: 0.4 } }));
     assert.equal(quiet.text, `○ No signal · ${label} 50`);
     assert.equal(quiet.className, 'fear-greed fg-quiet');
     assert.equal(quiet.fill, 0);
-    assert.match(quiet.title, /^No signal\. Only Extreme fear/);
+    assert.match(quiet.title, /^No signal\. Turns red at Extreme fear/);
   }
   assert.equal(fearGreed(data({ fear_greed: { ...g, score: 50, label: 'Greed' } })).fill, null);  // older file: no bar
   assert.equal(fearGreed(data()), null);
@@ -83,11 +83,11 @@ test('Fear & Greed chip: depth in σ on a 1.5σ–6σ bar, and ●● when VIX i
   const one = fearGreed(data({ fear_greed: g }));
   assert.equal(one.text, '● Extreme fear · 2.5σ');
   assert.equal(one.fill.toFixed(3), (1 / 4.5).toFixed(3));
-  assert.doesNotMatch(one.title, /backwardation/);
+  assert.doesNotMatch(one.title, /●●/);
   const both = fearGreed(data({ fear_greed: { ...g, sigma: -5.8, backwardation: true } }));
   assert.equal(both.text, '●● Extreme fear · 5.8σ');
   assert.equal(both.className, 'fear-greed fg-extreme-fear fg-backwardation');
-  assert.match(both.title, /backwardation/);
+  assert.match(both.title, /●● = VIX also above VIX3M/);
   assert.equal(fearGreed(data({ fear_greed: { ...g, sigma: -9 } })).fill, 1);    // past 6σ: a full bar
   assert.equal(fearGreed(data({ fear_greed: { ...g, sigma: -1.2 } })).fill, 0);  // the cap can leave it under 1.5σ
 });
