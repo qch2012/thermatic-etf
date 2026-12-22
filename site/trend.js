@@ -125,6 +125,43 @@ function consistent(gaps, periods) {
   return ahead >= Math.max(3, periods - 1);
 }
 
+// "Leading 10" of a theme: the stock furthest ahead of each fund over 6 months, one fund after the other in rank order, skipping
+// stocks already picked, until there are 10 (2 per fund with 5 funds). `funds`: the theme's top funds, best first. `results`:
+// beating.json funds. `files`: full holdings files; a fund without one is looked up in Yahoo's top 10.
+// Only a fund's 30 largest companies count: with 50 the same rule did worse than holding everything in Aerospace & defense.
+// `held`: how many of the funds hold it. `average`: over the funds with full holdings, null when there are none.
+// ponytail: beating.json keeps 10 leaders per fund out of 50, so a fund can run out early (1 theme of 37 on 2026-12-21); a
+// 30-company list from the pipeline would fix that.
+const LEAD_PERIOD = '6m', LEAD_POOL = 30;
+function leadingStocks(funds, results, files, n = 10) {
+  const weights = new Map(funds.map(f => {  // ticker -> company -> weight, listings and share classes summed
+    const sums = new Map();
+    for (const h of files.find(file => file.ticker === f.ticker)?.holdings ?? f.partial_holdings ?? []) {
+      if (h.company && h.weight > 0) sums.set(h.company, (sums.get(h.company) ?? 0) + h.weight);
+    }
+    return [f.ticker, sums];
+  }));
+  const used = funds.filter(f => results[f.ticker]?.periods[LEAD_PERIOD]), whole = funds.filter(f => files.some(file => file.ticker === f.ticker));
+  const queues = used.map(f => {
+    const largest = new Set([...weights.get(f.ticker)].sort((a, b) => b[1] - a[1]).slice(0, LEAD_POOL).map(c => c[0]));
+    const rows = files.find(file => file.ticker === f.ticker)?.holdings ?? f.partial_holdings ?? [];
+    const { fund, top } = results[f.ticker].periods[LEAD_PERIOD];
+    return top.map(s => ({ name: s.name, ticker: s.ticker, from: f.ticker, lead: s.return - fund, company: rows.find(h => h.name === s.name)?.company }))
+      .filter(s => largest.has(s.company));
+  });
+  const stocks = [];
+  while (stocks.length < n && queues.some(q => q.length)) {
+    for (const queue of queues) {
+      let s;
+      do s = queue.shift(); while (s && stocks.some(x => x.ticker === s.ticker));
+      if (!s || stocks.length >= n) continue;
+      const of = f => weights.get(f.ticker).get(s.company) ?? 0;
+      stocks.push({ ...s, held: funds.filter(of).length, average: whole.length ? whole.reduce((sum, f) => sum + of(f), 0) / whole.length : null });
+    }
+  }
+  return { stocks, used: used.map(f => f.ticker), left: funds.filter(f => !used.includes(f)).map(f => f.ticker), as_of: used.map(f => results[f.ticker].as_of).sort().at(-1) };
+}
+
 // "CEREBRAS SYSTEMS INC CLASS A" -> "CEREBRAS SYSTEMS": without share class, listing type and legal form, so it fits on one line.
 function shortStock(name) {
   const tail = /[\s,.\-]+(class [a-z]|cl(ass)?[ -][a-z]|[a-z] shares?|shs|adrs?( rep.*)?|ads|gdr|american depositary.*|depositary.*|spon(sored)?|unspon(sored)?|common( stock)?|ordinary( shares)?|ord|reg|npv|inc|incorporated|corp|corporation|co|company|plc|ltd|limited|llc|ag|se|sa|s\.a|spa|s\.p\.a|nv|n\.v|ab|asa|oyj)[.,]*$/i;
@@ -133,7 +170,7 @@ function shortStock(name) {
   return out || name;
 }
 
-if (typeof module !== 'undefined') module.exports = { consistent, shortStock, bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+if (typeof module !== 'undefined') module.exports = { leadingStocks, consistent, shortStock, bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -400,14 +437,20 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // One fund's holdings that did better than it over the chosen period, ranked by the pipeline (beating.json). Loaded on first use.
   let beating = null;
-  const renderBeating = async (panel, fund) => {
+  // beating.json, or null when it can't be shown: it failed to load (the panel says so) or another tab was opened meanwhile.
+  const loadBeating = async panel => {
     const token = panel.dataset.token = String(Math.random());  // a later click wins over a slow load
     panel.replaceChildren(el('p', 'Loading stock returns…', 'note'));  // never leave the other tab's table under this one
     beating ??= fetch('data/beating.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
     const data = await beating;
-    if (panel.dataset.token !== token) return;
+    if (panel.dataset.token !== token) return null;
+    if (!data) { beating = null; panel.replaceChildren(el('p', 'Stock returns are unavailable right now.', 'note')); }
+    return data;
+  };
+  const renderBeating = async (panel, fund) => {
+    const data = await loadBeating(panel);
+    if (!data) return;
     const note = text => panel.replaceChildren(el('p', text, 'note'));
-    if (!data) { beating = null; return note('Stock returns are unavailable right now.'); }
     const result = data.funds[fund.ticker], now = result?.periods[period];
     const name = CHART_PERIODS.find(p => p[0] === period)[1];
     if (!result) return note(`No stock returns for ${fund.ticker}. They cover each theme's top 5 funds by score, updated each weekday evening.`);
@@ -444,15 +487,43 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     panel.replaceChildren(scroll);
   };
 
-  // A clicked fund's holdings as two tabs in one place; without a clicked fund, the common holdings alone.
+  // The theme's "Leading 10". Always its top 5 funds and 6 months, whatever is ticked or chosen: that is the rule that was tested.
+  const renderLeading = async (panel, top, files) => {
+    const data = await loadBeating(panel);
+    if (!data) return;
+    const { stocks, used, left, as_of } = leadingStocks(top, data.funds, files);
+    const without = left.length ? ` · no 6M stock returns: ${left.join(', ')}` : '';
+    if (!stocks.length) return panel.replaceChildren(el('p', `No leading stocks${without}`, 'note'));
+    const table = el('table', null, 'heatmap beating');
+    table.append(el('caption', `Furthest ahead of ${used.join(', ')}, picked in turn · 6M to ${as_of}${without}`));
+    const head = el('tr');
+    ['#', 'Stock', 'Ticker', 'Ahead of', 'Gap', 'Avg weight', 'Held by'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
+    head.children[4].title = 'Points ahead of that fund over 6 months';
+    head.children[6].title = `How many of the theme's top ${top.length} funds hold it; ⚠ = only one, so it may not represent the theme`;
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    stocks.forEach((s, i) => {
+      const row = el('tr');
+      row.append(el('td', i + 1), stockName(s.name));
+      const alone = s.held === 1 && top.length > 1;
+      [s.ticker, s.from, points(s.lead * 100), s.average == null ? '—' : `${(s.average * 100).toFixed(2)}%`,
+        `${s.held} of ${top.length}${alone ? ' ⚠' : ''}`].forEach(t => row.append(el('td', t)));
+      if (alone) row.lastChild.title = 'Held by only one of these funds, so it may not represent the theme';
+      body.append(row);
+    });
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    panel.replaceChildren(scroll);
+  };
+
+  // The holdings as tabs in one place: the top 10 (the clicked fund's, or the ticked funds' common ones), the theme's "Leading 10",
+  // and, with a clicked fund, the stocks beating it. `top` / `topFiles`: the theme's top 5 funds and their full holdings.
   let holdingsTab = 'top';  // kept when another fund is clicked
-  const renderHoldings = (box, funds, files, fund = null) => {
-    redrawBeating = null;
-    if (!fund) return renderHoldingsTable(box, funds, files);
-    const tabs = [['top', 'Top 10 holdings'], ['beating', `Beating ${fund.ticker}`]];
+  const renderHoldings = (box, funds, files, fund, top, topFiles) => {
+    const tabs = [['top', fund ? 'Top 10 holdings' : 'Top 10 common holdings'], ['leading', 'Leading 10'], ...(fund ? [['beating', `Beating ${fund.ticker}`]] : [])];
     const list = el('div', null, 'periods'), panel = el('div');
     list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-label', `${fund.ticker} holdings`);
+    list.setAttribute('aria-label', fund ? `${fund.ticker} holdings` : 'Holdings');
     panel.id = 'holdings-panel';
     panel.setAttribute('role', 'tabpanel');
     const show = key => {
@@ -463,8 +534,9 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         button.tabIndex = on ? 0 : -1;
       }
       panel.setAttribute('aria-labelledby', `holdings-${key}`);
-      panel.dataset.token = '';  // drops a "Beating" load still under way
+      panel.dataset.token = '';  // drops a stock returns load still under way
       redrawBeating = key === 'beating' ? () => renderBeating(panel, fund) : null;
+      if (key === 'leading') return renderLeading(panel, top, topFiles);
       return redrawBeating ? redrawBeating() : renderHoldingsTable(panel, funds, files, fund);
     };
     for (const [key, text] of tabs) {
@@ -474,14 +546,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', async () => { await show(key); box.scrollIntoView({ block: 'nearest' }); });
       list.append(button);
     }
-    list.addEventListener('keydown', event => {  // two tabs, so either arrow goes to the other one
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    list.addEventListener('keydown', event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
       event.preventDefault();
-      show(holdingsTab === 'top' ? 'beating' : 'top');
+      const now = [...list.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+      show(tabs[(now + step + tabs.length) % tabs.length][0]);
       list.querySelector('[aria-selected=true]').focus();
     });
     box.replaceChildren(list, panel);
-    show(holdingsTab);
+    show(tabs.some(t => t[0] === holdingsTab) ? holdingsTab : 'top');  // "Beating" goes away with the clicked fund
   };
 
   const renderHoldingsTable = (box, funds, files, fund = null) => {
@@ -586,7 +660,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         const mine = files.filter(file => ticked.has(file.ticker));
         renderCompare(compare, funds, mine);
         renderOverlap(overlaps, funds, mine);
-        renderHoldings(holdings, funds, mine, picked);
+        renderHoldings(holdings, funds, mine, picked, all.slice(0, 5), files);
         if (reveal) charted.finally(() => holdings.scrollIntoView({ block: 'nearest' }));  // the chart above would push it back down
       });
     };

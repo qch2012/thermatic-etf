@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { leadingStocks, consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -107,4 +107,26 @@ test('shortStock drops share class, listing type and legal form, never the whole
     ['Netskope, Inc. (Class A)', 'Netskope'], ['ARM HOLDINGS AMERICAN DEPOSITARY S', 'ARM HOLDINGS'], ['Thales S.A.', 'Thales'], ['ENTEGRIS INC', 'ENTEGRIS'], ['SAP SE', 'SAP'], ['Costco', 'Costco']]) {
     assert.equal(shortStock(name), short);
   }
+});
+
+test('leading 10: each fund in turn, repeats skipped, with holders and average weight over full files', () => {
+  const stock = (name, ret) => ({ name, ticker: name, return: ret });
+  const result = (fund, ...top) => ({ as_of: '2026-12-21', periods: { '6m': { fund, top } } });
+  const row = (name, weight) => ({ name, company: `c:${name}`, weight });
+  const funds = [{ ticker: 'F1' }, { ticker: 'F2' }, { ticker: 'F3', partial_holdings: [row('C', 0.2)] }, { ticker: 'NEW' }];
+  const results = {
+    F1: result(0.1, stock('A', 0.5), stock('B', 0.4), stock('D', 0.2)),
+    F2: result(0.2, stock('A', 0.5), stock('C', 0.3)),
+    F3: result(0, stock('C', 0.3)),
+    NEW: { as_of: '2026-12-21', periods: {} },
+  };
+  const files = [{ ticker: 'F1', holdings: [row('A', 0.1), row('B', 0.1)] }, { ticker: 'F2', holdings: [row('A', 0.3), row('C', 0.1)] }];
+  const { stocks, used, left } = leadingStocks(funds, results, files);
+  assert.deepEqual(stocks.map(s => [s.name, s.from, s.held]), [['A', 'F1', 2], ['C', 'F2', 2], ['B', 'F1', 1]]);  // D is no longer in F1's file
+  assert.ok(Math.abs(stocks[0].average - 0.2) < 1e-12 && Math.abs(stocks[1].lead - 0.1) < 1e-12);
+  assert.deepEqual([used, left], [['F1', 'F2', 'F3'], ['NEW']]);
+  assert.equal(leadingStocks(funds, results, files, 2).stocks.length, 2);
+  assert.deepEqual(leadingStocks(funds, {}, files).stocks, []);
+  const big = Array.from({ length: 30 }, (_, i) => row(`S${i}`, 0.02));  // B and D fall outside the 30 largest
+  assert.deepEqual(leadingStocks(funds.slice(0, 1), results, [{ ticker: 'F1', holdings: [row('A', 0.1), ...big, row('B', 0.01), row('D', 0.01)] }]).stocks.map(s => s.name), ['A']);
 });
