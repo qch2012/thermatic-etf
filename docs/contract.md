@@ -230,4 +230,14 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 | `generated_at` | string | When the job ran. |
 | `stocks` | number | Companies looked up. |
 | `unpriced` | array | `{name, tickers}` of those without a price. |
-| `funds` | object | Ticker → `{as_of, pool, partial, periods}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return, gaps}`: `ticker` is the Yahoo symbol priced, `gaps` the stock's return minus the fund's in each of the five periods, in the order above (`null` when either is too young). The site's "Leading 10" tab is built from the `6m` lists. |
+| `funds` | object | Ticker → `{as_of, pool, partial, periods}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return, gaps}`: `ticker` is the Yahoo symbol priced, `gaps` the stock's return minus the fund's in each of the five periods, in the order above (`null` when either is too young). `pipeline.track` builds the "Leading 10" from the `6m` lists. |
+
+## track.json (SPEC 6.8)
+
+`site/data/track.json`, compact, written by `python -m pipeline.track` (`stocks.yml`, after `pipeline.beating`). Display only. `months` is history: never rebuild it.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `generated_at`, `as_of` | string | When the step ran; last day measured in `beating.json`. |
+| `now` | object | Theme → `{funds, left, stocks}`: its top 5 funds, those without 6M stock returns, and today's "Leading 10" as `{name, ticker, from, lead, held, average}`: `from` is the fund it was picked from, `lead` its return minus that fund's, `held` how many of the funds hold it, `average` its weight over the funds with full holdings (`null` without any). |
+| `months` | array | Oldest first: `{date, start, end, closed, themes}`. `date`: day the picks were made; `start` / `end`: closes the returns run between (`null` before the first); `closed`: final. `themes`: theme → `{leading, common, funds}`, arrays of `{ticker, return}` (stocks also `name`), `return` `null` until known. |

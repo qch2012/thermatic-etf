@@ -1,4 +1,4 @@
-# Prices single stocks for the "Beating" tab (SPEC 6.8, 7). Separate from refresh.yml: about 1,800 Yahoo calls take around
+# Prices single stocks for the "Beating" and "Leading 10" tabs and the track record (SPEC 6.8, 7). Separate from refresh.yml: about 1,800 Yahoo calls take around
 # 10 minutes, too long for that job, and a failure here must not hold back the main data. On failure the last file stays.
 name: stocks
 on:
@@ -27,9 +27,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pipeline.beating
+      - run: python -m pipeline.track
       - name: Commit generated JSON
+        if: ${{ !cancelled() }}   # beating.json is still published when the track record fails
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/beating.json
+          git add site/data/beating.json site/data/track.json
           git diff --cached --quiet || { git commit -m "data: daily stock returns $(date -u +%F)"; git pull --rebase; git push; }

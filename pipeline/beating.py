@@ -92,13 +92,13 @@ def top_funds(funds):
     return [f for f in funds if f["status"] == "Eligible" and f["rank"] <= FUNDS_PER_THEME]
 
 
-def pool(rows):
-    """A fund's largest companies, listings and share classes of one company summed: [(company, name, ticker, weight)]."""
+def pool(rows, size=POOL):
+    """A fund's largest companies (all with size None), listings and share classes of one company summed: [(company, name, ticker, weight)]."""
     companies = {}
     for h in sorted((h for h in rows if h.get("company") and (h["weight"] or 0) > 0), key=lambda h: -h["weight"]):
         entry = companies.setdefault(h["company"], [h["company"], h["name"], h.get("ticker"), 0.0])
         entry[3] += h["weight"]
-    return sorted(companies.values(), key=lambda c: -c[3])[:POOL]
+    return sorted(companies.values(), key=lambda c: -c[3])[:size]
 
 
 def after_break(prices):

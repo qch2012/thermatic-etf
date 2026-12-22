@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { leadingStocks, consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { trackRecord, consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -109,24 +109,16 @@ test('shortStock drops share class, listing type and legal form, never the whole
   }
 });
 
-test('leading 10: each fund in turn, repeats skipped, with holders and average weight over full files', () => {
-  const stock = (name, ret) => ({ name, ticker: name, return: ret });
-  const result = (fund, ...top) => ({ as_of: '2026-12-21', periods: { '6m': { fund, top } } });
-  const row = (name, weight) => ({ name, company: `c:${name}`, weight });
-  const funds = [{ ticker: 'F1' }, { ticker: 'F2' }, { ticker: 'F3', partial_holdings: [row('C', 0.2)] }, { ticker: 'NEW' }];
-  const results = {
-    F1: result(0.1, stock('A', 0.5), stock('B', 0.4), stock('D', 0.2)),
-    F2: result(0.2, stock('A', 0.5), stock('C', 0.3)),
-    F3: result(0, stock('C', 0.3)),
-    NEW: { as_of: '2026-12-21', periods: {} },
-  };
-  const files = [{ ticker: 'F1', holdings: [row('A', 0.1), row('B', 0.1)] }, { ticker: 'F2', holdings: [row('A', 0.3), row('C', 0.1)] }];
-  const { stocks, used, left } = leadingStocks(funds, results, files);
-  assert.deepEqual(stocks.map(s => [s.name, s.from, s.held]), [['A', 'F1', 2], ['C', 'F2', 2], ['B', 'F1', 1]]);  // D is no longer in F1's file
-  assert.ok(Math.abs(stocks[0].average - 0.2) < 1e-12 && Math.abs(stocks[1].lead - 0.1) < 1e-12);
-  assert.deepEqual([used, left], [['F1', 'F2', 'F3'], ['NEW']]);
-  assert.equal(leadingStocks(funds, results, files, 2).stocks.length, 2);
-  assert.deepEqual(leadingStocks(funds, {}, files).stocks, []);
-  const big = Array.from({ length: 30 }, (_, i) => row(`S${i}`, 0.02));  // B and D fall outside the 30 largest
-  assert.deepEqual(leadingStocks(funds.slice(0, 1), results, [{ ticker: 'F1', holdings: [row('A', 0.1), ...big, row('B', 0.01), row('D', 0.01)] }]).stocks.map(s => s.name), ['A']);
+test('track record: equal amounts, months compounded, against the median fund', () => {
+  const list = (...values) => values.map(v => ({ ticker: 'X', return: v }));
+  const month = (start, end, leading, common, funds) => ({ date: start, start, end, themes: { T: { leading: list(...leading), common: list(...common), funds: list(...funds) } } });
+  const saved = { date: '2027-03-01', start: null, end: null, themes: { T: { leading: list(null), common: list(null), funds: list(null, null) } } };
+  const r = trackRecord([month('2027-01-05', '2027-02-02', [0.1, 0.3], [0, 0.1], [0.1, 0.05, 0.2]), month('2027-02-02', '2027-03-02', [-0.1, null], [0.02], [0, 0.01]), saved], 'T');
+  assert.deepEqual([r.start, r.end, r.months, r.funds], ['2027-01-05', '2027-03-02', 2, 2]);
+  assert.ok(Math.abs(r.leading.total - (1.2 * 0.9 - 1)) < 1e-12 && r.leading.latest === -0.1);
+  assert.deepEqual([r.leading.ahead, r.leading.beaten, r.common.ahead, r.common.beaten], [1, 0, 1, 2]);
+  assert.ok(Math.abs(r.typical.total - (1.1 * 1.005 - 1)) < 1e-12);
+  assert.equal(trackRecord([month('2027-01-05', '2027-02-02', [], [0.1], [0.1])], 'T').leading.total, null);  // no picks
+  assert.equal(trackRecord([saved], 'T'), null);
+  assert.equal(trackRecord([saved], 'Other'), null);
 });
