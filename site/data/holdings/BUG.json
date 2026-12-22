@@ -1,10 +1,113 @@
 {
   "ticker": "BUG",
   "as_of": "2026-12-18",
-  "fetched_at": "2026-12-21T19:50:47.648015+00:00",
+  "fetched_at": "2026-12-22T00:58:01.600544+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/bug_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "RAPID7 INC",
+      "ticker": "RPD",
+      "asset_type": "Equity",
+      "weight": 0.0073,
+      "sedol": "BZ22CY6",
+      "company": "cusip:753422104"
+    },
+    {
+      "name": "ONESPAN INC",
+      "ticker": "OSPN",
+      "asset_type": "Equity",
+      "weight": 0.0053,
+      "sedol": "BFNSSD4",
+      "company": "cusip:68287N100"
+    },
+    {
+      "name": "TELOS CORPORATION",
+      "ticker": "TLS",
+      "asset_type": "Equity",
+      "weight": 0.0053,
+      "sedol": "BLDDYL1",
+      "company": "cusip:87969B101"
+    },
+    {
+      "name": "MITEK SYSTEMS INC",
+      "ticker": "MITK",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "2597072",
+      "company": "name:mitek systems"
+    },
+    {
+      "name": "HENNGE KK",
+      "ticker": "4475 JP",
+      "asset_type": "Equity",
+      "weight": 0.0041,
+      "sedol": "BKWBPS3",
+      "company": "name:hennge kk@japan"
+    },
+    {
+      "name": "ARQIT QUANTUM INC",
+      "ticker": "ARQQ",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "BP092J4",
+      "company": "cusip:G0567U127"
+    },
+    {
+      "name": "AMIYA CORP",
+      "ticker": "4258 JP",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BN6SNS7",
+      "company": "name:amiya"
+    },
+    {
+      "name": "DIGITAL ARTS INC",
+      "ticker": "2326 JP",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "6543587",
+      "company": "name:digital arts@japan"
+    },
+    {
+      "name": "FFRI SECURITY INC",
+      "ticker": "3692 JP",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "sedol": "BQJYQS4",
+      "company": "name:ffri security"
+    },
+    {
+      "name": "GORILLA TECHNOLOGY GROUP INC",
+      "ticker": "GRRR",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "BPBRRM5",
+      "company": "name:gorilla technology group@united kingdom"
+    },
+    {
+      "name": "CYBER SECURITY CLOUD INC",
+      "ticker": "4493 JP",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "BLH7KW2",
+      "company": "name:cyber security cloud"
+    },
+    {
+      "name": "NCC GROUP PLC",
+      "ticker": "NCC LN",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "B01QGK8",
+      "company": "name:ncc group@united kingdom"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.002,
+      "company": null
+    },
     {
       "name": "FORTINET INC",
       "ticker": "FTNT",
@@ -180,109 +283,6 @@
       "weight": 0.011,
       "sedol": "2494548",
       "company": "cusip:M81873107"
-    },
-    {
-      "name": "RAPID7 INC",
-      "ticker": "RPD",
-      "asset_type": "Equity",
-      "weight": 0.0073,
-      "sedol": "BZ22CY6",
-      "company": "cusip:753422104"
-    },
-    {
-      "name": "ONESPAN INC",
-      "ticker": "OSPN",
-      "asset_type": "Equity",
-      "weight": 0.0053,
-      "sedol": "BFNSSD4",
-      "company": "cusip:68287N100"
-    },
-    {
-      "name": "TELOS CORPORATION",
-      "ticker": "TLS",
-      "asset_type": "Equity",
-      "weight": 0.0053,
-      "sedol": "BLDDYL1",
-      "company": "cusip:87969B101"
-    },
-    {
-      "name": "MITEK SYSTEMS INC",
-      "ticker": "MITK",
-      "asset_type": "Equity",
-      "weight": 0.0044,
-      "sedol": "2597072",
-      "company": "name:mitek systems"
-    },
-    {
-      "name": "HENNGE KK",
-      "ticker": "4475 JP",
-      "asset_type": "Equity",
-      "weight": 0.0041,
-      "sedol": "BKWBPS3",
-      "company": "name:hennge kk@japan"
-    },
-    {
-      "name": "ARQIT QUANTUM INC",
-      "ticker": "ARQQ",
-      "asset_type": "Equity",
-      "weight": 0.0038,
-      "sedol": "BP092J4",
-      "company": "cusip:G0567U127"
-    },
-    {
-      "name": "AMIYA CORP",
-      "ticker": "4258 JP",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "BN6SNS7",
-      "company": "name:amiya"
-    },
-    {
-      "name": "DIGITAL ARTS INC",
-      "ticker": "2326 JP",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "6543587",
-      "company": "name:digital arts@japan"
-    },
-    {
-      "name": "FFRI SECURITY INC",
-      "ticker": "3692 JP",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "BQJYQS4",
-      "company": "name:ffri security"
-    },
-    {
-      "name": "GORILLA TECHNOLOGY GROUP INC",
-      "ticker": "GRRR",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "BPBRRM5",
-      "company": "name:gorilla technology group@united kingdom"
-    },
-    {
-      "name": "CYBER SECURITY CLOUD INC",
-      "ticker": "4493 JP",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "BLH7KW2",
-      "company": "name:cyber security cloud"
-    },
-    {
-      "name": "NCC GROUP PLC",
-      "ticker": "NCC LN",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "B01QGK8",
-      "company": "name:ncc group@united kingdom"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.002,
-      "company": null
     },
     {
       "name": "KOREAN WON",

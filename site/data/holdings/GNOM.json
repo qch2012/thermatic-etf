@@ -1,10 +1,137 @@
 {
   "ticker": "GNOM",
   "as_of": "2026-12-18",
-  "fetched_at": "2026-12-21T19:51:34.483024+00:00",
+  "fetched_at": "2026-12-22T00:58:34.145773+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/gnom_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "AGILENT TECHNOLOGIES INC",
+      "ticker": "A",
+      "asset_type": "Equity",
+      "weight": 0.0052,
+      "sedol": "2520153",
+      "company": "cusip:00846U101"
+    },
+    {
+      "name": "MYRIAD GENETICS INC",
+      "ticker": "MYGN",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "sedol": "2614153",
+      "company": "name:myriad genetics"
+    },
+    {
+      "name": "TREELINE BIOSCIENCES INC",
+      "ticker": "TRLN",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "sedol": "BWQMYJ0",
+      "company": "cusip:89469J105"
+    },
+    {
+      "name": "WAVE LIFE SCIENCES INC",
+      "ticker": "WVE",
+      "asset_type": "Equity",
+      "weight": 0.0041,
+      "sedol": "C08GM13",
+      "company": "cusip:94352A104"
+    },
+    {
+      "name": "MESA LABORATORIES INC",
+      "ticker": "MLAB",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "2553814",
+      "company": "name:mesa laboratories"
+    },
+    {
+      "name": "FULGENT GENETICS INC",
+      "ticker": "FLGT",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "BYQBFQ5",
+      "company": "name:fulgent genetics@united states"
+    },
+    {
+      "name": "PACIFIC BIOSCIENCES OF CALIF",
+      "ticker": "PACB",
+      "asset_type": "Equity",
+      "weight": 0.0039,
+      "sedol": "B4N8MH9",
+      "company": "cusip:69404D108"
+    },
+    {
+      "name": "QUEST DIAGNOSTICS INC",
+      "ticker": "DGX",
+      "asset_type": "Equity",
+      "weight": 0.0039,
+      "sedol": "2702791",
+      "company": "cusip:74834L100"
+    },
+    {
+      "name": "REGENXBIO INC",
+      "ticker": "RGNX",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "BZ0G875",
+      "company": "cusip:75901B107"
+    },
+    {
+      "name": "PRIME MEDICINE INC",
+      "ticker": "PRME",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "sedol": "BPBJFM7",
+      "company": "cusip:74168J101"
+    },
+    {
+      "name": "BRUKER CORP",
+      "ticker": "BRKR",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "2616137",
+      "company": "cusip:116794108"
+    },
+    {
+      "name": "ROCKET PHARMACEUTICALS INC",
+      "ticker": "RCKT",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "sedol": "BDFKQ07",
+      "company": "name:rocket pharmaceuticals"
+    },
+    {
+      "name": "BENITEC BIOPHARMA INC",
+      "ticker": "BNTC",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "sedol": "BS2K7D5",
+      "company": "name:benitec biopharma"
+    },
+    {
+      "name": "SCRIBE THERAPEUTICS INC",
+      "ticker": "SCTX",
+      "asset_type": "Equity",
+      "weight": 0.0026,
+      "sedol": "C04JJW6",
+      "company": "cusip:811033109"
+    },
+    {
+      "name": "EDITAS MEDICINE INC",
+      "ticker": "EDIT",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "BZ8FPH3",
+      "company": "name:editas medicine"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0021,
+      "company": null
+    },
     {
       "name": "BIOMARIN PHARMACEUTICAL INC",
       "ticker": "BMRN",
@@ -268,133 +395,6 @@
       "weight": 0.0082,
       "sedol": "BMCWKZ2",
       "company": "cusip:56600D107"
-    },
-    {
-      "name": "AGILENT TECHNOLOGIES INC",
-      "ticker": "A",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "2520153",
-      "company": "cusip:00846U101"
-    },
-    {
-      "name": "MYRIAD GENETICS INC",
-      "ticker": "MYGN",
-      "asset_type": "Equity",
-      "weight": 0.0047,
-      "sedol": "2614153",
-      "company": "name:myriad genetics"
-    },
-    {
-      "name": "TREELINE BIOSCIENCES INC",
-      "ticker": "TRLN",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "BWQMYJ0",
-      "company": "cusip:89469J105"
-    },
-    {
-      "name": "WAVE LIFE SCIENCES INC",
-      "ticker": "WVE",
-      "asset_type": "Equity",
-      "weight": 0.0041,
-      "sedol": "C08GM13",
-      "company": "cusip:94352A104"
-    },
-    {
-      "name": "MESA LABORATORIES INC",
-      "ticker": "MLAB",
-      "asset_type": "Equity",
-      "weight": 0.004,
-      "sedol": "2553814",
-      "company": "name:mesa laboratories"
-    },
-    {
-      "name": "FULGENT GENETICS INC",
-      "ticker": "FLGT",
-      "asset_type": "Equity",
-      "weight": 0.004,
-      "sedol": "BYQBFQ5",
-      "company": "name:fulgent genetics@united states"
-    },
-    {
-      "name": "PACIFIC BIOSCIENCES OF CALIF",
-      "ticker": "PACB",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "B4N8MH9",
-      "company": "cusip:69404D108"
-    },
-    {
-      "name": "QUEST DIAGNOSTICS INC",
-      "ticker": "DGX",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "2702791",
-      "company": "cusip:74834L100"
-    },
-    {
-      "name": "REGENXBIO INC",
-      "ticker": "RGNX",
-      "asset_type": "Equity",
-      "weight": 0.0038,
-      "sedol": "BZ0G875",
-      "company": "cusip:75901B107"
-    },
-    {
-      "name": "PRIME MEDICINE INC",
-      "ticker": "PRME",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "BPBJFM7",
-      "company": "cusip:74168J101"
-    },
-    {
-      "name": "BRUKER CORP",
-      "ticker": "BRKR",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "2616137",
-      "company": "cusip:116794108"
-    },
-    {
-      "name": "ROCKET PHARMACEUTICALS INC",
-      "ticker": "RCKT",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "sedol": "BDFKQ07",
-      "company": "name:rocket pharmaceuticals"
-    },
-    {
-      "name": "BENITEC BIOPHARMA INC",
-      "ticker": "BNTC",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "sedol": "BS2K7D5",
-      "company": "name:benitec biopharma"
-    },
-    {
-      "name": "SCRIBE THERAPEUTICS INC",
-      "ticker": "SCTX",
-      "asset_type": "Equity",
-      "weight": 0.0026,
-      "sedol": "C04JJW6",
-      "company": "cusip:811033109"
-    },
-    {
-      "name": "EDITAS MEDICINE INC",
-      "ticker": "EDIT",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "BZ8FPH3",
-      "company": "name:editas medicine"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0021,
-      "company": null
     },
     {
       "name": "STANDARD BIOTOOLS INC-CVR",
