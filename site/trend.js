@@ -118,7 +118,22 @@ function bestOf(values) {
 }
 const MAX_PICKED = 5;  // the chart has 5 line colours that all tell apart
 
-if (typeof module !== 'undefined') module.exports = { bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+// A holding beats its fund consistently when it is ahead in all of the fund's periods but one at most, and in 3 or more.
+// `gaps`: its lead per period, null when it is too young for one, which counts as not ahead.
+function consistent(gaps, periods) {
+  const ahead = gaps.filter(g => g > 0).length;
+  return ahead >= Math.max(3, periods - 1);
+}
+
+// "CEREBRAS SYSTEMS INC CLASS A" -> "CEREBRAS SYSTEMS": without share class, listing type and legal form, so it fits on one line.
+function shortStock(name) {
+  const tail = /[\s,.\-]+(class [a-z]|cl(ass)?[ -][a-z]|[a-z] shares?|shs|adrs?( rep.*)?|ads|gdr|american depositary.*|depositary.*|spon(sored)?|unspon(sored)?|common( stock)?|ordinary( shares)?|ord|reg|npv|inc|incorporated|corp|corporation|co|company|plc|ltd|limited|llc|ag|se|sa|s\.a|spa|s\.p\.a|nv|n\.v|ab|asa|oyj)[.,]*$/i;
+  let out = name.replace(/\s*\(.*?\)/g, '').trim();
+  while (tail.test(out)) out = out.replace(tail, '');
+  return out || name;
+}
+
+if (typeof module !== 'undefined') module.exports = { consistent, shortStock, bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -190,7 +205,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const points = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
   let benchmark = null, benchmarkTrend = null;  // screen.json `benchmark` (QQQ) and its `benchmark_trend`
   let period = '1m';
-  let redrawChart = null, redrawLeaders = null;  // the chart and Leaders list on the page, to follow a period change
+  let redrawChart = null, redrawLeaders = null, redrawBeating = null;  // the chart, Leaders list and "Beating" tab on the page, to follow a period change
   let versus = null;  // versus.json: each theme's daily gap to the benchmark; null when missing
   const versusText = v => `ahead of ${benchmark} on ${Math.round(v.ahead * 100)}% of days, ended ${Math.abs(v.end * 100).toFixed(1)} points ${v.end >= 0 ? 'ahead' : 'behind'}`;
   const versusWhy = name => VERSUS_GROUPS.find(g => g[0] === name)[1];
@@ -268,7 +283,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const button = el('button', text);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(key === period));
-      button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label, theme); redrawLeaders?.(); });
+      button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label, theme); redrawLeaders?.(); redrawBeating?.(); });
       buttons.append(button);
     }
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, base ? null : 100, summary, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
@@ -287,9 +302,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     ['Net assets', f => money(f.net_assets), f => f.net_assets],
     ['Expense ratio', f => percent(f.expense_ratio), f => f.expense_ratio != null ? -f.expense_ratio : null],
     ['Avg daily $ volume (63 days)', f => money(f.dollar_volume), f => f.dollar_volume],
+    // Never bold: more holdings is broader, not better.
+    ['Holdings', (f, file) => file ? companyCount(file) : '—', () => null, 'Companies held, each counted once. Cash and swaps are left out. — = no full holdings list.'],
     ['Score', f => number(f.score, 1), f => f.score],
   ];
-  const renderCompare = (box, funds) => {
+  const renderCompare = (box, funds, files) => {
     if (!funds.length) return box.replaceChildren(el('p', 'Tick a fund above to compare.', 'note'));
     const table = el('table', null, 'compare');
     table.append(el('caption', 'Bold = best in row'));
@@ -302,12 +319,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     table.createTHead().append(head);
     const body = table.createTBody();
-    for (const [label, value, score] of COMPARE_ROWS) {
+    for (const [label, value, score, title = ''] of COMPARE_ROWS) {
       const row = el('tr');
-      row.append(Object.assign(el('th', label), { scope: 'row' }));
+      row.append(Object.assign(el('th', label), { scope: 'row', title }));
       const best = bestOf(funds.map(score));
       funds.forEach((fund, i) => {
-        row.append(el('td', value(fund), best.includes(i) ? 'best' : ''));
+        row.append(el('td', value(fund, files.find(file => file.ticker === fund.ticker)), best.includes(i) ? 'best' : ''));
       });
       body.append(row);
     }
@@ -378,7 +395,96 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const loadHoldings = async funds => (await Promise.all(funds.filter(f => f.top_holdings).map(f =>
     fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
 
+  // A holding's name on one line; the full name is in the tooltip.
+  const stockName = name => Object.assign(el('td', shortStock(name), 'stock-name'), { title: name });
+
+  // One fund's holdings that did better than it over the chosen period, ranked by the pipeline (beating.json). Loaded on first use.
+  let beating = null;
+  const renderBeating = async (panel, fund) => {
+    const token = panel.dataset.token = String(Math.random());  // a later click wins over a slow load
+    panel.replaceChildren(el('p', 'Loading stock returns…', 'note'));  // never leave the other tab's table under this one
+    beating ??= fetch('data/beating.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const data = await beating;
+    if (panel.dataset.token !== token) return;
+    const note = text => panel.replaceChildren(el('p', text, 'note'));
+    if (!data) { beating = null; return note('Stock returns are unavailable right now.'); }
+    const result = data.funds[fund.ticker], now = result?.periods[period];
+    const name = CHART_PERIODS.find(p => p[0] === period)[1];
+    if (!result) return note(`No stock returns for ${fund.ticker}. They cover each theme's top 5 funds by score, updated each weekday evening.`);
+    if (!now) return note(`${fund.ticker} is younger than ${name}.`);
+    const from = result.partial ? `Yahoo's top ${result.pool}` : `top ${result.pool}`;
+    if (!now.priced) return note(`No ${name} prices for the ${from} holdings of ${fund.ticker}.`);
+    const caption = `${now.ahead} of ${now.priced} stocks beat ${fund.ticker}'s ${pct(now.fund)} over ${name}`;
+    if (!now.top.length) return note(caption);
+    const table = el('table', null, 'heatmap beating');
+    table.append(el('caption', caption));
+    const head = el('tr');
+    ['#', 'Stock', 'Ticker', 'Weight', name, 'Gap', 'Ahead'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
+    head.children[5].title = `Points ahead of ${fund.ticker}`;
+    head.children[6].title = `Ahead of ${fund.ticker} over ${CHART_PERIODS.map(p => p[1]).join(', ')}; highlighted = in nearly all of them`;
+    const periods = Object.keys(result.periods).length;
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    now.top.forEach((s, i) => {
+      const gaps = s.gaps ?? CHART_PERIODS.map(() => null);  // a data file from before the dots
+      const row = el('tr', null, consistent(gaps, periods) ? 'top' : '');
+      [i + 1, stockName(s.name), s.ticker, `${(s.weight * 100).toFixed(2)}%`, pct(s.return), points((s.return - now.fund) * 100)].forEach(t => row.append(t.nodeType ? t : el('td', t)));
+      const dots = el('span', null, 'versus-dots');
+      dots.append(...gaps.map(g => el('i', null, g == null ? 'dot-none' : g > 0 ? 'dot-up' : 'dot-level')));
+      const words = gaps.map((g, k) => `${CHART_PERIODS[k][1]} ${g == null ? 'no data' : points(g * 100)}`).join(' · ');
+      dots.setAttribute('role', 'img');
+      dots.setAttribute('aria-label', `Points vs ${fund.ticker}: ${words}`);
+      const cell = el('td');
+      cell.append(tip(dots, words, `vs ${fund.ticker}, points: `));
+      row.append(cell);
+      body.append(row);
+    });
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    panel.replaceChildren(scroll);
+  };
+
+  // A clicked fund's holdings as two tabs in one place; without a clicked fund, the common holdings alone.
+  let holdingsTab = 'top';  // kept when another fund is clicked
   const renderHoldings = (box, funds, files, fund = null) => {
+    redrawBeating = null;
+    if (!fund) return renderHoldingsTable(box, funds, files);
+    const tabs = [['top', 'Top 10 holdings'], ['beating', `Beating ${fund.ticker}`]];
+    const list = el('div', null, 'periods'), panel = el('div');
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', `${fund.ticker} holdings`);
+    panel.id = 'holdings-panel';
+    panel.setAttribute('role', 'tabpanel');
+    const show = key => {
+      holdingsTab = key;
+      for (const button of list.children) {
+        const on = button.id === `holdings-${key}`;
+        button.setAttribute('aria-selected', String(on));
+        button.tabIndex = on ? 0 : -1;
+      }
+      panel.setAttribute('aria-labelledby', `holdings-${key}`);
+      panel.dataset.token = '';  // drops a "Beating" load still under way
+      redrawBeating = key === 'beating' ? () => renderBeating(panel, fund) : null;
+      return redrawBeating ? redrawBeating() : renderHoldingsTable(panel, funds, files, fund);
+    };
+    for (const [key, text] of tabs) {
+      const button = Object.assign(el('button', text), { type: 'button', id: `holdings-${key}` });
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-controls', panel.id);
+      button.addEventListener('click', async () => { await show(key); box.scrollIntoView({ block: 'nearest' }); });
+      list.append(button);
+    }
+    list.addEventListener('keydown', event => {  // two tabs, so either arrow goes to the other one
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(holdingsTab === 'top' ? 'beating' : 'top');
+      list.querySelector('[aria-selected=true]').focus();
+    });
+    box.replaceChildren(list, panel);
+    show(holdingsTab);
+  };
+
+  const renderHoldingsTable = (box, funds, files, fund = null) => {
     const share = v => `${(v * 100).toFixed(2)}%`;
     const missing = funds.filter(f => !files.some(file => file.ticker === f.ticker)).map(f => f.ticker);
     const left = missing.length ? ` · no holdings: ${missing.join(', ')}` : '';
@@ -407,7 +513,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const body = table.createTBody();
     stocks.forEach((s, i) => {
       const row = el('tr');
-      row.append(el('td', i + 1), el('td', s.name), el('td', s.ticker ?? '—'), el('td', share(s.weight)), el('td', last(s)));
+      row.append(el('td', i + 1), stockName(s.name), el('td', s.ticker ?? '—'), el('td', share(s.weight)), el('td', last(s)));
       body.append(row);
     });
     box.replaceChildren(table);
@@ -452,7 +558,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const box = Object.assign(el('input'), { type: 'checkbox', checked: ticked.has(fund.ticker) });
       box.setAttribute('aria-label', `Compare ${fund.ticker}`);
       box.addEventListener('change', () => { setTick(fund, box.checked); refresh(); });
-      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: compare and show its top 10 holdings` });
+      const pick = Object.assign(el('button', fund.ticker, 'chart-link'), { type: 'button', title: `${fund.name}: compare, and show its top 10 holdings and the ones beating it` });
       pick.setAttribute('aria-pressed', 'false');
       pick.addEventListener('click', () => { if (setTick(fund, true)) { picked = fund; refresh(true); } });
       boxes.set(fund.ticker, box);
@@ -472,15 +578,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const refresh = (reveal = false) => {
       const funds = all.filter(f => ticked.has(f.ticker));
       for (const [ticker, button] of buttons) button.setAttribute('aria-pressed', String(ticker === picked?.ticker));
-      renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
-      renderCompare(compare, funds);
+      const charted = renderChart(chart, funds.map(f => f.ticker), benchmark, funds.length ? funds.map(f => f.ticker).join(', ') : 'No funds ticked', { name: theme, funds: all });
+      compare.replaceChildren(el('p', 'Loading holdings…', 'note'));
       overlaps.replaceChildren(el('p', 'Loading holdings…', 'note'));
       holdings.replaceChildren(el('p', 'Loading holdings…', 'note'));
       loading.then(files => {
         const mine = files.filter(file => ticked.has(file.ticker));
+        renderCompare(compare, funds, mine);
         renderOverlap(overlaps, funds, mine);
         renderHoldings(holdings, funds, mine, picked);
-        if (reveal) holdings.scrollIntoView({ block: 'nearest' });
+        if (reveal) charted.finally(() => holdings.scrollIntoView({ block: 'nearest' }));  // the chart above would push it back down
       });
     };
     const focused = focus && all.find(f => f.ticker === focus);
@@ -615,7 +722,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const button = el('button', text);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(key === period));
-      button.addEventListener('click', () => { period = key; redraw(); redrawChart?.(); });
+      button.addEventListener('click', () => { period = key; redraw(); redrawChart?.(); redrawBeating?.(); });
       buttons.append(button);
     }
     if (ranked.some(r => improvement(r.trend, period) != null)) {

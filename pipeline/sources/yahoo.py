@@ -52,6 +52,21 @@ class Yahoo:
                 prices.append(dict(date=day(timestamp), close=close, adjusted_close=adj, volume=volume))
         return {"first_trade_date": day(result["meta"]["firstTradeDate"]), "prices": prices}
 
+    def stock(self, symbol):
+        """Two years of adjusted closes for a stock or exchange rate, with its currency and Yahoo's names for it (SPEC 6.8).
+        Dates are the exchange's own: Sydney opens on the previous day in UTC."""
+        data = json.loads(self.session.get(
+            f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=2y&interval=1d"
+        ))["chart"]
+        if data.get("error"):
+            raise ValueError(str(data["error"]))
+        result = data["result"][0]
+        meta = result["meta"]
+        closes = result["indicators"]["adjclose"][0].get("adjclose") or []
+        return {"currency": meta["currency"], "names": [meta[k] for k in ("longName", "shortName") if meta.get(k)],
+                "prices": [{"date": day(t + (meta.get("gmtoffset") or 0)), "adjusted_close": c} for t, c in zip(result.get("timestamp", []), closes)
+                           if isinstance(c, (int, float)) and math.isfinite(c) and c > 0]}
+
     def profile(self, ticker):
         if self.crumb is None:
             try:

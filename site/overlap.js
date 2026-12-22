@@ -24,6 +24,9 @@ function overlap(a, b) {
   return { value: shared.reduce((sum, s) => sum + s.min, 0), shared };
 }
 
+// Companies a fund holds: listings and share classes of one company count once; cash, swaps and positions worth nothing don't count.
+const companyCount = file => [...companyWeights(file).values()].filter(c => c.weight > 0).length;
+
 const daysApart = (a, b) => Math.abs(Date.parse(a.as_of) - Date.parse(b.as_of)) / 86400e3;
 
-if (typeof module !== 'undefined') module.exports = { overlap, daysApart, HIGH, MAX_GAP_DAYS };
+if (typeof module !== 'undefined') module.exports = { overlap, companyCount, daysApart, HIGH, MAX_GAP_DAYS };

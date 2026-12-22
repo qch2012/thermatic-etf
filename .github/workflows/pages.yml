@@ -1,11 +1,11 @@
 # Deploys site/ to GitHub Pages. Pushes made by the refresh job use GITHUB_TOKEN and don't trigger
-# `push`, so this also runs after each successful refresh.
+# `push`, so this also runs after each successful refresh or stocks job.
 name: pages
 on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [refresh]
+    workflows: [refresh, stocks]
     types: [completed]
   workflow_dispatch:
 permissions:
