@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { stockLines, trackRecord, beatingRows, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { stockLines, trackRecord, allTimeRows, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -94,12 +94,11 @@ test('compare: best value per row, ties all bold, nothing bold with fewer than 2
   assert.deepEqual(bestOf([]), []);
 });
 
-test('beating rows: the period\'s top 10 plus steady stocks ahead in it, by gap, 4 or 5 periods ahead marked', () => {
-  const now = { fund: 0.1, top: [{ ticker: 'A', return: 0.9, gaps: [0.8, -1, -1, null, null] }, { ticker: 'B', return: 0.5, gaps: [0.4, 1, 1, 1, -1] }] };
-  const steady = [{ ticker: 'B', gaps: [0.4, 1, 1, 1, -1] }, { ticker: 'C', gaps: [0.2, 1, 1, 1, 1] }, { ticker: 'D', gaps: [-0.1, 1, 1, 1, 1] }];
-  const rows = beatingRows(now, steady, 0);
-  assert.deepEqual(rows.map(r => [r.ticker, r.held]), [['A', false], ['B', true], ['C', true]]);  // D is behind in this period
-  assert.ok(Math.abs(rows[2].return - 0.3) < 1e-12);
+test('all time frames: five periods ahead before four, a shared stock once, against the fund where it did best', () => {
+  const stock = (ticker, average, ...gaps) => ({ ticker, average, gaps });
+  const results = { F1: { steady: { top: [stock('A', 0.1, 1, 1, 1, 1, 1), stock('B', 0.9, 1, 1, 1, 1, null)] } },
+    F2: { steady: { top: [stock('B', 0.2, 1, 1, 1, 1, 1), stock('A', 0.5, 1, 1, 1, 1, 1), stock('C', 2, -1, 1, 1, 1, 1)] } } };
+  assert.deepEqual(allTimeRows(results, ['F1', 'F2', 'NONE']).map(r => [r.ticker, r.from, r.ahead]), [['B', 'F2', 5], ['A', 'F1', 5], ['C', 'F2', 4]]);
 });
 
 test('shortStock drops share class, listing type and legal form, never the whole name', () => {

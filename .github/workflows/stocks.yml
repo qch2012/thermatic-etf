@@ -1,4 +1,4 @@
-# Prices single stocks for the "Beating" and "Leading 10" tabs, the stock charts and the track record (SPEC 6.8, 7). Separate from refresh.yml: about 2,000 Yahoo calls take around
+# Prices single stocks for the "Leading 10" and "All time frames" tabs, the stock charts and the track record (SPEC 6.8, 7). Separate from refresh.yml: about 2,000 Yahoo calls take around
 # 10 minutes, too long for that job, and a failure here must not hold back the main data. On failure the last file stays.
 name: stocks
 on:
