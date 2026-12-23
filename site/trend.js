@@ -283,7 +283,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
   // `track`: the side panel's chart, redrawn when the list's period changes. The defensive sectors chart in the list is
   // rebuilt with the list instead, so it doesn't take that slot.
-  const renderChart = async (box, funds, benchmark, label, theme = null, track = true) => {
+  const renderChart = async (box, funds, benchmark, label, theme = null, track = true, colors = LINE_COLORS) => {
     if (track) redrawChart = () => renderChart(box, funds, benchmark, label, theme);
     const token = box.dataset.token = String(Math.random());  // a later click wins over a slow load
     box.replaceChildren(el('p', 'Loading chart…', 'note'));
@@ -300,7 +300,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const line = files[i] && rebaseYear(files[i].dates, files[i].adjusted_close, end, start);
       if (!line) return notes.push(`${ticker}: ${files[i] ? `no price on ${start}, not drawn` : 'no price file'}`);
       const isBenchmark = i === funds.length;
-      series.push({ ticker, ...line, color: isBenchmark ? BENCHMARK_COLOR : LINE_COLORS[i], dash: isBenchmark });
+      series.push({ ticker, ...line, color: isBenchmark ? BENCHMARK_COLOR : colors[i], dash: isBenchmark });
     });
     if (!series.length) return box.replaceChildren(el('p', `No chart: ${notes.join('; ')}.`, 'note'));
     const base = series.find(s => s.dash);
@@ -1058,16 +1058,17 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its direction. Grid: sectors by direction, click to filter. Not scored.', 'why'));
       stripHead.append(stripTitle, directionGrid(sectors, referenceFilter, name => { referenceFilter = name; redraw(); }));
       const refs = el('div', null, 'tiles');
-      for (const r of sectors) {
-        if (referenceFilter && r.bucket !== referenceFilter) continue;
+      const shownSectors = sectors.filter(r => !referenceFilter || r.bucket === referenceFilter);
+      for (const r of shownSectors) {
         refs.append(tile(`${r.ticker} ${r.label}`, r.trend, r.bucket ?? 'Too new', () => renderReference(reference, r.ticker)));
       }
-      if (!refs.children.length) refs.append(el('p', 'None right now.', 'why'));
-      // Always shown, over the list's period: each sector's gap to the benchmark (flat at zero), so a rise against growth shows at once.
+      if (!shownSectors.length) refs.append(el('p', 'None right now.', 'why'));
+      // Over the list's period: each listed sector's gap to the benchmark (flat at zero), so a rise against growth shows at once.
       const chart = el('div', null, 'trend-chart');
       strip.append(stripHead, refs, chart);
       box.append(strip);
-      renderChart(chart, reference.map(r => r.ticker), benchmark, 'Defensive sectors', null, false);
+      // Each sector keeps its colour when the grid filters the others out.
+      if (shownSectors.length) renderChart(chart, shownSectors.map(r => r.ticker), benchmark, 'Defensive sectors', null, false, shownSectors.map(r => LINE_COLORS[sectors.indexOf(r)]));
     }
     box.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
     return box;
