@@ -37,8 +37,7 @@ class TrackTest(unittest.TestCase):
         rows = {"F": [row("A", .3), row("B", .2)]}
         picks = lambda *period: [(s["ticker"], s["lead"]) for s in leading(["F"], results, rows, *period)[0]]
         self.assertEqual((picks(), picks("1m"), leading(["F"], results, rows, "1y")), ([("A", .5)], [("B", .3)], ([], ["F"])))
-        always = lambda gaps: leading(["F"], {"F": {"periods": {"6m": {"fund": 0, "top": [{"name": "A", "ticker": "A", "return": .5, "gaps": gaps}]}}}}, rows)[0][0]["always"]
-        self.assertEqual([always([.1] * 5), always([.1, .1, .1, .1, None]), always([.1, 0, .1, .1, .1])], [True, False, False])
+        self.assertEqual(leading(["F"], results, rows, "1m")[0][0]["gaps"], [.3, .1, None, .1, .1])
 
     def test_common_needs_two_holders_unless_there_is_one_fund(self):
         full = {"F1": [row("A", .1), row("B", .5)], "F2": [row("A", .3)]}

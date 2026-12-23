@@ -431,6 +431,17 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // A holding's name on one line; the full name is in the tooltip.
   const stockName = name => Object.assign(el('td', shortStock(name), 'stock-name'), { title: name });
 
+  // Cell with one dot per period, green where the stock was ahead of the fund; the points are in the tooltip.
+  const gapDots = (gaps, ticker) => {
+    const dots = el('span', null, 'versus-dots'), cell = el('td');
+    dots.append(...gaps.map(g => el('i', null, g == null ? 'dot-none' : g > 0 ? 'dot-up' : 'dot-level')));
+    const words = gaps.map((g, k) => `${CHART_PERIODS[k][1]} ${g == null ? 'no data' : points(g * 100)}`).join(' · ');
+    dots.setAttribute('role', 'img');
+    dots.setAttribute('aria-label', `Points vs ${ticker}: ${words}`);
+    cell.append(tip(dots, words, `vs ${ticker}, points: `));
+    return cell;
+  };
+
   // One fund's holdings that did better than it over the chosen period, ranked by the pipeline (beating.json). Loaded on first use.
   let beating = null;
   const renderBeating = async (panel, fund) => {
@@ -462,14 +473,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const gaps = s.gaps ?? CHART_PERIODS.map(() => null);  // a data file from before the dots
       const row = el('tr', null, consistent(gaps, periods) ? 'top' : '');
       [i + 1, stockName(s.name), s.ticker, `${(s.weight * 100).toFixed(2)}%`, pct(s.return), points((s.return - now.fund) * 100)].forEach(t => row.append(t.nodeType ? t : el('td', t)));
-      const dots = el('span', null, 'versus-dots');
-      dots.append(...gaps.map(g => el('i', null, g == null ? 'dot-none' : g > 0 ? 'dot-up' : 'dot-level')));
-      const words = gaps.map((g, k) => `${CHART_PERIODS[k][1]} ${g == null ? 'no data' : points(g * 100)}`).join(' · ');
-      dots.setAttribute('role', 'img');
-      dots.setAttribute('aria-label', `Points vs ${fund.ticker}: ${words}`);
-      const cell = el('td');
-      cell.append(tip(dots, words, `vs ${fund.ticker}, points: `));
-      row.append(cell);
+      row.append(gapDots(gaps, fund.ticker));
       body.append(row);
     });
     const scroll = el('div', null, 'table-scroll');
@@ -550,7 +554,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!now.stocks.length) return panel.replaceChildren(el('p', `No leading stocks over ${name}${without}`, 'note'));
     const table = el('table', null, 'heatmap beating');
     const size = funds.length, one = size === 1;  // with one fund, which fund and how many hold it say nothing
-    const steady = now.stocks.some(s => s.always) ? ` · highlighted = ahead in all ${CHART_PERIODS.length} time frames` : '';
+    const always = s => s.gaps.every(g => g > 0);  // null (too young) is not ahead
+    const steady = now.stocks.some(always) ? ` · highlighted = ahead in all ${CHART_PERIODS.length} time frames` : '';
     table.append(el('caption', one ? `${name} to ${data.as_of}${steady}`
       : `Furthest ahead of ${funds.filter(t => !now.left.includes(t)).join(', ')}, picked in turn · ${name} to ${data.as_of}${without}${steady}`));
     const head = el('tr');
@@ -559,14 +564,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!one) column('Ahead of');
     column('Gap', `Points ahead of ${one ? funds[0] : 'that fund'} over ${name}`);
     column(one ? 'Weight' : 'Avg weight');
-    if (!one) column('Held by', `How many of the theme's top ${size} funds hold it; ⚠ = only one, so it may not represent the theme`);
+    if (one) column('Ahead', `Ahead of ${funds[0]} over ${CHART_PERIODS.map(p => p[1]).join(', ')}; highlighted = in all of them`);
+    else column('Held by', `How many of the theme's top ${size} funds hold it; ⚠ = only one, so it may not represent the theme`);
     table.createTHead().append(head);
     const body = table.createTBody();
     now.stocks.forEach((s, i) => {
-      const row = el('tr', null, s.always ? 'top' : ''), alone = s.held === 1 && !one;
+      const row = el('tr', null, always(s) ? 'top' : ''), alone = s.held === 1 && !one;
       row.append(el('td', i + 1), stockName(s.name));
       [s.ticker, ...(one ? [] : [s.from]), points(s.lead * 100), s.average == null ? '—' : `${(s.average * 100).toFixed(2)}%`,
         ...(one ? [] : [`${s.held} of ${size}${alone ? ' ⚠' : ''}`])].forEach(t => row.append(el('td', t)));
+      if (one) row.append(gapDots(s.gaps, funds[0]));
       if (alone) row.lastChild.title = 'Held by only one of these funds, so it may not represent the theme';
       body.append(row);
     });
