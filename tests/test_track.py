@@ -31,6 +31,13 @@ class TrackTest(unittest.TestCase):
         rows = {"F": [row(f"S{i}", .02) for i in range(30)] + [row("B", .01)]}
         self.assertEqual(leading(["F"], {"F": result(0, ("B", .9), ("S1", .1))}, rows)[0][0]["ticker"], "S1")
 
+    def test_leading_is_worked_out_per_period(self):
+        month = {"fund": .1, "top": [{"name": "B", "ticker": "B", "return": .4}]}
+        results = {"F": {"periods": {**result(0, ("A", .5))["periods"], "1m": month}}}
+        rows = {"F": [row("A", .3), row("B", .2)]}
+        picks = lambda *period: [(s["ticker"], s["lead"]) for s in leading(["F"], results, rows, *period)[0]]
+        self.assertEqual((picks(), picks("1m"), leading(["F"], results, rows, "1y")), ([("A", .5)], [("B", .3)], ([], ["F"])))
+
     def test_common_needs_two_holders_unless_there_is_one_fund(self):
         full = {"F1": [row("A", .1), row("B", .5)], "F2": [row("A", .3)]}
         self.assertEqual([(c[1], round(c[3], 6)) for c in common(full)], [("A", .2)])

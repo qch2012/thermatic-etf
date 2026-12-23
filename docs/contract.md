@@ -249,5 +249,5 @@ Path: `site/data/stock-prices/<theme name>.json`, compact, one per theme, writte
 | Field | Type | Meaning |
 |---|---|---|
 | `generated_at`, `as_of` | string | When the step ran; last day measured in `beating.json`. |
-| `now` | object | Theme → `{funds, left, stocks}`: its top 5 funds, those without 6M stock returns, and today's "Leading 10" as `{name, ticker, from, lead, held, average}`: `from` is the fund it was picked from, `lead` its return minus that fund's, `held` how many of the funds hold it, `average` its weight over the funds with full holdings (`null` without any). |
+| `now` | object | Theme → `{funds, periods}`: its top 5 funds, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`) `{left, stocks}`: the funds without stock returns for it, and today's "Leading 10" as `{name, ticker, from, lead, held, average}`: `from` is the fund it was picked from, `lead` its return minus that fund's, `held` how many of the funds hold it, `average` its weight over the funds with full holdings (`null` without any). |
 | `months` | array | Oldest first: `{date, start, end, closed, themes}`. `date`: day the picks were made; `start` / `end`: closes the returns run between (`null` before the first); `closed`: final. `themes`: theme → `{leading, common, funds}`, arrays of `{ticker, return}` (stocks also `name`), `return` `null` until known. |
