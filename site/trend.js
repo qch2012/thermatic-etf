@@ -549,18 +549,23 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const without = now.left.length ? ` · no ${name} stock returns: ${now.left.join(', ')}` : '';
     if (!now.stocks.length) return panel.replaceChildren(el('p', `No leading stocks over ${name}${without}`, 'note'));
     const table = el('table', null, 'heatmap beating');
-    table.append(el('caption', `Furthest ahead of ${funds.filter(t => !now.left.includes(t)).join(', ')}, picked in turn · ${name} to ${data.as_of}${without}`));
-    const head = el('tr'), size = funds.length;
-    ['#', 'Stock', 'Ticker', 'Ahead of', 'Gap', 'Avg weight', 'Held by'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
-    head.children[4].title = `Points ahead of that fund over ${name}`;
-    head.children[6].title = `How many of the theme's top ${size} funds hold it; ⚠ = only one, so it may not represent the theme`;
+    const size = funds.length, one = size === 1;  // with one fund, which fund and how many hold it say nothing
+    table.append(el('caption', one ? `${name} to ${data.as_of}`
+      : `Furthest ahead of ${funds.filter(t => !now.left.includes(t)).join(', ')}, picked in turn · ${name} to ${data.as_of}${without}`));
+    const head = el('tr');
+    const column = (text, title = '') => head.append(Object.assign(el('th', text), { scope: 'col', title }));
+    ['#', 'Stock', 'Ticker'].forEach(t => column(t));
+    if (!one) column('Ahead of');
+    column('Gap', `Points ahead of ${one ? funds[0] : 'that fund'} over ${name}`);
+    column(one ? 'Weight' : 'Avg weight');
+    if (!one) column('Held by', `How many of the theme's top ${size} funds hold it; ⚠ = only one, so it may not represent the theme`);
     table.createTHead().append(head);
     const body = table.createTBody();
     now.stocks.forEach((s, i) => {
-      const row = el('tr'), alone = s.held === 1 && size > 1;
+      const row = el('tr'), alone = s.held === 1 && !one;
       row.append(el('td', i + 1), stockName(s.name));
-      [s.ticker, s.from, points(s.lead * 100), s.average == null ? '—' : `${(s.average * 100).toFixed(2)}%`,
-        `${s.held} of ${size}${alone ? ' ⚠' : ''}`].forEach(t => row.append(el('td', t)));
+      [s.ticker, ...(one ? [] : [s.from]), points(s.lead * 100), s.average == null ? '—' : `${(s.average * 100).toFixed(2)}%`,
+        ...(one ? [] : [`${s.held} of ${size}${alone ? ' ⚠' : ''}`])].forEach(t => row.append(el('td', t)));
       if (alone) row.lastChild.title = 'Held by only one of these funds, so it may not represent the theme';
       body.append(row);
     });
