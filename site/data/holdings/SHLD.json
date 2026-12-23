@@ -1,73 +1,44 @@
 {
   "ticker": "SHLD",
   "as_of": "2026-12-22",
-  "fetched_at": "2026-12-23T02:53:33.776826+00:00",
+  "fetched_at": "2026-12-23T17:24:09.094532+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/shld_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "DRONESHIELD LTD",
-      "ticker": "DRO AU",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BYV1JW4",
-      "company": "name:droneshield@australia"
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0004,
+      "company": null
     },
     {
-      "name": "KRAKEN ROBOTICS INC",
-      "ticker": "PNG CN",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "BD6NK36",
-      "company": "name:kraken robotics@canada"
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "company": null
     },
     {
-      "name": "NATIONAL PRESTO INDS INC",
-      "ticker": "NPK",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "2626802",
-      "company": "cusip:637215104"
+      "name": "EURO",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
     },
     {
-      "name": "BIGBEAR.AI HOLDINGS INC",
-      "ticker": "BBAI",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BM92RJ8",
-      "company": "cusip:08975B109"
+      "name": "TURKISH LIRA",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
     },
     {
-      "name": "BLACKSKY TECHNOLOGY INC",
-      "ticker": "BKSY",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BSQNQM2",
-      "company": "cusip:09263B207"
-    },
-    {
-      "name": "AUSTAL LTD",
-      "ticker": "ASB AU",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "6137162",
-      "company": "name:austal"
-    },
-    {
-      "name": "APPLIED AEROSPACE & DEFENSE",
-      "ticker": "AADX",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BT24ZK7",
-      "company": "cusip:03815J107"
-    },
-    {
-      "name": "YORK SPACE SYSTEMS INC",
-      "ticker": "YSS",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BV4MN09",
-      "company": "cusip:987084100"
+      "name": "ISRAELI SHEKEL",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
     },
     {
       "name": "PALANTIR TECHNOLOGIES INC-A",
@@ -286,41 +257,6 @@
       "company": "cusip:023939101"
     },
     {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0004,
-      "company": null
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "company": null
-    },
-    {
-      "name": "EURO",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "TURKISH LIRA",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "ISRAELI SHEKEL",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "company": null
-    },
-    {
       "name": "KARMAN HOLDINGS INC",
       "ticker": "KRMN",
       "asset_type": "Equity",
@@ -439,6 +375,70 @@
       "weight": 0.0018,
       "sedol": "6293990",
       "company": "name:electro optic systems holdin"
+    },
+    {
+      "name": "DRONESHIELD LTD",
+      "ticker": "DRO AU",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "sedol": "BYV1JW4",
+      "company": "name:droneshield@australia"
+    },
+    {
+      "name": "KRAKEN ROBOTICS INC",
+      "ticker": "PNG CN",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "sedol": "BD6NK36",
+      "company": "name:kraken robotics@canada"
+    },
+    {
+      "name": "NATIONAL PRESTO INDS INC",
+      "ticker": "NPK",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "2626802",
+      "company": "cusip:637215104"
+    },
+    {
+      "name": "BIGBEAR.AI HOLDINGS INC",
+      "ticker": "BBAI",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BM92RJ8",
+      "company": "cusip:08975B109"
+    },
+    {
+      "name": "BLACKSKY TECHNOLOGY INC",
+      "ticker": "BKSY",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "BSQNQM2",
+      "company": "cusip:09263B207"
+    },
+    {
+      "name": "AUSTAL LTD",
+      "ticker": "ASB AU",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "6137162",
+      "company": "name:austal"
+    },
+    {
+      "name": "APPLIED AEROSPACE & DEFENSE",
+      "ticker": "AADX",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BT24ZK7",
+      "company": "cusip:03815J107"
+    },
+    {
+      "name": "YORK SPACE SYSTEMS INC",
+      "ticker": "YSS",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BV4MN09",
+      "company": "cusip:987084100"
     }
   ]
 }

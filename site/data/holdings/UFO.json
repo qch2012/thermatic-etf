@@ -1,7 +1,7 @@
 {
   "ticker": "UFO",
-  "as_of": "2026-12-21",
-  "fetched_at": "2026-12-23T02:53:41.105265+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T17:24:14.866707+00:00",
   "stale": false,
   "source": "https://procureetfs.com/ufo/",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Space Exploration Technologies Corp",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.1522,
+      "weight": 0.1535,
       "cusip": "84615Q103",
       "company": "cusip:84615Q103"
     },
@@ -17,23 +17,15 @@
       "name": "Rocket Lab Corp",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.0869,
+      "weight": 0.0814,
       "cusip": "773121108",
       "company": "cusip:773121108"
-    },
-    {
-      "name": "AST SpaceMobile Inc",
-      "ticker": "ASTS",
-      "asset_type": "Equity",
-      "weight": 0.0485,
-      "cusip": "00217D100",
-      "company": "cusip:00217D100"
     },
     {
       "name": "EchoStar Corp",
       "ticker": "ECHO",
       "asset_type": "Equity",
-      "weight": 0.0484,
+      "weight": 0.0485,
       "cusip": "278768106",
       "company": "cusip:278768106"
     },
@@ -41,7 +33,7 @@
       "name": "Trimble Inc",
       "ticker": "TRMB",
       "asset_type": "Equity",
-      "weight": 0.0473,
+      "weight": 0.0485,
       "cusip": "896239100",
       "company": "cusip:896239100"
     },
@@ -49,7 +41,7 @@
       "name": "Sirius XM Holdings Inc",
       "ticker": "SIRI",
       "asset_type": "Equity",
-      "weight": 0.0448,
+      "weight": 0.0462,
       "cusip": "829933100",
       "company": "cusip:829933100"
     },
@@ -57,15 +49,23 @@
       "name": "Garmin Ltd",
       "ticker": "GRMN",
       "asset_type": "Equity",
-      "weight": 0.0447,
+      "weight": 0.0455,
       "cusip": "H2906T109",
       "company": "cusip:H2906T109"
+    },
+    {
+      "name": "AST SpaceMobile Inc",
+      "ticker": "ASTS",
+      "asset_type": "Equity",
+      "weight": 0.0453,
+      "cusip": "00217D100",
+      "company": "cusip:00217D100"
     },
     {
       "name": "Viasat Inc",
       "ticker": "VSAT",
       "asset_type": "Equity",
-      "weight": 0.0423,
+      "weight": 0.0432,
       "cusip": "92552V100",
       "company": "cusip:92552V100"
     },
@@ -73,7 +73,7 @@
       "name": "Globalstar Inc",
       "ticker": "GSAT",
       "asset_type": "Equity",
-      "weight": 0.0362,
+      "weight": 0.0371,
       "cusip": "378973507",
       "company": "cusip:378973507"
     },
@@ -81,7 +81,7 @@
       "name": "MDA Space Ltd",
       "ticker": "MDA CN",
       "asset_type": "Equity",
-      "weight": 0.0354,
+      "weight": 0.0349,
       "sedol": "BMZ0WL3",
       "company": "cusip:55293N109"
     },
@@ -89,22 +89,15 @@
       "name": "Planet Labs PBC",
       "ticker": "PL",
       "asset_type": "Equity",
-      "weight": 0.0316,
+      "weight": 0.0297,
       "cusip": "72703X106",
       "company": "cusip:72703X106"
-    },
-    {
-      "name": "First American Government Obligations Fund 12/01/2031",
-      "ticker": "FGXXX",
-      "asset_type": "Money Market",
-      "weight": 0.0291,
-      "company": null
     },
     {
       "name": "L3Harris Technologies Inc",
       "ticker": "LHX",
       "asset_type": "Equity",
-      "weight": 0.0229,
+      "weight": 0.0236,
       "cusip": "502431109",
       "company": "cusip:502431109"
     },
@@ -112,7 +105,7 @@
       "name": "AIRBUS GROUP SE",
       "ticker": "AIR FP",
       "asset_type": "Equity",
-      "weight": 0.0228,
+      "weight": 0.0233,
       "sedol": "4012250",
       "company": "cusip:N0280G100"
     },
@@ -120,7 +113,7 @@
       "name": "Boeing Co/The",
       "ticker": "BA",
       "asset_type": "Equity",
-      "weight": 0.0228,
+      "weight": 0.0232,
       "cusip": "097023105",
       "company": "cusip:097023105"
     },
@@ -128,14 +121,14 @@
       "name": "RTX Corp",
       "ticker": "RTX",
       "asset_type": "Equity",
-      "weight": 0.0224,
+      "weight": 0.023,
       "company": "cusip:75513E101"
     },
     {
       "name": "Northrop Grumman Corp",
       "ticker": "NOC",
       "asset_type": "Equity",
-      "weight": 0.0221,
+      "weight": 0.0229,
       "cusip": "666807102",
       "company": "cusip:666807102"
     },
@@ -143,79 +136,86 @@
       "name": "Lockheed Martin Corp",
       "ticker": "LMT",
       "asset_type": "Equity",
-      "weight": 0.022,
+      "weight": 0.0226,
       "cusip": "539830109",
       "company": "cusip:539830109"
-    },
-    {
-      "name": "Firefly Aerospace Inc",
-      "ticker": "FLY",
-      "asset_type": "Equity",
-      "weight": 0.0183,
-      "cusip": "31816X106",
-      "company": "cusip:31816X106"
     },
     {
       "name": "Honeywell Aerospace Inc",
       "ticker": "HONA",
       "asset_type": "Equity",
-      "weight": 0.0177,
+      "weight": 0.0178,
       "cusip": "43849R105",
       "company": "cusip:43849R105"
+    },
+    {
+      "name": "Firefly Aerospace Inc",
+      "ticker": "FLY",
+      "asset_type": "Equity",
+      "weight": 0.0172,
+      "cusip": "31816X106",
+      "company": "cusip:31816X106"
     },
     {
       "name": "SES SA",
       "ticker": "SESG FP",
       "asset_type": "Equity",
-      "weight": 0.0153,
+      "weight": 0.0157,
       "sedol": "B00ZQQ2",
       "company": "name:ses"
-    },
-    {
-      "name": "Intuitive Machines Inc",
-      "ticker": "LUNR",
-      "asset_type": "Equity",
-      "weight": 0.0138,
-      "cusip": "46125A100",
-      "company": "cusip:46125A100"
-    },
-    {
-      "name": "Hawkeye 360 Inc",
-      "ticker": "HAWK",
-      "asset_type": "Equity",
-      "weight": 0.013,
-      "cusip": "420201105",
-      "company": "cusip:420201105"
-    },
-    {
-      "name": "Redwire Corp",
-      "ticker": "RDW",
-      "asset_type": "Equity",
-      "weight": 0.0129,
-      "cusip": "75776W103",
-      "company": "cusip:75776W103"
     },
     {
       "name": "SKY Perfect JSAT Corp",
       "ticker": "9412 JP",
       "asset_type": "Equity",
-      "weight": 0.0128,
+      "weight": 0.0133,
       "sedol": "B1TK234",
       "company": "name:sky perfect jsat@japan"
+    },
+    {
+      "name": "Hawkeye 360 Inc",
+      "ticker": "HAWK",
+      "asset_type": "Equity",
+      "weight": 0.0128,
+      "cusip": "420201105",
+      "company": "cusip:420201105"
+    },
+    {
+      "name": "Intuitive Machines Inc",
+      "ticker": "LUNR",
+      "asset_type": "Equity",
+      "weight": 0.0128,
+      "cusip": "46125A100",
+      "company": "cusip:46125A100"
     },
     {
       "name": "Comcast Corp",
       "ticker": "CMCSA",
       "asset_type": "Equity",
-      "weight": 0.012,
+      "weight": 0.0125,
       "cusip": "20030N101",
       "company": "cusip:20030N101"
+    },
+    {
+      "name": "Redwire Corp",
+      "ticker": "RDW",
+      "asset_type": "Equity",
+      "weight": 0.0123,
+      "cusip": "75776W103",
+      "company": "cusip:75776W103"
+    },
+    {
+      "name": "First American Government Obligations Fund 12/01/2031",
+      "ticker": "FGXXX",
+      "asset_type": "Money Market",
+      "weight": 0.0106,
+      "company": null
     },
     {
       "name": "Avio SpA",
       "ticker": "AVIO IM",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.01,
       "sedol": "BYWZZF0",
       "company": "cusip:T0R27R125"
     },
@@ -223,7 +223,7 @@
       "name": "Voyager Technologies Inc",
       "ticker": "VOYG",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0096,
       "cusip": "92892B103",
       "company": "cusip:92892B103"
     },
@@ -231,7 +231,7 @@
       "name": "Eutelsat Communications SACA",
       "ticker": "ETL FP",
       "asset_type": "Equity",
-      "weight": 0.0084,
+      "weight": 0.0087,
       "sedol": "B0M7KJ7",
       "company": "name:eutelsat communications"
     },
@@ -239,7 +239,7 @@
       "name": "STMicroelectronics NV",
       "ticker": "STM",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0082,
       "cusip": "861012102",
       "company": "cusip:861012102"
     },
@@ -247,15 +247,23 @@
       "name": "Thales SA",
       "ticker": "HO FP",
       "asset_type": "Equity",
-      "weight": 0.0078,
+      "weight": 0.008,
       "sedol": "4162791",
       "company": "cusip:883219206"
+    },
+    {
+      "name": "Adaspace Technology Co Ltd",
+      "ticker": "6935 HK",
+      "asset_type": "Equity",
+      "weight": 0.0068,
+      "sedol": "C0G3R11",
+      "company": "name:adaspace technology"
     },
     {
       "name": "Telesat Corp",
       "ticker": "TSAT",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0062,
       "cusip": "879512309",
       "company": "cusip:879512309"
     },
@@ -263,7 +271,7 @@
       "name": "BlackSky Technology Inc",
       "ticker": "BKSY",
       "asset_type": "Equity",
-      "weight": 0.0056,
+      "weight": 0.0054,
       "cusip": "09263B207",
       "company": "cusip:09263B207"
     },
@@ -271,15 +279,23 @@
       "name": "LEONARDO-FINMECCANICA SPA",
       "ticker": "LDO IM",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0052,
       "sedol": "B0DJNG0",
       "company": "cusip:52660W101"
+    },
+    {
+      "name": "Astroscale Holdings Inc",
+      "ticker": "186A JP",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "BSMRM19",
+      "company": "name:astroscale holdings@japan"
     },
     {
       "name": "OHB SE",
       "ticker": "OHB GR",
       "asset_type": "Equity",
-      "weight": 0.0043,
+      "weight": 0.0044,
       "sedol": "7058228",
       "company": "name:ohb@germany"
     },
@@ -287,31 +303,15 @@
       "name": "Frequency Electronics Inc",
       "ticker": "FEIM",
       "asset_type": "Equity",
-      "weight": 0.0041,
+      "weight": 0.004,
       "cusip": "358010106",
       "company": "cusip:358010106"
-    },
-    {
-      "name": "Astroscale Holdings Inc",
-      "ticker": "186A JP",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BSMRM19",
-      "company": "name:astroscale holdings@japan"
-    },
-    {
-      "name": "Adaspace Technology Co Ltd",
-      "ticker": "6935 HK",
-      "asset_type": "Equity",
-      "weight": 0.0038,
-      "sedol": "C0G3R11",
-      "company": "name:adaspace technology"
     },
     {
       "name": "Karman Holdings Inc",
       "ticker": "KRMN",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0035,
       "cusip": "485924104",
       "company": "cusip:485924104"
     },
@@ -319,7 +319,7 @@
       "name": "Satrec Initiative Co Ltd",
       "ticker": "099320 KS",
       "asset_type": "Equity",
-      "weight": 0.0033,
+      "weight": 0.0034,
       "sedol": "B39WTL1",
       "company": "name:satrec initiative"
     },
@@ -327,25 +327,25 @@
       "name": "Intellian Technologies Inc",
       "ticker": "189300 KS",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0033,
       "sedol": "BYX4V69",
       "company": "name:intellian technologies"
-    },
-    {
-      "name": "York Space Systems Inc",
-      "ticker": "YSS",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "cusip": "987084100",
-      "company": "cusip:987084100"
     },
     {
       "name": "Filtronic PLC",
       "ticker": "FTC LN",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.003,
       "sedol": "0336299",
       "company": "name:filtronic@united kingdom"
+    },
+    {
+      "name": "QPS Holdings Inc",
+      "ticker": "464A JP",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BN6NH91",
+      "company": "name:qps holdings@japan"
     },
     {
       "name": "Satellogic Inc",
@@ -356,12 +356,12 @@
       "company": "cusip:80401C100"
     },
     {
-      "name": "QPS Holdings Inc",
-      "ticker": "464A JP",
+      "name": "York Space Systems Inc",
+      "ticker": "YSS",
       "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BN6NH91",
-      "company": "name:qps holdings@japan"
+      "weight": 0.0028,
+      "cusip": "987084100",
+      "company": "cusip:987084100"
     },
     {
       "name": "Gilat Satellite Networks Ltd",
@@ -375,7 +375,7 @@
       "name": "Ovzon AB",
       "ticker": "OVZON SS",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.0026,
       "sedol": "BD21M27",
       "company": "name:ovzon"
     },
@@ -383,17 +383,9 @@
       "name": "Synspective Inc",
       "ticker": "290A JP",
       "asset_type": "Equity",
-      "weight": 0.0023,
+      "weight": 0.0025,
       "sedol": "BM9WB85",
       "company": "name:synspective@japan"
-    },
-    {
-      "name": "Spire Global Inc",
-      "ticker": "SPIR",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "cusip": "848560306",
-      "company": "cusip:848560306"
     },
     {
       "name": "Weathernews Inc",
@@ -404,20 +396,28 @@
       "company": "name:weathernews"
     },
     {
+      "name": "Spire Global Inc",
+      "ticker": "SPIR",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "cusip": "848560306",
+      "company": "cusip:848560306"
+    },
+    {
+      "name": "Ispace Inc/Japan",
+      "ticker": "9348 JP",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "sedol": "BMF7MM5",
+      "company": "name:ispace inc japan"
+    },
+    {
       "name": "TomTom NV",
       "ticker": "TOM2 NA",
       "asset_type": "Equity",
       "weight": 0.0016,
       "sedol": "BFY1TC8",
       "company": "name:tomtom"
-    },
-    {
-      "name": "Ispace Inc/Japan",
-      "ticker": "9348 JP",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BMF7MM5",
-      "company": "name:ispace inc japan"
     },
     {
       "name": "Virgin Galactic Holdings Inc",
@@ -428,27 +428,12 @@
       "company": "cusip:92766K403"
     },
     {
-      "name": "CANADIAN DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.001,
-      "company": null
-    },
-    {
       "name": "Addvalue Technologies Ltd",
       "ticker": "ADDV SP",
       "asset_type": "Equity",
-      "weight": 0.0009,
+      "weight": 0.001,
       "sedol": "6260336",
       "company": "name:addvalue technologies"
-    },
-    {
-      "name": "Quantum Space Inc",
-      "ticker": "QSPC",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "cusip": "74768U100",
-      "company": "cusip:74768U100"
     },
     {
       "name": "Innospace Co Ltd",
@@ -457,6 +442,14 @@
       "weight": 0.0008,
       "sedol": "BNNW5V9",
       "company": "name:innospace"
+    },
+    {
+      "name": "Quantum Space Inc",
+      "ticker": "QSPC",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "cusip": "74768U100",
+      "company": "cusip:74768U100"
     },
     {
       "name": "Sidus Space Inc",
@@ -470,7 +463,7 @@
       "name": "Contec Co Ltd/Korea",
       "ticker": "451760 KS",
       "asset_type": "Equity",
-      "weight": 0.0006,
+      "weight": 0.0007,
       "sedol": "BRJX6W2",
       "company": "name:contec co ltd korea"
     },
@@ -507,20 +500,20 @@
       "company": "name:nara space technology"
     },
     {
-      "name": "Starfighters Space Inc",
-      "ticker": "FJET",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "cusip": "85529M104",
-      "company": "cusip:85529M104"
-    },
-    {
       "name": "Momentus Inc",
       "ticker": "MNTS",
       "asset_type": "Equity",
       "weight": 0.0002,
       "cusip": "60879E408",
       "company": "cusip:60879E408"
+    },
+    {
+      "name": "Starfighters Space Inc",
+      "ticker": "FJET",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "cusip": "85529M104",
+      "company": "cusip:85529M104"
     },
     {
       "name": "EURO",
@@ -540,21 +533,14 @@
       "name": "SOUTH KOREA WON",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.0006,
-      "company": null
-    },
-    {
-      "name": "HONG KONG DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0028,
+      "weight": -0.0002,
       "company": null
     },
     {
       "name": "Cash & Other",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.0163,
+      "weight": -0.0026,
       "company": null
     }
   ]

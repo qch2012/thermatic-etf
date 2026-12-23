@@ -1,15 +1,15 @@
 {
   "ticker": "ARKX",
-  "as_of": "2026-12-22",
-  "fetched_at": "2026-12-23T02:52:46.203884+00:00",
+  "as_of": "2026-12-23",
+  "fetched_at": "2026-12-23T17:23:31.854919+00:00",
   "stale": false,
   "source": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_SPACE_&_DEFENSE_INNOVATION_ETF_ARKX_HOLDINGS.csv",
   "holdings": [
     {
-      "name": "SPACE EXPLORATION TECHN-CL A",
+      "name": "SPACE EXPLORATION TECH CORP",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.117,
+      "weight": 0.1183,
       "cusip": "84615Q103",
       "company": "cusip:84615Q103"
     },
@@ -17,7 +17,7 @@
       "name": "AEROVIRONMENT INC",
       "ticker": "AVAV",
       "asset_type": "Equity",
-      "weight": 0.0767,
+      "weight": 0.0762,
       "cusip": "008073108",
       "company": "cusip:008073108"
     },
@@ -25,7 +25,7 @@
       "name": "L3HARRIS TECHNOLOGIES INC",
       "ticker": "LHX",
       "asset_type": "Equity",
-      "weight": 0.0666,
+      "weight": 0.0687,
       "cusip": "502431109",
       "company": "cusip:502431109"
     },
@@ -33,7 +33,7 @@
       "name": "ROCKET LAB CORP",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.0663,
+      "weight": 0.0623,
       "cusip": "773121108",
       "company": "cusip:773121108"
     },
@@ -41,7 +41,7 @@
       "name": "KRATOS DEFENSE & SECURITY",
       "ticker": "KTOS",
       "asset_type": "Equity",
-      "weight": 0.0594,
+      "weight": 0.06,
       "cusip": "50077B207",
       "company": "cusip:50077B207"
     },
@@ -49,7 +49,7 @@
       "name": "DEERE & CO",
       "ticker": "DE",
       "asset_type": "Equity",
-      "weight": 0.0561,
+      "weight": 0.0576,
       "cusip": "244199105",
       "company": "cusip:244199105"
     },
@@ -57,7 +57,7 @@
       "name": "AMAZON.COM INC",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0515,
+      "weight": 0.0532,
       "cusip": "023135106",
       "company": "cusip:023135106"
     },
@@ -65,7 +65,7 @@
       "name": "PALANTIR TECHNOLOGIES INC-A",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0425,
+      "weight": 0.0406,
       "cusip": "69608A108",
       "company": "cusip:69608A108"
     },
@@ -73,87 +73,95 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.0394,
+      "weight": 0.0403,
       "cusip": "88160R101",
       "company": "cusip:88160R101"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0369,
-      "cusip": "67066G104",
-      "company": "cusip:67066G104"
     },
     {
       "name": "ALPHABET INC-CL C",
       "ticker": "GOOG",
       "asset_type": "Equity",
-      "weight": 0.036,
+      "weight": 0.0367,
       "cusip": "02079K107",
       "company": "cusip:02079K107"
+    },
+    {
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0359,
+      "cusip": "67066G104",
+      "company": "cusip:67066G104"
     },
     {
       "name": "TRIMBLE INC",
       "ticker": "TRMB",
       "asset_type": "Equity",
-      "weight": 0.0342,
+      "weight": 0.0352,
       "cusip": "896239100",
       "company": "cusip:896239100"
-    },
-    {
-      "name": "ADVANCED MICRO DEVICES",
-      "ticker": "AMD",
-      "asset_type": "Equity",
-      "weight": 0.0296,
-      "cusip": "007903107",
-      "company": "cusip:007903107"
     },
     {
       "name": "KOMATSU LTD",
       "ticker": "6301",
       "asset_type": "Equity",
-      "weight": 0.0281,
+      "weight": 0.0288,
       "sedol": "6496584",
       "company": "name:komatsu"
-    },
-    {
-      "name": "INTUITIVE MACHINES INC",
-      "ticker": "LUNR",
-      "asset_type": "Equity",
-      "weight": 0.0272,
-      "cusip": "46125A100",
-      "company": "cusip:46125A100"
     },
     {
       "name": "ARCHER AVIATION INC-A",
       "ticker": "ACHR",
       "asset_type": "Equity",
-      "weight": 0.0265,
+      "weight": 0.0286,
       "cusip": "03945R102",
       "company": "cusip:03945R102"
     },
     {
-      "name": "TERADYNE INC",
-      "ticker": "TER",
+      "name": "ADVANCED MICRO DEVICES",
+      "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0206,
-      "cusip": "880770102",
-      "company": "cusip:880770102"
+      "weight": 0.0285,
+      "cusip": "007903107",
+      "company": "cusip:007903107"
+    },
+    {
+      "name": "INTUITIVE MACHINES INC",
+      "ticker": "LUNR",
+      "asset_type": "Equity",
+      "weight": 0.0253,
+      "cusip": "46125A100",
+      "company": "cusip:46125A100"
     },
     {
       "name": "THALES SA",
       "ticker": "HO",
       "asset_type": "Equity",
-      "weight": 0.02,
+      "weight": 0.0206,
       "sedol": "4162791",
       "company": "cusip:883219206"
+    },
+    {
+      "name": "TERADYNE INC",
+      "ticker": "TER",
+      "asset_type": "Equity",
+      "weight": 0.0193,
+      "cusip": "880770102",
+      "company": "cusip:880770102"
+    },
+    {
+      "name": "DOORDASH INC - A",
+      "ticker": "DASH",
+      "asset_type": "Equity",
+      "weight": 0.0186,
+      "cusip": "25809K105",
+      "company": "cusip:25809K105"
     },
     {
       "name": "ANTHROPIC PBC-CL A",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.019,
+      "weight": 0.018,
       "cusip": "03703U107",
       "company": "cusip:03703U107"
     },
@@ -161,23 +169,15 @@
       "name": "JOBY AVIATION INC",
       "ticker": "JOBY",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0176,
       "cusip": "G65163100",
       "company": "cusip:G65163100"
-    },
-    {
-      "name": "DOORDASH INC - A",
-      "ticker": "DASH",
-      "asset_type": "Equity",
-      "weight": 0.0183,
-      "cusip": "25809K105",
-      "company": "cusip:25809K105"
     },
     {
       "name": "BWX TECHNOLOGIES INC",
       "ticker": "BWXT",
       "asset_type": "Equity",
-      "weight": 0.0157,
+      "weight": 0.0159,
       "cusip": "05605H100",
       "company": "cusip:05605H100"
     },
@@ -185,7 +185,7 @@
       "name": "ELBIT SYSTEMS LTD",
       "ticker": "ESLT",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0148,
       "cusip": "M3760D101",
       "company": "cusip:M3760D101"
     },
@@ -193,31 +193,31 @@
       "name": "TELEDYNE TECHNOLOGIES INC",
       "ticker": "TDY",
       "asset_type": "Equity",
-      "weight": 0.0129,
+      "weight": 0.0131,
       "cusip": "879360105",
       "company": "cusip:879360105"
-    },
-    {
-      "name": "SYNOPSYS INC",
-      "ticker": "SNPS",
-      "asset_type": "Equity",
-      "weight": 0.0121,
-      "cusip": "871607107",
-      "company": "cusip:871607107"
     },
     {
       "name": "LOCKHEED MARTIN CORP",
       "ticker": "LMT",
       "asset_type": "Equity",
-      "weight": 0.0111,
+      "weight": 0.0114,
       "cusip": "539830109",
       "company": "cusip:539830109"
+    },
+    {
+      "name": "SYNOPSYS INC",
+      "ticker": "SNPS",
+      "asset_type": "Equity",
+      "weight": 0.011,
+      "cusip": "871607107",
+      "company": "cusip:871607107"
     },
     {
       "name": "X-ENERGY INC",
       "ticker": "XE",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0103,
       "cusip": "98386P102",
       "company": "cusip:98386P102"
     },
@@ -225,7 +225,7 @@
       "name": "JD LOGISTICS INC",
       "ticker": "2618",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.01,
       "sedol": "BNMBPD9",
       "company": "name:jd logistics"
     },
@@ -233,7 +233,7 @@
       "name": "AIRBUS SE",
       "ticker": "AIR",
       "asset_type": "Equity",
-      "weight": 0.0095,
+      "weight": 0.0097,
       "sedol": "4012250",
       "company": "cusip:N0280G100"
     },
@@ -249,7 +249,7 @@
       "name": "GARMIN LTD",
       "ticker": "GRMN UN",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0038,
       "sedol": "B3Z5T14",
       "company": "cusip:H2906T109"
     },

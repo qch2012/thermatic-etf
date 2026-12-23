@@ -1,7 +1,7 @@
 {
   "ticker": "CQQQ",
-  "as_of": "2026-12-21",
-  "fetched_at": "2026-12-23T02:52:56.855102+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T17:23:40.169084+00:00",
   "stale": false,
   "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46138E800/holdings/fund?idType=cusip&productType=ETF",
   "holdings": [
@@ -9,31 +9,31 @@
       "name": "Tencent Holdings Ltd",
       "ticker": "700",
       "asset_type": "Equity",
-      "weight": 0.09895846,
+      "weight": 0.10221201,
       "cusip": "G87572163",
       "company": "cusip:G87572163"
-    },
-    {
-      "name": "Meituan",
-      "ticker": "3690",
-      "asset_type": "Equity",
-      "weight": 0.09468124,
-      "cusip": "G59669104",
-      "company": "cusip:G59669104"
     },
     {
       "name": "PDD Holdings Inc",
       "ticker": "PDD",
       "asset_type": "Equity",
-      "weight": 0.09432988,
+      "weight": 0.10001579,
       "cusip": "722304102",
       "company": "cusip:722304102"
+    },
+    {
+      "name": "Meituan",
+      "ticker": "3690",
+      "asset_type": "Equity",
+      "weight": 0.09838723,
+      "cusip": "G59669104",
+      "company": "cusip:G59669104"
     },
     {
       "name": "Baidu Inc",
       "ticker": "9888",
       "asset_type": "Equity",
-      "weight": 0.05940602,
+      "weight": 0.06151977,
       "cusip": "G07034104",
       "company": "cusip:056752108"
     },
@@ -41,7 +41,7 @@
       "name": "Kuaishou Technology",
       "ticker": "1024",
       "asset_type": "Equity",
-      "weight": 0.03348722,
+      "weight": 0.03316574,
       "cusip": "G53263102",
       "company": "cusip:G53263102"
     },
@@ -49,7 +49,7 @@
       "name": "Tencent Music Entertainment Group",
       "ticker": "1698",
       "asset_type": "Equity",
-      "weight": 0.02154022,
+      "weight": 0.02269787,
       "cusip": "G87577113",
       "company": "cusip:88034P109"
     },
@@ -57,14 +57,14 @@
       "name": "CAMBRICON TECH A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.02135459,
+      "weight": 0.02195668,
       "company": "name:cambricon tech a hk"
     },
     {
       "name": "Sunny Optical Technology Group Co Ltd",
       "ticker": "2382",
       "asset_type": "Equity",
-      "weight": 0.02025365,
+      "weight": 0.02116942,
       "cusip": "G8586D109",
       "company": "cusip:G8586D109"
     },
@@ -72,7 +72,7 @@
       "name": "Hua Hong Grace Semiconductor Ltd",
       "ticker": "1347",
       "asset_type": "Equity",
-      "weight": 0.01946347,
+      "weight": 0.01858063,
       "cusip": "Y372A7109",
       "company": "cusip:Y372A7109"
     },
@@ -80,7 +80,7 @@
       "name": "Horizon Robotics",
       "ticker": "9660",
       "asset_type": "Equity",
-      "weight": 0.01794486,
+      "weight": 0.01822314,
       "cusip": "G4602S105",
       "company": "cusip:G4602S105"
     },
@@ -88,68 +88,61 @@
       "name": "HYGON INFO TECH A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.01633249,
+      "weight": 0.01632894,
       "company": "name:hygon info tech a hk"
-    },
-    {
-      "name": "Minimax Group Inc",
-      "ticker": "100",
-      "asset_type": "Equity",
-      "weight": 0.01551743,
-      "cusip": "G6181S109",
-      "company": "cusip:G6181S109"
-    },
-    {
-      "name": "Invesco Government & Agency Portfolio",
-      "ticker": "AGPXX",
-      "asset_type": "Money Market Fund, Taxable",
-      "weight": 0.01492317,
-      "company": null
-    },
-    {
-      "name": "NAURA TECH GRP A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.01488449,
-      "company": "name:naura tech grp a hk"
-    },
-    {
-      "name": "SenseTime Group Inc",
-      "ticker": "20",
-      "asset_type": "Equity",
-      "weight": 0.01482664,
-      "cusip": "G8062L104",
-      "company": "cusip:G8062L104"
     },
     {
       "name": "Bilibili Inc",
       "ticker": "9626",
       "asset_type": "Equity",
-      "weight": 0.01475843,
+      "weight": 0.01518192,
       "cusip": "G1098A101",
       "company": "cusip:090040106"
     },
     {
-      "name": "Kingboard Laminates Holdings Ltd",
-      "ticker": "1888",
+      "name": "SenseTime Group Inc",
+      "ticker": "20",
       "asset_type": "Equity",
-      "weight": 0.01217007,
-      "cusip": "G5257K107",
-      "company": "cusip:G5257K107"
+      "weight": 0.01495398,
+      "cusip": "G8062L104",
+      "company": "cusip:G8062L104"
+    },
+    {
+      "name": "NAURA TECH GRP A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.01481511,
+      "company": "name:naura tech grp a hk"
+    },
+    {
+      "name": "Minimax Group Inc",
+      "ticker": "100",
+      "asset_type": "Equity",
+      "weight": 0.0145806,
+      "cusip": "G6181S109",
+      "company": "cusip:G6181S109"
     },
     {
       "name": "Kingdee International Software Group Co Ltd",
       "ticker": "268",
       "asset_type": "Equity",
-      "weight": 0.01125156,
+      "weight": 0.01160094,
       "cusip": "G52568147",
       "company": "cusip:G52568147"
+    },
+    {
+      "name": "Kingboard Laminates Holdings Ltd",
+      "ticker": "1888",
+      "asset_type": "Equity",
+      "weight": 0.01146934,
+      "cusip": "G5257K107",
+      "company": "cusip:G5257K107"
     },
     {
       "name": "Advanced Micro-Fabrication Equipment Inc China",
       "ticker": "688012",
       "asset_type": "Equity",
-      "weight": 0.00952274,
+      "weight": 0.00954646,
       "cusip": "Y001DM108",
       "company": "cusip:Y001DM108"
     },
@@ -157,7 +150,7 @@
       "name": "Kingsoft Corp Ltd",
       "ticker": "3888",
       "asset_type": "Equity",
-      "weight": 0.00863869,
+      "weight": 0.0087762,
       "cusip": "G5264Y108",
       "company": "cusip:G5264Y108"
     },
@@ -165,7 +158,7 @@
       "name": "JOYY Inc",
       "ticker": "JOYY",
       "asset_type": "Equity",
-      "weight": 0.00792996,
+      "weight": 0.00817682,
       "cusip": "46591M109",
       "company": "cusip:46591M109"
     },
@@ -173,14 +166,14 @@
       "name": "Piotech Inc",
       "ticker": "688072",
       "asset_type": "Equity",
-      "weight": 0.0064364,
+      "weight": 0.00636774,
       "company": "isin:CNE100005998"
     },
     {
       "name": "Montage Technology Co Ltd",
       "ticker": "688008",
       "asset_type": "Equity",
-      "weight": 0.00625944,
+      "weight": 0.00630994,
       "cusip": "Y6S3M5108",
       "company": "cusip:Y6S3M5108"
     },
@@ -188,75 +181,67 @@
       "name": "BOE Technology Group Co Ltd",
       "ticker": "000725",
       "asset_type": "Equity",
-      "weight": 0.00589135,
+      "weight": 0.00604638,
       "cusip": "Y0920M101",
       "company": "cusip:Y0920M101"
-    },
-    {
-      "name": "SHENGYI TECH A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00587923,
-      "company": "name:shengyi tech a hk"
     },
     {
       "name": "GDS Holdings Ltd",
       "ticker": "9698",
       "asset_type": "Equity",
-      "weight": 0.00585635,
+      "weight": 0.0057309,
       "company": "cusip:36165L108"
-    },
-    {
-      "name": "Wus Printed Circuit (Kunshan) (A) (SC SZ)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00575965,
-      "company": "name:wus printed circuit kunshan a sc sz"
-    },
-    {
-      "name": "Victory Giant Technology Huizhou Co Ltd",
-      "ticker": "2476",
-      "asset_type": "Equity",
-      "weight": 0.00562866,
-      "cusip": "Y9367N118",
-      "company": "cusip:Y9367N118"
-    },
-    {
-      "name": "GIGA DEVICE SC A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00558291,
-      "company": "name:giga device sc a hk"
-    },
-    {
-      "name": "Meitu Inc",
-      "ticker": "1357",
-      "asset_type": "Equity",
-      "weight": 0.00553709,
-      "cusip": "G5966D105",
-      "company": "cusip:G5966D105"
     },
     {
       "name": "Hithink RoyalFlush Information Network Co Ltd",
       "ticker": "300033",
       "asset_type": "Equity",
-      "weight": 0.00552187,
+      "weight": 0.00568802,
       "cusip": "Y3181P102",
       "company": "cusip:Y3181P102"
     },
     {
-      "name": "Shennan Circuits Co Ltd",
-      "ticker": "002916",
+      "name": "Guangdong Shengyi Science Technology (A) (SC SH)",
+      "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00538256,
-      "cusip": "Y774D3102",
-      "company": "cusip:Y774D3102"
+      "weight": 0.00565658,
+      "company": "name:guangdong shengyi science technology a sc sh"
+    },
+    {
+      "name": "Meitu Inc",
+      "ticker": "1357",
+      "asset_type": "Equity",
+      "weight": 0.00556275,
+      "cusip": "G5966D105",
+      "company": "cusip:G5966D105"
+    },
+    {
+      "name": "Gigadevice Semiconductor Beijing (A) (SC SH)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00553021,
+      "company": "name:gigadevice semiconductor beijing a sc sh"
+    },
+    {
+      "name": "WUS PRINTED A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00545418,
+      "company": "name:wus printed a hk"
+    },
+    {
+      "name": "Victory Giant Technology Huizhou Co Ltd",
+      "ticker": "2476",
+      "asset_type": "Equity",
+      "weight": 0.00536512,
+      "cusip": "Y9367N118",
+      "company": "cusip:Y9367N118"
     },
     {
       "name": "Suzhou Dongshan Precision Manufacturing Co Ltd",
       "ticker": "002384",
       "asset_type": "Equity",
-      "weight": 0.00529866,
+      "weight": 0.00511751,
       "cusip": "Y8318L106",
       "company": "cusip:Y8318L106"
     },
@@ -264,191 +249,183 @@
       "name": "Montage Technology Co Ltd",
       "ticker": "6809",
       "asset_type": "Equity",
-      "weight": 0.00526939,
+      "weight": 0.00510818,
       "cusip": "Y6S3M5116",
       "company": "cusip:Y6S3M5108"
-    },
-    {
-      "name": "Hangzhou Chang Chuan Technology Co Ltd",
-      "ticker": "300604",
-      "asset_type": "Equity",
-      "weight": 0.00507325,
-      "cusip": "Y3032N108",
-      "company": "cusip:Y3032N108"
     },
     {
       "name": "Autohome Inc",
       "ticker": "ATHM",
       "asset_type": "Equity",
-      "weight": 0.00486468,
+      "weight": 0.00510155,
       "cusip": "05278C107",
       "company": "cusip:05278C107"
     },
     {
-      "name": "Chaozhou Three-Circle Group Co Ltd",
-      "ticker": "300408",
+      "name": "Shennan Circuits Co Ltd",
+      "ticker": "002916",
       "asset_type": "Equity",
-      "weight": 0.00486255,
-      "cusip": "Y1R99A101",
-      "company": "cusip:Y1R99A101"
+      "weight": 0.00505907,
+      "cusip": "Y774D3102",
+      "company": "cusip:Y774D3102"
+    },
+    {
+      "name": "Hangzhou Chang Chuan Technology Co Ltd",
+      "ticker": "300604",
+      "asset_type": "Equity",
+      "weight": 0.00504741,
+      "cusip": "Y3032N108",
+      "company": "cusip:Y3032N108"
     },
     {
       "name": "Lens Technology Co Ltd",
       "ticker": "300433",
       "asset_type": "Equity",
-      "weight": 0.00479642,
+      "weight": 0.00483987,
       "cusip": "Y5227A106",
       "company": "cusip:Y5227A106"
+    },
+    {
+      "name": "Chaozhou Three-Circle Group Co Ltd",
+      "ticker": "300408",
+      "asset_type": "Equity",
+      "weight": 0.00468989,
+      "cusip": "Y1R99A101",
+      "company": "cusip:Y1R99A101"
     },
     {
       "name": "Hwatsing Technology Co Ltd",
       "ticker": "688120",
       "asset_type": "Equity",
-      "weight": 0.00420899,
+      "weight": 0.00430517,
       "company": "isin:CNE100005QL7"
     },
     {
       "name": "VICTORY GIANT A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00416079,
+      "weight": 0.00408083,
       "company": "name:victory giant a hk"
-    },
-    {
-      "name": "Skyverse Technology Co Ltd",
-      "ticker": "688361",
-      "asset_type": "Equity",
-      "weight": 0.00405075,
-      "cusip": "Y806WC101",
-      "company": "cusip:Y806WC101"
-    },
-    {
-      "name": "Hua Hong Grace Semiconductor Ltd",
-      "ticker": "688347",
-      "asset_type": "Equity",
-      "weight": 0.00401221,
-      "company": "cusip:Y372A7109"
-    },
-    {
-      "name": "China Literature Ltd",
-      "ticker": "772",
-      "asset_type": "Equity",
-      "weight": 0.0039814,
-      "cusip": "G2121R103",
-      "company": "cusip:G2121R103"
-    },
-    {
-      "name": "Shanghai Biren Technology Co Ltd",
-      "ticker": "6082",
-      "asset_type": "Equity",
-      "weight": 0.00393963,
-      "cusip": "Y768WN109",
-      "company": "cusip:Y768WN109"
-    },
-    {
-      "name": "AVARY HOLDING A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00387966,
-      "company": "name:avary holding a hk"
     },
     {
       "name": "TravelSky Technology Ltd",
       "ticker": "696",
       "asset_type": "Equity",
-      "weight": 0.00387764,
+      "weight": 0.00405514,
       "cusip": "Y8972V101",
       "company": "cusip:Y8972V101"
     },
     {
-      "name": "GigaDevice Semiconductor Inc",
-      "ticker": "3986",
+      "name": "China Literature Ltd",
+      "ticker": "772",
       "asset_type": "Equity",
-      "weight": 0.00387705,
-      "cusip": "Y270MV109",
-      "company": "cusip:Y270MV109"
+      "weight": 0.00403433,
+      "cusip": "G2121R103",
+      "company": "cusip:G2121R103"
+    },
+    {
+      "name": "Hua Hong Grace Semiconductor Ltd",
+      "ticker": "688347",
+      "asset_type": "Equity",
+      "weight": 0.00397295,
+      "company": "cusip:Y372A7109"
     },
     {
       "name": "TCL Technology Group Corp",
       "ticker": "000100",
       "asset_type": "Equity",
-      "weight": 0.00382971,
+      "weight": 0.00392583,
       "cusip": "Y8549C107",
       "company": "cusip:Y8549C107"
-    },
-    {
-      "name": "Rockchip Electronics Co Ltd",
-      "ticker": "603893",
-      "asset_type": "Equity",
-      "weight": 0.00377785,
-      "cusip": "Y267F4103",
-      "company": "cusip:Y267F4103"
     },
     {
       "name": "Beijing Kingsoft Office Software Inc",
       "ticker": "688111",
       "asset_type": "Equity",
-      "weight": 0.00375645,
+      "weight": 0.00391086,
       "cusip": "Y0R9YP102",
       "company": "cusip:Y0R9YP102"
+    },
+    {
+      "name": "Skyverse Technology Co Ltd",
+      "ticker": "688361",
+      "asset_type": "Equity",
+      "weight": 0.00390133,
+      "cusip": "Y806WC101",
+      "company": "cusip:Y806WC101"
     },
     {
       "name": "WILL SC A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00372791,
+      "weight": 0.00385864,
       "company": "name:will sc a hk"
+    },
+    {
+      "name": "Rockchip Electronics Co Ltd",
+      "ticker": "603893",
+      "asset_type": "Equity",
+      "weight": 0.00381738,
+      "cusip": "Y267F4103",
+      "company": "cusip:Y267F4103"
     },
     {
       "name": "HUAQIN TECH A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00367951,
+      "weight": 0.00381239,
       "company": "name:huaqin tech a hk"
     },
     {
-      "name": "Jiangsu Changjiang Electronics Technology (A) (SC SH)",
+      "name": "AVARY HOLDING A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00364285,
-      "company": "name:jiangsu changjiang electronics technology a sc sh"
+      "weight": 0.0037385,
+      "company": "name:avary holding a hk"
     },
     {
-      "name": "Yuanjie Semiconductor Technology Co Ltd Class A Shares",
+      "name": "JCET GROUP CO A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00364072,
-      "company": "name:yuanjie semiconductor technology@china"
+      "weight": 0.00361284,
+      "company": "name:jcet group co a hk"
     },
     {
-      "name": "ACM Research Shanghai Inc",
-      "ticker": "688082",
+      "name": "Shanghai Biren Technology Co Ltd",
+      "ticker": "6082",
       "asset_type": "Equity",
-      "weight": 0.00335603,
-      "cusip": "Y002HF107",
-      "company": "cusip:Y002HF107"
+      "weight": 0.00360355,
+      "cusip": "Y768WN109",
+      "company": "cusip:Y768WN109"
+    },
+    {
+      "name": "GigaDevice Semiconductor Inc",
+      "ticker": "3986",
+      "asset_type": "Equity",
+      "weight": 0.00360128,
+      "cusip": "Y270MV109",
+      "company": "cusip:Y270MV109"
     },
     {
       "name": "Iflytek Co Ltd",
       "ticker": "002230",
       "asset_type": "Equity",
-      "weight": 0.00332973,
+      "weight": 0.00343251,
       "cusip": "Y013A6101",
       "company": "cusip:Y013A6101"
     },
     {
-      "name": "InnoScience Suzhou Technology Holding Co Ltd",
-      "ticker": "2577",
+      "name": "Yuanjie Semiconductor Technology Co Ltd Class A Shares",
+      "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.0032579,
-      "cusip": "Y408LP109",
-      "company": "cusip:Y408LP109"
+      "weight": 0.00337731,
+      "company": "name:yuanjie semiconductor technology@china"
     },
     {
       "name": "National Silicon Industry Group Co Ltd",
       "ticker": "688126",
       "asset_type": "Equity",
-      "weight": 0.00320676,
+      "weight": 0.00333666,
       "cusip": "Y6S9KH101",
       "company": "cusip:Y6S9KH101"
     },
@@ -456,70 +433,86 @@
       "name": "Lingyi iTech Guangdong Co",
       "ticker": "002600",
       "asset_type": "Equity",
-      "weight": 0.00311882,
+      "weight": 0.00330464,
       "cusip": "Y446BS104",
       "company": "cusip:Y446BS104"
+    },
+    {
+      "name": "ACM Research Shanghai Inc",
+      "ticker": "688082",
+      "asset_type": "Equity",
+      "weight": 0.00323576,
+      "cusip": "Y002HF107",
+      "company": "cusip:Y002HF107"
+    },
+    {
+      "name": "InnoScience Suzhou Technology Holding Co Ltd",
+      "ticker": "2577",
+      "asset_type": "Equity",
+      "weight": 0.00311823,
+      "cusip": "Y408LP109",
+      "company": "cusip:Y408LP109"
     },
     {
       "name": "Shenzhen Longsys Electronics Co Ltd",
       "ticker": "301308",
       "asset_type": "Equity",
-      "weight": 0.00310335,
+      "weight": 0.00306925,
       "company": "name:shenzhen longsys electronics"
     },
     {
       "name": "Legend Holdings Corp",
       "ticker": "3396",
       "asset_type": "Equity",
-      "weight": 0.00298254,
+      "weight": 0.00294223,
       "cusip": "Y52237107",
       "company": "cusip:Y52237107"
-    },
-    {
-      "name": "Shanghai Iluvatar CoreX Semiconductor Co Ltd",
-      "ticker": "9903",
-      "asset_type": "Equity",
-      "weight": 0.00292958,
-      "cusip": "Y768WQ102",
-      "company": "cusip:Y768WQ102"
     },
     {
       "name": "Range Intelligent Computing Technology Group Co Ltd",
       "ticker": "300442",
       "asset_type": "Equity",
-      "weight": 0.00289419,
+      "weight": 0.0029281,
       "cusip": "Y768A5102",
       "company": "cusip:Y768A5102"
-    },
-    {
-      "name": "Shanghai Fudan Microelectronics Group Co Ltd",
-      "ticker": "1385",
-      "asset_type": "Equity",
-      "weight": 0.00289107,
-      "cusip": "Y7682H105",
-      "company": "cusip:Y7682H105"
     },
     {
       "name": "Pony AI Inc",
       "ticker": "2026",
       "asset_type": "Equity",
-      "weight": 0.00285412,
+      "weight": 0.00288917,
       "cusip": "G7171B106",
       "company": "cusip:732908108"
+    },
+    {
+      "name": "Shanghai Fudan Microelectronics Group Co Ltd",
+      "ticker": "1385",
+      "asset_type": "Equity",
+      "weight": 0.00286397,
+      "cusip": "Y7682H105",
+      "company": "cusip:Y7682H105"
     },
     {
       "name": "Suzhou Centec Communications Co Ltd",
       "ticker": "688702",
       "asset_type": "Equity",
-      "weight": 0.00269301,
+      "weight": 0.00276618,
       "cusip": "Y831RS100",
       "company": "cusip:Y831RS100"
+    },
+    {
+      "name": "Shanghai Iluvatar CoreX Semiconductor Co Ltd",
+      "ticker": "9903",
+      "asset_type": "Equity",
+      "weight": 0.00270843,
+      "cusip": "Y768WQ102",
+      "company": "cusip:Y768WQ102"
     },
     {
       "name": "Unisplendour Corp Ltd",
       "ticker": "000938",
       "asset_type": "Equity",
-      "weight": 0.00260693,
+      "weight": 0.0026289,
       "cusip": "Y8997B106",
       "company": "cusip:Y8997B106"
     },
@@ -527,43 +520,59 @@
       "name": "INSPUR ELECTRS A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00258357,
+      "weight": 0.00259363,
       "company": "name:inspur electrs a hk"
     },
     {
-      "name": "HUAGONG TECH A (HK-C)",
+      "name": "Sangfor Technologies (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00250955,
-      "company": "name:huagong tech a hk"
-    },
-    {
-      "name": "TongFu Microelectronics Co Ltd",
-      "ticker": "002156",
-      "asset_type": "Equity",
-      "weight": 0.0025005,
-      "cusip": "Y6199W100",
-      "company": "cusip:Y6199W100"
+      "weight": 0.00258187,
+      "company": "name:sangfor technologies a sc sz"
     },
     {
       "name": "Biwin Storage Technology Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00249257,
+      "weight": 0.00253712,
       "company": "isin:CNE100005VN3"
     },
     {
-      "name": "SANGFOR TECH A(HK-C)",
+      "name": "TongFu Microelectronics Co Ltd",
+      "ticker": "002156",
+      "asset_type": "Equity",
+      "weight": 0.00248906,
+      "cusip": "Y6199W100",
+      "company": "cusip:Y6199W100"
+    },
+    {
+      "name": "360 Security Technology Inc",
+      "ticker": "601360",
+      "asset_type": "Equity",
+      "weight": 0.00248598,
+      "cusip": "Y444T7106",
+      "company": "cusip:Y444T7106"
+    },
+    {
+      "name": "Huagong Tech (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00244398,
-      "company": "name:sangfor tech a hk"
+      "weight": 0.00246481,
+      "company": "name:huagong tech a sc sz"
+    },
+    {
+      "name": "China Resources Microelectronics Ltd",
+      "ticker": "688396",
+      "asset_type": "Equity",
+      "weight": 0.00241692,
+      "cusip": "E100003S9",
+      "company": "cusip:E100003S9"
     },
     {
       "name": "Shengyi Electronics Co Ltd",
       "ticker": "688183",
       "asset_type": "Equity",
-      "weight": 0.00241249,
+      "weight": 0.00233852,
       "cusip": "Y774JL106",
       "company": "cusip:Y774JL106"
     },
@@ -571,728 +580,698 @@
       "name": "Sharetronic Data Technology Co Ltd",
       "ticker": "300857",
       "asset_type": "Equity",
-      "weight": 0.00237304,
+      "weight": 0.00229944,
       "cusip": "Y7T0JR107",
       "company": "cusip:Y7T0JR107"
-    },
-    {
-      "name": "China Resources Microelectronics Ltd",
-      "ticker": "688396",
-      "asset_type": "Equity",
-      "weight": 0.00237225,
-      "cusip": "E100003S9",
-      "company": "cusip:E100003S9"
     },
     {
       "name": "Kingsemi Co Ltd Ordinary Shares Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00229138,
+      "weight": 0.00221384,
       "company": "name:kingsemi"
-    },
-    {
-      "name": "360 Security Technology Inc",
-      "ticker": "601360",
-      "asset_type": "Equity",
-      "weight": 0.00228153,
-      "cusip": "Y444T7106",
-      "company": "cusip:Y444T7106"
     },
     {
       "name": "Konfoong Materials International Co Ltd",
       "ticker": "300666",
       "asset_type": "Equity",
-      "weight": 0.00224684,
+      "weight": 0.00220602,
       "cusip": "Y613F4108",
       "company": "cusip:Y613F4108"
-    },
-    {
-      "name": "Beijing YanDong MicroElectronic Co Ltd Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00220939,
-      "company": "name:beijing yandong microelectronic"
     },
     {
       "name": "Raytron Technology Co Ltd",
       "ticker": "688002",
       "asset_type": "Equity",
-      "weight": 0.00217731,
+      "weight": 0.00218237,
       "cusip": "Y7S9BW106",
       "company": "cusip:Y7S9BW106"
     },
     {
-      "name": "Huaqin Co Ltd",
-      "ticker": "3296",
-      "asset_type": "Equity",
-      "weight": 0.00217139,
-      "cusip": "Y374LK104",
-      "company": "cusip:Y374LK104"
-    },
-    {
-      "name": "SHENZHEN KINWONG ELECTRONIC (A) (SC SH)",
+      "name": "Beijing YanDong MicroElectronic Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00214401,
-      "company": "name:shenzhen kinwong electronic a sc sh"
+      "weight": 0.00216605,
+      "company": "name:beijing yandong microelectronic"
     },
     {
       "name": "United Nova Technology Co Ltd",
       "ticker": "688469",
       "asset_type": "Equity",
-      "weight": 0.00210919,
+      "weight": 0.00215911,
       "cusip": "Y7T7U2104",
       "company": "cusip:Y7T7U2104"
+    },
+    {
+      "name": "Huaqin Co Ltd",
+      "ticker": "3296",
+      "asset_type": "Equity",
+      "weight": 0.00213352,
+      "cusip": "Y374LK104",
+      "company": "cusip:Y374LK104"
     },
     {
       "name": "Sichuan Huafeng Technology Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00210374,
+      "weight": 0.0021221,
       "company": "isin:CNE100006KM6"
     },
     {
       "name": "Nexchip Semiconductor Corp",
       "ticker": "688249",
       "asset_type": "Equity",
-      "weight": 0.00205153,
+      "weight": 0.0020984,
       "company": "isin:CNE1000060L1"
+    },
+    {
+      "name": "Empyrean Technology Co Ltd",
+      "ticker": "301269",
+      "asset_type": "Equity",
+      "weight": 0.00208471,
+      "company": "name:empyrean technology"
+    },
+    {
+      "name": "SHENZHEN KINWONG ELECTRONIC (A) (SC SH)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00207735,
+      "company": "name:shenzhen kinwong electronic a sc sh"
+    },
+    {
+      "name": "Shanghai Baosight Software Co Ltd",
+      "ticker": "900926",
+      "asset_type": "Equity",
+      "weight": 0.00206418,
+      "company": "name:shanghai baosight software"
+    },
+    {
+      "name": "CHINA XD ELEC A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00201383,
+      "company": "name:china xd elec a hk"
     },
     {
       "name": "Anji Microelectronics Technology (Shanghai) Co Ltd Ordinary Shares Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00200571,
+      "weight": 0.0019921,
       "company": "name:anji microelectronics technology shanghai"
     },
     {
       "name": "Shenzhen Techwinsemi Technology Co Ltd",
       "ticker": "001309",
       "asset_type": "Equity",
-      "weight": 0.00199078,
+      "weight": 0.00195617,
       "company": "name:shenzhen techwinsemi technology@china"
-    },
-    {
-      "name": "CHINA XD ELEC A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00197484,
-      "company": "name:china xd elec a hk"
-    },
-    {
-      "name": "Shanghai Baosight Software Co Ltd",
-      "ticker": "900926",
-      "asset_type": "Equity",
-      "weight": 0.00195754,
-      "company": "name:shanghai baosight software"
-    },
-    {
-      "name": "Empyrean Technology Co Ltd",
-      "ticker": "301269",
-      "asset_type": "Equity",
-      "weight": 0.00194241,
-      "company": "name:empyrean technology"
-    },
-    {
-      "name": "Beijing Huafeng Test & Control Technology Co Ltd Shs A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00184281,
-      "company": "name:beijing huafeng test control technology"
     },
     {
       "name": "Zhejiang Dahua Technology Co Ltd",
       "ticker": "002236",
       "asset_type": "Equity",
-      "weight": 0.00182676,
+      "weight": 0.00189359,
       "cusip": "Y988AP102",
       "company": "cusip:Y988AP102"
-    },
-    {
-      "name": "Shenzhen Fastprint Circuit Tech Co Ltd Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00182629,
-      "company": "name:shenzhen fastprint circuit tech"
-    },
-    {
-      "name": "Lens Technology Co Ltd",
-      "ticker": "6613",
-      "asset_type": "Equity",
-      "weight": 0.00179109,
-      "cusip": "Y5227A114",
-      "company": "cusip:Y5227A106"
-    },
-    {
-      "name": "VERISILICON MIC A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00176902,
-      "company": "name:verisilicon mic a hk"
     },
     {
       "name": "WANGSU SCIENCE A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00171497,
+      "weight": 0.00187839,
       "company": "name:wangsu science a hk"
     },
     {
-      "name": "Kunlun Tech Co Ltd",
-      "ticker": "300418",
+      "name": "Beijing Huafeng Test & Control Technology Co Ltd Shs A",
+      "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00171035,
-      "cusip": "Y0R7Z5109",
-      "company": "cusip:Y0R7Z5109"
-    },
-    {
-      "name": "Hundsun Technologies Inc",
-      "ticker": "600570",
-      "asset_type": "Equity",
-      "weight": 0.00170276,
-      "cusip": "Y3041V109",
-      "company": "cusip:Y3041V109"
+      "weight": 0.00180787,
+      "company": "name:beijing huafeng test control technology"
     },
     {
       "name": "Weibo Corp",
       "ticker": "9898",
       "asset_type": "Equity",
-      "weight": 0.00169721,
+      "weight": 0.00178972,
       "cusip": "G9515T108",
       "company": "cusip:948596101"
+    },
+    {
+      "name": "Lens Technology Co Ltd",
+      "ticker": "6613",
+      "asset_type": "Equity",
+      "weight": 0.00177812,
+      "cusip": "Y5227A114",
+      "company": "cusip:Y5227A106"
+    },
+    {
+      "name": "Hundsun Technologies Inc",
+      "ticker": "600570",
+      "asset_type": "Equity",
+      "weight": 0.0017661,
+      "cusip": "Y3041V109",
+      "company": "cusip:Y3041V109"
+    },
+    {
+      "name": "Shenzhen Fastprint Circuit Tech Co Ltd Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00176591,
+      "company": "name:shenzhen fastprint circuit tech"
+    },
+    {
+      "name": "VERISILICON MIC A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00175764,
+      "company": "name:verisilicon mic a hk"
+    },
+    {
+      "name": "Kunlun Tech Co Ltd",
+      "ticker": "300418",
+      "asset_type": "Equity",
+      "weight": 0.0017403,
+      "cusip": "Y0R7Z5109",
+      "company": "cusip:Y0R7Z5109"
     },
     {
       "name": "Unigroup Guoxin Microelectronics Co Ltd",
       "ticker": "002049",
       "asset_type": "Equity",
-      "weight": 0.00169425,
+      "weight": 0.00172604,
       "cusip": "Y8488J105",
       "company": "cusip:Y8488J105"
-    },
-    {
-      "name": "Tianshui Huatian Technology Co Ltd",
-      "ticker": "002185",
-      "asset_type": "Equity",
-      "weight": 0.0016832,
-      "cusip": "Y8817B104",
-      "company": "cusip:Y8817B104"
-    },
-    {
-      "name": "SHANNON SEMI A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00167152,
-      "company": "name:shannon semi a hk"
-    },
-    {
-      "name": "SG MICRO A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00166902,
-      "company": "name:sg micro a hk"
     },
     {
       "name": "China Greatwall Technology Group Co Ltd",
       "ticker": "000066",
       "asset_type": "Equity",
-      "weight": 0.00165172,
+      "weight": 0.00172076,
       "cusip": "Y14392107",
       "company": "cusip:Y14392107"
+    },
+    {
+      "name": "Tianshui Huatian Technology Co Ltd",
+      "ticker": "002185",
+      "asset_type": "Equity",
+      "weight": 0.00170722,
+      "cusip": "Y8817B104",
+      "company": "cusip:Y8817B104"
+    },
+    {
+      "name": "SG MICRO A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00169649,
+      "company": "name:sg micro a hk"
+    },
+    {
+      "name": "SHANNON SEMI A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00164598,
+      "company": "name:shannon semi a hk"
     },
     {
       "name": "Ingenic Semiconductor Co Ltd",
       "ticker": "300223",
       "asset_type": "Equity",
-      "weight": 0.00161043,
+      "weight": 0.00159736,
       "cusip": "Y4088K105",
       "company": "cusip:Y4088K105"
-    },
-    {
-      "name": "Nanya New Material Technology Co Ltd Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00160215,
-      "company": "name:nanya new material technology"
-    },
-    {
-      "name": "Universal Scientific Industrial (Shanghai) (A) (SC SH)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00157789,
-      "company": "name:universal scientific industrial shanghai a sc sh"
-    },
-    {
-      "name": "Henan Shijia Photons Technology Co Ltd Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00154948,
-      "company": "name:henan shijia photons technology"
     },
     {
       "name": "Zhejiang Jingsheng Mechanical & Electrical Co Ltd",
       "ticker": "300316",
       "asset_type": "Equity",
-      "weight": 0.0015416,
+      "weight": 0.00158435,
       "cusip": "Y9803K108",
       "company": "cusip:Y9803K108"
     },
     {
-      "name": "Grace Fabric Technology Co Ltd Ordinary Shares Class A",
+      "name": "Universal Scientific Industrial (Shanghai) (A) (SC SH)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00153411,
-      "company": "name:grace fabric technology"
+      "weight": 0.00158149,
+      "company": "name:universal scientific industrial shanghai a sc sh"
     },
     {
       "name": "Shanghai BOCHU Electronic Technology Corp Ltd",
       "ticker": "688188",
       "asset_type": "Equity",
-      "weight": 0.00152296,
+      "weight": 0.00157036,
       "cusip": "Y7T83N106",
       "company": "cusip:Y7T83N106"
+    },
+    {
+      "name": "Nanya New Material Technology Co Ltd Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00153348,
+      "company": "name:nanya new material technology"
+    },
+    {
+      "name": "SHANGHAI BAOSIG A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00150751,
+      "company": "name:shanghai baosig a hk"
+    },
+    {
+      "name": "SHENZHEN EVERWIN PRECISION TECHNOLOGY (A) (SC SZ)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00150107,
+      "company": "name:shenzhen everwin precision technology a sc sz"
     },
     {
       "name": "Shenzhen Kaifa Technology (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00148851,
+      "weight": 0.00149879,
       "company": "name:shenzhen kaifa technology a sc sz"
+    },
+    {
+      "name": "Grace Fabric Technology Co Ltd Ordinary Shares Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00149803,
+      "company": "name:grace fabric technology"
+    },
+    {
+      "name": "Henan Shijia Photons Technology Co Ltd Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00149708,
+      "company": "name:henan shijia photons technology"
     },
     {
       "name": "SANAN OPTOELEC A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00148137,
+      "weight": 0.0014819,
       "company": "name:sanan optoelec a hk"
     },
     {
       "name": "Founder Technology Group Co Ltd Shs A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00147656,
+      "weight": 0.00146869,
       "company": "name:founder technology group"
     },
     {
       "name": "GRINM Semiconductor Materials Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00145435,
+      "weight": 0.00145671,
       "company": "name:grinm semiconductor materials"
-    },
-    {
-      "name": "Guangdong Dtech Technology Co Ltd",
-      "ticker": "301377",
-      "asset_type": "Equity",
-      "weight": 0.00144978,
-      "company": "name:guangdong dtech technology"
     },
     {
       "name": "HANGZHOU SILAN A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00143087,
+      "weight": 0.00144688,
       "company": "name:hangzhou silan a hk"
     },
     {
       "name": "AMLOGIC SHANGHAI A(HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00142079,
+      "weight": 0.00140524,
       "company": "name:amlogic shanghai a hk"
     },
     {
-      "name": "SHENZHEN EVERWIN PRECISION TECHNOLOGY (A) (SC SZ)",
-      "ticker": null,
+      "name": "Guangdong Dtech Technology Co Ltd",
+      "ticker": "301377",
       "asset_type": "Equity",
-      "weight": 0.00140283,
-      "company": "name:shenzhen everwin precision technology a sc sz"
-    },
-    {
-      "name": "Shenyang Fortune Precision Equipment Co Ltd",
-      "ticker": "688409",
-      "asset_type": "Equity",
-      "weight": 0.00139693,
-      "company": "name:shenyang fortune precision equipment"
-    },
-    {
-      "name": "SHANGHAI BAOSIG A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00138797,
-      "company": "name:shanghai baosig a hk"
+      "weight": 0.001384,
+      "company": "name:guangdong dtech technology"
     },
     {
       "name": "ISOFTSTONE INFO A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00136337,
+      "weight": 0.00137127,
       "company": "name:isoftstone info a hk"
+    },
+    {
+      "name": "Shenyang Fortune Precision Equipment Co Ltd",
+      "ticker": "688409",
+      "asset_type": "Equity",
+      "weight": 0.00134038,
+      "company": "name:shenyang fortune precision equipment"
     },
     {
       "name": "Goldenmax International Group Ltd",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00134812,
+      "weight": 0.00132606,
       "cusip": "Y2751A107",
       "company": "cusip:Y2751A107"
-    },
-    {
-      "name": "Wuhan Jingce Electronic Group Co Ltd",
-      "ticker": "300567",
-      "asset_type": "Equity",
-      "weight": 0.00133036,
-      "cusip": "Y970AF102",
-      "company": "cusip:Y970AF102"
     },
     {
       "name": "SMARTSENS TECHNOLOGY (SHANGHAI) (A) (SC SH)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00131152,
+      "weight": 0.00132385,
       "company": "name:smartsens technology shanghai a sc sh"
     },
     {
-      "name": "Circuit Fabology Microelectronics Equipment Co Ltd Class A",
-      "ticker": null,
+      "name": "Wuhan Jingce Electronic Group Co Ltd",
+      "ticker": "300567",
       "asset_type": "Equity",
-      "weight": 0.00130923,
-      "company": "name:circuit fabology microelectronics equipment"
+      "weight": 0.00131656,
+      "cusip": "Y970AF102",
+      "company": "cusip:Y970AF102"
     },
     {
       "name": "Loongson Technology Corp Ltd",
       "ticker": "688047",
       "asset_type": "Equity",
-      "weight": 0.0012924,
+      "weight": 0.00130175,
       "company": "isin:CNE100005QH5"
-    },
-    {
-      "name": "SICC Co Ltd",
-      "ticker": "688234",
-      "asset_type": "Equity",
-      "weight": 0.00129195,
-      "company": "name:sicc"
-    },
-    {
-      "name": "Delton Technology (Guangzhou) Inc Ordinary Shares - Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00128876,
-      "company": "name:delton technology guangzhou"
-    },
-    {
-      "name": "Hunan Talkweb Information System Co.,Ltd. TWXX",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00123099,
-      "company": "name:hunan talkweb information system co ltd twxx"
-    },
-    {
-      "name": "GALAXYCORE A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00122834,
-      "company": "name:galaxycore a hk"
-    },
-    {
-      "name": "ASR MICROELEC A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00121751,
-      "company": "name:asr microelec a hk"
-    },
-    {
-      "name": "Zhejiang Quartz Crystal Optoelectronic Tech (A) (SC SZ)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.001185,
-      "company": "name:zhejiang quartz crystal optoelectronic tech a sc sz"
-    },
-    {
-      "name": "Bestechnic Shanghai Co Ltd",
-      "ticker": "688608",
-      "asset_type": "Equity",
-      "weight": 0.00116526,
-      "company": "name:bestechnic shanghai"
-    },
-    {
-      "name": "BOE Technology Group Co Ltd",
-      "ticker": "200725",
-      "asset_type": "Equity",
-      "weight": 0.00114976,
-      "company": "cusip:Y0920M101"
-    },
-    {
-      "name": "3peak Inc",
-      "ticker": "688536",
-      "asset_type": "Equity",
-      "weight": 0.00114782,
-      "cusip": "Y4454Q108",
-      "company": "cusip:Y4454Q108"
-    },
-    {
-      "name": "Guangzhou Shiyuan Electronic Technology Co Ltd",
-      "ticker": "002841",
-      "asset_type": "Equity",
-      "weight": 0.00114442,
-      "cusip": "Y29355107",
-      "company": "cusip:Y29355107"
     },
     {
       "name": "Yonyou Network Technology Co Ltd",
       "ticker": "600588",
       "asset_type": "Equity",
-      "weight": 0.00113886,
+      "weight": 0.00127472,
       "cusip": "Y9042R104",
       "company": "cusip:Y9042R104"
     },
     {
-      "name": "Dosilicon Co Ltd Class A",
+      "name": "SICC Co Ltd",
+      "ticker": "688234",
+      "asset_type": "Equity",
+      "weight": 0.0012731,
+      "company": "name:sicc"
+    },
+    {
+      "name": "GALAXYCORE A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00113329,
-      "company": "name:dosilicon"
+      "weight": 0.00126653,
+      "company": "name:galaxycore a hk"
     },
     {
-      "name": "Shenzhen JPT Opto-Electronics Co Ltd",
-      "ticker": "688025",
-      "asset_type": "Equity",
-      "weight": 0.00112855,
-      "cusip": "Y774KS109",
-      "company": "cusip:Y774KS109"
-    },
-    {
-      "name": "Sigmastar Technology Ltd",
-      "ticker": "301536",
-      "asset_type": "Equity",
-      "weight": 0.00112803,
-      "company": "name:sigmastar technology"
-    },
-    {
-      "name": "SHANGHAI 2345 A (HK-C)",
+      "name": "Delton Technology (Guangzhou) Inc Ordinary Shares - Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00112749,
-      "company": "name:shanghai 2345 a hk"
+      "weight": 0.00124714,
+      "company": "name:delton technology guangzhou"
     },
     {
-      "name": "QINGDAO TGOOD ELECTRIC (A) (SC SZ)",
+      "name": "Circuit Fabology Microelectronics Equipment Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00111998,
-      "company": "name:qingdao tgood electric a sc sz"
+      "weight": 0.00124577,
+      "company": "name:circuit fabology microelectronics equipment"
+    },
+    {
+      "name": "Zhejiang Quartz Crystal Optoelectronic Tech (A) (SC SZ)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00121877,
+      "company": "name:zhejiang quartz crystal optoelectronic tech a sc sz"
+    },
+    {
+      "name": "Hunan Talkweb Information System Co.,Ltd. TWXX",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00121186,
+      "company": "name:hunan talkweb information system co ltd twxx"
+    },
+    {
+      "name": "ASR MICROELEC A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00121043,
+      "company": "name:asr microelec a hk"
+    },
+    {
+      "name": "Bestechnic Shanghai Co Ltd",
+      "ticker": "688608",
+      "asset_type": "Equity",
+      "weight": 0.00120975,
+      "company": "name:bestechnic shanghai"
     },
     {
       "name": "SHIJIAZHUANG CHANGSHAN BEIMING TECHNOLOGY (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00111468,
+      "weight": 0.00119573,
       "company": "name:shijiazhuang changshan beiming technology a sc sz"
+    },
+    {
+      "name": "Guangzhou Shiyuan Electronic Technology Co Ltd",
+      "ticker": "002841",
+      "asset_type": "Equity",
+      "weight": 0.00119256,
+      "cusip": "Y29355107",
+      "company": "cusip:Y29355107"
+    },
+    {
+      "name": "BOE Technology Group Co Ltd",
+      "ticker": "200725",
+      "asset_type": "Equity",
+      "weight": 0.00119088,
+      "company": "cusip:Y0920M101"
+    },
+    {
+      "name": "QINGDAO TGOOD ELECTRIC (A) (SC SZ)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00115361,
+      "company": "name:qingdao tgood electric a sc sz"
+    },
+    {
+      "name": "SHANGHAI 2345 A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.0011416,
+      "company": "name:shanghai 2345 a hk"
     },
     {
       "name": "HKC Corp Ltd",
       "ticker": "001399",
       "asset_type": "Equity",
-      "weight": 0.00110157,
+      "weight": 0.00114026,
       "cusip": "Y322U0107",
       "company": "cusip:Y322U0107"
+    },
+    {
+      "name": "Sigmastar Technology Ltd",
+      "ticker": "301536",
+      "asset_type": "Equity",
+      "weight": 0.00113768,
+      "company": "name:sigmastar technology"
     },
     {
       "name": "Shenzhen Sunlord Electronics Co Ltd",
       "ticker": "002138",
       "asset_type": "Equity",
-      "weight": 0.00109898,
+      "weight": 0.00112609,
       "cusip": "Y77435108",
       "company": "cusip:Y77435108"
+    },
+    {
+      "name": "Dosilicon Co Ltd Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00112599,
+      "company": "name:dosilicon"
+    },
+    {
+      "name": "3peak Inc",
+      "ticker": "688536",
+      "asset_type": "Equity",
+      "weight": 0.00112422,
+      "cusip": "Y4454Q108",
+      "company": "cusip:Y4454Q108"
     },
     {
       "name": "CHINA NATIONAL SOFTWARE & SERVICE (A) (SC SH)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00109519,
+      "weight": 0.0011129,
       "company": "name:china national software service a sc sh"
     },
     {
       "name": "JIANGSU HOPERUN A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00107824,
+      "weight": 0.00110023,
       "company": "name:jiangsu hoperun a hk"
     },
     {
       "name": "ALL WINNER TECHNOLOGY (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00107037,
+      "weight": 0.00109697,
       "company": "name:all winner technology a sc sz"
-    },
-    {
-      "name": "Puya Semiconductor (Shanghai) Co Ltd Shs A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00106225,
-      "cusip": "Y716F7102",
-      "company": "cusip:Y716F7102"
     },
     {
       "name": "Maxscend Microelectronics Co Ltd",
       "ticker": "300782",
       "asset_type": "Equity",
-      "weight": 0.00105771,
+      "weight": 0.00107364,
       "cusip": "Y5840E105",
       "company": "cusip:Y5840E105"
     },
     {
-      "name": "Guangdong Kingshine Electronic Technology Co Ltd",
-      "ticker": "300903",
+      "name": "Shenzhen JPT Opto-Electronics Co Ltd",
+      "ticker": "688025",
       "asset_type": "Equity",
-      "weight": 0.00104614,
-      "cusip": "Y29385104",
-      "company": "cusip:Y29385104"
-    },
-    {
-      "name": "Jiangsu Leadmicro Nano Technology Co Ltd Class A Shares",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00104024,
-      "company": "name:jiangsu leadmicro nano technology"
-    },
-    {
-      "name": "JoulWatt Technology Co Ltd Class A Shares",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.0010189,
-      "company": "name:joulwatt technology"
+      "weight": 0.0010643,
+      "cusip": "Y774KS109",
+      "company": "cusip:Y774KS109"
     },
     {
       "name": "SHENZHEN GOODIX TECHNOLOGY (A) (SC SH)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.0010182,
+      "weight": 0.00104298,
       "company": "name:shenzhen goodix technology a sc sh"
     },
     {
-      "name": "Goke Microelectronics Co Ltd",
-      "ticker": "300672",
+      "name": "Puya Semiconductor (Shanghai) Co Ltd Shs A",
+      "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00100413,
-      "cusip": "Y3R607109",
-      "company": "cusip:Y3R607109"
+      "weight": 0.00103049,
+      "cusip": "Y716F7102",
+      "company": "cusip:Y716F7102"
+    },
+    {
+      "name": "Guangdong Kingshine Electronic Technology Co Ltd",
+      "ticker": "300903",
+      "asset_type": "Equity",
+      "weight": 0.00101015,
+      "cusip": "Y29385104",
+      "company": "cusip:Y29385104"
     },
     {
       "name": "SHANGHAI FUDAN MICROELECTRONICS GROUP (A) (SC SH)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.0009986,
+      "weight": 0.0010064,
       "company": "name:shanghai fudan microelectronics group a sc sh"
+    },
+    {
+      "name": "JoulWatt Technology Co Ltd Class A Shares",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00099729,
+      "company": "name:joulwatt technology"
     },
     {
       "name": "Nantong Jianghai Capacitor Co Ltd Common Stock A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.0009972,
+      "weight": 0.00098583,
       "company": "name:nantong jianghai capacitor co ltd common stock"
-    },
-    {
-      "name": "Shenzhen Han's CNC Technology Co Ltd",
-      "ticker": "301200",
-      "asset_type": "Equity",
-      "weight": 0.00096807,
-      "cusip": "Y774JT109",
-      "company": "cusip:Y774JT109"
     },
     {
       "name": "Xiamen Faratronic Co Ltd",
       "ticker": "600563",
       "asset_type": "Equity",
-      "weight": 0.00095724,
+      "weight": 0.00098294,
       "cusip": "Y9721Z104",
       "company": "cusip:Y9721Z104"
     },
     {
-      "name": "Suzhou Tianmai Thermal Technology Co Ltd",
-      "ticker": "301626",
+      "name": "Goke Microelectronics Co Ltd",
+      "ticker": "300672",
       "asset_type": "Equity",
-      "weight": 0.00094814,
-      "company": "name:suzhou tianmai thermal technology"
+      "weight": 0.00098245,
+      "cusip": "Y3R607109",
+      "company": "cusip:Y3R607109"
     },
     {
       "name": "Castech Inc.",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00094541,
+      "weight": 0.0009824,
       "company": "name:castech"
     },
     {
       "name": "Hengdian Group DMEGC Magnetics (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00093652,
+      "weight": 0.00098015,
       "company": "name:hengdian group dmegc magnetics a sc sz"
     },
     {
-      "name": "CETC Cyberspace Security Technology Co Ltd",
-      "ticker": "002268",
+      "name": "Jiangsu Leadmicro Nano Technology Co Ltd Class A Shares",
+      "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.0009331,
-      "cusip": "Y95366103",
-      "company": "cusip:Y95366103"
+      "weight": 0.00097691,
+      "company": "name:jiangsu leadmicro nano technology"
     },
     {
       "name": "Thunder Software Technology Co Ltd",
       "ticker": "300496",
       "asset_type": "Equity",
-      "weight": 0.00093015,
+      "weight": 0.00096339,
       "cusip": "Y444KZ103",
       "company": "cusip:Y444KZ103"
     },
     {
-      "name": "Everdisplay Optronics Shanghai Co Ltd",
-      "ticker": "688538",
+      "name": "Suzhou Tianmai Thermal Technology Co Ltd",
+      "ticker": "301626",
       "asset_type": "Equity",
-      "weight": 0.0009051,
-      "company": "name:everdisplay optronics shanghai"
+      "weight": 0.00095476,
+      "company": "name:suzhou tianmai thermal technology"
+    },
+    {
+      "name": "Shenzhen Han's CNC Technology Co Ltd",
+      "ticker": "301200",
+      "asset_type": "Equity",
+      "weight": 0.00094104,
+      "cusip": "Y774JT109",
+      "company": "cusip:Y774JT109"
     },
     {
       "name": "Guobo Electronics Co Ltd",
       "ticker": "688375",
       "asset_type": "Equity",
-      "weight": 0.00089913,
+      "weight": 0.0009247,
       "cusip": "Y2R5GT108",
       "company": "cusip:Y2R5GT108"
     },
     {
-      "name": "Geovis Technology Co Ltd Class A",
-      "ticker": null,
+      "name": "Everdisplay Optronics Shanghai Co Ltd",
+      "ticker": "688538",
       "asset_type": "Equity",
-      "weight": 0.00086725,
-      "company": "isin:CNE100005584"
+      "weight": 0.00092173,
+      "company": "name:everdisplay optronics shanghai"
     },
     {
-      "name": "SHENZHEN HUAQIANG INDUSTRY(A) (SC SZ)",
-      "ticker": null,
+      "name": "CETC Cyberspace Security Technology Co Ltd",
+      "ticker": "002268",
       "asset_type": "Equity",
-      "weight": 0.00086602,
-      "company": "name:shenzhen huaqiang industry a sc sz"
+      "weight": 0.0009081,
+      "cusip": "Y95366103",
+      "company": "cusip:Y95366103"
     },
     {
       "name": "SHANGHAI SINYANG SEMICONDUCTOR MATERIALS (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00086394,
+      "weight": 0.00089697,
       "company": "name:shanghai sinyang semiconductor materials a sc sz"
     },
     {
-      "name": "SUZHOU A (HK-C)",
+      "name": "Geovis Technology Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00086197,
-      "company": "name:suzhou a hk"
+      "weight": 0.00087779,
+      "company": "isin:CNE100005584"
     },
     {
       "name": "IRICO Display Devices Co Ltd",
       "ticker": "600707",
       "asset_type": "Equity",
-      "weight": 0.00086115,
+      "weight": 0.00086983,
       "cusip": "Y77010109",
       "company": "cusip:Y77010109"
     },
@@ -1300,59 +1279,81 @@
       "name": "GRG Banking Equipment Co Ltd",
       "ticker": "002152",
       "asset_type": "Equity",
-      "weight": 0.00085645,
+      "weight": 0.00085794,
       "cusip": "Y2889S103",
       "company": "cusip:Y2889S103"
     },
     {
-      "name": "HANGZHOU LION A (HK-C)",
+      "name": "SHENZHEN HUAQIANG INDUSTRY(A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00083224,
-      "company": "name:hangzhou lion a hk"
-    },
-    {
-      "name": "QI AN XIN TECH A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00083089,
-      "company": "name:qi an xin tech a hk"
+      "weight": 0.00085706,
+      "company": "name:shenzhen huaqiang industry a sc sz"
     },
     {
       "name": "Pantum Technology Co Ltd",
       "ticker": "002180",
       "asset_type": "Equity",
-      "weight": 0.00082536,
+      "weight": 0.00084844,
       "cusip": "Y9892Z107",
       "company": "cusip:Y9892Z107"
     },
     {
-      "name": "Glory View Technology Co Ltd",
-      "ticker": "301396",
+      "name": "HANGZHOU LION A (HK-C)",
+      "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00081227,
-      "company": "name:glory view technology"
+      "weight": 0.00084355,
+      "company": "name:hangzhou lion a hk"
+    },
+    {
+      "name": "SUZHOU A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00083519,
+      "company": "name:suzhou a hk"
     },
     {
       "name": "Tsinghua Tongfang Co Ltd",
       "ticker": "600100",
       "asset_type": "Equity",
-      "weight": 0.00079673,
+      "weight": 0.00081953,
       "cusip": "Y8997R119",
       "company": "cusip:Y8997R119"
+    },
+    {
+      "name": "QI AN XIN TECH A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00080253,
+      "company": "name:qi an xin tech a hk"
+    },
+    {
+      "name": "Glory View Technology Co Ltd",
+      "ticker": "301396",
+      "asset_type": "Equity",
+      "weight": 0.00079996,
+      "company": "name:glory view technology"
     },
     {
       "name": "Suzhou Novosense Microelectronics Co Ltd",
       "ticker": "688052",
       "asset_type": "Equity",
-      "weight": 0.00079352,
+      "weight": 0.00079029,
       "company": "name:suzhou novosense microelectronics"
+    },
+    {
+      "name": "China Zhenhua Group Science & Technology Co Ltd",
+      "ticker": "000733",
+      "asset_type": "Equity",
+      "weight": 0.00077321,
+      "cusip": "Y1516T104",
+      "company": "cusip:Y1516T104"
     },
     {
       "name": "DHC Software Co Ltd",
       "ticker": "002065",
       "asset_type": "Equity",
-      "weight": 0.00076875,
+      "weight": 0.00076956,
       "cusip": "Y2080B107",
       "company": "cusip:Y2080B107"
     },
@@ -1360,66 +1361,58 @@
       "name": "CSG Digital Power Grid Research Institute Co Ltd",
       "ticker": "301638",
       "asset_type": "Equity",
-      "weight": 0.00075948,
+      "weight": 0.00076355,
       "company": "name:csg digital power grid research institute"
-    },
-    {
-      "name": "Jiangsu Lettall Electronic Co Ltd shs A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00074803,
-      "cusip": "Y4456W103",
-      "company": "cusip:Y4456W103"
     },
     {
       "name": "SHENZHEN INFOGEM TECHNOLOGIES (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00074695,
+      "weight": 0.0007593,
       "company": "name:shenzhen infogem technologies a sc sz"
-    },
-    {
-      "name": "China Zhenhua Group Science & Technology Co Ltd",
-      "ticker": "000733",
-      "asset_type": "Equity",
-      "weight": 0.00073481,
-      "cusip": "Y1516T104",
-      "company": "cusip:Y1516T104"
-    },
-    {
-      "name": "JHT Design Co Ltd",
-      "ticker": "603061",
-      "asset_type": "Equity",
-      "weight": 0.00072956,
-      "company": "name:jht design"
-    },
-    {
-      "name": "WUHAN DR LASER A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00072432,
-      "company": "name:wuhan dr laser a hk"
     },
     {
       "name": "Newland Digital Technology (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00071309,
+      "weight": 0.00073474,
       "company": "name:newland digital technology a sc sz"
+    },
+    {
+      "name": "Jiangsu Lettall Electronic Co Ltd shs A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00073042,
+      "cusip": "Y4456W103",
+      "company": "cusip:Y4456W103"
     },
     {
       "name": "Sai Micro Electronics Inc",
       "ticker": "300456",
       "asset_type": "Equity",
-      "weight": 0.00070721,
+      "weight": 0.00072019,
       "cusip": "Y62124105",
       "company": "cusip:Y62124105"
+    },
+    {
+      "name": "WUHAN DR LASER A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00071901,
+      "company": "name:wuhan dr laser a hk"
+    },
+    {
+      "name": "JHT Design Co Ltd",
+      "ticker": "603061",
+      "asset_type": "Equity",
+      "weight": 0.0007118,
+      "company": "name:jht design"
     },
     {
       "name": "People.cn Co Ltd",
       "ticker": "603000",
       "asset_type": "Equity",
-      "weight": 0.00068323,
+      "weight": 0.00069537,
       "cusip": "Y6788E107",
       "company": "cusip:Y6788E107"
     },
@@ -1427,178 +1420,178 @@
       "name": "Shanghai Bright Power Semiconductor Co Ltd shs A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00064287,
+      "weight": 0.00064137,
       "cusip": "Y768FY104",
       "company": "cusip:Y768FY104"
-    },
-    {
-      "name": "Maxio Technology Hangzhou Co Ltd",
-      "ticker": "688449",
-      "asset_type": "Equity",
-      "weight": 0.00063892,
-      "company": "name:maxio technology hangzhou"
-    },
-    {
-      "name": "Focuslight Technologies Inc Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00063792,
-      "cusip": "Y257A6104",
-      "company": "cusip:Y257A6104"
-    },
-    {
-      "name": "Forehope Electronic (Ningbo) Co Ltd Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00063085,
-      "cusip": "Y257A4109",
-      "company": "cusip:Y257A4109"
-    },
-    {
-      "name": "Zhejiang Jiemei Electronic & Technology Co Ltd Regs Shs A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00063067,
-      "company": "name:zhejiang jiemei electronic technology co ltd regs"
-    },
-    {
-      "name": "JIANGSU PACIFIC A (HK-C)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00062986,
-      "company": "name:jiangsu pacific a hk"
     },
     {
       "name": "BEIJING SINNET A (HK-C)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00062632,
+      "weight": 0.00063951,
       "company": "name:beijing sinnet a hk"
+    },
+    {
+      "name": "JIANGSU PACIFIC A (HK-C)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00063698,
+      "company": "name:jiangsu pacific a hk"
+    },
+    {
+      "name": "Zhejiang Jiemei Electronic & Technology Co Ltd Regs Shs A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00063551,
+      "company": "name:zhejiang jiemei electronic technology co ltd regs"
+    },
+    {
+      "name": "Maxio Technology Hangzhou Co Ltd",
+      "ticker": "688449",
+      "asset_type": "Equity",
+      "weight": 0.00063176,
+      "company": "name:maxio technology hangzhou"
+    },
+    {
+      "name": "Forehope Electronic (Ningbo) Co Ltd Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00062546,
+      "cusip": "Y257A4109",
+      "company": "cusip:Y257A4109"
     },
     {
       "name": "Beijing Shiji Information Technology Co Ltd",
       "ticker": "002153",
       "asset_type": "Equity",
-      "weight": 0.00060879,
+      "weight": 0.00062126,
       "cusip": "Y0772L102",
       "company": "cusip:Y0772L102"
-    },
-    {
-      "name": "Linktel Technologies Co Ltd",
-      "ticker": "301205",
-      "asset_type": "Equity",
-      "weight": 0.00060803,
-      "company": "name:linktel technologies"
     },
     {
       "name": "Zhuzhou Hongda Electronics Corp Ltd",
       "ticker": "300726",
       "asset_type": "Equity",
-      "weight": 0.0006035,
+      "weight": 0.00061065,
       "cusip": "Y989F0100",
       "company": "cusip:Y989F0100"
+    },
+    {
+      "name": "Focuslight Technologies Inc Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00060701,
+      "cusip": "Y257A6104",
+      "company": "cusip:Y257A6104"
     },
     {
       "name": "StarPower Semiconductor Ltd",
       "ticker": "603290",
       "asset_type": "Equity",
-      "weight": 0.00058766,
+      "weight": 0.00060062,
       "cusip": "Y8156L101",
       "company": "cusip:Y8156L101"
+    },
+    {
+      "name": "Linktel Technologies Co Ltd",
+      "ticker": "301205",
+      "asset_type": "Equity",
+      "weight": 0.00058234,
+      "company": "name:linktel technologies"
     },
     {
       "name": "Wuxi NCE Power Co Ltd Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00054825,
+      "weight": 0.00054615,
       "company": "name:wuxi nce power"
     },
     {
       "name": "Shanghai Awinic Technology Co Ltd",
       "ticker": "688798",
       "asset_type": "Equity",
-      "weight": 0.00053342,
+      "weight": 0.00053367,
       "company": "name:shanghai awinic technology"
-    },
-    {
-      "name": "DIGITAL CHINA INFORMATION SERVICE (A) (SC SZ)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00052637,
-      "company": "name:digital china information service a sc sz"
-    },
-    {
-      "name": "Suzhou HYC Technology Co Ltd Ordinary Shares Class A",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00052578,
-      "company": "name:suzhou hyc technology"
     },
     {
       "name": "LEYARD OPTOELECTRONIC (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.0005101,
+      "weight": 0.00051964,
       "company": "name:leyard optoelectronic a sc sz"
     },
     {
-      "name": "Union Semiconductor (Hefei) Co Ltd Class A",
+      "name": "Suzhou HYC Technology Co Ltd Ordinary Shares Class A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00050958,
-      "company": "name:union semiconductor hefei"
+      "weight": 0.00051717,
+      "company": "name:suzhou hyc technology"
     },
     {
       "name": "NavInfo Co Ltd",
       "ticker": "002405",
       "asset_type": "Equity",
-      "weight": 0.0005021,
+      "weight": 0.00051285,
       "cusip": "Y62121101",
       "company": "cusip:Y62121101"
+    },
+    {
+      "name": "Union Semiconductor (Hefei) Co Ltd Class A",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00050282,
+      "company": "name:union semiconductor hefei"
     },
     {
       "name": "Tianma Microelectronics Co Ltd",
       "ticker": "000050",
       "asset_type": "Equity",
-      "weight": 0.00049283,
+      "weight": 0.00050055,
       "cusip": "Y77427105",
       "company": "cusip:Y77427105"
+    },
+    {
+      "name": "DIGITAL CHINA INFORMATION SERVICE (A) (SC SZ)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00049583,
+      "company": "name:digital china information service a sc sz"
     },
     {
       "name": "China TransInfo Technology (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00047216,
+      "weight": 0.00048989,
       "company": "name:china transinfo technology a sc sz"
     },
     {
       "name": "Dongguan Dingtong Precision Metal Co Ltd shs A",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00046856,
+      "weight": 0.00045607,
       "cusip": "Y2104U107",
       "company": "cusip:Y2104U107"
-    },
-    {
-      "name": "Beijing Orient National Communication Science an (A) (SC SZ)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00044161,
-      "company": "name:beijing orient national communication science an a sc sz"
     },
     {
       "name": "Sinosoft Co Ltd",
       "ticker": "603927",
       "asset_type": "Equity",
-      "weight": 0.00044144,
+      "weight": 0.00045572,
       "cusip": "Y8T129119",
       "company": "cusip:Y8T129119"
+    },
+    {
+      "name": "Beijing Orient National Communication Science an (A) (SC SZ)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00044349,
+      "company": "name:beijing orient national communication science an a sc sz"
     },
     {
       "name": "Beijing United Information Technology Co Ltd",
       "ticker": "603613",
       "asset_type": "Equity",
-      "weight": 0.00043828,
+      "weight": 0.00044322,
       "cusip": "Y077BP103",
       "company": "cusip:Y077BP103"
     },
@@ -1606,15 +1599,22 @@
       "name": "Wuxi Autowell Technology Co Ltd",
       "ticker": "688516",
       "asset_type": "Equity",
-      "weight": 0.0004118,
+      "weight": 0.00042335,
       "cusip": "Y971DP105",
       "company": "cusip:Y971DP105"
+    },
+    {
+      "name": "Taiji Computer (A) (SC SZ)",
+      "ticker": null,
+      "asset_type": "Equity",
+      "weight": 0.00041037,
+      "company": "name:taiji computer a sc sz"
     },
     {
       "name": "Neusoft Corp",
       "ticker": "600718",
       "asset_type": "Equity",
-      "weight": 0.00039371,
+      "weight": 0.00040747,
       "cusip": "Y6280M102",
       "company": "cusip:Y6280M102"
     },
@@ -1622,42 +1622,35 @@
       "name": "FAR EAST INDUSTRIAL STOCK (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00038418,
+      "weight": 0.00038989,
       "company": "name:far east industrial stock a sc sz"
     },
     {
       "name": "HANGZHOU SHUNWANG TECHNOLOGY (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00036217,
+      "weight": 0.00037306,
       "company": "name:hangzhou shunwang technology a sc sz"
     },
     {
       "name": "Shenzhen Kingdom Sci-Tech (A) (SC SH)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00035863,
+      "weight": 0.00035929,
       "company": "name:shenzhen kingdom sci tech a sc sh"
     },
     {
       "name": "Vanchip Tianjin Technology Co Ltd",
       "ticker": "688153",
       "asset_type": "Equity",
-      "weight": 0.00034891,
+      "weight": 0.00034949,
       "company": "name:vanchip tianjin technology"
-    },
-    {
-      "name": "Taiji Computer (A) (SC SZ)",
-      "ticker": null,
-      "asset_type": "Equity",
-      "weight": 0.00034256,
-      "company": "name:taiji computer a sc sz"
     },
     {
       "name": "Longshine Technology Group Co Ltd",
       "ticker": "300682",
       "asset_type": "Equity",
-      "weight": 0.00033714,
+      "weight": 0.00034621,
       "cusip": "Y5324Y106",
       "company": "cusip:Y5324Y106"
     },
@@ -1665,21 +1658,21 @@
       "name": "Hongyuan Green Energy Co Ltd",
       "ticker": "603185",
       "asset_type": "Equity",
-      "weight": 0.0003349,
+      "weight": 0.00034191,
       "company": "name:hongyuan green energy"
     },
     {
       "name": "SUZHOU ANJIE TECHNOLOGY (A) (SC SZ)",
       "ticker": null,
       "asset_type": "Equity",
-      "weight": 0.00033249,
+      "weight": 0.00034109,
       "company": "name:suzhou anjie technology a sc sz"
     },
     {
       "name": "Beijing Yuanliu Hongyuan Electronic Technology Co Ltd",
       "ticker": "603267",
       "asset_type": "Equity",
-      "weight": 0.00030177,
+      "weight": 0.00030751,
       "cusip": "Y0R9T3107",
       "company": "cusip:Y0R9T3107"
     },
@@ -1687,14 +1680,14 @@
       "name": "CASH & EQUIVALENTS",
       "ticker": "CNY",
       "asset_type": "Currency",
-      "weight": 4.1e-07,
+      "weight": 4.4e-07,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "HKD",
       "asset_type": "Currency",
-      "weight": 3e-07,
+      "weight": 3.1e-07,
       "company": null
     },
     {
@@ -1708,14 +1701,14 @@
       "name": "CASH & EQUIVALENTS",
       "ticker": "CNH",
       "asset_type": "Currency",
-      "weight": -5.31e-06,
+      "weight": -5.58e-06,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "USD",
       "asset_type": "Currency",
-      "weight": -0.00381704,
+      "weight": -0.00470737,
       "company": null
     },
     {

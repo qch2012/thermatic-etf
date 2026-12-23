@@ -1,18 +1,10 @@
 {
   "ticker": "URA",
   "as_of": "2026-12-22",
-  "fetched_at": "2026-12-23T02:53:42.482666+00:00",
+  "fetched_at": "2026-12-23T17:24:15.738561+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/ura_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "F3 URANIUM CORP",
-      "ticker": "FUU CN",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BMW5VG9",
-      "company": "name:f3 uranium"
-    },
     {
       "name": "ANFIELD ENERGY INC",
       "ticker": "AEC CN",
@@ -50,149 +42,6 @@
       "asset_type": "Cash",
       "weight": -0.0004,
       "company": null
-    },
-    {
-      "name": "MEGA URANIUM LTD",
-      "ticker": "MGA CN",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "2817833",
-      "company": "name:mega uranium"
-    },
-    {
-      "name": "GLOBAL ATOMIC CORP",
-      "ticker": "GLO CN",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BF11BK3",
-      "company": "name:global atomic"
-    },
-    {
-      "name": "ALLIGATOR ENERGY LTD",
-      "ticker": "AGE AU",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "B55ZH25",
-      "company": "name:alligator energy"
-    },
-    {
-      "name": "ATOMIC EAGLE LTD",
-      "ticker": "AEU AU",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BSQM0M7",
-      "company": "name:atomic eagle"
-    },
-    {
-      "name": "ENCORE ENERGY CORP",
-      "ticker": "EU CN",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BN48958",
-      "company": "name:encore energy"
-    },
-    {
-      "name": "ELEVATE URANIUM LTD",
-      "ticker": "EL8 AU",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BM8ZH21",
-      "company": "name:elevate uranium"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "company": null
-    },
-    {
-      "name": "LOTUS RESOURCES LTD",
-      "ticker": "LOT AU",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "sedol": "BK6XLC1",
-      "company": "name:lotus resources"
-    },
-    {
-      "name": "LARAMIDE RESOURCES",
-      "ticker": "LAM CN",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "sedol": "2507952",
-      "company": "name:laramide resources"
-    },
-    {
-      "name": "AURA ENERGY LTD",
-      "ticker": "AEE AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "B14Z2S9",
-      "company": "name:aura energy"
-    },
-    {
-      "name": "ASARIAN ENERGY LTD",
-      "ticker": "ARN CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BV87YW9",
-      "company": "name:asarian energy"
-    },
-    {
-      "name": "SKYHARBOUR RESOURCES LTD",
-      "ticker": "SYH CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BDFGHL3",
-      "company": "name:skyharbour resources"
-    },
-    {
-      "name": "PENINSULA ENERGY LTD",
-      "ticker": "PEN AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "6486381",
-      "company": "name:peninsula energy"
-    },
-    {
-      "name": "TERRA INNOVATUM GLOBAL NV",
-      "ticker": "NKLR",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BVBQSY3",
-      "company": "name:terra innovatum global"
-    },
-    {
-      "name": "AMERICAN LITHIUM CORP",
-      "ticker": "LI CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BF4XHL9",
-      "company": "name:american lithium"
-    },
-    {
-      "name": "EAGLE NUCLEAR ENERGY CORP",
-      "ticker": "NUCL",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BSRFLX3",
-      "company": "name:eagle nuclear energy"
-    },
-    {
-      "name": "CANALASKA URANIUM LTD",
-      "ticker": "CVV CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BR1YTV3",
-      "company": "name:canalaska uranium"
-    },
-    {
-      "name": "CAULDRON ENERGY LTD",
-      "ticker": "CXU AU",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "B04D4W4",
-      "company": "name:cauldron energy"
     },
     {
       "name": "CAMECO CORP",
@@ -393,6 +242,157 @@
       "weight": 0.0113,
       "sedol": "B755514",
       "company": "name:cgn mining"
+    },
+    {
+      "name": "MEGA URANIUM LTD",
+      "ticker": "MGA CN",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "sedol": "2817833",
+      "company": "name:mega uranium"
+    },
+    {
+      "name": "GLOBAL ATOMIC CORP",
+      "ticker": "GLO CN",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BF11BK3",
+      "company": "name:global atomic"
+    },
+    {
+      "name": "ALLIGATOR ENERGY LTD",
+      "ticker": "AGE AU",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "B55ZH25",
+      "company": "name:alligator energy"
+    },
+    {
+      "name": "ATOMIC EAGLE LTD",
+      "ticker": "AEU AU",
+      "asset_type": "Equity",
+      "weight": 0.0012,
+      "sedol": "BSQM0M7",
+      "company": "name:atomic eagle"
+    },
+    {
+      "name": "ENCORE ENERGY CORP",
+      "ticker": "EU CN",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BN48958",
+      "company": "name:encore energy"
+    },
+    {
+      "name": "ELEVATE URANIUM LTD",
+      "ticker": "EL8 AU",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BM8ZH21",
+      "company": "name:elevate uranium"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0009,
+      "company": null
+    },
+    {
+      "name": "LOTUS RESOURCES LTD",
+      "ticker": "LOT AU",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "BK6XLC1",
+      "company": "name:lotus resources"
+    },
+    {
+      "name": "LARAMIDE RESOURCES",
+      "ticker": "LAM CN",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "2507952",
+      "company": "name:laramide resources"
+    },
+    {
+      "name": "AURA ENERGY LTD",
+      "ticker": "AEE AU",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "B14Z2S9",
+      "company": "name:aura energy"
+    },
+    {
+      "name": "ASARIAN ENERGY LTD",
+      "ticker": "ARN CN",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BV87YW9",
+      "company": "name:asarian energy"
+    },
+    {
+      "name": "SKYHARBOUR RESOURCES LTD",
+      "ticker": "SYH CN",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BDFGHL3",
+      "company": "name:skyharbour resources"
+    },
+    {
+      "name": "PENINSULA ENERGY LTD",
+      "ticker": "PEN AU",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "6486381",
+      "company": "name:peninsula energy"
+    },
+    {
+      "name": "TERRA INNOVATUM GLOBAL NV",
+      "ticker": "NKLR",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BVBQSY3",
+      "company": "name:terra innovatum global"
+    },
+    {
+      "name": "AMERICAN LITHIUM CORP",
+      "ticker": "LI CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BF4XHL9",
+      "company": "name:american lithium"
+    },
+    {
+      "name": "EAGLE NUCLEAR ENERGY CORP",
+      "ticker": "NUCL",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BSRFLX3",
+      "company": "name:eagle nuclear energy"
+    },
+    {
+      "name": "CANALASKA URANIUM LTD",
+      "ticker": "CVV CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BR1YTV3",
+      "company": "name:canalaska uranium"
+    },
+    {
+      "name": "CAULDRON ENERGY LTD",
+      "ticker": "CXU AU",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "B04D4W4",
+      "company": "name:cauldron energy"
+    },
+    {
+      "name": "F3 URANIUM CORP",
+      "ticker": "FUU CN",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BMW5VG9",
+      "company": "name:f3 uranium"
     },
     {
       "name": "SILEX SYSTEMS LTD",
