@@ -219,6 +219,14 @@ def run(settings, output, cache_dir, directory_text=None):
             for fund in funds:
                 fund.pop("top_holdings", None)
                 fund.pop("partial_holdings", None)
+    reference_files = []  # apart from the funds' files, so they never reach matching, overlap or stocks.json
+    if source_name != "stub":
+        try:
+            fill_holdings([{"ticker": r["ticker"], "status": "Eligible"} for r in reference], output.parent / "holdings",
+                          lambda path, data: reference_files.append((path, data)))
+        except Exception as error:
+            logging.warning("reference holdings skipped: %s", error)
+            reference_files.clear()
     result = {"data_source": source_name, "synthetic": source_name == "stub",
               "generated_at": datetime.now(timezone.utc).isoformat(), "data_as_of": max(last_dates, default=None),
               "weights": WEIGHTS, "themes": summaries,
@@ -244,7 +252,7 @@ def run(settings, output, cache_dir, directory_text=None):
     # Publish: price files, then drop files of tickers not in this run, then the main file.
     for ticker, prices in price_files.items():
         write_json(output.parent / "prices" / f"{ticker}.json", prices)
-    for path, data in holdings_files:
+    for path, data in holdings_files + reference_files:
         write_json(path, data)
     tickers = {f["ticker"] for f in funds} | set(price_files)  # keeps benchmark and reference files too
     for old in (output.parent / "prices").glob("*.json"):

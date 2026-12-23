@@ -4,7 +4,7 @@ because one price call per stock would not fit in the refresh. Run: python -m pi
 import argparse
 from bisect import bisect_right
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 import logging
 from pathlib import Path
@@ -19,6 +19,7 @@ from .sources import create
 from .stocks import GENERIC_WORDS
 
 FUNDS_PER_THEME, POOL, SHOWN = 5, 50, 10
+CHART_POOL = 30  # charted per eligible fund outside the top 5 (those: POOL, priced anyway); shared top 10s rarely go deeper
 PERIODS = ("1m", "3m", "6m", "ytd", "1y")
 MIN_PRICED = 0.5  # fewer stocks priced than this means Yahoo is failing: keep yesterday's file
 BREAK = 5  # a price 5x higher or lower the next day is a data error (unadjusted share consolidation, pence/pounds switch), not a return
@@ -90,6 +91,12 @@ def same_company(a, b):
 def top_funds(funds):
     """Each theme's best eligible funds by score rank."""
     return [f for f in funds if f["status"] == "Eligible" and f["rank"] <= FUNDS_PER_THEME]
+
+
+def reference_funds(screen):
+    """The defensive sector funds as one-fund themes named by their ticker, so they get the same lists and chart. Never scored or tracked.
+    `pool`: only the 30 largest, so the 10 best kept per fund all count for its "Leading 10" (XLV had 6 with 50)."""
+    return [{"ticker": r["ticker"], "theme": r["ticker"], "status": "Eligible", "rank": 1, "pool": CHART_POOL} for r in screen.get("reference") or []]
 
 
 def pool(rows, size=POOL):
@@ -164,14 +171,41 @@ class Prices:
         return None
 
 
+def chart_files(funds, lists, found, days):
+    """Theme -> {dates, stocks: [{company, ticker, closes}]}: one year of USD closes for the 10-stock charts. `lists`: ticker -> pool().
+    `days`: the funds' trading days; a stock that didn't trade on one keeps its last close. `closes` ends on the last date, so a
+    younger stock has fewer. Suspended stocks are left out, as in returns_to."""
+    if not days:
+        return {}
+    last = date.fromisoformat(days[-1])
+    days = days[max(0, bisect_right(days, (last - timedelta(days=366)).isoformat()) - 1):]
+    themes = {}
+    for f in funds:
+        themes.setdefault(f["theme"], {}).update({c[0]: None for c in lists[f["ticker"]] if found[c[0]]})
+    out = {}
+    for theme, companies in themes.items():
+        stocks = []
+        for company in companies:
+            symbol, series = found[company]
+            dates = [p["date"] for p in series]
+            at = [i - 1 for i in (bisect_right(dates, d) for d in days) if i]
+            if at and (last - date.fromisoformat(dates[at[-1]])).days <= MAX_STALE_DAYS:
+                stocks.append({"company": company, "ticker": symbol, "closes": [float(f"{series[i]['adjusted_close']:.5g}") for i in at]})
+        out[theme] = {"dates": days, "stocks": stocks}
+    return out
+
+
 def build(funds, rows_of, source, overrides):
-    """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp."""
+    """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp, plus `charts` (chart_files)."""
+    eligible = [f for f in funds if f["status"] == "Eligible" and rows_of.get(f["ticker"])]
     chosen = [f for f in top_funds(funds) if rows_of.get(f["ticker"])]
-    pools = {f["ticker"]: pool(rows_of[f["ticker"]]) for f in chosen}
-    wanted = {c[0]: [] for p in pools.values() for c in p}
-    for f in chosen:
+    pools = {f["ticker"]: pool(rows_of[f["ticker"]], f.get("pool", POOL)) for f in chosen}
+    lists = {f["ticker"]: pools.get(f["ticker"]) or pool(rows_of[f["ticker"]], CHART_POOL) for f in eligible}
+    wanted = {c[0]: [] for p in lists.values() for c in p}
+    ranked = {c[0] for p in pools.values() for c in p}  # priced from the top funds' rows only, as pipeline.track does, so both pick one listing
+    for f in eligible:
         for h in rows_of[f["ticker"]]:
-            if h.get("company") in wanted:
+            if h.get("company") in wanted and (f["ticker"] in pools or h["company"] not in ranked):
                 wanted[h["company"]].append(h)
     prices = Prices(source, overrides)
     found = {}
@@ -179,7 +213,7 @@ def build(funds, rows_of, source, overrides):
         found[company] = prices.find(rows)
         if i % 200 == 0:
             logging.warning("%d of %d stocks done", i, len(wanted))
-    out, cache = {}, {}
+    out, cache, days = {}, {}, set()
     for f in chosen:
         ticker = f["ticker"]
         try:  # fetched again here, so fund and stocks come from the same moment
@@ -188,6 +222,7 @@ def build(funds, rows_of, source, overrides):
         except Exception as error:
             logging.warning("%s: %s", ticker, error)
             continue
+        days.update(p["date"] for p in history)
         periods = {}
         for period in PERIODS:
             if own[period] is None:
@@ -208,7 +243,7 @@ def build(funds, rows_of, source, overrides):
         out[ticker] = {"as_of": end, "pool": len(pools[ticker]), "partial": bool(f.get("partial_holdings")), "periods": periods}
     unpriced = sorted(({"name": rows[0]["name"], "tickers": sorted({h["ticker"] for h in rows if h.get("ticker")})}
                        for company, rows in wanted.items() if not found[company]), key=lambda u: u["name"])
-    return {"stocks": len(wanted), "unpriced": unpriced, "funds": out}
+    return {"stocks": len(wanted), "unpriced": unpriced, "funds": out, "charts": chart_files(eligible, lists, found, sorted(days))}
 
 
 def main():
@@ -219,24 +254,32 @@ def main():
     args = parser.parse_args()
     if args.funds and not args.output:
         parser.error("--funds needs --output, so a partial run can't replace the site's file")
-    funds = json.loads((args.data / "screen.json").read_text())["funds"]
+    screen = json.loads((args.data / "screen.json").read_text())
+    funds = screen["funds"] + reference_funds(screen)
     if args.funds:
         funds = [f for f in funds if f["ticker"] in args.funds]
     rows_of = {}
-    for f in top_funds(funds):
+    for f in (f for f in funds if f["status"] == "Eligible"):
         path = args.data / "holdings" / f"{f['ticker']}.json"
         rows_of[f["ticker"]] = f.get("partial_holdings") or (json.loads(path.read_text())["holdings"] if path.exists() else [])
     overrides = yaml.safe_load((ROOT / "config/stock_symbols.yaml").read_text())["symbols"] or []
     source = create(yaml.safe_load((ROOT / "config/settings.yaml").read_text())["data_source"])
     result = build(funds, rows_of, source, {o["name"]: o["yahoo"] for o in overrides})
+    charts, chosen = result.pop("charts"), len(top_funds(funds))
     priced = result["stocks"] - len(result["unpriced"])
     for u in result["unpriced"]:
         logging.warning("no price: %s (%s)", u["name"], ", ".join(u["tickers"]) or "no ticker")
-    print(f"{priced} of {result['stocks']} stocks priced, {len(result['funds'])} of {len(rows_of)} funds")
-    if not result["funds"] or priced < MIN_PRICED * result["stocks"] or len(result["funds"]) < MIN_PRICED * len(rows_of):
+    print(f"{priced} of {result['stocks']} stocks priced, {len(result['funds'])} of {chosen} funds")
+    if not result["funds"] or priced < MIN_PRICED * result["stocks"] or len(result["funds"]) < MIN_PRICED * chosen:
         sys.exit("Not publishing: too few prices")
-    write_json(args.output or args.data / "beating.json",
-               {"generated_at": datetime.now(timezone.utc).isoformat(), **result}, compact=True)
+    output = args.output or args.data / "beating.json"
+    write_json(output, {"generated_at": datetime.now(timezone.utc).isoformat(), **result}, compact=True)
+    folder = output.parent / "stock-prices"
+    for theme, data in charts.items():
+        write_json(folder / f"{theme}.json", data, compact=True)
+    for path in folder.glob("*.json"):  # themes that are gone
+        if path.stem not in charts:
+            path.unlink()
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ Fractions are fractions (0.0035 = 0.35%), money is USD.
 | `benchmark` | string or `null` | Ticker from `config/settings.yaml` `benchmark` (QQQ) whose price file `prices/<TICKER>.json` was written this run, for the momentum chart (SPEC 6.8). `null` if unset or its fetch failed. Never classified, gated or scored. Optional: older files lack it. |
 | `fear_greed` | object or `null` | Our own Fear & Greed gauge (SPEC 6.10, `pipeline/gauge.py`): `{as_of, score, label, week_ago, parts: {Momentum, Volatility, "Safe haven", "Junk bonds", Breadth, Strength}}`, each 0–100; Breadth and Strength are left out when too few funds have the history. `label` is one of Extreme fear, Fear, Neutral, Greed, Extreme greed. `sigma`: the signals' average standard deviations from their two-year average, without the 0–100 cap (negative = fearful). `backwardation`: VIX closed above VIX3M that day (`null` without a VIX3M close). Both optional: older files lack them. `null` when its prices fail. Optional: older files lack it. Display only. |
 | `benchmark_trend` | `{1m, 3m, 6m, 1y}` or `null` | The benchmark's `trend` (as on Fund), for the defensive-sectors comparison (SPEC 6.8). `null` when `benchmark` is. Optional: older files lack it. |
-| `reference` | array of `{ticker, label, trend}` | Defensive sector funds from `config/settings.yaml` `reference`, for the momentum board only (SPEC 6.8). `trend` as on Fund. Each also gets a price file `prices/<TICKER>.json` (last 3 years) for the comparison chart. Never classified, gated or scored; a fund whose fetch fails is left out. Optional: older files lack it. |
+| `reference` | array of `{ticker, label, trend}` | Defensive sector funds from `config/settings.yaml` `reference`, for the momentum board only (SPEC 6.8). `trend` as on Fund. Each also gets a price file `prices/<TICKER>.json` (last 3 years) for the comparison chart. Never classified, gated or scored; a fund whose fetch fails is left out. Each also gets `holdings/<TICKER>.json` (matched apart from the funds'), an entry in `beating.json`, and, under its ticker instead of a theme name, `track.json` `now` and `stock-prices/<TICKER>.json`; never in `stocks.json` or `track.json` `months`. Optional: older files lack it. |
 
 Theme order: groups in the fixed order Technology, Physical world, Social, Broad thematic (a pipeline choice; SPEC 5.6 does not order groups); inside a group, themes by `largest_net_assets` (descending), then name.
 
@@ -231,6 +231,16 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 | `stocks` | number | Companies looked up. |
 | `unpriced` | array | `{name, tickers}` of those without a price. |
 | `funds` | object | Ticker → `{as_of, pool, partial, periods}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return, gaps}`: `ticker` is the Yahoo symbol priced, `gaps` the stock's return minus the fund's in each of the five periods, in the order above (`null` when either is too young). `pipeline.track` builds the "Leading 10" from the `6m` lists. |
+
+## Stock price files (SPEC 6.8)
+
+Path: `site/data/stock-prices/<theme name>.json`, compact, one per theme, written by `python -m pipeline.beating` next to `beating.json`. Display only: the 10-stock charts. Files of themes that are gone are deleted.
+
+`{"dates": [date, ...], "stocks": [{"company": string, "ticker": string, "closes": [number, ...]}]}`
+
+- `dates`: the funds' trading days over the last year, oldest first. `closes`: USD, dividend-adjusted, 5 significant digits; a stock that didn't trade on a day keeps its last close.
+- `closes` ends on the last date, so a younger stock has fewer closes than there are dates.
+- `company` is the holdings files' company key, `ticker` the Yahoo symbol priced (as in `beating.json`). Covers the 50 largest companies of each theme's top 5 funds and the 30 largest of its other eligible funds; those without a price are left out.
 
 ## track.json (SPEC 6.8)
 

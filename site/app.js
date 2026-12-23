@@ -85,12 +85,16 @@ function chartSvg(series, baseline, label, right = 56) {
     out.push(`<polyline${bold} data-ticker="${esc(s.ticker)}" points="${points}" fill="none" stroke="${s.color}" stroke-width="${s.color === OTHER_COLOR ? 1 : 2}"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`);
   }
   // direct labels on the colored lines, nudged apart so they don't overlap
-  let lastY = -Infinity;
-  series.filter(s => s.color !== OTHER_COLOR && !s.noLabel).map(s => ({ s, y: y(s.values.at(-1)) }))
-    .sort((a, b) => a.y - b.y).forEach(item => {
-      lastY = Math.max(item.y, lastY + 13);
-      out.push(`<text${item.s.bold ? ' class="bold"' : ''} x="${x(Date.parse(item.s.dates.at(-1)) / DAY) + 5}" y="${lastY + 4}" fill="${item.s.color}">${esc(item.s.short ?? item.s.ticker)}</text>`);
-    });
+  const labels = series.filter(s => s.color !== OTHER_COLOR && !s.noLabel).map(s => ({ s, y: y(s.values.at(-1)) })).sort((a, b) => a.y - b.y);
+  let lastY = -Infinity, limit = H - bottom;
+  for (const item of labels) lastY = item.y = Math.max(item.y, lastY + 13);
+  for (const item of [...labels].reverse()) {  // back up when many low ones would run off the bottom
+    item.y = Math.min(item.y, limit);
+    limit = item.y - 13;
+  }
+  for (const item of labels) {
+    out.push(`<text${item.s.bold ? ' class="bold"' : ''} x="${x(Date.parse(item.s.dates.at(-1)) / DAY) + 5}" y="${item.y + 4}" fill="${item.s.color}">${esc(item.s.short ?? item.s.ticker)}</text>`);
+  }
   out.push('</svg>');
   return out.join('');
 }

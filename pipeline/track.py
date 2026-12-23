@@ -12,7 +12,7 @@ import sys
 import yaml
 
 from .__main__ import ROOT, write_json
-from .beating import MAX_STALE_DAYS, MIN_PRICED, Prices, after_break, in_usd, pool, top_funds
+from .beating import MAX_STALE_DAYS, MIN_PRICED, Prices, after_break, in_usd, pool, reference_funds, top_funds
 from .sources import create
 
 LEAD_PERIOD, SIZE = "6m", 10
@@ -113,7 +113,9 @@ def main():
     months = json.loads(path.read_text())["months"] if path.exists() else []
     results = json.loads((args.data / "beating.json").read_text())["funds"]
     themes, rows_of, full = {}, {}, {}
-    for f in sorted(top_funds(json.loads((args.data / "screen.json").read_text())["funds"]), key=lambda f: f["rank"]):
+    screen = json.loads((args.data / "screen.json").read_text())
+    sectors = reference_funds(screen)
+    for f in sorted(top_funds(screen["funds"]) + sectors, key=lambda f: f["rank"]):
         t, file = f["ticker"], args.data / "holdings" / f"{f['ticker']}.json"
         themes.setdefault(f["theme"], []).append(t)
         if file.exists():
@@ -137,6 +139,8 @@ def main():
         found = cached(lambda company: prices.find([h for rows in rows_of.values() for h in rows if h.get("company") == company]))
         saved = {}
         for theme, funds in themes.items():
+            if theme in {f["theme"] for f in sectors}:  # shown for comparison, not tracked
+                continue
             picks = []
             for company, name, _, _ in common({t: full[t] for t in funds if t in full}):
                 if len(picks) == SIZE:
