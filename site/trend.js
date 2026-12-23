@@ -938,7 +938,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // One list of every theme, ranked by the chosen period's return. Above it, a 2×2 grid counts the themes in each direction
   // (1M vs 3M, the four BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
   // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
-  let versusFilter = null, directionFilter = null, order = 'Best';
+  let versusFilter = 'Beating', directionFilter = null, order = 'Best';
   // `rows`: the themes the list would show without the direction filter, so each count is what a click shows.
   const directionGrid = (rows, redraw) => {
     const grid = el('div', null, 'quadrant');
