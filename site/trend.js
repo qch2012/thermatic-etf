@@ -533,6 +533,35 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       el('p', `To ${end}, in USD with dividends.${left.length ? ` Not drawn: ${left.join(', ')}.` : ''}`, 'note'));
   };
 
+  // One fund's stocks ahead of it in all five periods, then in four (beating.json `steady`). The same whatever period is chosen.
+  const renderSteady = async (panel, fund) => {
+    const token = panel.dataset.token = String(Math.random());
+    panel.replaceChildren(el('p', 'Loading stock returns…', 'note'));
+    beating ??= fetch('data/beating.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const data = await beating;
+    if (!data) beating = null;
+    if (panel.dataset.token !== token) return;
+    const result = data?.funds[fund.ticker], list = result?.steady, note = text => panel.replaceChildren(el('p', text, 'note'));
+    if (!list) return note(`No stock returns for ${fund.ticker}. They cover each theme's top 5 funds by score, updated each weekday evening.`);
+    if (!list.top.length) return note(`No stock was ahead of ${fund.ticker} in 4 or 5 of the time frames.`);
+    const table = el('table', null, 'heatmap beating');
+    table.append(el('caption', `${list.count > list.top.length ? `Top ${list.top.length} of ${list.count}` : list.count} ahead of ${fund.ticker} in 4 or 5 time frames, to ${result.as_of} · highlighted = all 5`));
+    const head = el('tr');
+    for (const [text, title] of [['#', ''], ['Stock', ''], ['Ticker', ''], ['Weight', ''], ['Avg gap', `Points ahead of ${fund.ticker}, average of the time frames`],
+      ['Ahead', `Ahead of ${fund.ticker} over ${CHART_PERIODS.map(p => p[1]).join(', ')}`]]) head.append(Object.assign(el('th', text), { scope: 'col', title }));
+    table.createTHead().append(head);
+    const body = table.createTBody();
+    list.top.forEach((s, i) => {
+      const row = el('tr', null, s.gaps.every(g => g > 0) ? 'top' : '');
+      row.append(el('td', i + 1), stockName(s.name), el('td', s.ticker), el('td', `${(s.weight * 100).toFixed(2)}%`), el('td', points(s.average * 100)), gapDots(s.gaps, fund.ticker));
+      body.append(row);
+    });
+    const scroll = el('div', null, 'table-scroll');
+    scroll.append(table);
+    panel.replaceChildren(scroll);
+    return list.top;
+  };
+
   // The theme's "Leading 10" over the chosen period, picked by the pipeline (track.json): stocks furthest ahead of its top 5 funds,
   // whatever is ticked. The track record's saved picks always use 6 months.
   let track = null;
@@ -621,7 +650,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // and, with a clicked fund, the stocks beating it. The track record sits under the two theme-wide lists.
   let holdingsTab = 'top', stockChartOpen = false;  // kept when another fund is clicked
   const renderHoldings = (box, funds, files, fund, theme) => {
-    const tabs = [['top', fund ? 'Top 10 holdings' : 'Top 10 common holdings'], ['leading', 'Leading 10'], ...(fund && !fund.reference ? [['beating', `Beating ${fund.ticker}`]] : [])];
+    const tabs = [['top', fund ? 'Top 10 holdings' : 'Top 10 common holdings'], ['leading', 'Leading 10'], ...(fund ? [['steady', 'All time frames']] : []), ...(fund && !fund.reference ? [['beating', `Beating ${fund.ticker}`]] : [])];
     const list = el('div', null, 'periods'), panel = el('div'), record = el('div', null, 'track-record');
     const bar = el('div', null, 'holdings-bar'), chart = el('div', null, 'trend-chart');
     list.setAttribute('role', 'tablist');
@@ -649,10 +678,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       panel.setAttribute('aria-labelledby', `holdings-${key}`);
       panel.dataset.token = '';  // drops a stock returns load still under way
       chartButton.hidden = chart.hidden = key === 'beating';
-      const loadList = () => { listed = Promise.resolve(key === 'leading' ? renderLeading(panel, theme) : renderHoldingsTable(panel, funds, files, fund)); };
-      redrawHoldings = { beating: () => renderBeating(panel, fund), leading: () => { loadList(); return drawChart(); }, top: drawChart }[key];
-      record.hidden = key === 'beating' || (key === 'top' && fund != null);  // those two lists are the fund's own
-      if (key === 'top') loadList();
+      const loadList = () => { listed = Promise.resolve(key === 'leading' ? renderLeading(panel, theme)
+        : key === 'steady' ? renderSteady(panel, fund) : renderHoldingsTable(panel, funds, files, fund)); };
+      redrawHoldings = { beating: () => renderBeating(panel, fund), leading: () => { loadList(); return drawChart(); }, top: drawChart, steady: drawChart }[key];
+      record.hidden = key === 'beating' || key === 'steady' || (key === 'top' && fund != null);  // those two lists are the fund's own
+      if (key === 'top' || key === 'steady') loadList();
       return Promise.all([redrawHoldings(), listed]);
     };
     for (const [key, text] of tabs) {

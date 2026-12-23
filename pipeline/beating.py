@@ -21,6 +21,7 @@ from .stocks import GENERIC_WORDS
 FUNDS_PER_THEME, POOL, SHOWN = 5, 50, 10
 CHART_POOL = 30  # charted per eligible fund outside the top 5 (those: POOL, priced anyway); shared top 10s rarely go deeper
 PERIODS = ("1m", "3m", "6m", "ytd", "1y")
+STEADY = 4  # periods ahead, of the five, to be listed under "All time frames"
 MIN_PRICED = 0.5  # fewer stocks priced than this means Yahoo is failing: keep yesterday's file
 BREAK = 5  # a price 5x higher or lower the next day is a data error (unadjusted share consolidation, pence/pounds switch), not a return
 MAX_STALE_DAYS = 10  # a stock with no close this recent is suspended or delisted
@@ -195,6 +196,19 @@ def chart_files(funds, lists, found, days):
     return out
 
 
+def steady(stocks):
+    """Stocks ahead of their fund in all five periods, then in four, each group by average gap: {count, top}. A period the stock or
+    fund is too young for counts as not ahead and is left out of the average."""
+    ranked = []
+    for s in stocks:
+        known = [g for g in s["gaps"] if g is not None]
+        ahead = sum(g > 0 for g in known)
+        if ahead >= STEADY:
+            ranked.append((-ahead, -sum(known) / len(known), s["name"], s))
+    ranked.sort(key=lambda r: r[:3])
+    return {"count": len(ranked), "top": [{**s, "average": round(-average, 4)} for _, average, _, s in ranked[:SHOWN]]}
+
+
 def build(funds, rows_of, source, overrides):
     """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp, plus `charts` (chart_files)."""
     eligible = [f for f in funds if f["status"] == "Eligible" and rows_of.get(f["ticker"])]
@@ -223,24 +237,26 @@ def build(funds, rows_of, source, overrides):
             logging.warning("%s: %s", ticker, error)
             continue
         days.update(p["date"] for p in history)
+        measured = []
+        for company, name, _, weight in pools[ticker]:
+            if not found[company]:
+                continue
+            symbol, series = found[company]
+            if (company, end) not in cache:
+                cache[company, end] = returns_to(series, end)
+            result = cache[company, end]
+            if result:
+                gaps = [None if result[p] is None or own[p] is None else round(result[p] - own[p], 4) for p in PERIODS]
+                measured.append((result, {"name": name, "ticker": symbol, "weight": round(weight, 6), "gaps": gaps}))
         periods = {}
         for period in PERIODS:
             if own[period] is None:
                 continue
-            stocks = []
-            for company, name, _, weight in pools[ticker]:
-                if not found[company]:
-                    continue
-                symbol, series = found[company]
-                if (company, end) not in cache:
-                    cache[company, end] = returns_to(series, end)
-                result = cache[company, end]
-                if result and result[period] is not None:
-                    gaps = [None if result[p] is None or own[p] is None else round(result[p] - own[p], 4) for p in PERIODS]
-                    stocks.append({"name": name, "ticker": symbol, "weight": round(weight, 6), "return": round(result[period], 6), "gaps": gaps})
+            stocks = [{**s, "return": round(result[period], 6)} for result, s in measured if result[period] is not None]
             ahead = sorted((s for s in stocks if s["return"] > own[period]), key=lambda s: (-s["return"], s["name"]))
             periods[period] = {"fund": round(own[period], 6), "priced": len(stocks), "ahead": len(ahead), "top": ahead[:SHOWN]}
-        out[ticker] = {"as_of": end, "pool": len(pools[ticker]), "partial": bool(f.get("partial_holdings")), "periods": periods}
+        out[ticker] = {"as_of": end, "pool": len(pools[ticker]), "partial": bool(f.get("partial_holdings")), "periods": periods,
+                       "steady": steady([s for _, s in measured])}
     unpriced = sorted(({"name": rows[0]["name"], "tickers": sorted({h["ticker"] for h in rows if h.get("ticker")})}
                        for company, rows in wanted.items() if not found[company]), key=lambda u: u["name"])
     return {"stocks": len(wanted), "unpriced": unpriced, "funds": out, "charts": chart_files(eligible, lists, found, sorted(days))}

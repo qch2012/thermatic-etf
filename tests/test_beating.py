@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from pipeline.beating import CHART_POOL, POOL, build, pool, reference_funds, same_company, yahoo_symbols
+from pipeline.beating import CHART_POOL, POOL, build, pool, reference_funds, same_company, steady, yahoo_symbols
 
 DAYS = [(date(2025, 6, 1) + timedelta(days=i)).isoformat() for i in range(500)]
 
@@ -85,6 +85,12 @@ class BeatingTest(unittest.TestCase):
         rows = [row(f"Firm{i} Corp", f"S{i}", (40 - i) / 1000) for i in range(40)]
         top = build(reference_funds({"reference": [{"ticker": "XLV"}]}), {"XLV": rows}, source, {})["funds"]["XLV"]["periods"]["6m"]["top"]
         self.assertEqual((CHART_POOL, len(top), {s["return"] for s in top}), (30, 10, {0.2}))
+
+    def test_steady_ranks_five_periods_ahead_before_four(self):
+        stock = lambda name, *gaps: {"name": name, "gaps": list(gaps)}
+        out = steady([stock("Four", .9, .9, .9, .9, -.1), stock("Young", .1, .1, .1, .1, None), stock("Five", .1, .1, .1, .1, .1),
+                      stock("Three", 9, 9, 9, 0, -1), stock("Best", .2, .2, .2, .2, .2)])
+        self.assertEqual((out["count"], [(s["name"], s["average"]) for s in out["top"]]), (4, [("Best", .2), ("Five", .1), ("Four", .7), ("Young", .1)]))
 
     def test_a_stock_trading_past_the_funds_last_day_is_cut_there_and_a_suspended_one_is_left_out(self):
         later = series(0.2) + [{"date": (date.fromisoformat(DAYS[-1]) + timedelta(days=1)).isoformat(), "adjusted_close": 300}]

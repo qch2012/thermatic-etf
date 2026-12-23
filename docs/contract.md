@@ -230,7 +230,7 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 | `generated_at` | string | When the job ran. |
 | `stocks` | number | Companies looked up. |
 | `unpriced` | array | `{name, tickers}` of those without a price. |
-| `funds` | object | Ticker → `{as_of, pool, partial, periods}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return, gaps}`: `ticker` is the Yahoo symbol priced, `gaps` the stock's return minus the fund's in each of the five periods, in the order above (`null` when either is too young). `pipeline.track` builds the "Leading 10" from the `6m` lists. |
+| `funds` | object | Ticker → `{as_of, pool, partial, periods, steady}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return, gaps}`: `ticker` is the Yahoo symbol priced, `gaps` the stock's return minus the fund's in each of the five periods, in the order above (`null` when either is too young). `steady`: `{count, top}`, stocks ahead of the fund in 4 or 5 of the periods and the first 10 of them, five before four, then by `average` (mean of the known `gaps`), as `{name, ticker, weight, gaps, average}`. `pipeline.track` builds the "Leading 10" from the `6m` lists. |
 
 ## Stock price files (SPEC 6.8)
 
