@@ -2,18 +2,15 @@
 // Colour depth = return / cap, so a 10% month and a 50% year both read as a strong move.
 const TREND_PERIODS = [['1m', '1M', 0.1], ['3m', '3M', 0.2], ['6m', '6M', 0.3], ['ytd', 'YTD', 0.3], ['1y', '1Y', 0.5]];
 
-// Each bucket compares last month with the 2 months before it. Order = grid order.
+// Each bucket compares last month with the last 3 months. Order = grid order.
 const BUCKETS = [
-  ['Rising', 'Up last month and in the 2 months before.'],
-  ['Recovering', 'Up last month after 2 down months. May be turning up.'],
-  ['Fading', 'Down last month after 2 up months. Losing momentum.'],
-  ['Falling', 'Down last month and in the 2 months before.'],
+  ['Rising', 'Up over 1 month and over 3 months.'],
+  ['Recovering', 'Up last month, but not enough to make up the fall before it: still down over 3 months.'],
+  ['Fading', 'Down last month, but still up over 3 months. Losing momentum.'],
+  ['Falling', 'Down over 1 month and over 3 months.'],
   ['Flat', 'Moved less than 2% last month, too little to call a direction.'],
 ];
-const FLAT = 0.02;  // a judgement, not a tested number
-
-// Return over the 2 months before the last one, taken out of the 3M return so last month isn't counted twice.
-const priorReturn = trend => trend['1m'] == null || trend['3m'] == null ? null : (1 + trend['3m']) / (1 + trend['1m']) - 1;
+const FLAT = 0.02;  // under this the 1M sign was close to a coin flip (SPEC 6.8)
 
 // Green for gains, red for losses; alpha grows with the move and stops at 0.6 so the text stays readable.
 function trendShade(value, cap) {
@@ -33,7 +30,6 @@ function themeTrend(funds) {
   for (const key of [...TREND_PERIODS.flatMap(p => [p[0], `${p[0]}_prev`]), '1w']) {
     out[key] = median(funds.map(f => f.trend?.[key]).filter(v => v != null));
   }
-  out.prior = median(funds.map(f => priorReturn(f.trend ?? {})).filter(v => v != null));
   return out;
 }
 
@@ -49,10 +45,10 @@ function arrowColor(change) {
 
 // null when the theme is too new to have a 1M and 3M return.
 function bucket(trend) {
-  const last = trend['1m'], prior = trend.prior ?? priorReturn(trend);  // a theme has its funds' median, a single fund its own
-  if (last == null || prior == null) return null;
+  const last = trend['1m'], long = trend['3m'];
+  if (last == null || long == null) return null;
   if (Math.abs(last) < FLAT) return 'Flat';
-  return last > 0 ? (prior >= 0 ? 'Rising' : 'Recovering') : (prior >= 0 ? 'Fading' : 'Falling');
+  return last > 0 ? (long >= 0 ? 'Rising' : 'Recovering') : (long >= 0 ? 'Fading' : 'Falling');
 }
 
 // Chart periods: [key, button text, calendar days]. Days match the pipeline's trend (TREND_DAYS).
@@ -910,7 +906,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.dataset.theme = name.replace(/^\d+\. /, '');  // Leaders tiles read "1. Water"
-    button.title = `1M ${pct(trend['1m'])} · 2 months before ${pct(trend.prior ?? priorReturn(trend))}. Click for details.`;
+    button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
     button.style.background = trendShade(trend[key], cap);
     const line = el('span', null, 'line'), change = changeArrow(trend, key);
     line.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
@@ -975,13 +971,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // One list of every theme, ranked by the chosen period's return. Above it, a grid counts the themes in each direction
-  // (last month vs the 2 before, the BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
+  // (1M vs 3M, the BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
   // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
   let versusFilter = 'Beating', directionFilter = null, referenceFilter = null, order = 'Best';
   // `rows`: what the list would show without the direction filter, so each count is what a click shows. `pick` gets the new filter.
   const directionGrid = (rows, selected, pick) => {
     const grid = el('div', null, 'quadrant');
-    grid.append(el('span'), el('span', '2M before up', 'axis'), el('span', '2M before down', 'axis'));
+    grid.append(el('span'), el('span', '3M up', 'axis'), el('span', '3M down', 'axis'));
     BUCKETS.forEach(([name, why], i) => {
       if (i % 2 === 0) grid.append(el('span', ['1M up', '1M down', '1M flat'][i / 2], 'axis'));
       const count = rows.filter(r => r.bucket === name).length;

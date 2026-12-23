@@ -15,20 +15,15 @@ test('theme trend is the median of funds per period, skipping missing values', (
   assert.equal(t['1y'], null);
 });
 
-test('bucket by last month vs the 2 months before; flat under 2%; null when too new', () => {
+test('bucket by 1M vs 3M sign; flat under 2%; null when too new', () => {
   assert.equal(bucket({ '1m': 0.02, '3m': 0.1 }), 'Rising');
   assert.equal(bucket({ '1m': 0.02, '3m': -0.1 }), 'Recovering');
   assert.equal(bucket({ '1m': -0.02, '3m': 0 }), 'Fading');
   assert.equal(bucket({ '1m': -0.02, '3m': -0.1 }), 'Falling');
   assert.equal(bucket({ '1m': 0.02, '3m': null }), null);
-  assert.equal(bucket({ '1m': 0.25, '3m': 0.22 }), 'Recovering');  // up over 3M only because of last month
-  assert.equal(bucket({ '1m': -0.1, '3m': -0.05 }), 'Fading');     // down over 3M only because of last month
+  assert.equal(bucket({ '1m': 0.25, '3m': 0.22 }), 'Rising');  // last month more than made up an earlier dip
   assert.equal(bucket({ '1m': 0.019, '3m': -0.3 }), 'Flat');
   assert.equal(bucket({ '1m': -0.019, '3m': 0.3 }), 'Flat');
-  // A theme uses the median of its funds' own prior returns: here +0.1, -0.1, -0.1.
-  const funds = [[0.1, 0.21], [0.1, -0.01], [0.1, -0.01]].map(([m, q]) => ({ trend: { '1m': m, '3m': q } }));
-  assert.equal(themeTrend(funds).prior.toFixed(3), '-0.100');
-  assert.equal(bucket(themeTrend(funds)), 'Recovering');
 });
 
 test('rebaseYear: starts at the last close on or before one year back, null when younger', () => {
