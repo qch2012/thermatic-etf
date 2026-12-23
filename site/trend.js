@@ -671,11 +671,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.replaceChildren(...parts, picks);
   };
 
-  // The holdings as tabs in one place: the top 10 (the clicked fund's, or the ticked funds' common ones), "Leading 10"
-  // (the clicked fund's, or the theme's) and "All time frames". The track record sits under the first two theme-wide lists.
-  let holdingsTab = 'top', stockChartOpen = false;  // kept when another fund is clicked
+  // The holdings as tabs in one place: the top 10 (the clicked fund's, or the ticked funds' common ones), and "Leading 10"
+  // (the clicked fund's, or the theme's), which the "All time frames" button filters to the steadiest stocks. The track record sits under the first two theme-wide lists.
+  let holdingsTab = 'top', allTime = false, stockChartOpen = false;  // kept when another fund is clicked
   const renderHoldings = (box, funds, files, fund, theme) => {
-    const tabs = [['top', fund ? 'Top 10 holdings' : 'Top 10 common holdings'], ['leading', 'Leading 10'], ['steady', 'All time frames']];
+    const tabs = [['top', fund ? 'Top 10 holdings' : 'Top 10 common holdings'], ['leading', 'Leading 10']];
     const list = el('div', null, 'periods'), panel = el('div'), record = el('div', null, 'track-record');
     const bar = el('div', null, 'holdings-bar'), chart = el('div', null, 'trend-chart');
     list.setAttribute('role', 'tablist');
@@ -685,6 +685,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const chartButton = Object.assign(el('button', null, 'chart-toggle'), { type: 'button', title: 'Performance chart of these stocks' });
     chartButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5v13h13M4 10.5l3-3.5 2.5 2L14 4"/></svg>';
     chartButton.setAttribute('aria-label', chartButton.title);
+    // One click from either tab: Leading 10 with only the steadiest stocks, and their chart. Again: back to the period's list.
+    const allTimeButton = Object.assign(el('button', 'All time frames', 'chart-toggle'), { type: 'button', title: 'Leading 10: only stocks ahead of their fund in all 5 time frames, then in 4' });
+    allTimeButton.addEventListener('click', () => {
+      allTime = allTimeButton.getAttribute('aria-pressed') !== 'true';
+      if (allTime) stockChartOpen = true;
+      show('leading');
+    });
     const hidden = new Set();
     let listed = null;  // promise of the stocks in the open tab
     const drawChart = () => {
@@ -702,11 +709,13 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       }
       panel.setAttribute('aria-labelledby', `holdings-${key}`);
       panel.dataset.token = '';  // drops a stock returns load still under way
-      const loadList = () => { listed = Promise.resolve(key === 'leading' ? (fund ? renderBeating(panel, fund) : renderLeading(panel, theme))
-        : key === 'steady' ? renderSteady(panel, fund, theme) : renderHoldingsTable(panel, funds, files, fund)); };
-      const ownPeriod = key === 'leading';  // a list per period; the other two stay the same
+      const steady = key === 'leading' && allTime;
+      allTimeButton.setAttribute('aria-pressed', String(steady));
+      const loadList = () => { listed = Promise.resolve(steady ? renderSteady(panel, fund, theme)
+        : key === 'leading' ? (fund ? renderBeating(panel, fund) : renderLeading(panel, theme)) : renderHoldingsTable(panel, funds, files, fund)); };
+      const ownPeriod = key === 'leading' && !steady;  // a list per period; the other two stay the same
       redrawHoldings = ownPeriod ? () => { loadList(); return drawChart(); } : drawChart;
-      record.hidden = key === 'steady' || fund != null;  // those two lists are the fund's own
+      record.hidden = steady || fund != null;  // those two lists are the fund's own
       if (!ownPeriod) loadList();
       return Promise.all([redrawHoldings(), listed]);
     };
@@ -714,11 +723,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const button = Object.assign(el('button', text), { type: 'button', id: `holdings-${key}` });
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-controls', panel.id);
-      button.addEventListener('click', async () => {
-        if (key === 'steady') stockChartOpen = true;  // one click to the chart of the all-five stocks
-        await show(key);
-        box.scrollIntoView({ block: 'nearest' });
-      });
+      button.addEventListener('click', async () => { await show(key); box.scrollIntoView({ block: 'nearest' }); });
       list.append(button);
     }
     list.addEventListener('keydown', event => {
@@ -729,7 +734,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       show(tabs[(now + step + tabs.length) % tabs.length][0]);
       list.querySelector('[aria-selected=true]').focus();
     });
-    bar.append(list, chartButton);
+    bar.append(list, allTimeButton, chartButton);
     box.replaceChildren(bar, chart, panel, record);
     renderTrack(record, theme);
     show(holdingsTab);

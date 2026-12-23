@@ -292,13 +292,14 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 .trend-chart svg.chart text { font-size: 12px; }
 .heatmap tr.benchmark td { border-top: 2px solid currentColor; font-weight: 600; }
 .periods { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs); margin-bottom: var(--space-2xs); }
-.holdings-bar { display: flex; align-items: flex-start; gap: var(--space-2xs); }
+.holdings-bar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2xs); }
 .legend button { font: inherit; cursor: pointer; border: 0; padding: 0; background: none; color: inherit; }
 .legend button[aria-pressed=false] { opacity: .4; text-decoration: line-through; }
 .legend button.all { color: var(--color-accent); text-decoration: underline; }
 .chart-toggle { flex: none; cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-2xs); background: var(--color-surface); color: var(--color-accent); }
 .chart-toggle[hidden] { display: none; }
 .chart-toggle[aria-pressed=true] { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
+button.chart-toggle { font: inherit; font-size: var(--text-xs); min-height: 1.4rem; }
 .chart-toggle svg { display: block; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .periods span[data-tip], .versus-stats [data-tip] { cursor: help; }
 .periods button { font: inherit; font-size: var(--text-xs); cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-sm); background: var(--color-surface); }
