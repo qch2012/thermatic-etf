@@ -117,7 +117,7 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
       row.title = `${fund.name}: ${pct2(h.weight)} in ${name}`;
       const head = el('div', null, 'holder-head'), bar = el('span', null, 'bar'), weight = el('div', null, 'holder-weight');
       head.append(el('b', fund.ticker), momentumLink(fund), el('span', status ?? 'Too new', 'status'),
-        el('span', `1M ${signed(fund.trend?.['1m'])} · 3M ${signed(fund.trend?.['3m'])}`, 'note'));
+        el('span', `1M ${signed(fund.trend?.['1m'])} · 2 months before ${signed(priorReturn(fund.trend ?? {}))}`, 'note'));
       bar.style.setProperty('--share', h.weight / shown[0].weight);
       weight.append(bar, `${pct2(h.weight)}${star(fund)}`);
       row.append(head, weight);

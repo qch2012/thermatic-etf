@@ -2,13 +2,18 @@
 // Colour depth = return / cap, so a 10% month and a 50% year both read as a strong move.
 const TREND_PERIODS = [['1m', '1M', 0.1], ['3m', '3M', 0.2], ['6m', '6M', 0.3], ['ytd', 'YTD', 0.3], ['1y', '1Y', 0.5]];
 
-// Each bucket compares last month (short) with the last 3 months (long). Order = board order.
+// Each bucket compares last month with the 2 months before it. Order = grid order.
 const BUCKETS = [
-  ['Rising', 'Up over 1 month and over 3 months.'],
-  ['Recovering', 'Up last month after a down 3 months. May be turning up.'],
-  ['Fading', 'Down last month after an up 3 months. Losing momentum.'],
-  ['Falling', 'Down over 1 month and over 3 months.'],
+  ['Rising', 'Up last month and in the 2 months before.'],
+  ['Recovering', 'Up last month after 2 down months. May be turning up.'],
+  ['Fading', 'Down last month after 2 up months. Losing momentum.'],
+  ['Falling', 'Down last month and in the 2 months before.'],
+  ['Flat', 'Moved less than 2% last month, too little to call a direction.'],
 ];
+const FLAT = 0.02;  // a judgement, not a tested number
+
+// Return over the 2 months before the last one, taken out of the 3M return so last month isn't counted twice.
+const priorReturn = trend => trend['1m'] == null || trend['3m'] == null ? null : (1 + trend['3m']) / (1 + trend['1m']) - 1;
 
 // Green for gains, red for losses; alpha grows with the move and stops at 0.6 so the text stays readable.
 function trendShade(value, cap) {
@@ -28,6 +33,7 @@ function themeTrend(funds) {
   for (const key of [...TREND_PERIODS.flatMap(p => [p[0], `${p[0]}_prev`]), '1w']) {
     out[key] = median(funds.map(f => f.trend?.[key]).filter(v => v != null));
   }
+  out.prior = median(funds.map(f => priorReturn(f.trend ?? {})).filter(v => v != null));
   return out;
 }
 
@@ -43,9 +49,10 @@ function arrowColor(change) {
 
 // null when the theme is too new to have a 1M and 3M return.
 function bucket(trend) {
-  if (trend['1m'] == null || trend['3m'] == null) return null;
-  const short = trend['1m'] >= 0, long = trend['3m'] >= 0;
-  return short ? (long ? 'Rising' : 'Recovering') : (long ? 'Fading' : 'Falling');
+  const last = trend['1m'], prior = trend.prior ?? priorReturn(trend);  // a theme has its funds' median, a single fund its own
+  if (last == null || prior == null) return null;
+  if (Math.abs(last) < FLAT) return 'Flat';
+  return last > 0 ? (prior >= 0 ? 'Rising' : 'Recovering') : (prior >= 0 ? 'Fading' : 'Falling');
 }
 
 // Chart periods: [key, button text, calendar days]. Days match the pipeline's trend (TREND_DAYS).
@@ -903,7 +910,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.dataset.theme = name.replace(/^\d+\. /, '');  // Leaders tiles read "1. Water"
-    button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
+    button.title = `1M ${pct(trend['1m'])} · 2 months before ${pct(trend.prior ?? priorReturn(trend))}. Click for details.`;
     button.style.background = trendShade(trend[key], cap);
     const line = el('span', null, 'line'), change = changeArrow(trend, key);
     line.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
@@ -967,21 +974,21 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return box;
   };
 
-  // One list of every theme, ranked by the chosen period's return. Above it, a 2×2 grid counts the themes in each direction
-  // (1M vs 3M, the four BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
+  // One list of every theme, ranked by the chosen period's return. Above it, a grid counts the themes in each direction
+  // (last month vs the 2 before, the BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
   // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
-  let versusFilter = 'Beating', directionFilter = null, order = 'Best';
-  // `rows`: the themes the list would show without the direction filter, so each count is what a click shows.
-  const directionGrid = (rows, redraw) => {
+  let versusFilter = 'Beating', directionFilter = null, referenceFilter = null, order = 'Best';
+  // `rows`: what the list would show without the direction filter, so each count is what a click shows. `pick` gets the new filter.
+  const directionGrid = (rows, selected, pick) => {
     const grid = el('div', null, 'quadrant');
-    grid.append(el('span'), el('span', '3M up', 'axis'), el('span', '3M down', 'axis'));
+    grid.append(el('span'), el('span', '2M before up', 'axis'), el('span', '2M before down', 'axis'));
     BUCKETS.forEach(([name, why], i) => {
-      if (i % 2 === 0) grid.append(el('span', i ? '1M down' : '1M up', 'axis'));
+      if (i % 2 === 0) grid.append(el('span', ['1M up', '1M down', '1M flat'][i / 2], 'axis'));
       const count = rows.filter(r => r.bucket === name).length;
       const cell = tip(Object.assign(el('button', null, `quad bucket-${name.toLowerCase()}`), { type: 'button' }), why, `${name}: `);
       cell.append(el('b', count), el('span', name));
-      cell.setAttribute('aria-pressed', String(directionFilter === name));
-      cell.addEventListener('click', () => { directionFilter = directionFilter === name ? null : name; redraw(); });
+      cell.setAttribute('aria-pressed', String(selected === name));
+      cell.addEventListener('click', () => pick(selected === name ? null : name));
       grid.append(cell);
     });
     return grid;
@@ -1040,26 +1047,33 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
         filter.append(button);
       }
     }
-    list.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
     const tooNew = ranked.filter(r => !r.bucket).length;
     const head = el('div', null, 'leaders-head');
     const title = el('div');
     title.append(el('h3', `${up} of ${ranked.length} themes up over ${label}`),
       el('p', `Many up at once = a broad rise; few = only some lead. Grid: themes by direction, click to filter.${tooNew ? ` ${tooNew} too new.` : ''}`, 'why'));
-    head.append(title, directionGrid(ranked.filter(passVersus), redraw));
+    head.append(title, directionGrid(ranked.filter(passVersus), directionFilter, name => { directionFilter = name; redraw(); }));
     box.replaceChildren(head, buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
     if (reference.length) {
       const strip = el('section', null, 'bucket bucket-reference');
-      strip.append(el('h3', 'Defensive sectors (reference)'),
-        el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its direction. Not scored.', 'why'));
+      const sectors = reference.map(r => ({ ...r, bucket: bucket(r.trend) }));
+      const stripHead = el('div', null, 'leaders-head'), stripTitle = el('div');
+      stripTitle.append(el('h3', 'Defensive sectors (reference)'),
+        el('p', 'Sectors investors often favour when growth themes fall. Same 1M number and colour; the tag is its direction. Grid: sectors by direction, click to filter. Not scored.', 'why'));
+      stripHead.append(stripTitle, directionGrid(sectors, referenceFilter, name => { referenceFilter = name; redraw(); }));
       const refs = el('div', null, 'tiles');
-      for (const r of reference) refs.append(tile(`${r.ticker} ${r.label}`, r.trend, bucket(r.trend) ?? 'Too new', () => renderReference(reference, r.ticker)));
+      for (const r of sectors) {
+        if (referenceFilter && r.bucket !== referenceFilter) continue;
+        refs.append(tile(`${r.ticker} ${r.label}`, r.trend, r.bucket ?? 'Too new', () => renderReference(reference, r.ticker)));
+      }
+      if (!refs.children.length) refs.append(el('p', 'None right now.', 'why'));
       // Always shown, over the list's period: each sector's gap to the benchmark (flat at zero), so a rise against growth shows at once.
       const chart = el('div', null, 'trend-chart');
-      strip.append(refs, chart);
+      strip.append(stripHead, refs, chart);
       box.append(strip);
       renderChart(chart, reference.map(r => r.ticker), benchmark, 'Defensive sectors', null, false);
     }
+    box.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === selected)));
     return box;
   };
 
