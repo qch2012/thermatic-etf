@@ -550,8 +550,9 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     if (!now.stocks.length) return panel.replaceChildren(el('p', `No leading stocks over ${name}${without}`, 'note'));
     const table = el('table', null, 'heatmap beating');
     const size = funds.length, one = size === 1;  // with one fund, which fund and how many hold it say nothing
-    table.append(el('caption', one ? `${name} to ${data.as_of}`
-      : `Furthest ahead of ${funds.filter(t => !now.left.includes(t)).join(', ')}, picked in turn · ${name} to ${data.as_of}${without}`));
+    const steady = now.stocks.some(s => s.always) ? ` · highlighted = ahead in all ${CHART_PERIODS.length} time frames` : '';
+    table.append(el('caption', one ? `${name} to ${data.as_of}${steady}`
+      : `Furthest ahead of ${funds.filter(t => !now.left.includes(t)).join(', ')}, picked in turn · ${name} to ${data.as_of}${without}${steady}`));
     const head = el('tr');
     const column = (text, title = '') => head.append(Object.assign(el('th', text), { scope: 'col', title }));
     ['#', 'Stock', 'Ticker'].forEach(t => column(t));
@@ -562,7 +563,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     table.createTHead().append(head);
     const body = table.createTBody();
     now.stocks.forEach((s, i) => {
-      const row = el('tr'), alone = s.held === 1 && !one;
+      const row = el('tr', null, s.always ? 'top' : ''), alone = s.held === 1 && !one;
       row.append(el('td', i + 1), stockName(s.name));
       [s.ticker, ...(one ? [] : [s.from]), points(s.lead * 100), s.average == null ? '—' : `${(s.average * 100).toFixed(2)}%`,
         ...(one ? [] : [`${s.held} of ${size}${alone ? ' ⚠' : ''}`])].forEach(t => row.append(el('td', t)));

@@ -23,7 +23,8 @@ LEAD_POOL = 30
 
 def leading(funds, results, rows_of, period=LEAD_PERIOD):
     """The stock furthest ahead of each fund over the period, one fund after the other in rank order, skipping stocks already picked,
-    until there are 10. `funds`: tickers, best first. `results`: beating.json funds. `held`: how many of the funds hold it."""
+    until there are 10. `funds`: tickers, best first. `results`: beating.json funds. `held`: how many of the funds hold it.
+    `always`: ahead of that fund in every period; a period either is too young for counts as not ahead."""
     weights = {t: {c[0]: c[3] for c in pool(rows_of[t], None)} for t in funds}
     queues = {}
     for t in funds:
@@ -39,7 +40,8 @@ def leading(funds, results, rows_of, period=LEAD_PERIOD):
             if queue and len(out) < SIZE:
                 s, company, lead = queue.pop(0)
                 out.append({"name": s["name"], "ticker": s["ticker"], "from": t, "lead": round(lead, 4),
-                            "held": sum(company in weights[f] for f in funds), "company": company})
+                            "held": sum(company in weights[f] for f in funds),
+                            "always": all(g is not None and g > 0 for g in s["gaps"]), "company": company})
     return out, [t for t in funds if t not in queues]
 
 
