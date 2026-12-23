@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { overlap, daysApart, HIGH, MAX_GAP_DAYS } = require('../site/overlap.js');
+const { overlap, companyCount, daysApart, HIGH, MAX_GAP_DAYS } = require('../site/overlap.js');
 
 // Holdings files as the pipeline writes them: `company` comes from pipeline/holdings match_companies
 // (local listing in NATO and ADR in EUAD share one key); non-equity rows have company null.
@@ -33,4 +33,9 @@ test('dates and highlight thresholds', () => {
   assert.equal(daysApart({ as_of: '2026-10-01' }, { as_of: '2026-10-09' }), 8);
   assert.equal(HIGH, 0.3);
   assert.equal(MAX_GAP_DAYS, 7);
+});
+
+test('companyCount counts each company once, without cash or positions worth nothing', () => {
+  assert.equal(companyCount(NATO), 4);  // Astronics has two rows; EURO is cash
+  assert.equal(companyCount({ holdings: [...NATO.holdings, { name: 'Sberbank', weight: 0, company: 'name:sberbank' }] }), 4);
 });

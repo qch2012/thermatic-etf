@@ -68,6 +68,12 @@ The workflow is `.github/workflows/refresh.yml`.
 
 To fix a failure, read the run log, fix the cause, then run the job by hand.
 
+## Daily stock prices
+
+`.github/workflows/stocks.yml` runs on weekdays at 23:30 UTC, or by hand. It runs `python -m pipeline.beating`, which prices the largest holdings of each theme's top 5 funds and writes `site/data/beating.json` for the "Beating" tab. Then `python -m pipeline.track` writes `site/data/track.json`: the "Leading 10" lists and the monthly track record. Never delete that file, as the saved picks can't be rebuilt. The job takes about 15 minutes. If it fails, the last file stays and the rest of the site is not affected.
+
+For a quick local check, name a few funds: `python3 -m pipeline.beating --funds SOXX DRAM --output /tmp/beating.json`.
+
 ## Re-screen
 
 A re-screen reviews the fund list and updates the rules. Ask Claude Code to run `/rescreen`. It follows `.claude/commands/rescreen.md` and `SPEC.md` section 9.

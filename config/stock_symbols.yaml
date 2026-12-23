@@ -1,0 +1,63 @@
+# Stocks the "Beating" tab (SPEC 6.8) can't match to a Yahoo symbol by itself. The re-screen report lists new ones.
+# `name` is exactly as the issuer writes it, because tickers clash across exchanges (DG is Vinci in Paris, Dollar General in the US).
+# These skip the company-name check, so look the symbol up on Yahoo first. Every entry needs a one-line reason.
+symbols:
+  - {name: "ACEA SPA", yahoo: "ACE.MI", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "ADANI PORTS & SPECIAL ECONOMIC ZONE LTD COMMON", yahoo: "ADANIPORTS.NS", reason: "The issuer uses its Bloomberg ticker."}
+  - {name: "Aalberts NV", yahoo: "AALB.AS", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Astral Ltd", yahoo: "ASTRAL.NS", reason: "The issuer uses its Bloomberg ticker."}
+  - {name: "Bharti Airtel Ltd.", yahoo: "BHARTIARTL.NS", reason: "The issuer uses its Bloomberg ticker."}
+  - {name: "CHINA GOLD INTERNATIONAL RESOURCES", yahoo: "CGG.TO", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "COPASA", yahoo: "CSMG3.SA", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "CURALEAF HOLDINGS INC", yahoo: "CURA.TO", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "CW Enerji Muhendislik Ticaret VE Sanayi AS", yahoo: "CWENE.IS", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "DBS Group Holdings, Ltd", yahoo: "D05.SI", reason: "Yahoo uses the Singapore exchange code."}
+  - {name: "Dassault Systemes SE", yahoo: "DSY.PA", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Bc Technology Group Ltd", yahoo: "0863.HK", reason: "Yahoo uses the company's new name, OSL Group."}
+  - {name: "Galaxy Digital Holdings", yahoo: "GLXY", reason: "It moved its main listing to the US; the Toronto symbol is gone."}
+  - {name: "GLAXOSMITHKLINE", yahoo: "GSK", reason: "Yahoo uses the company's new name, GSK."}
+  - {name: "WABTEC CORP", yahoo: "WAB", reason: "Yahoo uses the full name, Westinghouse Air Brake Technologies."}
+  - {name: "Geberit AG", yahoo: "GEBN.SW", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Georg Fischer AG", yahoo: "GF.SW", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Grenergy Renovables SA", yahoo: "GRE.MC", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Hindustan Copper Ltd.", yahoo: "HINDCOPPER.NS", reason: "The issuer uses its Bloomberg ticker."}
+  - {name: "Interpump Group SpA", yahoo: "IP.MI", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "IOI CORPORATION", yahoo: "1961.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "Ioi Corp Bhd", yahoo: "1961.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "KUALA LUMPUR KEPONG", yahoo: "2445.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "Kuala Lumpur Kepong Bhd", yahoo: "2445.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "SD GUTHRIE", yahoo: "5285.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "Sime Darby Plantation Bhd", yahoo: "5285.KL", reason: "Yahoo uses the company's new name, SD Guthrie."}
+  - {name: "Ppb Group Bhd", yahoo: "4065.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "QL RESOURCES", yahoo: "7084.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "YTL Power International Bhd", yahoo: "6742.KL", reason: "Yahoo lists Malaysian stocks by number."}
+  - {name: "Kemira Oyj", yahoo: "KEMIRA.HE", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Keppel DC REIT", yahoo: "AJBU.SI", reason: "Yahoo uses the Singapore exchange code."}
+  - {name: "LEROY SEAFOOD GROUP", yahoo: "LSG.OL", reason: "Yahoo spells it Lerøy."}
+  - {name: "Maruha Nichiro Corp", yahoo: "1333.T", reason: "Yahoo uses the company's new name, Umios."}
+  - {name: "Nippon Suisan Kaisha Ltd", yahoo: "1332.T", reason: "Yahoo uses the company's new name, Nissui."}
+  - {name: "NATURGY ENERGY GROUP SA", yahoo: "NTGY.MC", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "ORSTED A/S", yahoo: "ORSTED.CO", reason: "Yahoo spells it Ørsted."}
+  - {name: "Pilbara Minerals Ltd", yahoo: "PLS.AX", reason: "Yahoo uses the company's new name, PLS Group."}
+  - {name: "REDEIA CORP SA", yahoo: "RED.MC", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Red Electrica Corporacion S.A.", yahoo: "RED.MC", reason: "Yahoo uses the company's new name, Redeia."}
+  - {name: "SIVERS IMA HOLDING AB", yahoo: "SIVE.ST", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Sulzer AG", yahoo: "SUN.SW", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Supreme Industries Ltd", yahoo: "SUPREMEIND.NS", reason: "The issuer uses its Bloomberg ticker."}
+  - {name: "TERNA-RETE ELETTRICA NAZIONA", yahoo: "TRN.MI", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "VA Tech Wabag Ltd", yahoo: "WABAG.NS", reason: "The issuer uses its Bloomberg ticker."}
+  - {name: "VINCI SA", yahoo: "DG.PA", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "Wienerberger AG", yahoo: "WIE.VI", reason: "The issuer gives a local ticker without its exchange."}
+  - {name: "UNITREE ROBOTICS (YUSHU TECHNOLOGY CO LTD-A)", yahoo: "688836.SS", reason: "Yahoo uses the Chinese company name, Yushu Technology."}
+  - {name: "Power & Water Utility Co for Jubail & Yanbu", yahoo: "2083.SR", reason: "Yahoo lists Saudi stocks by number."}
+  - {name: "CAMBRICON TECH A (HK-C)", yahoo: "688256.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "AVARY HOLDING A (HK-C)", yahoo: "002938.SZ", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "GIGA DEVICE SC A (HK-C)", yahoo: "603986.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "HUAQIN TECH A (HK-C)", yahoo: "603296.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "HYGON INFO TECH A (HK-C)", yahoo: "688041.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "JCET GROUP CO A (HK-C)", yahoo: "600584.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "NAURA TECH GRP A (HK-C)", yahoo: "002371.SZ", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "SHENGYI TECH A (HK-C)", yahoo: "600183.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "VICTORY GIANT A (HK-C)", yahoo: "300476.SZ", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "WILL SC A (HK-C)", yahoo: "603501.SS", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}
+  - {name: "WUS PRINTED A (HK-C)", yahoo: "002463.SZ", reason: "The issuer gives no ticker, only a Hong Kong Connect A-share name."}

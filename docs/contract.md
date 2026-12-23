@@ -19,6 +19,7 @@ Fractions are fractions (0.0035 = 0.35%), money is USD.
 | `failed_fetches` | array of `{ticker: string, error: string}` | Funds whose fetch failed this run. They use last good data (`stale: true`), or, with none, are published with `status: "No price data"` (see "Fund with no data"). |
 | `missing_issuer_links` | array of string | Tickers with no entry in `config/issuer_links.json`. |
 | `benchmark` | string or `null` | Ticker from `config/settings.yaml` `benchmark` (QQQ) whose price file `prices/<TICKER>.json` was written this run, for the momentum chart (SPEC 6.8). `null` if unset or its fetch failed. Never classified, gated or scored. Optional: older files lack it. |
+| `fear_greed` | object or `null` | Our own Fear & Greed gauge (SPEC 6.10, `pipeline/gauge.py`): `{as_of, score, label, week_ago, parts: {Momentum, Volatility, "Safe haven", "Junk bonds", Breadth, Strength}}`, each 0–100; Breadth and Strength are left out when too few funds have the history. `label` is one of Extreme fear, Fear, Neutral, Greed, Extreme greed. `sigma`: the signals' average standard deviations from their two-year average, without the 0–100 cap (negative = fearful). `backwardation`: VIX closed above VIX3M that day (`null` without a VIX3M close). Both optional: older files lack them. `null` when its prices fail. Optional: older files lack it. Display only. |
 | `benchmark_trend` | `{1m, 3m, 6m, 1y}` or `null` | The benchmark's `trend` (as on Fund), for the defensive-sectors comparison (SPEC 6.8). `null` when `benchmark` is. Optional: older files lack it. |
 | `reference` | array of `{ticker, label, trend}` | Defensive sector funds from `config/settings.yaml` `reference`, for the momentum board only (SPEC 6.8). `trend` as on Fund. Each also gets a price file `prices/<TICKER>.json` (last 3 years) for the comparison chart. Never classified, gated or scored; a fund whose fetch fails is left out. Optional: older files lack it. |
 
@@ -71,23 +72,22 @@ Always present:
 
 Present when the fund has price data: `age` (years), `dollar_volume` (mean close × volume, last 63 days), `trend` `{1m, 3m, 6m, 1y}` (price return over the last 30, 91, 182, 365 days, measured from the last close on or before that day; `null` when the fund is younger than the period; display only, never scored). Optional in `trend` (older files lack them): `ytd` (since the previous year's last close on or before Dec 31), `1w` (last 7 days) and `1m_prev`, `3m_prev`, `6m_prev`, `1y_prev`, `ytd_prev` (that return as it was 7 days earlier; `ytd_prev` keeps the same Dec 31 start, so it is `null` in the year's first week).
 
-Present only when `status == "Eligible"`: `percentiles` `{size, cost, performance}` (each 0–1; 0.5 = neutral for a missing fee or unmeasured performance) and `performance_unmeasured` (bool, the † flag). Score = 100 × (0.4 × size + 0.2 × cost + 0.4 × performance); the live-weights slider can recompute from these.
+Present only when `status == "Eligible"`: `percentiles` `{size, cost, performance}` (each 0–1; 0.5 = neutral for a missing fee or unmeasured performance) and `performance_unmeasured` (bool, the † flag). Score = 100 × (0.4 × size + 0.2 × cost + 0.4 × performance).
 
 Fund with no data: a fund that failed to fetch and has no last-good data is still published, with `status: "No price data"`, `first_trade_date: null`, `fetched_at: null`, `net_assets: null`, `expense_ratio: null`, `assets_source: "Fetch failed"`, `assets_stale: true`, `assets_as_of` = today, `stale: false`, `new: false`, no `age`, and no price file. It is listed in `failed_fetches`.
 
 Optional: `warnings` (array of string), non-fatal data-source problems.
 
-Written by #9: `top_holdings`, array of up to 3 `{name: string, weight: number}` (weight is a fraction of the fund), largest first; derivation under "Holdings files". Absent = no holdings file; Overlap shows "full holdings unavailable" (never Yahoo's top 10, SPEC 4.1).
+Written by #9: `top_holdings`, array of up to 3 `{name: string, weight: number}` (weight is a fraction of the fund), largest first; derivation under "Holdings files". Absent = no holdings file; the Momentum overlap names it as having no holdings (never Yahoo's top 10, SPEC 4.1).
 
-Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search, the "Top 3 holdings" column and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or for which stocks stocks.json lists and how they rank (only its `holders`).
+Optional: `partial_holdings`, array of up to 10 `{name, ticker, weight, company}`: Yahoo's top holdings, undated, only for an eligible fund without a holdings file. Used by the stock search and the fund's top 10 on the Momentum tab, marked as partial. Never used for overlap or for which stocks stocks.json lists and how they rank (only its `holders`).
 
-## Score and rank (for live weights, #5)
+## Score and rank
 
-How `pipeline/method.py` computes them, so the browser can reproduce them exactly with the default weights:
+How `pipeline/method.py` computes them (the site shows them as written; the live-weight sliders were removed 2026-12-21):
 
 - `score = 100 * (w.size * percentiles.size + w.cost * percentiles.cost + w.performance * percentiles.performance)`, computed in that order (floating point; ties depend on it).
 - Rank inside a theme, eligible funds only, sorted by: `score` descending, then `net_assets` descending, then `ticker` ascending (string order). Rank 1 = first.
-- Gates, windows and percentiles are fixed by the pipeline; only the weights change in the browser.
 
 ## Theme vs benchmark file (SPEC 6.8)
 
@@ -133,18 +133,14 @@ Snapshot shape (compact, no indentation): `{"date": "2026-10-17", "funds": {"MJ"
 
 - One entry per fund in `screen.json`: `[theme, rank, score, net_assets]` (SPEC 6.4). `rank` and `score` are `null` unless eligible. Score rounded to 2 decimals, net assets to whole dollars.
 
-## Method panel (#12)
+## Help tab (#12)
 
-The Method panel takes gate thresholds, window rules and weights from the SPEC 5 wording, not from this JSON. This file carries results, not rules (the one exception is `weights`, for the sliders).
+The Help tab's Method steps take gate thresholds, window rules and weights from the SPEC 5 wording, not from this JSON. This file carries results, not rules (`weights` records the defaults used).
 
-## How the site reads it (`site/app.js`)
+## How the site reads it
 
-- 🆕 (flag and "🆕 only" filter) = `new && age != null`. A "No price data" fund has `new: false` and no `age`, so it gets no 🆕.
-- `*` marker = `assets_source != "Yahoo totalAssets"`; the cell's tooltip names the source.
-- Window column = the theme's `window` dates, shown only for funds with a `cumulative_return` (measured funds).
-- "Hide under $50M" hides `net_assets < 50e6` and funds with `net_assets: null` (size unknown; Andy, 2026-10-17).
-- Ticker links use `issuer_url` only (resolved by the pipeline from `config/issuer_links.json`; https only; an unparsable URL shows the plain ticker).
-- Top 3 = `status == "Eligible"` and live rank <= N (N = 3 by default, set by the top-N slider); All eligible = `status == "Eligible"`; All screened = every fund. Rank and score shown are recomputed in the browser from `percentiles` and the slider weights (equal to `rank`/`score` at the default weights). Themes in `no_eligible_themes`: Top 3 lists theme names only, with a count; All eligible and All screened list all their candidates (from `funds`), under the same columns.
+- Ticker links use `issuer_url` only (resolved by the pipeline from `config/issuer_links.json`; https only; an unparsable URL shows the plain ticker). They open in a new tab.
+- Ranks and scores are shown as written (`rank`, `score`); Top 3 = `status == "Eligible"` and `rank <= 3`.
 
 ## Example fund
 
@@ -224,3 +220,24 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 | `generated_at` | string | Same as screen.json. |
 | `holdings_as_of` | `[date, date]` | Oldest and newest `as_of` among the holdings files used. |
 | `stocks` | array | Stocks held at ≥ 1% by eligible, non-Broad-thematic funds in 2+ themes, most themes first. Each: `name`, `ticker` (US symbol when matched, else the fund's), `country` (or `null`), `direct` (bool), `listing` (why direct or not), `themes` (sorted names), `avg_weight`, `funds` (`{ticker, theme, weight}`, largest weight first), `holders` (`{ticker, weight}`, every eligible fund holding it at any weight, Broad thematic and `partial_holdings` funds included, largest first; used for the top 3 and the chart, not for ranking). |
+
+## beating.json (SPEC 6.8)
+
+`site/data/beating.json`, compact, written by `python -m pipeline.beating` (`stocks.yml`), not by the refresh. Display only.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `generated_at` | string | When the job ran. |
+| `stocks` | number | Companies looked up. |
+| `unpriced` | array | `{name, tickers}` of those without a price. |
+| `funds` | object | Ticker → `{as_of, pool, partial, periods}`: last day measured, number of holdings looked at (up to 50), whether they are Yahoo's top 10, and per period (`1m`, `3m`, `6m`, `ytd`, `1y`; left out when the fund is younger) `{fund, priced, ahead, top}`: the fund's return, holdings with a return, how many beat the fund, and the best 10 as `{name, ticker, weight, return, gaps}`: `ticker` is the Yahoo symbol priced, `gaps` the stock's return minus the fund's in each of the five periods, in the order above (`null` when either is too young). `pipeline.track` builds the "Leading 10" from the `6m` lists. |
+
+## track.json (SPEC 6.8)
+
+`site/data/track.json`, compact, written by `python -m pipeline.track` (`stocks.yml`, after `pipeline.beating`). Display only. `months` is history: never rebuild it.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `generated_at`, `as_of` | string | When the step ran; last day measured in `beating.json`. |
+| `now` | object | Theme → `{funds, left, stocks}`: its top 5 funds, those without 6M stock returns, and today's "Leading 10" as `{name, ticker, from, lead, held, average}`: `from` is the fund it was picked from, `lead` its return minus that fund's, `held` how many of the funds hold it, `average` its weight over the funds with full holdings (`null` without any). |
+| `months` | array | Oldest first: `{date, start, end, closed, themes}`. `date`: day the picks were made; `start` / `end`: closes the returns run between (`null` before the first); `closed`: final. `themes`: theme → `{leading, common, funds}`, arrays of `{ticker, return}` (stocks also `name`), `return` `null` until known. |

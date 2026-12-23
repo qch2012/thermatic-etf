@@ -11,6 +11,7 @@ import tempfile
 import yaml
 
 from .checks import check
+from .gauge import TICKERS as GAUGE_TICKERS, gauge
 from .holdings import fill_holdings
 from .method import WEIGHTS, classify, score
 from .sources import create
@@ -165,9 +166,11 @@ def run(settings, output, cache_dir, directory_text=None):
     last_dates = [f["prices"][-1]["date"] for f in funds if f["prices"]]
     price_files = {}
     window_starts = {t["theme"]: t["window"]["start"] for t in summaries if t["window"]}
+    fund_closes = {}  # full history for the Fear & Greed gauge, which compares against two years after a 52-week lookback
     for fund in funds:
         prices = [p for p in fund.pop("prices") if p["adjusted_close"] is not None]
         if prices:
+            fund_closes[fund["ticker"]] = {p["date"]: p["adjusted_close"] for p in prices}
             fund["trend"] = trend(prices)
             # A stale peer pulls the theme's common end back; keep every file back to the theme window start.
             start = min(three_years_before(date.fromisoformat(prices[-1]["date"])).isoformat(),
@@ -198,6 +201,13 @@ def run(settings, output, cache_dir, directory_text=None):
         except Exception as error:
             logging.warning("benchmark %s: %s", benchmark, error)
             benchmark = None
+    fear_greed = None  # SPEC 6.10: our own Fear & Greed gauge; display only, never blocks publishing
+    try:
+        fear_greed = gauge({t: {p["date"]: p["adjusted_close"] for p in source.history(t)["prices"] if p["adjusted_close"]}
+                            for t in GAUGE_TICKERS},
+                           fund_closes)  # every screened fund with prices
+    except Exception as error:
+        logging.warning("fear & greed gauge: %s", error)
     top10 = {f["ticker"]: f.pop("top10", None) for f in funds}  # published only for funds without full holdings
     holdings_files = []  # written only after checks pass, like price files
     if source_name != "stub":  # synthetic screens get no real holdings; keeps stub runs offline
@@ -215,7 +225,7 @@ def run(settings, output, cache_dir, directory_text=None):
               "no_eligible_themes": no_eligible,
               "funds": sorted(funds, key=lambda f: (order[f["theme"]], f["rank"] is None, f["rank"] or 0, f["ticker"])),
               "failed_fetches": failures, "missing_issuer_links": [f["ticker"] for f in funds if not f["issuer_url"]],
-              "reference": reference, "benchmark": benchmark, "benchmark_trend": benchmark_trend}
+              "reference": reference, "benchmark": benchmark, "benchmark_trend": benchmark_trend, "fear_greed": fear_greed}
     previous = json.loads(output.read_text()) if output.exists() else None
     errors, notes = check(result, previous)
     for note in notes:

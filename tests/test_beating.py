@@ -1,0 +1,100 @@
+import unittest
+from datetime import date, timedelta
+
+from pipeline.beating import POOL, build, pool, same_company, yahoo_symbols
+
+DAYS = [(date(2025, 6, 1) + timedelta(days=i)).isoformat() for i in range(500)]
+
+
+def series(growth, days=DAYS):
+    """Flat at 100 until the last 10 days, then up by `growth`."""
+    return [{"date": d, "adjusted_close": 100 * (1 + growth if i >= len(days) - 10 else 1)} for i, d in enumerate(days)]
+
+
+class Source:
+    def __init__(self, stocks):
+        self.stocks, self.calls = stocks, []
+
+    def history(self, ticker):
+        return {"prices": series(0.10)}
+
+    def stock(self, symbol):
+        self.calls.append(symbol)
+        names, currency, prices = self.stocks[symbol]
+        return {"names": names, "currency": currency, "prices": prices}
+
+
+def fund(ticker="F", rank=1):
+    return {"ticker": ticker, "status": "Eligible", "rank": rank}
+
+
+def row(name, ticker, weight=0.1):
+    return {"name": name, "ticker": ticker, "weight": weight, "company": name}
+
+
+class BeatingTest(unittest.TestCase):
+    def test_issuer_tickers_become_yahoo_symbols(self):
+        for ticker, expected in {"AVGO": ["AVGO"], "GRMN UN": ["GRMN"], "MOG/A": ["MOG-A"], "MOG.A": ["MOG-A"], "700 HK": ["0700.HK"],
+                                 "4704 JP": ["4704.T"], "285A": ["285A.T"], "BA/ LN": ["BA.L"], "603986 C1": ["603986.SS"], "-": [], "": []}.items():
+            self.assertEqual(yahoo_symbols(ticker), expected, ticker)
+        self.assertIn("HEXA-B.ST", yahoo_symbols("HEXAB SS"))
+        self.assertEqual(yahoo_symbols("RNO", "France"), ["RNO", "RNO.PA"])
+        self.assertEqual(yahoo_symbols("BA.", "United Kingdom"), ["BA", "BA.L"])
+
+    def test_company_names(self):
+        for a, b in [("TENCENT HOLDINGS LTD", "Tencent Holdings Limited"), ("INTL BUSINESS MACHINES", "International Business Machines Corporation"),
+                     ("COOPER COS INC/THE", "The Cooper Companies, Inc."), ("ERICSSON LM-B SHS", "Telefonaktiebolaget LM Ericsson (publ)")]:
+            self.assertTrue(same_company(a, b), a)
+        for a, b in [("ACCTON TECHNOLOGY", "HODL 1,inc."), ("BAE SYSTEMS PLC", "The Boeing Company")]:
+            self.assertFalse(same_company(a, b), a)
+
+    def test_a_symbol_of_another_company_is_never_used(self):
+        source = Source({"2345.TW": (["HODL 1,inc."], "USD", series(0.9))})
+        result = build([fund()], {"F": [row("ACCTON TECHNOLOGY", "2345")]}, source, {})
+        self.assertEqual([u["name"] for u in result["unpriced"]], ["ACCTON TECHNOLOGY"])
+        self.assertEqual(result["funds"]["F"]["periods"]["1m"]["top"], [])
+
+    def test_ranked_by_gap_above_the_fund_only(self):
+        source = Source({t: ([n], "USD", series(g)) for t, n, g in [("A", "Alpha", 0.2), ("B", "Bravo", 0.5), ("C", "Charlie", 0.05), ("D", "Delta", 0.10)]})
+        rows = [row("Alpha", "A"), row("Bravo", "B"), row("Charlie", "C"), row("Delta", "D")]
+        month = build([fund()], {"F": rows}, source, {})["funds"]["F"]["periods"]["1m"]
+        self.assertEqual([s["ticker"] for s in month["top"]], ["B", "A"])  # Delta only equals the fund
+        self.assertEqual((month["priced"], month["ahead"]), (4, 2))
+        self.assertEqual(month["top"][0]["gaps"], [0.4] * 5)
+
+    def test_returns_are_in_usd(self):
+        # The stock gains 50% in yen while the yen halves (100 to 200 per USD): 25% down in USD.
+        source = Source({"7000.T": (["Yen Maker"], "JPY", series(0.5)), "JPY=X": (["USD/JPY"], "JPY", series(1.0))})
+        month = build([fund()], {"F": [row("Yen Maker", "7000 JP")]}, source, {})["funds"]["F"]["periods"]["1m"]
+        self.assertEqual((month["priced"], month["ahead"]), (1, 0))
+
+    def test_a_stock_trading_past_the_funds_last_day_is_cut_there_and_a_suspended_one_is_left_out(self):
+        later = series(0.2) + [{"date": (date.fromisoformat(DAYS[-1]) + timedelta(days=1)).isoformat(), "adjusted_close": 300}]
+        source = Source({"A": (["Alpha"], "USD", later), "B": (["Bravo"], "USD", series(0.9, DAYS[:-30]))})
+        month = build([fund()], {"F": [row("Alpha", "A"), row("Bravo", "B")]}, source, {})["funds"]["F"]["periods"]["1m"]
+        self.assertEqual([(s["ticker"], s["return"]) for s in month["top"]], [("A", 0.2)])
+        self.assertEqual(month["priced"], 1)
+
+    def test_a_break_in_the_price_history_hides_the_periods_that_span_it(self):
+        broken = [{**p, "adjusted_close": p["adjusted_close"] / (10 if i < 400 else 1)} for i, p in enumerate(series(0.2))]
+        periods = build([fund()], {"F": [row("Alpha", "A")]}, Source({"A": (["Alpha"], "USD", broken)}), {})["funds"]["F"]["periods"]
+        self.assertEqual((periods["1m"]["priced"], periods["1y"]["priced"]), (1, 0))
+        self.assertEqual(periods["1m"]["top"][0]["gaps"][-1], None)
+
+    def test_top_five_funds_each_stock_fetched_once_and_overrides_skip_the_name_check(self):
+        funds = [fund(f"F{i}", rank=i) for i in range(1, 7)] + [{"ticker": "X", "status": "Too small", "rank": None}]
+        source = Source({"ZZZ": (["Something else"], "USD", series(0.2))})
+        result = build(funds, {f["ticker"]: [row("Alpha", "A")] for f in funds}, source, {"Alpha": "ZZZ"})
+        self.assertEqual(sorted(result["funds"]), ["F1", "F2", "F3", "F4", "F5"])
+        self.assertEqual(source.calls, ["ZZZ"])
+
+    def test_pool_sums_share_classes_and_keeps_the_largest(self):
+        rows = [row(f"S{i}", f"S{i}", 0.001) for i in range(60)] + [
+            row("Alphabet", "GOOGL", 0.04) | {"company": "g"}, row("Alphabet C", "GOOG", 0.03) | {"company": "g"}, row("Cash", None) | {"company": None}]
+        self.assertEqual(len(pool(rows)), POOL)
+        self.assertEqual(pool(rows)[0][1:3], ["Alphabet", "GOOGL"])
+        self.assertAlmostEqual(pool(rows)[0][3], 0.07)
+
+
+if __name__ == "__main__":
+    unittest.main()
