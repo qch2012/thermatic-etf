@@ -672,7 +672,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   };
 
   // The holdings as tabs in one place: the top 10 (the clicked fund's, or the ticked funds' common ones), and "Leading 10"
-  // (the clicked fund's, or the theme's), which the "All time frames" button filters to the steadiest stocks. The track record sits under the first two theme-wide lists.
+  // (the clicked fund's, or the theme's), which a tick box filters to the steadiest stocks. The track record sits under the first two theme-wide lists.
   let holdingsTab = 'top', allTime = false, stockChartOpen = false;  // kept when another fund is clicked
   const renderHoldings = (box, funds, files, fund, theme) => {
     const tabs = [['top', fund ? 'Top 10 holdings' : 'Top 10 common holdings'], ['leading', 'Leading 10']];
@@ -685,10 +685,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const chartButton = Object.assign(el('button', null, 'chart-toggle'), { type: 'button', title: 'Performance chart of these stocks' });
     chartButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5v13h13M4 10.5l3-3.5 2.5 2L14 4"/></svg>';
     chartButton.setAttribute('aria-label', chartButton.title);
-    // One click from either tab: Leading 10 with only the steadiest stocks, and their chart. Again: back to the period's list.
-    const allTimeButton = Object.assign(el('button', 'All time frames', 'chart-toggle'), { type: 'button', title: 'Leading 10: only stocks ahead of their fund in all 5 time frames, then in 4' });
-    allTimeButton.addEventListener('click', () => {
-      allTime = allTimeButton.getAttribute('aria-pressed') !== 'true';
+    // Inside Leading 10: only the steadiest stocks, and their chart. Unticked: back to the period's list.
+    const allTimeBox = Object.assign(el('input'), { type: 'checkbox' }), allTimeRow = el('label', null, 'all-time');
+    allTimeRow.append(allTimeBox, 'Only stocks ahead in all time frames (5 of 5, then 4 of 5)');
+    allTimeBox.addEventListener('change', () => {
+      allTime = allTimeBox.checked;
       if (allTime) stockChartOpen = true;
       show('leading');
     });
@@ -710,7 +711,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       panel.setAttribute('aria-labelledby', `holdings-${key}`);
       panel.dataset.token = '';  // drops a stock returns load still under way
       const steady = key === 'leading' && allTime;
-      allTimeButton.setAttribute('aria-pressed', String(steady));
+      allTimeRow.hidden = key !== 'leading';
+      allTimeBox.checked = allTime;
       const loadList = () => { listed = Promise.resolve(steady ? renderSteady(panel, fund, theme)
         : key === 'leading' ? (fund ? renderBeating(panel, fund) : renderLeading(panel, theme)) : renderHoldingsTable(panel, funds, files, fund)); };
       const ownPeriod = key === 'leading' && !steady;  // a list per period; the other two stay the same
@@ -734,8 +736,8 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       show(tabs[(now + step + tabs.length) % tabs.length][0]);
       list.querySelector('[aria-selected=true]').focus();
     });
-    bar.append(list, allTimeButton, chartButton);
-    box.replaceChildren(bar, chart, panel, record);
+    bar.append(list, chartButton);
+    box.replaceChildren(bar, allTimeRow, chart, panel, record);
     renderTrack(record, theme);
     show(holdingsTab);
   };

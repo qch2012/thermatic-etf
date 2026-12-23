@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-23p">
+  <link rel="stylesheet" href="style.css?v=2026-12-23q">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
-  <script src="app.js?v=2026-12-23p" defer></script>
+  <script src="app.js?v=2026-12-23q" defer></script>
   <script src="status.js?v=2026-12-21i" defer></script>
   <script src="tabs.js?v=2026-12-21b" defer></script>
 </head>
@@ -38,7 +38,7 @@
         <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
       </div>
     </section>
-    <script src="trend.js?v=2026-12-23p" defer></script>
+    <script src="trend.js?v=2026-12-23q" defer></script>
 
     <!-- Stocks held across themes (SPEC 6.9) -->
     <section id="stocks" class="panel" aria-labelledby="stocks-title">
@@ -68,7 +68,7 @@
         <aside id="stocks-detail" class="trend-side" aria-live="polite" aria-label="Funds holding the stock"><p class="note">Click a stock to see a chart of the ETFs that hold it.</p></aside>
       </div>
     </section>
-    <script src="stocks.js?v=2026-12-23p" defer></script>
+    <script src="stocks.js?v=2026-12-23q" defer></script>
 
     <script src="overlap.js?v=2026-12-21b" defer></script>
 
@@ -94,7 +94,7 @@
           <dt>Leading 10</dt><dd>What leads the theme, next to what it owns most. From each of the theme's top 5 funds in turn, the stock furthest ahead of that fund itself over the chosen period, skipping repeats, until there are 10. In turn, so one fund can't fill the list. Only each fund's 30 largest companies count, because with smaller ones the list drifted off the theme and did worse in our test of defense. The list is worked out again for each period, because a stock can lead for a month and lag over a year. Always those 5 funds, whatever you tick, so the list describes the theme and not your selection. Click a fund to see that fund's own list instead: which of its 50 largest holdings returned more than the fund itself. Only those 50, as smaller positions barely move it, and only for each theme's top 5 funds by score, as every stock needs its own price lookup. We only tested the 6-month list, so treat the others as a view of what leads now. ⚠ = held by only one of the 5, so it may not represent the theme. Past leaders don't always keep leading: our test looked good partly because it used today's holdings, so treat this as a list to study, not a proven way to beat the funds.</dd>
           <dt>Stock chart</dt><dd>The chart button next to the holdings tabs: how much each of the 10 stocks returned over the chosen period, so you can see whether a gain was steady or one jump. In USD with dividends, so foreign stocks compare fairly. Click a stock in the legend to hide or show it, or Hide all and then pick a few, because ten lines at once are hard to compare. Stocks 6 to 10 are dashed, because only five colours are easy to tell apart. A stock too new for the period is named under the chart, not drawn, as it can't be compared over the same days.</dd>
           <dt>Dots after a ticker</dt><dd>1M, 3M, 6M, YTD and 1Y: green = the stock beat the fund it is compared with. Green row = all five, yellow row = four, because a lead that holds across periods says more than one lucky month. Hollow or dotted = behind, or too new to tell.</dd>
-          <dt>All time frames</dt><dd>A button that filters Leading 10 to the steadiest stocks: ahead of their fund in all five periods, then in four. The chart opens with only the all-five ones, so you can compare just those. With a fund clicked, or a defensive sector, they are measured against that fund; otherwise against the theme's top 5 funds, each against the one named in its row. Dots count before the gap, so one huge month can't outrank a steady lead. The period buttons then only change the chart. Click it again for the normal Leading 10.</dd>
+          <dt>Only all time frames</dt><dd>A tick box that filters Leading 10 to the steadiest stocks: ahead of their fund in all five periods, then in four. The chart opens with only the all-five ones, so you can compare just those. With a fund clicked, or a defensive sector, they are measured against that fund; otherwise against the theme's top 5 funds, each against the one named in its row. Dots count before the gap, so one huge month can't outrank a steady lead. The period buttons then only change the chart. Untick it for the normal Leading 10.</dd>
           <dt>Track record</dt><dd>On the first run of each month we save the 6-month Leading 10 (the only one we tested) and the top 10 by weight of the same 5 funds, and never edit them, so hindsight can't flatter the result. Returns are for equal amounts of each stock, in USD with dividends, before trading costs. They start at the next trading day's close, because the picks use that day's close and nobody could still buy at it. Typical fund = median of the 5. A few good months prove little: give it about a year.</dd>
           <dt>Fear &amp; Greed</dt><dd>Our own gauge in the top bar, 0 to 100, from six signals: the S&amp;P 500 against its 125-day average, VIX against its 50-day average, stocks against Treasuries and junk against safer bonds over 20 days, the share of our ETFs above their 50-day average (breadth), and our ETFs at 52-week highs minus those at lows (strength). The last two show how wide a move is, not just how fast, so a quick bounce in a weak market doesn't read as greed. Each is compared with its own last two years: 50 is its average, and 0 or 100 means 3 standard deviations (an unusually big move) toward fear or greed. Why that scale: a crash then reads lower than a mild scare, which a simple ranking couldn't tell apart. It is built from data we already fetch, so it never goes missing, but it is not CNN's number. In the top bar it is a grey "No signal" chip, and turns red only at Extreme fear, the one reading that was followed by better returns. There it gives the depth in σ (how many typical moves from normal) instead of a score, because the score stops at 0 and a crash can go well past that (COVID reached 5.8σ). The bar runs from 1.5σ, where Extreme fear starts, to 6σ; past lows came near the 4σ tick, but you only know the peak afterwards. ●● = VIX is also above the 3-month VIX (backwardation), a sign of deeper panic, which was followed by larger gains; on its own it showed no edge, so it never appears alone.</dd>
           <dt>Defensive sectors</dt><dd>For comparison, with their own chart against QQQ over the chosen period. If they rise while themes fall, investors may be playing it safe. Click one for the same stock tabs and chart as a theme, so you can see whether the whole sector moves or just a few names. Its Leading 10 are the stocks furthest ahead of that fund over the chosen period, among its 30 largest, the same rule as for themes. No track record is kept, because these funds are here only to compare.</dd>
