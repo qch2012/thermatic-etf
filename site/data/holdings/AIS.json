@@ -1,261 +1,275 @@
 {
   "ticker": "AIS",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:16.913003+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T02:52:43.879199+00:00",
   "stale": false,
   "source": "https://www.vistashares.com/etf/ais/holdings.csv",
   "holdings": [
     {
-      "name": "Micron Technology Inc",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.0812,
-      "company": "cusip:595112103"
-    },
-    {
       "name": "SK hynix Inc",
       "ticker": "000660 KS",
       "asset_type": "Equity",
-      "weight": 0.0744,
+      "weight": 0.0773,
       "company": "cusip:78392B206"
+    },
+    {
+      "name": "Micron Technology Inc",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.0694,
+      "company": "cusip:595112103"
     },
     {
       "name": "Advanced Micro Devices Inc",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.058,
+      "weight": 0.0503,
       "company": "cusip:007903107"
-    },
-    {
-      "name": "Semtech Corp",
-      "ticker": "SMTC",
-      "asset_type": "Equity",
-      "weight": 0.0416,
-      "company": "cusip:816850101"
     },
     {
       "name": "Taiwan Semiconductor Manufacturing Co Ltd",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0396,
+      "weight": 0.0398,
       "company": "cusip:874039100"
+    },
+    {
+      "name": "Semtech Corp",
+      "ticker": "SMTC",
+      "asset_type": "Equity",
+      "weight": 0.0371,
+      "company": "cusip:816850101"
     },
     {
       "name": "MARVELL TECHNOLOGY INC",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0387,
+      "weight": 0.0332,
       "company": "cusip:573874104"
     },
     {
       "name": "Vertiv Holdings Co",
       "ticker": "VRT",
       "asset_type": "Equity",
-      "weight": 0.0327,
+      "weight": 0.0315,
       "company": "cusip:92537N108"
     },
     {
       "name": "Arista Networks Inc",
       "ticker": "ANET",
       "asset_type": "Equity",
-      "weight": 0.0287,
+      "weight": 0.0284,
       "company": "cusip:040413205"
-    },
-    {
-      "name": "Coherent Corp",
-      "ticker": "COHR",
-      "asset_type": "Equity",
-      "weight": 0.0246,
-      "company": "cusip:19247G107"
     },
     {
       "name": "ASML Holding NV",
       "ticker": "ASML",
       "asset_type": "Equity",
-      "weight": 0.0246,
+      "weight": 0.0248,
       "company": "cusip:N07059202"
     },
     {
       "name": "Intel Corp",
       "ticker": "INTC",
       "asset_type": "Equity",
-      "weight": 0.024,
+      "weight": 0.0244,
       "company": "cusip:458140100"
-    },
-    {
-      "name": "Seagate Technology Holdings PLC",
-      "ticker": "STX",
-      "asset_type": "Equity",
-      "weight": 0.024,
-      "company": "cusip:G7997R103"
-    },
-    {
-      "name": "Silicon Motion Technology Corp",
-      "ticker": "SIMO",
-      "asset_type": "Equity",
-      "weight": 0.0233,
-      "company": "name:silicon motion technology"
-    },
-    {
-      "name": "GE Vernova Inc",
-      "ticker": "GEV",
-      "asset_type": "Equity",
-      "weight": 0.0225,
-      "company": "cusip:36828A101"
     },
     {
       "name": "Foxconn Industrial Internet Co Ltd",
       "ticker": "601138 C1",
       "asset_type": "Equity",
-      "weight": 0.0218,
+      "weight": 0.0226,
       "company": "cusip:Y2620V100"
     },
     {
       "name": "Legrand SA",
       "ticker": "LR FP",
       "asset_type": "Equity",
-      "weight": 0.0203,
+      "weight": 0.0223,
       "company": "cusip:F56196185"
     },
     {
       "name": "Samsung Electronics Co Ltd",
       "ticker": "005930 KS",
       "asset_type": "Equity",
-      "weight": 0.02,
+      "weight": 0.0223,
       "company": "cusip:677172009"
     },
     {
-      "name": "Corning Inc",
-      "ticker": "GLW",
+      "name": "Coherent Corp",
+      "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.0198,
-      "company": "cusip:219350105"
+      "weight": 0.0212,
+      "company": "cusip:19247G107"
+    },
+    {
+      "name": "Seagate Technology Holdings PLC",
+      "ticker": "STX",
+      "asset_type": "Equity",
+      "weight": 0.0201,
+      "company": "cusip:G7997R103"
+    },
+    {
+      "name": "Silicon Motion Technology Corp",
+      "ticker": "SIMO",
+      "asset_type": "Equity",
+      "weight": 0.0196,
+      "company": "name:silicon motion technology"
     },
     {
       "name": "Nokia Oyj",
       "ticker": "NOKIA FH",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0194,
       "company": "cusip:654902204"
     },
     {
-      "name": "Astera Labs Inc",
-      "ticker": "ALAB",
+      "name": "Corning Inc",
+      "ticker": "GLW",
       "asset_type": "Equity",
-      "weight": 0.0184,
-      "company": "cusip:04626A103"
+      "weight": 0.0192,
+      "company": "cusip:219350105"
+    },
+    {
+      "name": "GE Vernova Inc",
+      "ticker": "GEV",
+      "asset_type": "Equity",
+      "weight": 0.0181,
+      "company": "cusip:36828A101"
+    },
+    {
+      "name": "NVIDIA Corp",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0169,
+      "company": "cusip:67066G104"
     },
     {
       "name": "Tower Semiconductor Ltd",
       "ticker": "TSEM IT",
       "asset_type": "Equity",
-      "weight": 0.018,
+      "weight": 0.0158,
       "company": "cusip:M87915274"
     },
     {
       "name": "Vicor Corp",
       "ticker": "VICR",
       "asset_type": "Equity",
-      "weight": 0.0174,
+      "weight": 0.0153,
       "company": "cusip:925815102"
-    },
-    {
-      "name": "NVIDIA Corp",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0167,
-      "company": "cusip:67066G104"
-    },
-    {
-      "name": "ARM Holdings PLC",
-      "ticker": "ARM",
-      "asset_type": "Equity",
-      "weight": 0.0159,
-      "company": "cusip:042068205"
-    },
-    {
-      "name": "Navitas Semiconductor Corp",
-      "ticker": "NVTS",
-      "asset_type": "Equity",
-      "weight": 0.0141,
-      "company": "cusip:63942X106"
-    },
-    {
-      "name": "MPI Corp",
-      "ticker": "6223 TT",
-      "asset_type": "Equity",
-      "weight": 0.0138,
-      "company": "name:mpi@taiwan"
     },
     {
       "name": "MediaTek Inc",
       "ticker": "2454 TT",
       "asset_type": "Equity",
-      "weight": 0.0132,
+      "weight": 0.0147,
       "company": "cusip:Y5945U103"
-    },
-    {
-      "name": "Unimicron Technology Corp",
-      "ticker": "3037 TT",
-      "asset_type": "Equity",
-      "weight": 0.0131,
-      "company": "name:unimicron technology@taiwan"
-    },
-    {
-      "name": "Western Digital Corp",
-      "ticker": "WDC",
-      "asset_type": "Equity",
-      "weight": 0.0128,
-      "company": "cusip:958102105"
     },
     {
       "name": "Asustek Computer Inc",
       "ticker": "2357 TT",
       "asset_type": "Equity",
-      "weight": 0.0126,
+      "weight": 0.0145,
       "company": "name:asustek computer"
     },
     {
-      "name": "Samsung Electro-Mechanics Co Ltd",
-      "ticker": "009150 KS",
+      "name": "Astera Labs Inc",
+      "ticker": "ALAB",
       "asset_type": "Equity",
-      "weight": 0.0122,
-      "company": "name:samsung electro mechanics"
+      "weight": 0.0142,
+      "company": "cusip:04626A103"
+    },
+    {
+      "name": "ARM Holdings PLC",
+      "ticker": "ARM",
+      "asset_type": "Equity",
+      "weight": 0.0141,
+      "company": "cusip:042068205"
     },
     {
       "name": "AIXTRON SE",
       "ticker": "AIXA GR",
       "asset_type": "Equity",
-      "weight": 0.012,
+      "weight": 0.0128,
       "company": "name:aixtron@germany"
+    },
+    {
+      "name": "Samsung Electro-Mechanics Co Ltd",
+      "ticker": "009150 KS",
+      "asset_type": "Equity",
+      "weight": 0.0124,
+      "company": "name:samsung electro mechanics"
+    },
+    {
+      "name": "Unimicron Technology Corp",
+      "ticker": "3037 TT",
+      "asset_type": "Equity",
+      "weight": 0.012,
+      "company": "name:unimicron technology@taiwan"
+    },
+    {
+      "name": "MPI Corp",
+      "ticker": "6223 TT",
+      "asset_type": "Equity",
+      "weight": 0.0116,
+      "company": "name:mpi@taiwan"
+    },
+    {
+      "name": "Amazon.com Inc",
+      "ticker": "AMZN",
+      "asset_type": "Equity",
+      "weight": 0.011,
+      "company": "cusip:023135106"
     },
     {
       "name": "Nanya Technology Corp",
       "ticker": "2408 TT",
       "asset_type": "Equity",
-      "weight": 0.0113,
+      "weight": 0.011,
       "company": "cusip:Y62066108"
     },
     {
-      "name": "Sandisk Corp",
-      "ticker": "SNDK",
+      "name": "Microsoft Corp",
+      "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.011,
-      "company": "cusip:80004C200"
+      "weight": 0.0109,
+      "company": "cusip:594918104"
+    },
+    {
+      "name": "Navitas Semiconductor Corp",
+      "ticker": "NVTS",
+      "asset_type": "Equity",
+      "weight": 0.0109,
+      "company": "cusip:63942X106"
+    },
+    {
+      "name": "Meta Platforms Inc",
+      "ticker": "META",
+      "asset_type": "Equity",
+      "weight": 0.0109,
+      "company": "cusip:30303M102"
+    },
+    {
+      "name": "Alphabet Inc",
+      "ticker": "GOOGL",
+      "asset_type": "Equity",
+      "weight": 0.0108,
+      "company": "cusip:02079K107"
+    },
+    {
+      "name": "Western Digital Corp",
+      "ticker": "WDC",
+      "asset_type": "Equity",
+      "weight": 0.0106,
+      "company": "cusip:958102105"
     },
     {
       "name": "Montage Technology Co Ltd",
       "ticker": "688008 C1",
       "asset_type": "Equity",
-      "weight": 0.0103,
+      "weight": 0.0105,
       "company": "cusip:Y6S3M5108"
-    },
-    {
-      "name": "Penguin Solutions Inc",
-      "ticker": "PENG",
-      "asset_type": "Equity",
-      "weight": 0.0102,
-      "company": "cusip:706915105"
     },
     {
       "name": "Broadcom Inc",
@@ -265,67 +279,81 @@
       "company": "cusip:11135F101"
     },
     {
-      "name": "Cisco Systems Inc",
-      "ticker": "CSCO",
+      "name": "Sandisk Corp",
+      "ticker": "SNDK",
       "asset_type": "Equity",
       "weight": 0.0097,
-      "company": "cusip:17275R102"
+      "company": "cusip:80004C200"
     },
     {
-      "name": "Cerebras Systems Inc",
-      "ticker": "CBRS",
+      "name": "Anthropic PBC",
+      "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0092,
-      "company": "cusip:15675D103"
+      "weight": 0.0094,
+      "company": "cusip:03703U107"
+    },
+    {
+      "name": "Penguin Solutions Inc",
+      "ticker": "PENG",
+      "asset_type": "Equity",
+      "weight": 0.0086,
+      "company": "cusip:706915105"
+    },
+    {
+      "name": "Lattice Semiconductor Corp",
+      "ticker": "LSCC",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "company": "cusip:518415104"
     },
     {
       "name": "Advanced Energy Industries Inc",
       "ticker": "AEIS",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0079,
       "company": "cusip:007973100"
+    },
+    {
+      "name": "Cisco Systems Inc",
+      "ticker": "CSCO",
+      "asset_type": "Equity",
+      "weight": 0.0079,
+      "company": "cusip:17275R102"
     },
     {
       "name": "Hewlett Packard Enterprise Co",
       "ticker": "HPE",
       "asset_type": "Equity",
-      "weight": 0.0074,
+      "weight": 0.0076,
       "company": "cusip:42824C109"
     },
     {
       "name": "Infineon Technologies AG",
       "ticker": "IFNNY",
       "asset_type": "Equity",
-      "weight": 0.0067,
+      "weight": 0.0071,
       "company": "cusip:D35415104"
     },
     {
-      "name": "Credo Technology Group Holding Ltd",
-      "ticker": "CRDO",
+      "name": "Cerebras Systems Inc",
+      "ticker": "CBRS",
       "asset_type": "Equity",
-      "weight": 0.0067,
-      "company": "cusip:G25457105"
-    },
-    {
-      "name": "Anthropic PBC",
-      "ticker": "ANT",
-      "asset_type": "Equity",
-      "weight": 0.0064,
-      "company": "cusip:03703U107"
-    },
-    {
-      "name": "SIMMTECH Co Ltd",
-      "ticker": "222800 KS",
-      "asset_type": "Equity",
-      "weight": 0.0062,
-      "company": "name:simmtech"
+      "weight": 0.0069,
+      "company": "cusip:15675D103"
     },
     {
       "name": "Hygon Information Technology Co Ltd",
       "ticker": "688041 C1",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0066,
       "company": "name:hygon information technology"
+    },
+    {
+      "name": "Quanta Computer Inc",
+      "ticker": "2382 TT",
+      "asset_type": "Equity",
+      "weight": 0.0062,
+      "company": "name:quanta computer@taiwan"
     },
     {
       "name": "Transcend Information Inc",
@@ -335,25 +363,53 @@
       "company": "name:transcend information"
     },
     {
-      "name": "Quanta Computer Inc",
-      "ticker": "2382 TT",
+      "name": "SIMMTECH Co Ltd",
+      "ticker": "222800 KS",
       "asset_type": "Equity",
-      "weight": 0.0056,
-      "company": "name:quanta computer@taiwan"
+      "weight": 0.0059,
+      "company": "name:simmtech"
     },
     {
-      "name": "Super Micro Computer Inc",
-      "ticker": "SMCI",
+      "name": "Lumentum Holdings Inc",
+      "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.0055,
-      "company": "cusip:86800U302"
+      "weight": 0.0058,
+      "company": "cusip:55024U109"
     },
     {
       "name": "AP Memory Technology Corp",
       "ticker": "6531 TT",
       "asset_type": "Equity",
-      "weight": 0.0052,
+      "weight": 0.0054,
       "company": "cusip:Y0178L102"
+    },
+    {
+      "name": "Credo Technology Group Holding Ltd",
+      "ticker": "CRDO",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "company": "cusip:G25457105"
+    },
+    {
+      "name": "Super Micro Computer Inc",
+      "ticker": "SMCI",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "company": "cusip:86800U302"
+    },
+    {
+      "name": "Munters Group AB",
+      "ticker": "MTRS SS",
+      "asset_type": "Equity",
+      "weight": 0.0053,
+      "company": "name:munters group"
+    },
+    {
+      "name": "IEIT Systems Co Ltd",
+      "ticker": "000977 C2",
+      "asset_type": "Equity",
+      "weight": 0.0048,
+      "company": "name:ieit systems"
     },
     {
       "name": "Rigaku Holdings Corp",
@@ -363,67 +419,39 @@
       "company": "name:rigaku holdings"
     },
     {
-      "name": "Munters Group AB",
-      "ticker": "MTRS SS",
-      "asset_type": "Equity",
-      "weight": 0.0047,
-      "company": "name:munters group"
-    },
-    {
       "name": "Celestica Inc",
       "ticker": "CLS CN",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0041,
       "company": "cusip:15101Q207"
-    },
-    {
-      "name": "IEIT Systems Co Ltd",
-      "ticker": "000977 C2",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "company": "name:ieit systems"
     },
     {
       "name": "Ajinomoto Co Inc",
       "ticker": "2802 JP",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0032,
       "company": "name:ajinomoto"
     },
     {
       "name": "Nutanix Inc",
       "ticker": "NTNX",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.003,
       "company": "cusip:67059N108"
-    },
-    {
-      "name": "Lumentum Holdings Inc",
-      "ticker": "LITE",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "company": "cusip:55024U109"
-    },
-    {
-      "name": "Vistance Networks Inc",
-      "ticker": "VISN",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "company": "cusip:20337X109"
-    },
-    {
-      "name": "Cash & Other",
-      "ticker": "Cash&Other",
-      "asset_type": "Cash",
-      "weight": 0.0008,
-      "company": null
     },
     {
       "name": "First American Government Obligations Fund 12/01/2031",
       "ticker": "FGXXX",
       "asset_type": "Money Market",
-      "weight": 0.0003,
+      "weight": 0.0027,
       "company": null
+    },
+    {
+      "name": "Vistance Networks Inc",
+      "ticker": "VISN",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "company": "cusip:20337X109"
     },
     {
       "name": "NEW TAIWAN DOLLAR",
@@ -458,6 +486,13 @@
       "ticker": "KRW",
       "asset_type": "Cash",
       "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "Cash & Other",
+      "ticker": "Cash&Other",
+      "asset_type": "Cash",
+      "weight": -0.001,
       "company": null
     }
   ]

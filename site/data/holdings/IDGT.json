@@ -1,7 +1,7 @@
 {
   "ticker": "IDGT",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:47.224916+00:00",
+  "as_of": "2026-12-21",
+  "fetched_at": "2026-12-23T02:53:09.739579+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/239770/ishares-u-s-digital-infrastructure-and-real-estate-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "AMERICAN TOWER REIT",
       "ticker": "AMT",
       "asset_type": "Equity",
-      "weight": 0.1051,
+      "weight": 0.0985,
       "location": "United States",
       "company": "cusip:03027X100"
     },
@@ -17,167 +17,239 @@
       "name": "EQUINIX REIT",
       "ticker": "EQIX",
       "asset_type": "Equity",
-      "weight": 0.0957,
+      "weight": 0.098,
       "location": "United States",
       "company": "cusip:29444U700"
-    },
-    {
-      "name": "SBA COMMUNICATIONS REIT CORP CLASS",
-      "ticker": "SBAC",
-      "asset_type": "Equity",
-      "weight": 0.0773,
-      "location": "United States",
-      "company": "cusip:78410G104"
-    },
-    {
-      "name": "EXTREME NETWORKS",
-      "ticker": "EXTR",
-      "asset_type": "Equity",
-      "weight": 0.071,
-      "location": "United States",
-      "company": "cusip:30226D106"
-    },
-    {
-      "name": "CROWN CASTLE",
-      "ticker": "CCI",
-      "asset_type": "Equity",
-      "weight": 0.0685,
-      "location": "United States",
-      "company": "cusip:22822V101"
-    },
-    {
-      "name": "FASTLY CLASS A",
-      "ticker": "FSLY",
-      "asset_type": "Equity",
-      "weight": 0.0648,
-      "location": "United States",
-      "company": "cusip:31188V100"
-    },
-    {
-      "name": "ARISTA NETWORKS",
-      "ticker": "ANET",
-      "asset_type": "Equity",
-      "weight": 0.0522,
-      "location": "United States",
-      "company": "cusip:040413205"
-    },
-    {
-      "name": "CISCO SYSTEMS INC",
-      "ticker": "CSCO",
-      "asset_type": "Equity",
-      "weight": 0.047,
-      "location": "United States",
-      "company": "cusip:17275R102"
-    },
-    {
-      "name": "NETAPP INC",
-      "ticker": "NTAP",
-      "asset_type": "Equity",
-      "weight": 0.046,
-      "location": "United States",
-      "company": "cusip:64110D104"
     },
     {
       "name": "DIGITAL REALTY TRUST REIT",
       "ticker": "DLR",
       "asset_type": "Equity",
-      "weight": 0.0426,
+      "weight": 0.0953,
       "location": "United States",
       "company": "cusip:253868103"
     },
     {
-      "name": "CIENA",
-      "ticker": "CIEN",
+      "name": "CROWN CASTLE",
+      "ticker": "CCI",
       "asset_type": "Equity",
-      "weight": 0.0382,
+      "weight": 0.0949,
       "location": "United States",
-      "company": "cusip:171779309"
+      "company": "cusip:22822V101"
+    },
+    {
+      "name": "ARISTA NETWORKS",
+      "ticker": "ANET",
+      "asset_type": "Equity",
+      "weight": 0.0502,
+      "location": "United States",
+      "company": "cusip:040413205"
+    },
+    {
+      "name": "SBA COMMUNICATIONS REIT CORP CLASS",
+      "ticker": "SBAC",
+      "asset_type": "Equity",
+      "weight": 0.0488,
+      "location": "United States",
+      "company": "cusip:78410G104"
+    },
+    {
+      "name": "MARVELL TECHNOLOGY",
+      "ticker": "MRVL",
+      "asset_type": "Equity",
+      "weight": 0.0482,
+      "location": "United States",
+      "company": "cusip:573874104"
+    },
+    {
+      "name": "CISCO SYSTEMS INC",
+      "ticker": "CSCO",
+      "asset_type": "Equity",
+      "weight": 0.0463,
+      "location": "United States",
+      "company": "cusip:17275R102"
+    },
+    {
+      "name": "HEWLETT PACKARD ENTERPRISE",
+      "ticker": "HPE",
+      "asset_type": "Equity",
+      "weight": 0.0436,
+      "location": "United States",
+      "company": "cusip:42824C109"
     },
     {
       "name": "QUALCOMM",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0377,
+      "weight": 0.0435,
       "location": "United States",
       "company": "cusip:747525103"
+    },
+    {
+      "name": "MOTOROLA SOLUTIONS",
+      "ticker": "MSI",
+      "asset_type": "Equity",
+      "weight": 0.0432,
+      "location": "United States",
+      "company": "cusip:620076307"
+    },
+    {
+      "name": "NEBIUS NV CLASS A",
+      "ticker": "NBIS",
+      "asset_type": "Equity",
+      "weight": 0.0399,
+      "location": "Netherlands",
+      "company": "cusip:N97284108"
     },
     {
       "name": "NOKIA ADR REPRESENTING ONE SER",
       "ticker": "NOK",
       "asset_type": "Equity",
-      "weight": 0.0354,
+      "weight": 0.0389,
       "location": "Finland",
       "company": "cusip:654902204"
     },
     {
-      "name": "A10 NETWORKS",
-      "ticker": "ATEN",
+      "name": "CIENA",
+      "ticker": "CIEN",
       "asset_type": "Equity",
-      "weight": 0.0318,
+      "weight": 0.0359,
       "location": "United States",
-      "company": "cusip:002121101"
+      "company": "cusip:171779309"
     },
     {
-      "name": "SUPER MICRO COMPUTER INC",
-      "ticker": "SMCI",
+      "name": "NETAPP INC",
+      "ticker": "NTAP",
       "asset_type": "Equity",
-      "weight": 0.0302,
+      "weight": 0.0336,
       "location": "United States",
-      "company": "cusip:86800U302"
-    },
-    {
-      "name": "CALIX NETWORKS",
-      "ticker": "CALX",
-      "asset_type": "Equity",
-      "weight": 0.0289,
-      "location": "United States",
-      "company": "cusip:13100M509"
-    },
-    {
-      "name": "UNITI GROUP INC",
-      "ticker": "UNIT",
-      "asset_type": "Equity",
-      "weight": 0.0276,
-      "location": "United States",
-      "company": "name:uniti group@united states"
+      "company": "cusip:64110D104"
     },
     {
       "name": "COREWEAVE CLASS A",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0258,
+      "weight": 0.0332,
       "location": "United States",
       "company": "cusip:21873S108"
+    },
+    {
+      "name": "ASTERA LABS",
+      "ticker": "ALAB",
+      "asset_type": "Equity",
+      "weight": 0.0304,
+      "location": "United States",
+      "company": "cusip:04626A103"
     },
     {
       "name": "ERICSSON SPONSORED ADR REPRESENTIN",
       "ticker": "ERIC",
       "asset_type": "Equity",
-      "weight": 0.0217,
+      "weight": 0.0256,
       "location": "Sweden",
       "company": "name:ericsson lm tel"
-    },
-    {
-      "name": "VISTANCE NETWORKS INC",
-      "ticker": "VISN",
-      "asset_type": "Equity",
-      "weight": 0.0178,
-      "location": "United States",
-      "company": "cusip:20337X109"
     },
     {
       "name": "CREDO TECHNOLOGY GROUP HOLDING LTD",
       "ticker": "CRDO",
       "asset_type": "Equity",
-      "weight": 0.0165,
+      "weight": 0.0149,
       "location": "United States",
       "company": "cusip:G25457105"
+    },
+    {
+      "name": "SUPER MICRO COMPUTER INC",
+      "ticker": "SMCI",
+      "asset_type": "Equity",
+      "weight": 0.0131,
+      "location": "United States",
+      "company": "cusip:86800U302"
+    },
+    {
+      "name": "FASTLY CLASS A",
+      "ticker": "FSLY",
+      "asset_type": "Equity",
+      "weight": 0.0049,
+      "location": "United States",
+      "company": "cusip:31188V100"
+    },
+    {
+      "name": "EXTREME NETWORKS",
+      "ticker": "EXTR",
+      "asset_type": "Equity",
+      "weight": 0.0037,
+      "location": "United States",
+      "company": "cusip:30226D106"
+    },
+    {
+      "name": "A10 NETWORKS",
+      "ticker": "ATEN",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "location": "United States",
+      "company": "cusip:002121101"
+    },
+    {
+      "name": "UBIQUITI",
+      "ticker": "UI",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "location": "United States",
+      "company": "name:ubiquiti@united states"
+    },
+    {
+      "name": "BLACKSTONE DIGITAL INFRASTRUCTURE",
+      "ticker": "BXDC",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "location": "United States",
+      "company": "name:blackstone digital infrastructure@united states"
+    },
+    {
+      "name": "CALIX NETWORKS",
+      "ticker": "CALX",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "location": "United States",
+      "company": "cusip:13100M509"
+    },
+    {
+      "name": "ARRAY DIGITAL INFRASTRUCTURE INC",
+      "ticker": "AD",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "location": "United States",
+      "company": "name:array digital infrastructure@united states"
     },
     {
       "name": "BLK CSH FND TREASURY SL AGENCY",
       "ticker": "XTSLA",
       "asset_type": "Money Market",
-      "weight": 0.0073,
+      "weight": 0.0013,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "USD CASH",
+      "ticker": "USD",
+      "asset_type": "Cash",
+      "weight": 0.001,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "VISTANCE NETWORKS INC",
+      "ticker": "VISN",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "United States",
+      "company": "cusip:20337X109"
+    },
+    {
+      "name": "CASH COLLATERAL USD WFFUT",
+      "ticker": "WFFUT",
+      "asset_type": "Cash Collateral and Margins",
+      "weight": 0.0006,
       "location": "United States",
       "company": null
     },
@@ -185,41 +257,9 @@
       "name": "ADTRAN HOLDINGS INC",
       "ticker": "ADTN",
       "asset_type": "Equity",
-      "weight": 0.007,
+      "weight": 0.0005,
       "location": "United States",
       "company": "cusip:00486H105"
-    },
-    {
-      "name": "CLEARFIELD INC",
-      "ticker": "CLFD",
-      "asset_type": "Equity",
-      "weight": 0.0046,
-      "location": "United States",
-      "company": "name:clearfield@united states"
-    },
-    {
-      "name": "MOTOROLA SOLUTIONS",
-      "ticker": "MSI",
-      "asset_type": "Equity",
-      "weight": 0.0024,
-      "location": "United States",
-      "company": "cusip:620076307"
-    },
-    {
-      "name": "UBIQUITI",
-      "ticker": "UI",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "location": "United States",
-      "company": "name:ubiquiti@united states"
-    },
-    {
-      "name": "CASH COLLATERAL USD WFFUT",
-      "ticker": "WFFUT",
-      "asset_type": "Cash Collateral and Margins",
-      "weight": 0.0002,
-      "location": "United States",
-      "company": null
     },
     {
       "name": "DOW JONES US REAL ESTATE MAR 27",
@@ -240,14 +280,6 @@
       "ticker": "HWAH7",
       "asset_type": "Futures",
       "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "USD CASH",
-      "ticker": "USD",
-      "asset_type": "Cash",
-      "weight": -0.0046,
-      "location": "United States",
       "company": null
     }
   ]

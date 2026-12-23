@@ -1,57 +1,10 @@
 {
   "ticker": "LIT",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:57.168698+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T02:53:18.258359+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/lit_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "VULCAN ENERGY RESOURCES LTD",
-      "ticker": "VUL AU",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BKYBH63",
-      "company": "name:vulcan energy resources"
-    },
-    {
-      "name": "PMET RESOURCES INC",
-      "ticker": "PMET CN",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BRJJYV5",
-      "company": "name:pmet resources"
-    },
-    {
-      "name": "STANDARD LITHIUM LTD",
-      "ticker": "SLI CN",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BDSFRL7",
-      "company": "cusip:853606101"
-    },
-    {
-      "name": "SIGMA LITHIUM CORP",
-      "ticker": "SGML",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BNM4ZD8",
-      "company": "cusip:826599102"
-    },
-    {
-      "name": "IONEER LTD",
-      "ticker": "INR AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BGYBHZ4",
-      "company": "cusip:46211L101"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "company": null
-    },
     {
       "name": "CASH",
       "ticker": null,
@@ -61,6 +14,13 @@
     },
     {
       "name": "CHINESE YUAN RENMINBI",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
       "ticker": null,
       "asset_type": "Cash",
       "weight": 0.0,
@@ -89,66 +49,42 @@
       "company": null
     },
     {
-      "name": "AMG CRITICAL MATERIALS N.V.",
-      "ticker": "AMG NA",
+      "name": "PMET RESOURCES INC",
+      "ticker": "PMET CN",
       "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "B1Z95S1",
-      "company": "name:amg critical materials"
+      "weight": 0.0015,
+      "sedol": "BRJJYV5",
+      "company": "name:pmet resources"
     },
     {
-      "name": "LIONTOWN LTD",
-      "ticker": "LTR AU",
+      "name": "SIGMA LITHIUM CORP",
+      "ticker": "SGML",
       "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "B1J89V5",
-      "company": "name:liontown@australia"
+      "weight": 0.0013,
+      "sedol": "BNM4ZD8",
+      "company": "cusip:826599102"
     },
     {
-      "name": "CORE LITHIUM LTD",
-      "ticker": "CXO AU",
+      "name": "STANDARD LITHIUM LTD",
+      "ticker": "SLI CN",
       "asset_type": "Equity",
-      "weight": 0.0025,
-      "sedol": "B4XFS83",
-      "company": "name:core lithium"
+      "weight": 0.0013,
+      "sedol": "BDSFRL7",
+      "company": "cusip:853606101"
     },
     {
-      "name": "LITHIUM ARGENTINA AG",
-      "ticker": "LAR CN",
+      "name": "IONEER LTD",
+      "ticker": "INR AU",
       "asset_type": "Equity",
-      "weight": 0.0025,
-      "sedol": "BS891B2",
-      "company": "cusip:H5012F103"
-    },
-    {
-      "name": "LITHIUM AMERICAS CORP",
-      "ticker": "LAC CN",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "BRBS357",
-      "company": "cusip:53681J103"
-    },
-    {
-      "name": "ELEVRA LITHIUM LTD",
-      "ticker": "ELV AU",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "BVBM1M0",
-      "company": "cusip:805700101"
-    },
-    {
-      "name": "ERAMET",
-      "ticker": "ERA FP",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "sedol": "4017017",
-      "company": "name:eramet"
+      "weight": 0.0007,
+      "sedol": "BGYBHZ4",
+      "company": "cusip:46211L101"
     },
     {
       "name": "RIO TINTO PLC-SPON ADR",
       "ticker": "RIO",
       "asset_type": "Equity",
-      "weight": 0.1984,
+      "weight": 0.1994,
       "sedol": "2740434",
       "company": "name:rio tinto"
     },
@@ -156,7 +92,7 @@
       "name": "ALBEMARLE CORP",
       "ticker": "ALB",
       "asset_type": "Equity",
-      "weight": 0.0518,
+      "weight": 0.0523,
       "sedol": "2046853",
       "company": "cusip:012653101"
     },
@@ -164,7 +100,7 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.0494,
+      "weight": 0.0513,
       "sedol": "B616C79",
       "company": "cusip:88160R101"
     },
@@ -172,55 +108,55 @@
       "name": "NAURA TECHNOLOGY GROUP CO-A",
       "ticker": "002371 C2",
       "asset_type": "Equity",
-      "weight": 0.0428,
+      "weight": 0.0411,
       "sedol": "BD5LYF1",
       "company": "name:naura technology group"
-    },
-    {
-      "name": "SAMSUNG SDI CO LTD",
-      "ticker": "006400 KS",
-      "asset_type": "Equity",
-      "weight": 0.0414,
-      "sedol": "6771645",
-      "company": "cusip:Y74866107"
-    },
-    {
-      "name": "LG ENERGY SOLUTION",
-      "ticker": "373220 KS",
-      "asset_type": "Equity",
-      "weight": 0.0411,
-      "sedol": "BNSP8W5",
-      "company": "name:lg energy solution@south korea"
     },
     {
       "name": "ZHEJIANG HUAYOU COBALT CO -A",
       "ticker": "603799 C1",
       "asset_type": "Equity",
-      "weight": 0.0409,
+      "weight": 0.0402,
       "sedol": "BFF5BV2",
       "company": "name:zhejiang huayou cobalt"
     },
     {
-      "name": "TDK CORP",
-      "ticker": "6762 JP",
+      "name": "LG ENERGY SOLUTION",
+      "ticker": "373220 KS",
       "asset_type": "Equity",
-      "weight": 0.0402,
-      "sedol": "6869302",
-      "company": "name:tdk"
+      "weight": 0.0401,
+      "sedol": "BNSP8W5",
+      "company": "name:lg energy solution@south korea"
     },
     {
       "name": "EVE ENERGY CO LTD-A",
       "ticker": "300014 C2",
       "asset_type": "Equity",
-      "weight": 0.0399,
+      "weight": 0.0401,
       "sedol": "BD5C7G6",
       "company": "name:eve energy"
+    },
+    {
+      "name": "TDK CORP",
+      "ticker": "6762 JP",
+      "asset_type": "Equity",
+      "weight": 0.0396,
+      "sedol": "6869302",
+      "company": "name:tdk"
+    },
+    {
+      "name": "SAMSUNG SDI CO LTD",
+      "ticker": "006400 KS",
+      "asset_type": "Equity",
+      "weight": 0.0384,
+      "sedol": "6771645",
+      "company": "cusip:Y74866107"
     },
     {
       "name": "QUIMICA Y MINERA CHIL-SP ADR",
       "ticker": "SQM",
       "asset_type": "Equity",
-      "weight": 0.0377,
+      "weight": 0.0374,
       "sedol": "2771122",
       "company": "cusip:833635105"
     },
@@ -228,7 +164,7 @@
       "name": "BYD CO LTD-H",
       "ticker": "1211 HK",
       "asset_type": "Equity",
-      "weight": 0.0351,
+      "weight": 0.0354,
       "sedol": "6536651",
       "company": "cusip:Y1023R104"
     },
@@ -244,7 +180,7 @@
       "name": "PANASONIC HOLDINGS CORPORATION",
       "ticker": "6752 JP",
       "asset_type": "Equity",
-      "weight": 0.034,
+      "weight": 0.0336,
       "sedol": "6572707",
       "company": "cusip:J6354Y104"
     },
@@ -252,7 +188,7 @@
       "name": "GANFENG LITHIUM GROUP CO L-A",
       "ticker": "002460 C2",
       "asset_type": "Equity",
-      "weight": 0.028,
+      "weight": 0.0279,
       "sedol": "BD5CB19",
       "company": "name:ganfeng lithium group@china"
     },
@@ -260,15 +196,31 @@
       "name": "PLS GROUP LTD",
       "ticker": "PLS AU",
       "asset_type": "Equity",
-      "weight": 0.0263,
+      "weight": 0.0279,
       "sedol": "B2368L5",
       "company": "name:pls group@australia"
+    },
+    {
+      "name": "MINERAL RESOURCES LTD",
+      "ticker": "MIN AU",
+      "asset_type": "Equity",
+      "weight": 0.0268,
+      "sedol": "B17ZL56",
+      "company": "name:mineral resources"
+    },
+    {
+      "name": "WUXI LEAD INTELLIGENT EQUI-A",
+      "ticker": "300450 C2",
+      "asset_type": "Equity",
+      "weight": 0.0259,
+      "sedol": "BD6QWJ5",
+      "company": "name:wuxi lead intelligent equi"
     },
     {
       "name": "ENERSYS",
       "ticker": "ENS",
       "asset_type": "Equity",
-      "weight": 0.0259,
+      "weight": 0.0253,
       "sedol": "B020GQ5",
       "company": "cusip:29275Y102"
     },
@@ -276,31 +228,15 @@
       "name": "TIANQI LITHIUM CORP-A",
       "ticker": "002466 C2",
       "asset_type": "Equity",
-      "weight": 0.0255,
+      "weight": 0.0252,
       "sedol": "BD5CKH8",
       "company": "name:tianqi lithium"
-    },
-    {
-      "name": "WUXI LEAD INTELLIGENT EQUI-A",
-      "ticker": "300450 C2",
-      "asset_type": "Equity",
-      "weight": 0.0252,
-      "sedol": "BD6QWJ5",
-      "company": "name:wuxi lead intelligent equi"
-    },
-    {
-      "name": "MINERAL RESOURCES LTD",
-      "ticker": "MIN AU",
-      "asset_type": "Equity",
-      "weight": 0.0249,
-      "sedol": "B17ZL56",
-      "company": "name:mineral resources@australia"
     },
     {
       "name": "GUANGZHOU TINCI MATERIALS -A",
       "ticker": "002709 C2",
       "asset_type": "Equity",
-      "weight": 0.0246,
+      "weight": 0.0244,
       "sedol": "BD5LR63",
       "company": "name:guangzhou tinci materials"
     },
@@ -308,7 +244,7 @@
       "name": "ECOPRO BM CO LTD",
       "ticker": "247540 KS",
       "asset_type": "Equity",
-      "weight": 0.023,
+      "weight": 0.0223,
       "sedol": "BJ321P7",
       "company": "name:ecopro bm"
     },
@@ -316,7 +252,7 @@
       "name": "YUNNAN ENERGY NEW MATERIAL-A",
       "ticker": "002812 C2",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0176,
       "sedol": "BFCCR30",
       "company": "name:yunnan energy new material"
     },
@@ -324,7 +260,7 @@
       "name": "SUNWODA ELECTRONIC CO LTD-A",
       "ticker": "300207 C2",
       "asset_type": "Equity",
-      "weight": 0.0166,
+      "weight": 0.0164,
       "sedol": "BD5CCV6",
       "company": "name:sunwoda electronic"
     },
@@ -332,7 +268,7 @@
       "name": "SINOMINE RESOURCE GROUP CO-A",
       "ticker": "002738 C2",
       "asset_type": "Equity",
-      "weight": 0.0162,
+      "weight": 0.0158,
       "sedol": "BNR4M32",
       "company": "name:sinomine resource group"
     },
@@ -340,7 +276,7 @@
       "name": "SHANGHAI PUTAILAI NEW ENERGY",
       "ticker": "603659 C1",
       "asset_type": "Equity",
-      "weight": 0.0136,
+      "weight": 0.0139,
       "sedol": "BF2DZJ5",
       "company": "name:shanghai putailai new energy"
     },
@@ -348,7 +284,7 @@
       "name": "IGO LTD",
       "ticker": "IGO AU",
       "asset_type": "Equity",
-      "weight": 0.0114,
+      "weight": 0.0119,
       "sedol": "6439567",
       "company": "name:igo@australia"
     },
@@ -356,9 +292,73 @@
       "name": "L&F CO LTD",
       "ticker": "066970 KS",
       "asset_type": "Equity",
-      "weight": 0.0089,
+      "weight": 0.0085,
       "sedol": "6578608",
       "company": "name:l"
+    },
+    {
+      "name": "AMG CRITICAL MATERIALS N.V.",
+      "ticker": "AMG NA",
+      "asset_type": "Equity",
+      "weight": 0.0043,
+      "sedol": "B1Z95S1",
+      "company": "name:amg critical materials"
+    },
+    {
+      "name": "LIONTOWN LTD",
+      "ticker": "LTR AU",
+      "asset_type": "Equity",
+      "weight": 0.0042,
+      "sedol": "B1J89V5",
+      "company": "name:liontown@australia"
+    },
+    {
+      "name": "CORE LITHIUM LTD",
+      "ticker": "CXO AU",
+      "asset_type": "Equity",
+      "weight": 0.0027,
+      "sedol": "B4XFS83",
+      "company": "name:core lithium"
+    },
+    {
+      "name": "LITHIUM ARGENTINA AG",
+      "ticker": "LAR CN",
+      "asset_type": "Equity",
+      "weight": 0.0025,
+      "sedol": "BS891B2",
+      "company": "cusip:H5012F103"
+    },
+    {
+      "name": "LITHIUM AMERICAS CORP",
+      "ticker": "LAC CN",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "BRBS357",
+      "company": "cusip:53681J103"
+    },
+    {
+      "name": "ELEVRA LITHIUM LTD",
+      "ticker": "ELV AU",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "sedol": "BVBM1M0",
+      "company": "cusip:805700101"
+    },
+    {
+      "name": "ERAMET",
+      "ticker": "ERA FP",
+      "asset_type": "Equity",
+      "weight": 0.0019,
+      "sedol": "4017017",
+      "company": "name:eramet"
+    },
+    {
+      "name": "VULCAN ENERGY RESOURCES LTD",
+      "ticker": "VUL AU",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BKYBH63",
+      "company": "name:vulcan energy resources"
     }
   ]
 }

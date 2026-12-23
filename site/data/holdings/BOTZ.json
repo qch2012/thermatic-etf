@@ -1,25 +1,71 @@
 {
   "ticker": "BOTZ",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:22.730168+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T02:52:49.782085+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "CIDI INC-H",
-      "ticker": "3881 HK",
+      "name": "EHANG HOLDINGS LTD-SPS ADR",
+      "ticker": "EH",
       "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BNBVJL6",
-      "company": "name:cidi"
+      "weight": 0.0004,
+      "sedol": "BJBYDW6",
+      "company": "name:ehang holdings ltd sps"
     },
     {
-      "name": "YIJIAHE TECHNOLOGY CO LTD-A",
-      "ticker": "603666 C1",
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0004,
+      "company": null
+    },
+    {
+      "name": "CYBERDYNE INC",
+      "ticker": "7779 JP",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BK0S445",
+      "company": "name:cyberdyne"
+    },
+    {
+      "name": "RICHTECH ROBOTICS INC-CL B",
+      "ticker": "RR",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BNV0DF5",
+      "company": "cusip:765504105"
+    },
+    {
+      "name": "SHANGHAI MICROPORT MEDBOT-H",
+      "ticker": "2252 HK",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BMX6SZ9",
+      "company": "name:shanghai microport medbot"
+    },
+    {
+      "name": "MINIEYE TECHNOLOGY CO LTD-H",
+      "ticker": "2431 HK",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "sedol": "BMYRRN2",
+      "company": "name:minieye technology"
+    },
+    {
+      "name": "JAPANESE YEN",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0,
+      "company": null
+    },
+    {
+      "name": "YUIL ROBOTICS CO LTD",
+      "ticker": "388720 KS",
       "asset_type": "Equity",
       "weight": 0.0015,
-      "sedol": "BFYX634",
-      "company": "name:yijiahe technology"
+      "sedol": "BPJGTG2",
+      "company": "name:yuil robotics@south korea"
     },
     {
       "name": "ROBOSTAR CO LTD",
@@ -30,12 +76,12 @@
       "company": "name:robostar"
     },
     {
-      "name": "TINAVI MEDICAL TECHNOLOGIE-A",
-      "ticker": "688277 C1",
+      "name": "YIJIAHE TECHNOLOGY CO LTD-A",
+      "ticker": "603666 C1",
       "asset_type": "Equity",
       "weight": 0.0013,
-      "sedol": "BNHPMQ8",
-      "company": "name:tinavi medical technologie"
+      "sedol": "BFYX634",
+      "company": "name:yijiahe technology@china"
     },
     {
       "name": "NOVANTA INC",
@@ -46,28 +92,28 @@
       "company": "cusip:67000B104"
     },
     {
+      "name": "TINAVI MEDICAL TECHNOLOGIE-A",
+      "ticker": "688277 C1",
+      "asset_type": "Equity",
+      "weight": 0.0012,
+      "sedol": "BNHPMQ8",
+      "company": "name:tinavi medical technologie"
+    },
+    {
+      "name": "CIDI INC-H",
+      "ticker": "3881 HK",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "BNBVJL6",
+      "company": "name:cidi"
+    },
+    {
       "name": "GUANGDONG HUAYAN ROBOTICS -H",
       "ticker": "1021 HK",
       "asset_type": "Equity",
-      "weight": 0.0012,
+      "weight": 0.0011,
       "sedol": "BTG0Q53",
       "company": "name:guangdong huayan robotics"
-    },
-    {
-      "name": "ZHEJIANG GALAXIS TECHNOLO-H",
-      "ticker": "2729 HK",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BVQYSG4",
-      "company": "name:zhejiang galaxis technolo"
-    },
-    {
-      "name": "NEUROMEKA CO LTD",
-      "ticker": "348340 KS",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BMYY830",
-      "company": "name:neuromeka"
     },
     {
       "name": "THK CO LTD",
@@ -78,10 +124,26 @@
       "company": "isin:JP3539250005"
     },
     {
+      "name": "NEUROMEKA CO LTD",
+      "ticker": "348340 KS",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BMYY830",
+      "company": "name:neuromeka"
+    },
+    {
+      "name": "ZHEJIANG GALAXIS TECHNOLO-H",
+      "ticker": "2729 HK",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BVQYSG4",
+      "company": "name:zhejiang galaxis technolo"
+    },
+    {
       "name": "KODIAK AI INC",
       "ticker": "KDK",
       "asset_type": "Equity",
-      "weight": 0.0009,
+      "weight": 0.0008,
       "sedol": "BVBFG46",
       "company": "cusip:500081104"
     },
@@ -102,66 +164,276 @@
       "company": "cusip:81758H106"
     },
     {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0004,
-      "company": null
-    },
-    {
-      "name": "CYBERDYNE INC",
-      "ticker": "7779 JP",
+      "name": "INTUITIVE SURGICAL INC",
+      "ticker": "ISRG",
       "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BK0S445",
-      "company": "name:cyberdyne"
+      "weight": 0.1027,
+      "sedol": "2871301",
+      "company": "cusip:46120E602"
     },
     {
-      "name": "SHANGHAI MICROPORT MEDBOT-H",
-      "ticker": "2252 HK",
+      "name": "FANUC CORP",
+      "ticker": "6954 JP",
       "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BMX6SZ9",
-      "company": "name:shanghai microport medbot"
+      "weight": 0.0934,
+      "sedol": "6356934",
+      "company": "cusip:J13440102"
     },
     {
-      "name": "EHANG HOLDINGS LTD-SPS ADR",
-      "ticker": "EH",
+      "name": "KEYENCE CORP",
+      "ticker": "6861 JP",
       "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BJBYDW6",
-      "company": "cusip:26853E102"
+      "weight": 0.0869,
+      "sedol": "6490995",
+      "company": "cusip:J32491102"
     },
     {
-      "name": "RICHTECH ROBOTICS INC-CL B",
-      "ticker": "RR",
+      "name": "ABB LTD-REG",
+      "ticker": "ABBN SW",
       "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BNV0DF5",
-      "company": "cusip:765504105"
+      "weight": 0.0744,
+      "sedol": "7108899",
+      "company": "cusip:000375204"
     },
     {
-      "name": "MINIEYE TECHNOLOGY CO LTD-H",
-      "ticker": "2431 HK",
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BMYRRN2",
-      "company": "name:minieye technology"
+      "weight": 0.0532,
+      "sedol": "2379504",
+      "company": "cusip:67066G104"
     },
     {
-      "name": "JAPANESE YEN",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0,
-      "company": null
+      "name": "SMC CORP",
+      "ticker": "6273 JP",
+      "asset_type": "Equity",
+      "weight": 0.0481,
+      "sedol": "6763965",
+      "company": "name:smc"
+    },
+    {
+      "name": "DAIFUKU CO LTD",
+      "ticker": "6383 JP",
+      "asset_type": "Equity",
+      "weight": 0.0317,
+      "sedol": "6250025",
+      "company": "cusip:J08988107"
+    },
+    {
+      "name": "SHENZHEN INOVANCE TECHNOLO-A",
+      "ticker": "300124 C2",
+      "asset_type": "Equity",
+      "weight": 0.0314,
+      "sedol": "BD5CMN8",
+      "company": "isin:CNE100000V46"
+    },
+    {
+      "name": "TESLA INC",
+      "ticker": "TSLA",
+      "asset_type": "Equity",
+      "weight": 0.0243,
+      "sedol": "B616C79",
+      "company": "cusip:88160R101"
+    },
+    {
+      "name": "COGNEX CORP",
+      "ticker": "CGNX",
+      "asset_type": "Equity",
+      "weight": 0.0233,
+      "sedol": "2208288",
+      "company": "cusip:192422103"
+    },
+    {
+      "name": "RAINBOW ROBOTICS",
+      "ticker": "277810 KS",
+      "asset_type": "Equity",
+      "weight": 0.0216,
+      "sedol": "BM9Q3J2",
+      "company": "cusip:Y7S740108"
+    },
+    {
+      "name": "YASKAWA ELECTRIC CORP",
+      "ticker": "6506 JP",
+      "asset_type": "Equity",
+      "weight": 0.0205,
+      "sedol": "6986041",
+      "company": "cusip:J9690T102"
+    },
+    {
+      "name": "DEERE & CO",
+      "ticker": "DE",
+      "asset_type": "Equity",
+      "weight": 0.0199,
+      "sedol": "2261203",
+      "company": "cusip:244199105"
+    },
+    {
+      "name": "ALPHABET INC-CL A",
+      "ticker": "GOOGL",
+      "asset_type": "Equity",
+      "weight": 0.019,
+      "sedol": "BYVY8G0",
+      "company": "cusip:02079K107"
+    },
+    {
+      "name": "HORIZON ROBOTICS INC",
+      "ticker": "9660 HK",
+      "asset_type": "Equity",
+      "weight": 0.0183,
+      "sedol": "BS5YNY7",
+      "company": "cusip:G4602S105"
+    },
+    {
+      "name": "OMRON CORP",
+      "ticker": "6645 JP",
+      "asset_type": "Equity",
+      "weight": 0.018,
+      "sedol": "6659428",
+      "company": "cusip:J61374120"
+    },
+    {
+      "name": "AURORA INNOVATION INC",
+      "ticker": "AUR",
+      "asset_type": "Equity",
+      "weight": 0.0174,
+      "sedol": "BMF0P92",
+      "company": "cusip:051774107"
+    },
+    {
+      "name": "AUTOSTORE HOLDINGS LTD",
+      "ticker": "AUTO NO",
+      "asset_type": "Equity",
+      "weight": 0.0173,
+      "sedol": "BN49G27",
+      "company": "cusip:G0670A109"
+    },
+    {
+      "name": "XIAOMI CORP-CLASS B",
+      "ticker": "1810 HK",
+      "asset_type": "Equity",
+      "weight": 0.0165,
+      "sedol": "BG0ZMJ9",
+      "company": "cusip:G9830T106"
+    },
+    {
+      "name": "LEADER HARMONIOUS DRIVE SY-A",
+      "ticker": "688017 C1",
+      "asset_type": "Equity",
+      "weight": 0.0126,
+      "sedol": "BMGJQ17",
+      "company": "isin:CNE1000043F9"
+    },
+    {
+      "name": "SYMBOTIC INC",
+      "ticker": "SYM",
+      "asset_type": "Equity",
+      "weight": 0.0125,
+      "sedol": "BPG82M8",
+      "company": "cusip:87151X101"
+    },
+    {
+      "name": "HIWIN TECHNOLOGIES CORP",
+      "ticker": "2049 TT",
+      "asset_type": "Equity",
+      "weight": 0.0124,
+      "sedol": "B1YMYT5",
+      "company": "cusip:Y3226A102"
+    },
+    {
+      "name": "UBTECH ROBOTICS CORP LTD-H",
+      "ticker": "9880 HK",
+      "asset_type": "Equity",
+      "weight": 0.0122,
+      "sedol": "BR4VSK3",
+      "company": "cusip:Y901ER107"
+    },
+    {
+      "name": "TECAN GROUP AG-REG",
+      "ticker": "TECN SW",
+      "asset_type": "Equity",
+      "weight": 0.0113,
+      "sedol": "7110902",
+      "company": "name:tecan group ag reg"
+    },
+    {
+      "name": "ROCKWELL AUTOMATION INC",
+      "ticker": "ROK",
+      "asset_type": "Equity",
+      "weight": 0.0109,
+      "sedol": "2754060",
+      "company": "cusip:773903109"
+    },
+    {
+      "name": "HARMONIC DRIVE SYSTEMS INC",
+      "ticker": "6324 JP",
+      "asset_type": "Equity",
+      "weight": 0.0107,
+      "sedol": "6108179",
+      "company": "cusip:J1886F103"
+    },
+    {
+      "name": "BEIJING ROBOROCK TECHNOLOG-A",
+      "ticker": "688169 C1",
+      "asset_type": "Equity",
+      "weight": 0.0101,
+      "sedol": "BNR4NT5",
+      "company": "name:beijing roborock technolog"
+    },
+    {
+      "name": "FUJI CORP/AICHI",
+      "ticker": "6134 JP",
+      "asset_type": "Equity",
+      "weight": 0.0092,
+      "sedol": "6356592",
+      "company": "name:fuji corp aichi"
+    },
+    {
+      "name": "ROBOTECHNIK INTELLIGENT TE-A",
+      "ticker": "300757 C2",
+      "asset_type": "Equity",
+      "weight": 0.0083,
+      "sedol": "BNHPGJ9",
+      "company": "name:robotechnik intelligent te"
+    },
+    {
+      "name": "ROBOTIS CO LTD",
+      "ticker": "108490 KS",
+      "asset_type": "Equity",
+      "weight": 0.0082,
+      "sedol": "BGR7CR6",
+      "company": "isin:KR7108490004"
+    },
+    {
+      "name": "DOOSAN ROBOTICS INC",
+      "ticker": "454910 KS",
+      "asset_type": "Equity",
+      "weight": 0.0079,
+      "sedol": "BN4P528",
+      "company": "name:doosan robotics"
+    },
+    {
+      "name": "ECOVACS ROBOTICS CO LTD-A",
+      "ticker": "603486 C1",
+      "asset_type": "Equity",
+      "weight": 0.0076,
+      "sedol": "BDFWW61",
+      "company": "name:ecovacs robotics@china"
     },
     {
       "name": "EXAIL TECHNOLOGIES",
       "ticker": "EXA FP",
       "asset_type": "Equity",
-      "weight": 0.0068,
+      "weight": 0.0067,
       "sedol": "B06BGH5",
       "company": "cusip:F4606F100"
+    },
+    {
+      "name": "HESAI GROUP",
+      "ticker": "HSAI",
+      "asset_type": "Equity",
+      "weight": 0.0064,
+      "sedol": "BMWS7Y8",
+      "company": "cusip:428050108"
     },
     {
       "name": "OUSTER INC",
@@ -172,38 +444,6 @@
       "company": "cusip:68989M202"
     },
     {
-      "name": "HESAI GROUP",
-      "ticker": "HSAI",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "sedol": "BMWS7Y8",
-      "company": "cusip:428050108"
-    },
-    {
-      "name": "SPG CO LTD",
-      "ticker": "058610 KS",
-      "asset_type": "Equity",
-      "weight": 0.0053,
-      "sedol": "6541945",
-      "company": "name:spg"
-    },
-    {
-      "name": "ESTUN AUTOMATION CO LTD-A",
-      "ticker": "002747 C2",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "BFCCQJ9",
-      "company": "name:estun automation"
-    },
-    {
-      "name": "ATS CORP",
-      "ticker": "ATS CN",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "BP8JT73",
-      "company": "cusip:00217Y104"
-    },
-    {
       "name": "AVIC CHENGDU UAS CO LTD-A",
       "ticker": "688297 C1",
       "asset_type": "Equity",
@@ -212,12 +452,28 @@
       "company": "name:avic chengdu uas"
     },
     {
-      "name": "SIASUN ROBOT & AUTOMATION-A",
-      "ticker": "300024 C2",
+      "name": "ATS CORP",
+      "ticker": "ATS CN",
       "asset_type": "Equity",
-      "weight": 0.0048,
-      "sedol": "BD5CNQ8",
-      "company": "name:siasun robot automation"
+      "weight": 0.005,
+      "sedol": "BP8JT73",
+      "company": "cusip:00217Y104"
+    },
+    {
+      "name": "ESTUN AUTOMATION CO LTD-A",
+      "ticker": "002747 C2",
+      "asset_type": "Equity",
+      "weight": 0.005,
+      "sedol": "BFCCQJ9",
+      "company": "name:estun automation@china"
+    },
+    {
+      "name": "SPG CO LTD",
+      "ticker": "058610 KS",
+      "asset_type": "Equity",
+      "weight": 0.005,
+      "sedol": "6541945",
+      "company": "name:spg"
     },
     {
       "name": "PROCEPT BIOROBOTICS CORP",
@@ -226,6 +482,14 @@
       "weight": 0.0048,
       "sedol": "BMYRFV6",
       "company": "cusip:74276L105"
+    },
+    {
+      "name": "SIASUN ROBOT & AUTOMATION-A",
+      "ticker": "300024 C2",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "sedol": "BD5CNQ8",
+      "company": "name:siasun robot automation"
     },
     {
       "name": "BAIDU INC - SPON ADR",
@@ -247,7 +511,7 @@
       "name": "OPT MACHINE VISION TECH CO-A",
       "ticker": "688686 C1",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.004,
       "sedol": "BNHPPC5",
       "company": "name:opt machine vision tech"
     },
@@ -255,7 +519,7 @@
       "name": "ALLIENT INC",
       "ticker": "ALNT",
       "asset_type": "Equity",
-      "weight": 0.0041,
+      "weight": 0.0038,
       "sedol": "2414717",
       "company": "cusip:019330109"
     },
@@ -263,9 +527,17 @@
       "name": "MIRLE AUTOMATION CORP",
       "ticker": "2464 TT",
       "asset_type": "Equity",
-      "weight": 0.0035,
+      "weight": 0.0037,
       "sedol": "6140999",
       "company": "cusip:Y6076J107"
+    },
+    {
+      "name": "AEVEX CORP-CL A",
+      "ticker": "AVEX",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BVPKF40",
+      "company": "cusip:00835T107"
     },
     {
       "name": "SHENZHEN EDGE MEDICAL CO -H",
@@ -284,12 +556,12 @@
       "company": "cusip:732908108"
     },
     {
-      "name": "AEVEX CORP-CL A",
-      "ticker": "AVEX",
+      "name": "WERIDE INC-ADR",
+      "ticker": "WRD",
       "asset_type": "Equity",
-      "weight": 0.0029,
-      "sedol": "BVPKF40",
-      "company": "cusip:00835T107"
+      "weight": 0.0028,
+      "sedol": "BMYDW80",
+      "company": "cusip:950915108"
     },
     {
       "name": "NINGBO ZHONGDA LEADER INTE-A",
@@ -303,17 +575,9 @@
       "name": "SHENZHEN DOBOT CORP LTD-H",
       "ticker": "2432 HK",
       "asset_type": "Equity",
-      "weight": 0.0027,
+      "weight": 0.0025,
       "sedol": "BTDQ4G1",
       "company": "name:shenzhen dobot"
-    },
-    {
-      "name": "WERIDE INC-ADR",
-      "ticker": "WRD",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BMYDW80",
-      "company": "cusip:950915108"
     },
     {
       "name": "ROBOSENSE TECHNOLOGY CO LTD",
@@ -324,11 +588,12 @@
       "company": "name:robosense technology@china"
     },
     {
-      "name": "NASDAQ 100 E-MINI MAR27",
-      "ticker": "NQH7 Index",
-      "asset_type": "Other",
+      "name": "KINCO AUTOMATION SHANGHAI-A",
+      "ticker": "688160 C1",
+      "asset_type": "Equity",
       "weight": 0.0024,
-      "company": null
+      "sedol": "BPDWRF1",
+      "company": "name:kinco automation shanghai"
     },
     {
       "name": "MOOG INC-CLASS A",
@@ -339,12 +604,19 @@
       "company": "cusip:615394202"
     },
     {
-      "name": "KINCO AUTOMATION SHANGHAI-A",
-      "ticker": "688160 C1",
+      "name": "NASDAQ 100 E-MINI MAR27",
+      "ticker": "NQH7 Index",
+      "asset_type": "Other",
+      "weight": 0.0023,
+      "company": null
+    },
+    {
+      "name": "TECHMAN ROBOT INC",
+      "ticker": "4585 TT",
       "asset_type": "Equity",
       "weight": 0.0023,
-      "sedol": "BPDWRF1",
-      "company": "name:kinco automation shanghai"
+      "sedol": "BP2DZD9",
+      "company": "name:techman robot"
     },
     {
       "name": "BEIJING GEEKPLUS TECHNOLOG-H",
@@ -355,323 +627,51 @@
       "company": "name:beijing geekplus technolog"
     },
     {
-      "name": "TECHMAN ROBOT INC",
-      "ticker": "4585 TT",
+      "name": "TERRA DRONE CORP",
+      "ticker": "278A JP",
       "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "BP2DZD9",
-      "company": "name:techman robot"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0021,
-      "company": null
+      "weight": 0.0022,
+      "sedol": "BM9VKF2",
+      "company": "name:terra drone"
     },
     {
       "name": "HIRATA CORP",
       "ticker": "6258 JP",
       "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "B1GZ9S6",
-      "company": "name:hirata"
-    },
-    {
-      "name": "TERRA DRONE CORP",
-      "ticker": "278A JP",
-      "asset_type": "Equity",
       "weight": 0.002,
-      "sedol": "BM9VKF2",
-      "company": "name:terra drone"
+      "sedol": "B1GZ9S6",
+      "company": "name:hirata@japan"
     },
     {
-      "name": "EFORT INTELLIGENT ROBOT CO-A",
-      "ticker": "688165 C1",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "BPDWRG2",
-      "company": "name:efort intelligent robot"
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.002,
+      "company": null
     },
     {
       "name": "XPENG INC - ADR",
       "ticker": "XPEV",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0019,
       "sedol": "BMXR2T4",
       "company": "cusip:98422D105"
+    },
+    {
+      "name": "EFORT INTELLIGENT ROBOT CO-A",
+      "ticker": "688165 C1",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "sedol": "BPDWRG2",
+      "company": "name:efort intelligent robot@china"
     },
     {
       "name": "UNUSUAL MACHINES INC /US",
       "ticker": "UMAC",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0017,
       "sedol": "BQXNTY4",
       "company": "cusip:91532F102"
-    },
-    {
-      "name": "YUIL ROBOTICS CO LTD",
-      "ticker": "388720 KS",
-      "asset_type": "Equity",
-      "weight": 0.0016,
-      "sedol": "BPJGTG2",
-      "company": "name:yuil robotics"
-    },
-    {
-      "name": "INTUITIVE SURGICAL INC",
-      "ticker": "ISRG",
-      "asset_type": "Equity",
-      "weight": 0.1002,
-      "sedol": "2871301",
-      "company": "cusip:46120E602"
-    },
-    {
-      "name": "FANUC CORP",
-      "ticker": "6954 JP",
-      "asset_type": "Equity",
-      "weight": 0.089,
-      "sedol": "6356934",
-      "company": "cusip:J13440102"
-    },
-    {
-      "name": "KEYENCE CORP",
-      "ticker": "6861 JP",
-      "asset_type": "Equity",
-      "weight": 0.0864,
-      "sedol": "6490995",
-      "company": "cusip:J32491102"
-    },
-    {
-      "name": "ABB LTD-REG",
-      "ticker": "ABBN SW",
-      "asset_type": "Equity",
-      "weight": 0.0751,
-      "sedol": "7108899",
-      "company": "cusip:000375204"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0558,
-      "sedol": "2379504",
-      "company": "cusip:67066G104"
-    },
-    {
-      "name": "SMC CORP",
-      "ticker": "6273 JP",
-      "asset_type": "Equity",
-      "weight": 0.0491,
-      "sedol": "6763965",
-      "company": "name:smc"
-    },
-    {
-      "name": "DAIFUKU CO LTD",
-      "ticker": "6383 JP",
-      "asset_type": "Equity",
-      "weight": 0.0321,
-      "sedol": "6250025",
-      "company": "cusip:J08988107"
-    },
-    {
-      "name": "SHENZHEN INOVANCE TECHNOLO-A",
-      "ticker": "300124 C2",
-      "asset_type": "Equity",
-      "weight": 0.0317,
-      "sedol": "BD5CMN8",
-      "company": "isin:CNE100000V46"
-    },
-    {
-      "name": "COGNEX CORP",
-      "ticker": "CGNX",
-      "asset_type": "Equity",
-      "weight": 0.0242,
-      "sedol": "2208288",
-      "company": "cusip:192422103"
-    },
-    {
-      "name": "TESLA INC",
-      "ticker": "TSLA",
-      "asset_type": "Equity",
-      "weight": 0.0239,
-      "sedol": "B616C79",
-      "company": "cusip:88160R101"
-    },
-    {
-      "name": "RAINBOW ROBOTICS",
-      "ticker": "277810 KS",
-      "asset_type": "Equity",
-      "weight": 0.0233,
-      "sedol": "BM9Q3J2",
-      "company": "cusip:Y7S740108"
-    },
-    {
-      "name": "DEERE & CO",
-      "ticker": "DE",
-      "asset_type": "Equity",
-      "weight": 0.0199,
-      "sedol": "2261203",
-      "company": "cusip:244199105"
-    },
-    {
-      "name": "YASKAWA ELECTRIC CORP",
-      "ticker": "6506 JP",
-      "asset_type": "Equity",
-      "weight": 0.0196,
-      "sedol": "6986041",
-      "company": "cusip:J9690T102"
-    },
-    {
-      "name": "ALPHABET INC-CL A",
-      "ticker": "GOOGL",
-      "asset_type": "Equity",
-      "weight": 0.0188,
-      "sedol": "BYVY8G0",
-      "company": "cusip:02079K107"
-    },
-    {
-      "name": "OMRON CORP",
-      "ticker": "6645 JP",
-      "asset_type": "Equity",
-      "weight": 0.0186,
-      "sedol": "6659428",
-      "company": "cusip:J61374120"
-    },
-    {
-      "name": "HORIZON ROBOTICS INC",
-      "ticker": "9660 HK",
-      "asset_type": "Equity",
-      "weight": 0.0183,
-      "sedol": "BS5YNY7",
-      "company": "cusip:G4602S105"
-    },
-    {
-      "name": "AUTOSTORE HOLDINGS LTD",
-      "ticker": "AUTO NO",
-      "asset_type": "Equity",
-      "weight": 0.0172,
-      "sedol": "BN49G27",
-      "company": "cusip:G0670A109"
-    },
-    {
-      "name": "AURORA INNOVATION INC",
-      "ticker": "AUR",
-      "asset_type": "Equity",
-      "weight": 0.0168,
-      "sedol": "BMF0P92",
-      "company": "cusip:051774107"
-    },
-    {
-      "name": "XIAOMI CORP-CLASS B",
-      "ticker": "1810 HK",
-      "asset_type": "Equity",
-      "weight": 0.0167,
-      "sedol": "BG0ZMJ9",
-      "company": "cusip:G9830T106"
-    },
-    {
-      "name": "LEADER HARMONIOUS DRIVE SY-A",
-      "ticker": "688017 C1",
-      "asset_type": "Equity",
-      "weight": 0.0127,
-      "sedol": "BMGJQ17",
-      "company": "isin:CNE1000043F9"
-    },
-    {
-      "name": "SYMBOTIC INC",
-      "ticker": "SYM",
-      "asset_type": "Equity",
-      "weight": 0.0123,
-      "sedol": "BPG82M8",
-      "company": "cusip:87151X101"
-    },
-    {
-      "name": "UBTECH ROBOTICS CORP LTD-H",
-      "ticker": "9880 HK",
-      "asset_type": "Equity",
-      "weight": 0.0123,
-      "sedol": "BR4VSK3",
-      "company": "cusip:Y901ER107"
-    },
-    {
-      "name": "TECAN GROUP AG-REG",
-      "ticker": "TECN SW",
-      "asset_type": "Equity",
-      "weight": 0.0116,
-      "sedol": "7110902",
-      "company": "name:tecan group ag reg"
-    },
-    {
-      "name": "ROCKWELL AUTOMATION INC",
-      "ticker": "ROK",
-      "asset_type": "Equity",
-      "weight": 0.0109,
-      "sedol": "2754060",
-      "company": "cusip:773903109"
-    },
-    {
-      "name": "BEIJING ROBOROCK TECHNOLOG-A",
-      "ticker": "688169 C1",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "sedol": "BNR4NT5",
-      "company": "name:beijing roborock technolog"
-    },
-    {
-      "name": "HARMONIC DRIVE SYSTEMS INC",
-      "ticker": "6324 JP",
-      "asset_type": "Equity",
-      "weight": 0.0104,
-      "sedol": "6108179",
-      "company": "cusip:J1886F103"
-    },
-    {
-      "name": "HIWIN TECHNOLOGIES CORP",
-      "ticker": "2049 TT",
-      "asset_type": "Equity",
-      "weight": 0.01,
-      "sedol": "B1YMYT5",
-      "company": "cusip:Y3226A102"
-    },
-    {
-      "name": "ROBOTECHNIK INTELLIGENT TE-A",
-      "ticker": "300757 C2",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "sedol": "BNHPGJ9",
-      "company": "name:robotechnik intelligent te"
-    },
-    {
-      "name": "FUJI CORP/AICHI",
-      "ticker": "6134 JP",
-      "asset_type": "Equity",
-      "weight": 0.0096,
-      "sedol": "6356592",
-      "company": "name:fuji corp aichi"
-    },
-    {
-      "name": "ROBOTIS CO LTD",
-      "ticker": "108490 KS",
-      "asset_type": "Equity",
-      "weight": 0.0087,
-      "sedol": "BGR7CR6",
-      "company": "isin:KR7108490004"
-    },
-    {
-      "name": "DOOSAN ROBOTICS INC",
-      "ticker": "454910 KS",
-      "asset_type": "Equity",
-      "weight": 0.008,
-      "sedol": "BN4P528",
-      "company": "name:doosan robotics"
-    },
-    {
-      "name": "ECOVACS ROBOTICS CO LTD-A",
-      "ticker": "603486 C1",
-      "asset_type": "Equity",
-      "weight": 0.0079,
-      "sedol": "BDFWW61",
-      "company": "name:ecovacs robotics"
     }
   ]
 }

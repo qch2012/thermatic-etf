@@ -1,7 +1,7 @@
 {
   "ticker": "DISK",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:37:32.417264+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T02:52:57.938508+00:00",
   "stale": false,
   "source": "https://temaetfs.com/hubfs/Website/Holdings/DISK-holdings-{mdy}.csv",
   "holdings": [
@@ -9,57 +9,57 @@
       "name": "SK HYNIX INC",
       "ticker": "000660 KS",
       "asset_type": "Equity",
-      "weight": 0.1995,
+      "weight": 0.1986,
       "location": "South Korea",
       "company": "cusip:78392B206"
-    },
-    {
-      "name": "MICRON TECHNOLOGY INC",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.1727,
-      "cusip": "595112103",
-      "location": "United States",
-      "company": "cusip:595112103"
     },
     {
       "name": "SAMSUNG ELECTRONICS CO LTD",
       "ticker": "005930 KS",
       "asset_type": "Equity",
-      "weight": 0.1692,
+      "weight": 0.1754,
       "location": "South Korea",
       "company": "cusip:677172009"
+    },
+    {
+      "name": "MICRON TECHNOLOGY INC",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.1712,
+      "cusip": "595112103",
+      "location": "United States",
+      "company": "cusip:595112103"
     },
     {
       "name": "KIOXIA HOLDINGS CORP",
       "ticker": "285A JP",
       "asset_type": "Equity",
-      "weight": 0.0644,
+      "weight": 0.0633,
       "location": "Japan",
       "company": "cusip:J3343A107"
-    },
-    {
-      "name": "CXMT CORP",
-      "ticker": "688825 C1",
-      "asset_type": "Equity",
-      "weight": 0.0493,
-      "location": "China",
-      "company": "isin:CNE100007WP2"
     },
     {
       "name": "WESTERN DIGITAL CORP",
       "ticker": "WDC",
       "asset_type": "Equity",
-      "weight": 0.0493,
+      "weight": 0.049,
       "cusip": "958102105",
       "location": "United States",
       "company": "cusip:958102105"
     },
     {
+      "name": "CXMT CORP",
+      "ticker": "688825 C1",
+      "asset_type": "Equity",
+      "weight": 0.0469,
+      "location": "China",
+      "company": "isin:CNE100007WP2"
+    },
+    {
       "name": "SK SQUARE CO LTD",
       "ticker": "402340 KS",
       "asset_type": "Equity",
-      "weight": 0.0464,
+      "weight": 0.0465,
       "location": "South Korea",
       "company": "name:sk square@south korea"
     },
@@ -67,7 +67,7 @@
       "name": "SEAGATE TECHNOLOGY HOLDINGS PLC",
       "ticker": "STX",
       "asset_type": "Equity",
-      "weight": 0.0461,
+      "weight": 0.0456,
       "cusip": "G7997R103",
       "location": "Ireland",
       "company": "cusip:G7997R103"
@@ -76,7 +76,7 @@
       "name": "AEHR TEST SYSTEMS",
       "ticker": "AEHR",
       "asset_type": "Equity",
-      "weight": 0.0459,
+      "weight": 0.0432,
       "cusip": "00760J108",
       "location": "United States",
       "company": "cusip:00760J108"
@@ -85,7 +85,7 @@
       "name": "NANYA TECHNOLOGY CORP",
       "ticker": "2408 TT",
       "asset_type": "Equity",
-      "weight": 0.0361,
+      "weight": 0.0371,
       "location": "Taiwan",
       "company": "cusip:Y62066108"
     },
@@ -93,10 +93,26 @@
       "name": "SANDISK CORP",
       "ticker": "SNDK",
       "asset_type": "Equity",
-      "weight": 0.0296,
+      "weight": 0.0286,
       "cusip": "80004C200",
       "location": "United States",
       "company": "cusip:80004C200"
+    },
+    {
+      "name": "INNODISK CORP",
+      "ticker": "5289 TT",
+      "asset_type": "Equity",
+      "weight": 0.0183,
+      "location": "Taiwan",
+      "company": "name:innodisk@taiwan"
+    },
+    {
+      "name": "WINBOND ELECTRONICS CORP",
+      "ticker": "2344 TT",
+      "asset_type": "Equity",
+      "weight": 0.0168,
+      "location": "Taiwan",
+      "company": "cusip:Y95873108"
     },
     {
       "name": "BIWIN STORAGE TECHNOLOGY CO LTD",
@@ -107,34 +123,18 @@
       "company": "isin:CNE100005VN3"
     },
     {
-      "name": "INNODISK CORP",
-      "ticker": "5289 TT",
-      "asset_type": "Equity",
-      "weight": 0.0162,
-      "location": "Taiwan",
-      "company": "name:innodisk@taiwan"
-    },
-    {
       "name": "MACRONIX INTERNATIONAL CO LTD",
       "ticker": "2337 TT",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.0164,
       "location": "Taiwan",
       "company": "cusip:Y5369A104"
-    },
-    {
-      "name": "WINBOND ELECTRONICS CORP",
-      "ticker": "2344 TT",
-      "asset_type": "Equity",
-      "weight": 0.0159,
-      "location": "Taiwan",
-      "company": "cusip:Y95873108"
     },
     {
       "name": "SHENZHEN TECHWINSEMI TECHNOLOGY CO LTD",
       "ticker": "001309 C2",
       "asset_type": "Equity",
-      "weight": 0.0094,
+      "weight": 0.0092,
       "location": "China",
       "company": "name:shenzhen techwinsemi technology@china"
     },
@@ -142,14 +142,14 @@
       "name": "CASH & CASH EQUIVALENTS",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0088,
+      "weight": 0.0092,
       "company": null
     },
     {
       "name": "SK HYNIX INC",
       "ticker": "SKHY",
       "asset_type": "Equity",
-      "weight": 0.0084,
+      "weight": 0.0082,
       "cusip": "78392B206",
       "location": "South Korea",
       "company": "cusip:78392B206"

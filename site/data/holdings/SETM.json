@@ -1,7 +1,7 @@
 {
   "ticker": "SETM",
-  "as_of": "2026-12-17",
-  "fetched_at": "2026-12-19T01:38:12.821614+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-23T02:53:33.143754+00:00",
   "stale": false,
   "source": "https://sprottetfs.com/setm-sprott-critical-materials-etf/",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Lynas Rare Earths Ltd.",
       "ticker": "LYC AU",
       "asset_type": "Equity",
-      "weight": 0.0654,
+      "weight": 0.0523,
       "sedol": "6121176",
       "company": "isin:AU000000LYC6"
     },
@@ -17,7 +17,7 @@
       "name": "Cameco Corp.",
       "ticker": "CCJ",
       "asset_type": "Equity",
-      "weight": 0.0533,
+      "weight": 0.0485,
       "sedol": "2158684",
       "company": "cusip:13321L108"
     },
@@ -25,7 +25,7 @@
       "name": "Freeport-McMoRan Inc.",
       "ticker": "FCX",
       "asset_type": "Equity",
-      "weight": 0.0517,
+      "weight": 0.0478,
       "sedol": "2352118",
       "company": "cusip:35671D857"
     },
@@ -33,17 +33,33 @@
       "name": "NAC Kazatomprom JSC",
       "ticker": "KAP LI",
       "asset_type": "Equity",
-      "weight": 0.0454,
+      "weight": 0.044,
       "sedol": "BGXQL36",
       "company": "name:nac kazatomprom jsc"
     },
     {
-      "name": "Teck Resources Ltd.",
-      "ticker": "TECK",
+      "name": "MP Materials Corp.",
+      "ticker": "MP",
       "asset_type": "Equity",
-      "weight": 0.0379,
-      "sedol": "2124533",
-      "company": "cusip:878742204"
+      "weight": 0.0427,
+      "sedol": "BN15Y35",
+      "company": "cusip:553368101"
+    },
+    {
+      "name": "Hecla Mining Co.",
+      "ticker": "HL",
+      "asset_type": "Equity",
+      "weight": 0.0391,
+      "sedol": "2418601",
+      "company": "name:hecla mining"
+    },
+    {
+      "name": "Sociedad Quimica y Minera de Chile SA",
+      "ticker": "SQM",
+      "asset_type": "Equity",
+      "weight": 0.0368,
+      "sedol": "2771122",
+      "company": "cusip:833635105"
     },
     {
       "name": "Albemarle Corp.",
@@ -54,90 +70,82 @@
       "company": "cusip:012653101"
     },
     {
-      "name": "Sociedad Quimica y Minera de Chile SA",
-      "ticker": "SQM",
+      "name": "Anglo American PLC",
+      "ticker": "AAL LN",
       "asset_type": "Equity",
-      "weight": 0.0339,
-      "sedol": "2771122",
-      "company": "cusip:833635105"
+      "weight": 0.0362,
+      "sedol": "BTK05J6",
+      "company": "name:anglo american@united kingdom"
     },
     {
       "name": "PLS Group Ltd.",
       "ticker": "PLS AU",
       "asset_type": "Equity",
-      "weight": 0.0335,
+      "weight": 0.0348,
       "sedol": "B2368L5",
       "company": "name:pls group@australia"
-    },
-    {
-      "name": "MP Materials Corp.",
-      "ticker": "MP",
-      "asset_type": "Equity",
-      "weight": 0.031,
-      "sedol": "BN15Y35",
-      "company": "cusip:553368101"
-    },
-    {
-      "name": "Hecla Mining Co.",
-      "ticker": "HL",
-      "asset_type": "Equity",
-      "weight": 0.0309,
-      "sedol": "2418601",
-      "company": "name:hecla mining"
-    },
-    {
-      "name": "NexGen Energy Ltd.",
-      "ticker": "NXE",
-      "asset_type": "Equity",
-      "weight": 0.0299,
-      "sedol": "BCH0BB4",
-      "company": "cusip:65340P106"
-    },
-    {
-      "name": "Aya Gold & Silver Inc.",
-      "ticker": "AYA CN",
-      "asset_type": "Equity",
-      "weight": 0.0287,
-      "sedol": "BK94091",
-      "company": "name:aya gold silver"
-    },
-    {
-      "name": "First Majestic Silver Corp.",
-      "ticker": "AG",
-      "asset_type": "Equity",
-      "weight": 0.0282,
-      "sedol": "B01DH95",
-      "company": "name:first majestic silver"
     },
     {
       "name": "Paladin Energy Ltd.",
       "ticker": "PDN AU",
       "asset_type": "Equity",
-      "weight": 0.0281,
+      "weight": 0.0316,
       "sedol": "6668468",
       "company": "name:paladin energy"
+    },
+    {
+      "name": "NexGen Energy Ltd.",
+      "ticker": "NXE",
+      "asset_type": "Equity",
+      "weight": 0.0288,
+      "sedol": "BCH0BB4",
+      "company": "cusip:65340P106"
+    },
+    {
+      "name": "Teck Resources Ltd.",
+      "ticker": "TECK",
+      "asset_type": "Equity",
+      "weight": 0.028,
+      "sedol": "2124533",
+      "company": "cusip:878742204"
+    },
+    {
+      "name": "First Majestic Silver Corp.",
+      "ticker": "AG",
+      "asset_type": "Equity",
+      "weight": 0.0279,
+      "sedol": "B01DH95",
+      "company": "name:first majestic silver"
     },
     {
       "name": "Uranium Energy Corp.",
       "ticker": "UEC",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.0261,
       "sedol": "B0VLLY2",
       "company": "cusip:916896103"
     },
     {
-      "name": "Antofagasta PLC",
-      "ticker": "ANTO LN",
+      "name": "Aya Gold & Silver Inc.",
+      "ticker": "AYA CN",
       "asset_type": "Equity",
-      "weight": 0.0265,
-      "sedol": "0045614",
-      "company": "name:antofagasta@united kingdom"
+      "weight": 0.025,
+      "sedol": "BK94091",
+      "company": "name:aya gold silver"
+    },
+    {
+      "name": "Fresnillo PLC",
+      "ticker": "FRES LN",
+      "asset_type": "Equity",
+      "weight": 0.0232,
+      "sedol": "B2QPKJ1",
+      "company": "name:fresnillo"
     },
     {
       "name": "Cia de Minas Buenaventura SAA",
       "ticker": "BVN",
       "asset_type": "Equity",
-      "weight": 0.0234,
+      "weight": 0.0227,
       "sedol": "2210476",
       "company": "name:cia de minas buenaventura saa"
     },
@@ -145,7 +153,7 @@
       "name": "Denison Mines Corp.",
       "ticker": "DNN",
       "asset_type": "Equity",
-      "weight": 0.023,
+      "weight": 0.022,
       "sedol": "B0122F3",
       "company": "cusip:248356107"
     },
@@ -153,15 +161,23 @@
       "name": "Southern Copper Corp.",
       "ticker": "SCCO",
       "asset_type": "Equity",
-      "weight": 0.0229,
+      "weight": 0.0194,
       "sedol": "2823777",
       "company": "name:southern copper@peru"
+    },
+    {
+      "name": "Antofagasta PLC",
+      "ticker": "ANTO LN",
+      "asset_type": "Equity",
+      "weight": 0.0173,
+      "sedol": "0045614",
+      "company": "name:antofagasta@united kingdom"
     },
     {
       "name": "First Quantum Minerals Ltd.",
       "ticker": "FM CN",
       "asset_type": "Equity",
-      "weight": 0.0221,
+      "weight": 0.0159,
       "sedol": "2347608",
       "company": "name:first quantum minerals@canada"
     },
@@ -169,31 +185,15 @@
       "name": "Lundin Mining Corp.",
       "ticker": "LUN CN",
       "asset_type": "Equity",
-      "weight": 0.0217,
+      "weight": 0.0151,
       "sedol": "2866857",
       "company": "name:lundin mining@canada"
-    },
-    {
-      "name": "IGO Ltd.",
-      "ticker": "IGO AU",
-      "asset_type": "Equity",
-      "weight": 0.0176,
-      "sedol": "6439567",
-      "company": "name:igo@australia"
-    },
-    {
-      "name": "KGHM Polska Miedz SA",
-      "ticker": "KGH PW",
-      "asset_type": "Equity",
-      "weight": 0.0126,
-      "sedol": "5263251",
-      "company": "name:kghm polska miedz@poland"
     },
     {
       "name": "Endeavour Silver Corp.",
       "ticker": "EXK",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.0136,
       "sedol": "B018TM7",
       "company": "name:endeavour silver"
     },
@@ -201,55 +201,31 @@
       "name": "CGN Mining Co. Ltd.",
       "ticker": "1164 HK",
       "asset_type": "Equity",
-      "weight": 0.0116,
+      "weight": 0.0106,
       "sedol": "B755514",
       "company": "name:cgn mining"
     },
     {
-      "name": "Hudbay Minerals Inc.",
-      "ticker": "HBM",
+      "name": "KGHM Polska Miedz SA",
+      "ticker": "KGH PW",
       "asset_type": "Equity",
-      "weight": 0.0101,
-      "sedol": "B05BQ98",
-      "company": "cusip:443628102"
-    },
-    {
-      "name": "Capstone Copper Corp.",
-      "ticker": "CS CN",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "sedol": "BMY5XY9",
-      "company": "name:capstone copper@canada"
+      "weight": 0.0091,
+      "sedol": "5263251",
+      "company": "name:kghm polska miedz@poland"
     },
     {
       "name": "Silvercorp Metals Inc.",
       "ticker": "SVM",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.009,
       "sedol": "B01DQT8",
       "company": "name:silvercorp metals"
-    },
-    {
-      "name": "Sandfire Resources Ltd.",
-      "ticker": "SFR AU",
-      "asset_type": "Equity",
-      "weight": 0.0087,
-      "sedol": "6739739",
-      "company": "name:sandfire resources@australia"
-    },
-    {
-      "name": "Sunrise Energy Metals Ltd.",
-      "ticker": "SRL AU",
-      "asset_type": "Equity",
-      "weight": 0.0081,
-      "sedol": "BN4MX14",
-      "company": "name:sunrise energy metals"
     },
     {
       "name": "Iluka Resources Ltd.",
       "ticker": "ILU AU",
       "asset_type": "Equity",
-      "weight": 0.0079,
+      "weight": 0.0087,
       "sedol": "6957575",
       "company": "name:iluka resources@australia"
     },
@@ -257,135 +233,247 @@
       "name": "Energy Fuels Inc.",
       "ticker": "UUUU",
       "asset_type": "Equity",
-      "weight": 0.0079,
+      "weight": 0.0087,
       "sedol": "BFV4XW8",
       "company": "cusip:292671708"
+    },
+    {
+      "name": "IGO Ltd.",
+      "ticker": "IGO AU",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "sedol": "6439567",
+      "company": "name:igo@australia"
     },
     {
       "name": "Liontown Ltd.",
       "ticker": "LTR AU",
       "asset_type": "Equity",
-      "weight": 0.0079,
+      "weight": 0.0075,
       "sedol": "B1J89V5",
       "company": "name:liontown@australia"
     },
     {
-      "name": "MMG Ltd.",
-      "ticker": "1208 HK",
+      "name": "Sunshine Silver Mining & Refining Co.",
+      "ticker": "SSMR",
       "asset_type": "Equity",
-      "weight": 0.0078,
-      "sedol": "6728793",
-      "company": "name:mmg@china"
+      "weight": 0.0073,
+      "sedol": "BV3PYS4",
+      "company": "name:sunshine silver mining refining"
+    },
+    {
+      "name": "Sinda Ltd",
+      "ticker": "SIND",
+      "asset_type": "Equity",
+      "weight": 0.0072,
+      "sedol": "BXD1L30",
+      "company": "name:sinda"
+    },
+    {
+      "name": "Hudbay Minerals Inc.",
+      "ticker": "HBM",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "sedol": "B05BQ98",
+      "company": "cusip:443628102"
+    },
+    {
+      "name": "Sandfire Resources Ltd.",
+      "ticker": "SFR AU",
+      "asset_type": "Equity",
+      "weight": 0.0068,
+      "sedol": "6739739",
+      "company": "name:sandfire resources@australia"
+    },
+    {
+      "name": "Capstone Copper Corp.",
+      "ticker": "CS CN",
+      "asset_type": "Equity",
+      "weight": 0.0064,
+      "sedol": "BMY5XY9",
+      "company": "name:capstone copper@canada"
     },
     {
       "name": "Ganfeng Lithium Group Co. Ltd.",
       "ticker": "1772 HK",
       "asset_type": "Equity",
-      "weight": 0.0066,
+      "weight": 0.0059,
       "sedol": "BZ9NS11",
       "company": "name:ganfeng lithium group@china"
     },
     {
-      "name": "Amman Mineral Internasional PT",
-      "ticker": "AMMN IJ",
-      "asset_type": "Equity",
-      "weight": 0.0055,
-      "sedol": "BRK2Z98",
-      "company": "name:amman mineral internasional pt"
-    },
-    {
-      "name": "Tianqi Lithium Corp.",
-      "ticker": "9696 HK",
+      "name": "Eramet SA",
+      "ticker": "ERA FP",
       "asset_type": "Equity",
       "weight": 0.0053,
-      "sedol": "BMZ3RS4",
-      "company": "name:tianqi lithium"
+      "sedol": "4017017",
+      "company": "name:eramet"
     },
     {
-      "name": "ANTAM Persero Tbk PT",
-      "ticker": "ANTM IJ",
+      "name": "Sunrise Energy Metals Ltd.",
+      "ticker": "SRL AU",
       "asset_type": "Equity",
-      "weight": 0.0051,
-      "sedol": "6053859",
-      "company": "name:antam persero tbk pt"
+      "weight": 0.0049,
+      "sedol": "BN4MX14",
+      "company": "name:sunrise energy metals"
     },
     {
       "name": "Boss Energy Ltd.",
       "ticker": "BOE AU",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0048,
       "sedol": "B1XLCQ6",
       "company": "name:boss energy"
+    },
+    {
+      "name": "MMG Ltd.",
+      "ticker": "1208 HK",
+      "asset_type": "Equity",
+      "weight": 0.0048,
+      "sedol": "6728793",
+      "company": "name:mmg@china"
+    },
+    {
+      "name": "ANTAM Persero Tbk PT",
+      "ticker": "ANTM IJ",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "sedol": "6053859",
+      "company": "name:antam persero tbk pt"
     },
     {
       "name": "Vizsla Silver Corp.",
       "ticker": "VZLA",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0044,
       "sedol": "BSB7Q07",
       "company": "name:vizsla silver"
-    },
-    {
-      "name": "Avino Silver & Gold Mines Ltd.",
-      "ticker": "ASM",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "B05P311",
-      "company": "name:avino silver and gold mines@canada"
-    },
-    {
-      "name": "AbraSilver Resource Corp.",
-      "ticker": "ABRA CN",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "BR4XSQ5",
-      "company": "name:abrasilver resource"
-    },
-    {
-      "name": "Trekor Metals Ltd.",
-      "ticker": "TGB",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "BRSCTS7",
-      "company": "name:trekor metals@canada"
-    },
-    {
-      "name": "Talon Metals Corp.",
-      "ticker": "TLO CN",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "BTZRRJ6",
-      "company": "name:talon metals"
     },
     {
       "name": "Americas Gold & Silver Corp.",
       "ticker": "USAS",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0044,
       "sedol": "BVMDRM4",
       "company": "name:americas gold silver"
     },
     {
-      "name": "Merdeka Battery Materials Tbk PT",
-      "ticker": "MBMA IJ",
+      "name": "Tianqi Lithium Corp.",
+      "ticker": "9696 HK",
+      "asset_type": "Equity",
+      "weight": 0.0043,
+      "sedol": "BMZ3RS4",
+      "company": "name:tianqi lithium"
+    },
+    {
+      "name": "AbraSilver Resource Corp.",
+      "ticker": "ABRA CN",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "BR4XSQ5",
+      "company": "name:abrasilver resource"
+    },
+    {
+      "name": "Avino Silver & Gold Mines Ltd.",
+      "ticker": "ASM",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "B05P311",
+      "company": "name:avino silver and gold mines@canada"
+    },
+    {
+      "name": "Talon Metals Corp.",
+      "ticker": "TLO CN",
       "asset_type": "Equity",
       "weight": 0.0038,
-      "sedol": "BMBR1M2",
-      "company": "name:merdeka battery materials tbk pt"
+      "sedol": "BTZRRJ6",
+      "company": "name:talon metals"
+    },
+    {
+      "name": "Core Lithium Ltd.",
+      "ticker": "CXO AU",
+      "asset_type": "Equity",
+      "weight": 0.0037,
+      "sedol": "B4XFS83",
+      "company": "name:core lithium"
+    },
+    {
+      "name": "Vale Indonesia Tbk PT",
+      "ticker": "INCO IJ",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "sedol": "B0217K9",
+      "company": "name:vale indonesia tbk pt"
+    },
+    {
+      "name": "Santacruz Silver Mining Ltd",
+      "ticker": "SCZM",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "BVV8KG5",
+      "company": "name:santacruz silver mining"
     },
     {
       "name": "GoGold Resources Inc.",
       "ticker": "GGD CN",
       "asset_type": "Equity",
-      "weight": 0.0038,
+      "weight": 0.0035,
       "sedol": "B60BNP0",
       "company": "name:gogold resources"
+    },
+    {
+      "name": "Amman Mineral Internasional PT",
+      "ticker": "AMMN IJ",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BRK2Z98",
+      "company": "name:amman mineral internasional pt"
+    },
+    {
+      "name": "Nickel Industries Ltd.",
+      "ticker": "NIC AU",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BZ7NDP2",
+      "company": "name:nickel industries"
+    },
+    {
+      "name": "Merdeka Battery Materials Tbk PT",
+      "ticker": "MBMA IJ",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BMBR1M2",
+      "company": "name:merdeka battery materials tbk pt"
+    },
+    {
+      "name": "Bannerman Energy Ltd.",
+      "ticker": "BMN AU",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "B07DXJ1",
+      "company": "name:bannerman energy"
+    },
+    {
+      "name": "Elevra Lithium Ltd.",
+      "ticker": "ELV AU",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "BVBM1M0",
+      "company": "cusip:805700101"
+    },
+    {
+      "name": "Trekor Metals Ltd.",
+      "ticker": "TGB",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "sedol": "BRSCTS7",
+      "company": "name:trekor metals@canada"
     },
     {
       "name": "Hindustan Copper Ltd.",
       "ticker": "HCP IN",
       "asset_type": "Equity",
-      "weight": 0.0038,
+      "weight": 0.0026,
       "sedol": "B02GZ11",
       "company": "name:hindustan copper"
     },
@@ -393,97 +481,33 @@
       "name": "ERO Copper Corp.",
       "ticker": "ERO CN",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0025,
       "sedol": "BF02Z72",
       "company": "cusip:296006109"
-    },
-    {
-      "name": "Vale Indonesia Tbk PT",
-      "ticker": "INCO IJ",
-      "asset_type": "Equity",
-      "weight": 0.0037,
-      "sedol": "B0217K9",
-      "company": "name:vale indonesia tbk pt"
-    },
-    {
-      "name": "Nickel Industries Ltd.",
-      "ticker": "NIC AU",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "BZ7NDP2",
-      "company": "name:nickel industries"
-    },
-    {
-      "name": "Elevra Lithium Ltd.",
-      "ticker": "ELV AU",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "BVBM1M0",
-      "company": "cusip:805700101"
-    },
-    {
-      "name": "Ivanhoe Mines Ltd.",
-      "ticker": "IVN CN",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "BD73C40",
-      "company": "name:ivanhoe mines@canada"
-    },
-    {
-      "name": "ATALAYA MINING COPPER SA",
-      "ticker": "ATYM LN",
-      "asset_type": "Equity",
-      "weight": 0.0031,
-      "sedol": "BYZTVM8",
-      "company": "name:atalaya mining copper@united kingdom"
-    },
-    {
-      "name": "Bannerman Energy Ltd.",
-      "ticker": "BMN AU",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "B07DXJ1",
-      "company": "name:bannerman energy"
-    },
-    {
-      "name": "Lithium Argentina AG",
-      "ticker": "LAR",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BS2CSN8",
-      "company": "cusip:H5012F103"
     },
     {
       "name": "Highlander Silver Corp.",
       "ticker": "HSLV CN",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.0023,
       "sedol": "BRBR2F7",
       "company": "name:highlander silver"
     },
     {
-      "name": "Meteoric Resources Ltd.",
-      "ticker": "MEI AU",
+      "name": "Ivanhoe Mines Ltd.",
+      "ticker": "IVN CN",
       "asset_type": "Equity",
       "weight": 0.0023,
-      "sedol": "B01CRT2",
-      "company": "name:meteoric resources"
+      "sedol": "BD73C40",
+      "company": "name:ivanhoe mines@canada"
     },
     {
-      "name": "IsoEnergy Ltd.",
-      "ticker": "ISO CN",
+      "name": "Lithium Argentina AG",
+      "ticker": "LAR",
       "asset_type": "Equity",
       "weight": 0.0023,
-      "sedol": "BTTRKM6",
-      "company": "name:isoenergy"
-    },
-    {
-      "name": "Sigma Lithium Corp.",
-      "ticker": "SGML",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "BNM4ZD8",
-      "company": "cusip:826599102"
+      "sedol": "BS2CSN8",
+      "company": "cusip:H5012F103"
     },
     {
       "name": "Deep Yellow Ltd.",
@@ -494,68 +518,28 @@
       "company": "name:deep yellow"
     },
     {
-      "name": "Sociedad Minera Cerro Verde SAA",
-      "ticker": "CVERDEC1",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "2677929",
-      "company": "name:sociedad minera cerro verde saa"
-    },
-    {
       "name": "Arafura Rare Earths Ltd.",
       "ticker": "ARU AU",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.0022,
       "sedol": "6711726",
       "company": "name:arafura rare earths@australia"
     },
     {
-      "name": "NGEx Minerals Ltd.",
-      "ticker": "NGEX CN",
+      "name": "ATALAYA MINING COPPER SA",
+      "ticker": "ATYM LN",
       "asset_type": "Equity",
       "weight": 0.0021,
-      "sedol": "BXQ75J9",
-      "company": "name:ngex minerals@canada"
+      "sedol": "BYZTVM8",
+      "company": "name:atalaya mining copper@united kingdom"
     },
     {
-      "name": "Minsur SA",
-      "ticker": "MINSURI1",
+      "name": "IsoEnergy Ltd.",
+      "ticker": "ISO CN",
       "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "2595797",
-      "company": "name:minsur"
-    },
-    {
-      "name": "Goldgroup Mining Inc.",
-      "ticker": "GORO",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "BTMT3W0",
-      "company": "name:goldgroup mining"
-    },
-    {
-      "name": "Core Lithium Ltd.",
-      "ticker": "CXO AU",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "B4XFS83",
-      "company": "name:core lithium"
-    },
-    {
-      "name": "Critical Metals Corp.",
-      "ticker": "CRML",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "sedol": "BSNX0D4",
-      "company": "name:critical metals"
-    },
-    {
-      "name": "New Pacific Metals Corp.",
-      "ticker": "NEWP",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "sedol": "BMX73Y6",
-      "company": "name:new pacific metals"
+      "weight": 0.002,
+      "sedol": "BTTRKM6",
+      "company": "cusip:46500E867"
     },
     {
       "name": "Lithium Americas Corp.",
@@ -564,6 +548,46 @@
       "weight": 0.0018,
       "sedol": "BQ2LQL5",
       "company": "cusip:53681J103"
+    },
+    {
+      "name": "Meteoric Resources Ltd.",
+      "ticker": "MEI AU",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "sedol": "B01CRT2",
+      "company": "name:meteoric resources"
+    },
+    {
+      "name": "NioCorp Developments Ltd.",
+      "ticker": "NB",
+      "asset_type": "Equity",
+      "weight": 0.0018,
+      "sedol": "BMYD3L0",
+      "company": "name:niocorp developments"
+    },
+    {
+      "name": "New Pacific Metals Corp.",
+      "ticker": "NEWP",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BMX73Y6",
+      "company": "name:new pacific metals"
+    },
+    {
+      "name": "Critical Metals Corp.",
+      "ticker": "CRML",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BSNX0D4",
+      "company": "name:critical metals"
+    },
+    {
+      "name": "Sigma Lithium Corp.",
+      "ticker": "SGML",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BNM4ZD8",
+      "company": "cusip:826599102"
     },
     {
       "name": "Jupiter Mines Ltd.",
@@ -577,49 +601,25 @@
       "name": "Ur-Energy Inc.",
       "ticker": "URG",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0016,
       "sedol": "B0WW4L2",
       "company": "cusip:91688R108"
-    },
-    {
-      "name": "Nickel Asia Corp.",
-      "ticker": "NIKL PM",
-      "asset_type": "Equity",
-      "weight": 0.0016,
-      "sedol": "B5BNBK9",
-      "company": "name:nickel asia"
     },
     {
       "name": "Vulcan Energy Resources Ltd.",
       "ticker": "VUL AU",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0015,
       "sedol": "BKYBH63",
       "company": "name:vulcan energy resources"
     },
     {
-      "name": "MOIL Ltd.",
-      "ticker": "MOIL IN",
+      "name": "NGEx Minerals Ltd.",
+      "ticker": "NGEX CN",
       "asset_type": "Equity",
       "weight": 0.0015,
-      "sedol": "B4NRBT1",
-      "company": "name:moil"
-    },
-    {
-      "name": "Trimegah Bangun Persada Tbk PT",
-      "ticker": "NCKL IJ",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BP69061",
-      "company": "name:trimegah bangun persada tbk pt"
-    },
-    {
-      "name": "NioCorp Developments Ltd.",
-      "ticker": "NB",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "BMYD3L0",
-      "company": "name:niocorp developments"
+      "sedol": "BXQ75J9",
+      "company": "name:ngex minerals@canada"
     },
     {
       "name": "Jain Resource Recycling Ltd.",
@@ -630,20 +630,12 @@
       "company": "name:jain resource recycling"
     },
     {
-      "name": "Atha Energy Corp.",
-      "ticker": "SASK CN",
+      "name": "MOIL Ltd.",
+      "ticker": "MOIL IN",
       "asset_type": "Equity",
       "weight": 0.0014,
-      "sedol": "BNQNDF9",
-      "company": "name:atha energy"
-    },
-    {
-      "name": "Amerigo Resources Ltd.",
-      "ticker": "ARG CN",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "2855822",
-      "company": "name:amerigo resources@canada"
+      "sedol": "B4NRBT1",
+      "company": "name:moil"
     },
     {
       "name": "Lindian Resources Ltd.",
@@ -654,6 +646,22 @@
       "company": "name:lindian resources"
     },
     {
+      "name": "Trimegah Bangun Persada Tbk PT",
+      "ticker": "NCKL IJ",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BP69061",
+      "company": "name:trimegah bangun persada tbk pt"
+    },
+    {
+      "name": "Atha Energy Corp.",
+      "ticker": "SASK CN",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BNQNDF9",
+      "company": "name:atha energy"
+    },
+    {
       "name": "Brazilian Rare Earths Ltd.",
       "ticker": "BRE AU",
       "asset_type": "Equity",
@@ -662,20 +670,20 @@
       "company": "name:brazilian rare earths"
     },
     {
-      "name": "Xinjiang Xinxin Mining Industry Co. Ltd.",
-      "ticker": "3833 HK",
+      "name": "Silver Tiger Metals Inc.",
+      "ticker": "SLVR CN",
       "asset_type": "Equity",
       "weight": 0.0012,
-      "sedol": "B24FHB4",
-      "company": "name:xinjiang xinxin mining industry"
+      "sedol": "BLFLCL9",
+      "company": "name:silver tiger metals"
     },
     {
-      "name": "Eramet SA",
-      "ticker": "ERA FP",
+      "name": "Viridis Mining and Minerals Ltd.",
+      "ticker": "VMM AU",
       "asset_type": "Equity",
       "weight": 0.0012,
-      "sedol": "4017017",
-      "company": "name:eramet"
+      "sedol": "BKPGF18",
+      "company": "name:viridis mining and minerals"
     },
     {
       "name": "Standard Lithium Ltd.",
@@ -686,52 +694,20 @@
       "company": "cusip:853606101"
     },
     {
-      "name": "Societe Metallurgique D'imiter",
-      "ticker": "SMI MC",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "6007759",
-      "company": "name:societe metallurgique d imiter"
-    },
-    {
-      "name": "Silver Tiger Metals Inc.",
-      "ticker": "SLVR CN",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BLFLCL9",
-      "company": "name:silver tiger metals"
-    },
-    {
-      "name": "Viridis Mining and Minerals Ltd.",
-      "ticker": "VMM AU",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BKPGF18",
-      "company": "name:viridis mining and minerals"
-    },
-    {
-      "name": "Silverco Mining Ltd.",
-      "ticker": "SICO CN",
+      "name": "St George Mining Ltd.",
+      "ticker": "SGQ AU",
       "asset_type": "Equity",
       "weight": 0.001,
-      "sedol": "BTJXR56",
-      "company": "name:silverco mining"
+      "sedol": "B53ZW66",
+      "company": "name:st george mining"
     },
     {
-      "name": "Encore Energy Corp.",
-      "ticker": "EU CN",
+      "name": "Xinjiang Xinxin Mining Industry Co. Ltd.",
+      "ticker": "3833 HK",
       "asset_type": "Equity",
       "weight": 0.001,
-      "sedol": "BN48958",
-      "company": "cusip:29259W700"
-    },
-    {
-      "name": "Sungeel Hitech Co. Ltd.",
-      "ticker": "365340KS",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BP2SMJ9",
-      "company": "name:sungeel hitech"
+      "sedol": "B24FHB4",
+      "company": "name:xinjiang xinxin mining industry"
     },
     {
       "name": "Q2 Metals Corp.",
@@ -742,20 +718,20 @@
       "company": "name:q2 metals"
     },
     {
-      "name": "St George Mining Ltd.",
-      "ticker": "SGQ AU",
+      "name": "Amerigo Resources Ltd.",
+      "ticker": "ARG CN",
       "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "B53ZW66",
-      "company": "name:st george mining"
+      "weight": 0.001,
+      "sedol": "2855822",
+      "company": "name:amerigo resources@canada"
     },
     {
-      "name": "Andean Precious Metals Corp.",
-      "ticker": "APM CN",
+      "name": "Silverco Mining Ltd.",
+      "ticker": "SICO CN",
       "asset_type": "Equity",
       "weight": 0.0009,
-      "sedol": "BNDS6V4",
-      "company": "name:andean precious metals"
+      "sedol": "BTJXR56",
+      "company": "name:silverco mining"
     },
     {
       "name": "American Battery Technology Co.",
@@ -766,6 +742,22 @@
       "company": "name:american battery technology"
     },
     {
+      "name": "Societe Metallurgique D'imiter",
+      "ticker": "SMI MC",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "6007759",
+      "company": "name:societe metallurgique d imiter"
+    },
+    {
+      "name": "Encore Energy Corp.",
+      "ticker": "EU CN",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BN48958",
+      "company": "name:encore energy"
+    },
+    {
       "name": "Unico Silver Ltd.",
       "ticker": "USL AU",
       "asset_type": "Equity",
@@ -774,20 +766,36 @@
       "company": "name:unico silver"
     },
     {
-      "name": "FireFly Metals Ltd.",
-      "ticker": "FFM AU",
+      "name": "Rio2 Ltd.",
+      "ticker": "RIO CN",
       "asset_type": "Equity",
       "weight": 0.0008,
-      "sedol": "BPDXXB2",
-      "company": "name:firefly metals@australia"
+      "sedol": "BGC0ML4",
+      "company": "name:rio2"
     },
     {
-      "name": "Ivanhoe Electric Inc. / US",
-      "ticker": "IE",
+      "name": "Wildcat Resources Ltd.",
+      "ticker": "WC8 AU",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "BMXRJN7",
+      "company": "name:wildcat resources"
+    },
+    {
+      "name": "Global Atomic Corp.",
+      "ticker": "GLO CN",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "BF11BK3",
+      "company": "name:global atomic"
+    },
+    {
+      "name": "Andean Precious Metals Corp.",
+      "ticker": "APM CN",
       "asset_type": "Equity",
       "weight": 0.0007,
-      "sedol": "BPF0KH6",
-      "company": "name:ivanhoe electric inc us"
+      "sedol": "BNDS6V4",
+      "company": "name:andean precious metals"
     },
     {
       "name": "Lifezone Metals Ltd.",
@@ -798,20 +806,20 @@
       "company": "cusip:G5568L109"
     },
     {
-      "name": "Andean Silver Ltd.",
-      "ticker": "ASL AU",
+      "name": "Sungeel Hitech Co. Ltd.",
+      "ticker": "365340KS",
       "asset_type": "Equity",
       "weight": 0.0007,
-      "sedol": "BSFS736",
-      "company": "name:andean silver"
+      "sedol": "BP2SMJ9",
+      "company": "name:sungeel hitech"
     },
     {
-      "name": "Global Atomic Corp.",
-      "ticker": "GLO CN",
+      "name": "FireFly Metals Ltd.",
+      "ticker": "FFM AU",
       "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BF11BK3",
-      "company": "name:global atomic"
+      "weight": 0.0006,
+      "sedol": "BPDXXB2",
+      "company": "name:firefly metals@australia"
     },
     {
       "name": "Silver Storm Mining Ltd.",
@@ -822,146 +830,26 @@
       "company": "name:silver storm mining"
     },
     {
-      "name": "Wildcat Resources Ltd.",
-      "ticker": "WC8 AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BMXRJN7",
-      "company": "name:wildcat resources"
-    },
-    {
-      "name": "Boab Metals Ltd.",
-      "ticker": "BML AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BLR9N63",
-      "company": "name:boab metals"
-    },
-    {
-      "name": "Faraday Copper Corp.",
-      "ticker": "FDY CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BLNNJN8",
-      "company": "name:faraday copper@canada"
-    },
-    {
-      "name": "Solaris Resources Inc.",
-      "ticker": "SLS CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BMQ5701",
-      "company": "name:solaris resources@canada"
-    },
-    {
-      "name": "Osisko Metals Inc.",
-      "ticker": "OM CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BYW9WY0",
-      "company": "name:osisko metals@canada"
-    },
-    {
-      "name": "Galan Lithium Ltd.",
-      "ticker": "GLN AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BG5PWD8",
-      "company": "name:galan lithium"
-    },
-    {
-      "name": "Magna Mining Inc.",
-      "ticker": "NICU CN",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BLDC8H2",
-      "company": "name:magna mining"
-    },
-    {
-      "name": "Peninsula Energy Ltd.",
-      "ticker": "PEN AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "6486381",
-      "company": "name:peninsula energy"
-    },
-    {
-      "name": "ioneer Ltd.",
-      "ticker": "INR AU",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BGYBHZ4",
-      "company": "cusip:46211L101"
-    },
-    {
-      "name": "Canada Nickel Co. Inc.",
-      "ticker": "CNC CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BLHTRV6",
-      "company": "name:canada nickel"
-    },
-    {
       "name": "AIC Mines Ltd.",
       "ticker": "A1M AU",
       "asset_type": "Equity",
-      "weight": 0.0005,
+      "weight": 0.0006,
       "sedol": "BK9PVF7",
       "company": "name:aic mines@australia"
     },
     {
-      "name": "Nouveau Monde Graphite Inc.",
-      "ticker": "NMG",
+      "name": "Ivanhoe Electric Inc. / US",
+      "ticker": "IE",
       "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BMTR4P8",
-      "company": "name:nouveau monde graphite"
-    },
-    {
-      "name": "Blackrock Silver Corp.",
-      "ticker": "BRC CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BNGHFP5",
-      "company": "name:blackrock silver"
-    },
-    {
-      "name": "Aclara Resources Inc.",
-      "ticker": "ARA CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BMG55Q3",
-      "company": "name:aclara resources"
-    },
-    {
-      "name": "Silver X Mining Corp.",
-      "ticker": "AGX CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BMBYK71",
-      "company": "name:silver x mining"
-    },
-    {
-      "name": "PMET Resources Inc.",
-      "ticker": "PMT AU",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BP2VWP4",
-      "company": "name:pmet resources"
-    },
-    {
-      "name": "Guanajuato Silver Co. Ltd.",
-      "ticker": "GSVR CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BMDM727",
-      "company": "name:guanajuato silver"
+      "weight": 0.0006,
+      "sedol": "BPF0KH6",
+      "company": "name:ivanhoe electric inc us"
     },
     {
       "name": "Mkango Magnetic Materials Ltd.",
       "ticker": "MKA LN",
       "asset_type": "Equity",
-      "weight": 0.0005,
+      "weight": 0.0006,
       "sedol": "BTSK7N6",
       "company": "name:mkango magnetic materials"
     },
@@ -974,84 +862,100 @@
       "company": "name:pensana"
     },
     {
+      "name": "Canada Nickel Co. Inc.",
+      "ticker": "CNC CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BLHTRV6",
+      "company": "name:canada nickel"
+    },
+    {
+      "name": "Guanajuato Silver Co. Ltd.",
+      "ticker": "GSVR CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BMDM727",
+      "company": "name:guanajuato silver"
+    },
+    {
+      "name": "Blackrock Silver Corp.",
+      "ticker": "BRC CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BNGHFP5",
+      "company": "name:blackrock silver"
+    },
+    {
+      "name": "Galan Lithium Ltd.",
+      "ticker": "GLN AU",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BG5PWD8",
+      "company": "name:galan lithium"
+    },
+    {
+      "name": "ioneer Ltd.",
+      "ticker": "INR AU",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BGYBHZ4",
+      "company": "cusip:46211L101"
+    },
+    {
+      "name": "Nouveau Monde Graphite Inc.",
+      "ticker": "NMG",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BMTR4P8",
+      "company": "name:nouveau monde graphite"
+    },
+    {
+      "name": "PMET Resources Inc.",
+      "ticker": "PMT AU",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BP2VWP4",
+      "company": "name:pmet resources"
+    },
+    {
+      "name": "Osisko Metals Inc.",
+      "ticker": "OM CN",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BYW9WY0",
+      "company": "name:osisko metals@canada"
+    },
+    {
+      "name": "Solaris Resources Inc.",
+      "ticker": "SLS CN",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BMQ5701",
+      "company": "name:solaris resources@canada"
+    },
+    {
       "name": "Power Metallic Mines Inc.",
       "ticker": "PNPN CN",
       "asset_type": "Equity",
-      "weight": 0.0005,
+      "weight": 0.0004,
       "sedol": "BTJWZX7",
       "company": "name:power metallic mines"
     },
     {
-      "name": "Lotus Resources Ltd.",
-      "ticker": "LOT AU",
+      "name": "Jinchuan Group International Resources Co. Ltd.",
+      "ticker": "2362 HK",
       "asset_type": "Equity",
       "weight": 0.0004,
-      "sedol": "BK6XLC1",
-      "company": "name:lotus resources"
+      "sedol": "6373988",
+      "company": "name:jinchuan group international resources"
     },
     {
-      "name": "Gruvaktiebolaget Viscaria",
-      "ticker": "VISC SS",
+      "name": "Atlas Consolidated Mining & Development Corp.",
+      "ticker": "AT PM",
       "asset_type": "Equity",
       "weight": 0.0004,
-      "sedol": "BNDXB92",
-      "company": "name:gruvaktiebolaget viscaria@sweden"
-    },
-    {
-      "name": "Northern Minerals Ltd.",
-      "ticker": "NTU AU",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "B1FMNY2",
-      "company": "name:northern minerals"
-    },
-    {
-      "name": "Rainbow Rare Earths Ltd.",
-      "ticker": "RBW LN",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BD59ZW9",
-      "company": "name:rainbow rare earths"
-    },
-    {
-      "name": "Sotkamo Silver AB",
-      "ticker": "SOSI1 FH",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "B89P443",
-      "company": "name:sotkamo silver"
-    },
-    {
-      "name": "Syrah Resources Ltd.",
-      "ticker": "SYR AU",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "B23HV20",
-      "company": "name:syrah resources"
-    },
-    {
-      "name": "Marimaca Copper Corp.",
-      "ticker": "MARI CN",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BKSCZX5",
-      "company": "name:marimaca copper@canada"
-    },
-    {
-      "name": "Aeris Resources Ltd.",
-      "ticker": "AIS AU",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BZ8W0K2",
-      "company": "name:aeris resources@australia"
-    },
-    {
-      "name": "Atex Resources Inc.",
-      "ticker": "ATX CN",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BJLHNG9",
-      "company": "name:atex resources@canada"
+      "sedol": "BD0R0N4",
+      "company": "name:atlas consolidated mining development"
     },
     {
       "name": "Philex Mining Corp.",
@@ -1062,12 +966,44 @@
       "company": "name:philex mining"
     },
     {
-      "name": "Silver Mountain Resources Inc.",
-      "ticker": "AGMR CN",
+      "name": "Central Asia Metals PLC",
+      "ticker": "CAML LN",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "B67KBV2",
+      "company": "name:central asia metals@united kingdom"
+    },
+    {
+      "name": "Sotkamo Silver AB",
+      "ticker": "SOSI1 FH",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "B89P443",
+      "company": "name:sotkamo silver"
+    },
+    {
+      "name": "Lotus Resources Ltd.",
+      "ticker": "LOT AU",
       "asset_type": "Equity",
       "weight": 0.0003,
-      "sedol": "BM9YFC3",
-      "company": "name:silver mountain resources"
+      "sedol": "BK6XLC1",
+      "company": "name:lotus resources"
+    },
+    {
+      "name": "Silver X Mining Corp.",
+      "ticker": "AGX CN",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BMBYK71",
+      "company": "name:silver x mining"
+    },
+    {
+      "name": "Gruvaktiebolaget Viscaria",
+      "ticker": "VISC SS",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BNDXB92",
+      "company": "name:gruvaktiebolaget viscaria@sweden"
     },
     {
       "name": "Investigator Silver Ltd.",
@@ -1086,68 +1022,76 @@
       "company": "name:sun silver"
     },
     {
+      "name": "Silver Mines Ltd.",
+      "ticker": "SVL AU",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "B1HMJH5",
+      "company": "name:silver mines"
+    },
+    {
+      "name": "Aeris Resources Ltd.",
+      "ticker": "AIS AU",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BZ8W0K2",
+      "company": "name:aeris resources@australia"
+    },
+    {
+      "name": "Marimaca Copper Corp.",
+      "ticker": "MARI CN",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BKSCZX5",
+      "company": "name:marimaca copper@canada"
+    },
+    {
+      "name": "Atex Resources Inc.",
+      "ticker": "ATX CN",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BJLHNG9",
+      "company": "name:atex resources@canada"
+    },
+    {
+      "name": "Faraday Copper Corp.",
+      "ticker": "FDY CN",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BLNNJN8",
+      "company": "name:faraday copper@canada"
+    },
+    {
       "name": "Anglo Asian Mining PLC",
       "ticker": "AAZ LN",
       "asset_type": "Equity",
-      "weight": 0.0003,
+      "weight": 0.0002,
       "sedol": "B0C1817",
       "company": "name:anglo asian mining"
     },
     {
-      "name": "Aftermath Silver Ltd.",
-      "ticker": "AAG CN",
+      "name": "Lumina Metals Corp",
+      "ticker": "LMCU CN",
       "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BDFS6H8",
-      "company": "name:aftermath silver"
-    },
-    {
-      "name": "Central Asia Metals PLC",
-      "ticker": "CAML LN",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "B67KBV2",
-      "company": "name:central asia metals@united kingdom"
-    },
-    {
-      "name": "Imperial Metals Corp.",
-      "ticker": "III CN",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "2878937",
-      "company": "name:imperial metals@canada"
-    },
-    {
-      "name": "Pam Mineral Tbk PT",
-      "ticker": "NICL IJ",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BP2PSH0",
-      "company": "name:pam mineral tbk pt"
+      "weight": 0.0002,
+      "sedol": "BVFC9T9",
+      "company": "name:lumina metals@canada"
     },
     {
       "name": "29Metals Ltd.",
       "ticker": "29M AU",
       "asset_type": "Equity",
-      "weight": 0.0003,
+      "weight": 0.0002,
       "sedol": "BNNVRL0",
       "company": "name:29metals"
     },
     {
-      "name": "Blue Moon Metals Inc.",
-      "ticker": "MOON CN",
+      "name": "Imperial Metals Corp.",
+      "ticker": "III CN",
       "asset_type": "Equity",
       "weight": 0.0002,
-      "sedol": "BPCQCN7",
-      "company": "name:blue moon metals"
-    },
-    {
-      "name": "Apollo Silver Corp.",
-      "ticker": "APGO CN",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BPCR7L3",
-      "company": "name:apollo silver"
+      "sedol": "2878937",
+      "company": "name:imperial metals@canada"
     },
     {
       "name": "Trilogy Metals Inc.",
@@ -1158,50 +1102,50 @@
       "company": "name:trilogy metals"
     },
     {
-      "name": "Eagle Nuclear Energy Corp.",
-      "ticker": "NUCL",
+      "name": "Hercules Metals Corp.",
+      "ticker": "BIG CN",
       "asset_type": "Equity",
       "weight": 0.0002,
-      "sedol": "BSRFLX3",
-      "company": "name:eagle nuclear energy"
+      "sedol": "BR2NNV7",
+      "company": "name:hercules metals"
     },
     {
-      "name": "Kootenay Silver Inc.",
-      "ticker": "KTN CN",
+      "name": "Blue Moon Metals Inc.",
+      "ticker": "MOON CN",
       "asset_type": "Equity",
       "weight": 0.0002,
-      "sedol": "BR1YVC8",
-      "company": "name:kootenay silver"
+      "sedol": "BPCQCN7",
+      "company": "name:blue moon metals"
     },
     {
-      "name": "Silver Mines Ltd.",
-      "ticker": "SVL AU",
+      "name": "Kantra Copper Ltd.",
+      "ticker": "KAN AU",
       "asset_type": "Equity",
       "weight": 0.0002,
-      "sedol": "B1HMJH5",
-      "company": "name:silver mines"
+      "sedol": "BQZCG48",
+      "company": "name:kantra copper"
+    },
+    {
+      "name": "Solstice Minerals Ltd",
+      "ticker": "SLS AU",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BLF99V2",
+      "company": "name:solstice minerals"
     },
     {
       "name": "Panoro Minerals Ltd.",
       "ticker": "PML CN",
       "asset_type": "Equity",
-      "weight": 0.0002,
+      "weight": 0.0001,
       "sedol": "2001551",
       "company": "name:panoro minerals"
-    },
-    {
-      "name": "Westwater Resources Inc.",
-      "ticker": "WWR",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BJHG304",
-      "company": "name:westwater resources"
     },
     {
       "name": "Cobre Ltd.",
       "ticker": "CBE AU",
       "asset_type": "Equity",
-      "weight": 0.0002,
+      "weight": 0.0001,
       "sedol": "BKX8Q80",
       "company": "name:cobre@australia"
     },
@@ -1209,33 +1153,17 @@
       "name": "Hot Chili Ltd.",
       "ticker": "HCH AU",
       "asset_type": "Equity",
-      "weight": 0.0002,
+      "weight": 0.0001,
       "sedol": "BNRNW06",
       "company": "name:hot chili"
     },
     {
-      "name": "Lake Resources NL",
-      "ticker": "LKE AU",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "6397267",
-      "company": "name:lake resources nl"
-    },
-    {
-      "name": "Valiente Resources Inc.",
-      "ticker": "VALX CN",
+      "name": "Copper Giant Resources Corp.",
+      "ticker": "CGNT CN",
       "asset_type": "Equity",
       "weight": 0.0001,
-      "sedol": "BXM4CG0",
-      "company": "name:valiente resources@canada"
-    },
-    {
-      "name": "Midnight Sun Mining Corp.",
-      "ticker": "MMA CN",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "sedol": "B2NWY60",
-      "company": "name:midnight sun mining"
+      "sedol": "BPJJX70",
+      "company": "name:copper giant resources"
     },
     {
       "name": "Selkirk Copper Mines Inc.",
@@ -1244,6 +1172,14 @@
       "weight": 0.0001,
       "sedol": "BQ3RBY0",
       "company": "name:selkirk copper mines"
+    },
+    {
+      "name": "Pam Mineral Tbk PT",
+      "ticker": "NICL IJ",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BP2PSH0",
+      "company": "name:pam mineral tbk pt"
     },
     {
       "name": "VERDERA ENERGY\u00ef\u00bf\u00bd",
@@ -1264,7 +1200,7 @@
       "name": "Cash Equivalent",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.0083,
+      "weight": 0.002,
       "company": null
     }
   ]
