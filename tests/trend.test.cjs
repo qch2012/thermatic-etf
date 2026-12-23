@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { trackRecord, consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { stockLines, trackRecord, allTimeRows, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -94,12 +94,11 @@ test('compare: best value per row, ties all bold, nothing bold with fewer than 2
   assert.deepEqual(bestOf([]), []);
 });
 
-test('consistent: ahead in all but one of the fund\'s periods, and in 3 or more; too young counts as not ahead', () => {
-  assert.equal(consistent([1, 1, -1, 1, 1], 5), true);
-  assert.equal(consistent([1, 1, -1, 1, 0], 5), false);
-  assert.equal(consistent([1, 1, 1, null, null], 5), false);
-  assert.equal(consistent([1, 1, 1, null, null], 3), true);
-  assert.equal(consistent([1, 1, null, null, null], 2), false);
+test('all time frames: five periods ahead before four, a shared stock once, against the fund where it did best', () => {
+  const stock = (ticker, average, ...gaps) => ({ ticker, average, gaps });
+  const results = { F1: { steady: { top: [stock('A', 0.1, 1, 1, 1, 1, 1), stock('B', 0.9, 1, 1, 1, 1, null)] } },
+    F2: { steady: { top: [stock('B', 0.2, 1, 1, 1, 1, 1), stock('A', 0.5, 1, 1, 1, 1, 1), stock('C', 2, -1, 1, 1, 1, 1)] } } };
+  assert.deepEqual(allTimeRows(results, ['F1', 'F2', 'NONE']).map(r => [r.ticker, r.from, r.ahead]), [['B', 'F2', 5], ['A', 'F1', 5], ['C', 'F2', 4]]);
 });
 
 test('shortStock drops share class, listing type and legal form, never the whole name', () => {
@@ -121,4 +120,13 @@ test('track record: equal amounts, months compounded, against the median fund', 
   assert.equal(trackRecord([month('2027-01-05', '2027-02-02', [], [0.1], [0.1])], 'T').leading.total, null);  // no picks
   assert.equal(trackRecord([saved], 'T'), null);
   assert.equal(trackRecord([saved], 'Other'), null);
+});
+
+test('stock chart: % since the period start, matched by company or symbol, young and unpriced stocks named', () => {
+  const file = { dates: ['2025-12-31', '2026-11-19', '2026-12-18', '2026-12-21'], stocks: [
+    { company: 'a', ticker: 'AAA', closes: [50, 100, 110, 120] }, { company: 'b', ticker: '1.T', closes: [10, 20] }] };
+  const top = stockLines(file, [{ company: 'a', ticker: 'AAA' }, { company: 'b', ticker: '1' }, { company: 'c', ticker: 'CCC' }], '1m');
+  assert.deepEqual(top.lines.map(l => [l.ticker, l.index, l.dates[0], Math.round(l.values.at(-1))]), [['AAA', 0, '2026-11-19', 20]]);
+  assert.deepEqual(top.left, ['1: too new', 'CCC: no prices']);
+  assert.equal(stockLines(file, [{ ticker: 'AAA' }], 'ytd').lines[0].values.at(-1), 140);
 });

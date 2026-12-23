@@ -179,7 +179,7 @@ def build_report(funds, taxonomy, screen, baseline, overrides, holdings, today, 
     out += lines([fund_line(t, v["name"], v["theme"]) for t, v in sorted(base.items()) if v["theme"] and t not in names]) + [""]
 
     out += ["## Holdings", ""] + holdings_section(screen, holdings, today) + [""]
-    out += ["### Stocks without a price in the \"Beating\" tab (for `config/stock_symbols.yaml`)", ""]
+    out += ["### Stocks without a price in the \"Leading 10\" lists (for `config/stock_symbols.yaml`)", ""]
     out += lines([f"- {u['name']} ({', '.join(u['tickers']) or 'no ticker'})" for u in (beating or {}).get("unpriced", [])]) + [""]
     return "\n".join(out)
 

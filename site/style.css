@@ -21,6 +21,7 @@
   --color-down: oklch(54% 0.17 27);
   --color-warn: oklch(72% 0.14 75);
   --color-highlight: oklch(93% 0.08 95);
+  --color-ahead: oklch(85% 0.11 150);
   --color-banner: oklch(95% 0.05 85);
   --color-banner-ink: oklch(32% 0.06 70);
   --color-banner-rule: oklch(55% 0.11 70);
@@ -262,6 +263,10 @@ svg.chart text.bold { font-weight: 700; }
 table.heatmap { width: auto; }
 table.heatmap td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; min-width: 4.5rem; }
 table.heatmap tr.median td { font-weight: 650; }
+table.heatmap tr.ahead-5 td:nth-child(-n+2), .key.ahead-5::before { background: var(--color-ahead); font-weight: 650; }
+table.heatmap tr.ahead-4 td:nth-child(-n+2), .key.ahead-4::before { background: var(--color-highlight); }
+.key { margin-left: var(--space-xs); white-space: nowrap; }
+.key::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: var(--space-3xs); border: 1px solid var(--color-rule-strong); vertical-align: -0.05em; }
 table.heatmap tr.top td:nth-child(-n+2) { background: var(--color-highlight); font-weight: 650; }
 
 /* ---- Stocks -------------------------------------------------------------------------------- */
@@ -287,6 +292,16 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 .trend-chart svg.chart text { font-size: 12px; }
 .heatmap tr.benchmark td { border-top: 2px solid currentColor; font-weight: 600; }
 .periods { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs); margin-bottom: var(--space-2xs); }
+.holdings-bar { display: flex; align-items: flex-start; gap: var(--space-2xs); }
+.legend button { font: inherit; cursor: pointer; border: 0; padding: 0; background: none; color: inherit; }
+.legend button[aria-pressed=false] { opacity: .4; text-decoration: line-through; }
+.legend button.all { color: var(--color-accent); text-decoration: underline; }
+.chart-toggle { flex: none; cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-2xs); background: var(--color-surface); color: var(--color-accent); }
+.chart-toggle[hidden] { display: none; }
+.chart-toggle[aria-pressed=true] { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
+.all-time { display: flex; align-items: center; gap: var(--space-2xs); width: fit-content; margin: var(--space-3xs) 0 var(--space-2xs); font-size: var(--text-sm); cursor: pointer; }
+.all-time[hidden] { display: none; }
+.chart-toggle svg { display: block; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .periods span[data-tip], .versus-stats [data-tip] { cursor: help; }
 .periods button { font: inherit; font-size: var(--text-xs); cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-sm); background: var(--color-surface); }
 .periods button[aria-pressed=true], .periods button[aria-selected=true] { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); font-weight: 700; }
@@ -302,3 +317,11 @@ ol.holders li { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-r
 .holder-weight { display: flex; align-items: center; gap: var(--space-2xs); margin-top: var(--space-3xs); font-weight: 650; font-variant-numeric: tabular-nums; }
 .holder-weight .bar { height: 1rem; width: calc((100% - 4.5rem) * var(--share)); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--dot, var(--color-baseline)); }
 @media (max-width: 64rem) { #stocks .trend-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phones: the period dots must fit next to the ticker, before the columns that need a sideways scroll. */
+@media (max-width: 480px) {
+  .trend-side table.beating th, .trend-side table.beating td { padding-inline: 3px; }
+  .trend-side table.beating td.stock-name { min-width: 5.5rem; }
+  .trend-side table.beating .versus-dots { gap: 2px; }
+  .trend-side table.beating .versus-dots i { width: 0.5rem; height: 0.5rem; }
+}

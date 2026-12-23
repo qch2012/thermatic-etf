@@ -8,7 +8,7 @@ def row(name, weight):
 
 
 def result(fund, *top):
-    return {"periods": {"6m": {"fund": fund, "top": [{"name": n, "ticker": n, "return": r} for n, r in top]}}}
+    return {"periods": {"6m": {"fund": fund, "top": [{"name": n, "ticker": n, "return": r, "gaps": [r - fund] * 5} for n, r in top]}}}
 
 
 def closes(**by_day):
@@ -30,6 +30,14 @@ class TrackTest(unittest.TestCase):
     def test_leading_ignores_companies_outside_the_30_largest(self):
         rows = {"F": [row(f"S{i}", .02) for i in range(30)] + [row("B", .01)]}
         self.assertEqual(leading(["F"], {"F": result(0, ("B", .9), ("S1", .1))}, rows)[0][0]["ticker"], "S1")
+
+    def test_leading_is_worked_out_per_period(self):
+        month = {"fund": .1, "top": [{"name": "B", "ticker": "B", "return": .4, "gaps": [.3, .1, None, .1, .1]}]}
+        results = {"F": {"periods": {**result(0, ("A", .5))["periods"], "1m": month}}}
+        rows = {"F": [row("A", .3), row("B", .2)]}
+        picks = lambda *period: [(s["ticker"], s["lead"]) for s in leading(["F"], results, rows, *period)[0]]
+        self.assertEqual((picks(), picks("1m"), leading(["F"], results, rows, "1y")), ([("A", .5)], [("B", .3)], ([], ["F"])))
+        self.assertEqual(leading(["F"], results, rows, "1m")[0][0]["gaps"], [.3, .1, None, .1, .1])
 
     def test_common_needs_two_holders_unless_there_is_one_fund(self):
         full = {"F1": [row("A", .1), row("B", .5)], "F2": [row("A", .3)]}

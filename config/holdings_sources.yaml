@@ -169,3 +169,8 @@ ELFY: {parser: alps, url: "https://www.alpsfunds.com/_hcms/api/getData?api_url=h
 ANTW: {parser: harbor, url: "https://www.harborcapital.com/etf/ANTW/"}
 EUV: {parser: corgi, url: "https://corgiinvest.com/euv"}
 BITQ: {parser: bitwise, url: "https://bitqetf.com/"}
+# Defensive sectors (settings.yaml `reference`): for their holdings lists on the Momentum tab only. Same State Street file.
+XLU: {parser: ssga, url: "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlu.xlsx"}
+XLP: {parser: ssga, url: "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlp.xlsx"}
+XLV: {parser: ssga, url: "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx"}
+XLRE: {parser: ssga, url: "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlre.xlsx"}

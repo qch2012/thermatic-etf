@@ -12,22 +12,23 @@ import sys
 import yaml
 
 from .__main__ import ROOT, write_json
-from .beating import MAX_STALE_DAYS, MIN_PRICED, Prices, after_break, in_usd, pool, top_funds
+from .beating import MAX_STALE_DAYS, MIN_PRICED, PERIODS, Prices, after_break, in_usd, pool, reference_funds, top_funds
 from .sources import create
 
-LEAD_PERIOD, SIZE = "6m", 10
+LEAD_PERIOD, SIZE = "6m", 10  # the period of the monthly saved picks: the rule that was tested. The site shows the list for every period
 # Only a fund's largest companies can lead: with 50 the same rule did worse than holding everything in Aerospace & defense.
 # ponytail: beating.json keeps 10 leaders per fund out of its 50 largest, so a fund can run out early (1 theme of 37 on 2026-12-21).
 LEAD_POOL = 30
 
 
-def leading(funds, results, rows_of):
-    """The stock furthest ahead of each fund over 6 months, one fund after the other in rank order, skipping stocks already picked,
-    until there are 10. `funds`: tickers, best first. `results`: beating.json funds. `held`: how many of the funds hold it."""
+def leading(funds, results, rows_of, period=LEAD_PERIOD):
+    """The stock furthest ahead of each fund over the period, one fund after the other in rank order, skipping stocks already picked,
+    until there are 10. `funds`: tickers, best first. `results`: beating.json funds. `held`: how many of the funds hold it.
+    `gaps`: its lead over that fund in each of PERIODS, None when either is too young."""
     weights = {t: {c[0]: c[3] for c in pool(rows_of[t], None)} for t in funds}
     queues = {}
     for t in funds:
-        now = (results.get(t) or {}).get("periods", {}).get(LEAD_PERIOD)
+        now = (results.get(t) or {}).get("periods", {}).get(period)
         if now:
             largest = {name: company for company, name, _, _ in pool(rows_of[t], LEAD_POOL)}
             queues[t] = [(s, largest[s["name"]], s["return"] - now["fund"]) for s in now["top"] if s["name"] in largest]
@@ -39,7 +40,8 @@ def leading(funds, results, rows_of):
             if queue and len(out) < SIZE:
                 s, company, lead = queue.pop(0)
                 out.append({"name": s["name"], "ticker": s["ticker"], "from": t, "lead": round(lead, 4),
-                            "held": sum(company in weights[f] for f in funds), "company": company})
+                            "held": sum(company in weights[f] for f in funds),
+                            "gaps": s["gaps"], "company": company})
     return out, [t for t in funds if t not in queues]
 
 
@@ -113,7 +115,9 @@ def main():
     months = json.loads(path.read_text())["months"] if path.exists() else []
     results = json.loads((args.data / "beating.json").read_text())["funds"]
     themes, rows_of, full = {}, {}, {}
-    for f in sorted(top_funds(json.loads((args.data / "screen.json").read_text())["funds"]), key=lambda f: f["rank"]):
+    screen = json.loads((args.data / "screen.json").read_text())
+    sectors = reference_funds(screen)
+    for f in sorted(top_funds(screen["funds"]) + sectors, key=lambda f: f["rank"]):
         t, file = f["ticker"], args.data / "holdings" / f"{f['ticker']}.json"
         themes.setdefault(f["theme"], []).append(t)
         if file.exists():
@@ -126,24 +130,28 @@ def main():
     as_of = max(r["as_of"] for r in results.values())
     now = {}
     for theme, funds in themes.items():
-        stocks, left = leading(funds, results, rows_of)
         whole = {t: full[t] for t in funds if t in full}
-        for s in stocks:
-            company = s.pop("company")
-            s["average"] = round(sum(c[3] for rows in whole.values() for c in pool(rows, None) if c[0] == company) / len(whole), 6) if whole else None
-        now[theme] = {"funds": funds, "left": left, "stocks": stocks}
+        now[theme] = {"funds": funds, "periods": {}}
+        for period in PERIODS:
+            stocks, left = leading(funds, results, rows_of, period)
+            for s in stocks:
+                company = s.pop("company")
+                s["average"] = round(sum(c[3] for rows in whole.values() for c in pool(rows, None) if c[0] == company) / len(whole), 6) if whole else None
+            now[theme]["periods"][period] = {"left": left, "stocks": stocks}
 
     if not months or months[-1]["date"][:7] < as_of[:7]:
         found = cached(lambda company: prices.find([h for rows in rows_of.values() for h in rows if h.get("company") == company]))
         saved = {}
         for theme, funds in themes.items():
+            if theme in {f["theme"] for f in sectors}:  # shown for comparison, not tracked
+                continue
             picks = []
             for company, name, _, _ in common({t: full[t] for t in funds if t in full}):
                 if len(picks) == SIZE:
                     break
                 if found(company):  # one Yahoo can't price can't be tracked: the next largest takes its place
                     picks.append({"name": name, "ticker": found(company)[0], "return": None})
-            saved[theme] = {"leading": [{"name": s["name"], "ticker": s["ticker"], "return": None} for s in now[theme]["stocks"]],
+            saved[theme] = {"leading": [{"name": s["name"], "ticker": s["ticker"], "return": None} for s in now[theme]["periods"][LEAD_PERIOD]["stocks"]],
                             "common": picks, "funds": [{"ticker": t, "return": None} for t in funds]}
         months.append({"date": as_of, "start": None, "end": None, "closed": False, "themes": saved})
 

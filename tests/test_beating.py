@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from pipeline.beating import POOL, build, pool, same_company, yahoo_symbols
+from pipeline.beating import CHART_POOL, POOL, build, pool, reference_funds, same_company, steady, yahoo_symbols
 
 DAYS = [(date(2025, 6, 1) + timedelta(days=i)).isoformat() for i in range(500)]
 
@@ -25,7 +25,7 @@ class Source:
 
 
 def fund(ticker="F", rank=1):
-    return {"ticker": ticker, "status": "Eligible", "rank": rank}
+    return {"ticker": ticker, "theme": "T", "status": "Eligible", "rank": rank}
 
 
 def row(name, ticker, weight=0.1):
@@ -67,6 +67,30 @@ class BeatingTest(unittest.TestCase):
         source = Source({"7000.T": (["Yen Maker"], "JPY", series(0.5)), "JPY=X": (["USD/JPY"], "JPY", series(1.0))})
         month = build([fund()], {"F": [row("Yen Maker", "7000 JP")]}, source, {})["funds"]["F"]["periods"]["1m"]
         self.assertEqual((month["priced"], month["ahead"]), (1, 0))
+
+    def test_chart_closes_follow_the_funds_days(self):
+        # Bravo trades every other day and started late, Charlie is suspended, and G is outside the top 5 funds.
+        source = Source({"A": (["Alpha"], "USD", series(0.2)), "B": (["Bravo"], "USD", series(0.5, DAYS[-40::2])),
+                         "C": (["Charlie"], "USD", series(0.1, DAYS[:-30]))})
+        rows = {"F": [row("Alpha", "A"), row("Charlie", "C")], "G": [row("Bravo", "B")]}
+        chart = build([fund(), fund("G", 6)], rows, source, {})["charts"]["T"]
+        self.assertEqual((chart["dates"][0], chart["dates"][-1], len(chart["dates"])), (DAYS[-367], DAYS[-1], 367))
+        alpha, bravo = chart["stocks"]
+        self.assertEqual((alpha["ticker"], len(alpha["closes"]), alpha["closes"][0], alpha["closes"][-1]), ("A", 367, 100, 120))
+        self.assertEqual((bravo["company"], len(bravo["closes"]), bravo["closes"][-2:]), ("Bravo", 40, [150, 150]))
+
+    def test_a_sector_fund_keeps_10_leaders_from_its_30_largest(self):
+        # The 10 biggest gainers are the smallest holdings, below the 30 that count.
+        source = Source({f"S{i}": ([f"Firm{i} Corp"], "USD", series(0.5 if i >= 30 else 0.2)) for i in range(40)})
+        rows = [row(f"Firm{i} Corp", f"S{i}", (40 - i) / 1000) for i in range(40)]
+        top = build(reference_funds({"reference": [{"ticker": "XLV"}]}), {"XLV": rows}, source, {})["funds"]["XLV"]["periods"]["6m"]["top"]
+        self.assertEqual((CHART_POOL, len(top), {s["return"] for s in top}), (30, 10, {0.2}))
+
+    def test_steady_ranks_five_periods_ahead_before_four(self):
+        stock = lambda name, *gaps: {"name": name, "gaps": list(gaps)}
+        out = steady([stock("Four", .9, .9, .9, .9, -.1), stock("Young", .1, .1, .1, .1, None), stock("Five", .1, .1, .1, .1, .1),
+                      stock("Three", 9, 9, 9, 0, -1), stock("Best", .2, .2, .2, .2, .2)])
+        self.assertEqual((out["count"], [(s["name"], s["average"]) for s in out["top"]]), (4, [("Best", .2), ("Five", .1), ("Four", .7), ("Young", .1)]))
 
     def test_a_stock_trading_past_the_funds_last_day_is_cut_there_and_a_suspended_one_is_left_out(self):
         later = series(0.2) + [{"date": (date.fromisoformat(DAYS[-1]) + timedelta(days=1)).isoformat(), "adjusted_close": 300}]

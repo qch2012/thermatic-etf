@@ -59,7 +59,7 @@ function searchStocks(index, query) {
 function commonHoldings(files, n = 10) {
   return stockIndex(files)
     .filter(c => c.funds.length >= Math.min(2, files.length))
-    .map(c => ({ name: c.names[0], ticker: c.tickers[0], held: c.funds.length, weight: c.funds.reduce((sum, f) => sum + f.weight, 0) / files.length }))
+    .map(c => ({ company: c.company, name: c.names[0], ticker: c.tickers[0], held: c.funds.length, weight: c.funds.reduce((sum, f) => sum + f.weight, 0) / files.length }))
     .sort((a, b) => b.weight - a.weight || b.held - a.held || (a.name < b.name ? -1 : 1))
     .slice(0, n);
 }
@@ -68,7 +68,7 @@ function commonHoldings(files, n = 10) {
 function fundHoldings(file, files, n = 10) {
   const average = new Map(stockIndex(files).map(c => [c.company, c.funds.reduce((sum, f) => sum + f.weight, 0) / files.length]));
   return stockIndex([file])
-    .map(c => ({ name: c.names[0], ticker: c.tickers[0], weight: c.funds[0].weight, average: average.get(c.company) ?? 0 }))
+    .map(c => ({ company: c.company, name: c.names[0], ticker: c.tickers[0], weight: c.funds[0].weight, average: average.get(c.company) ?? 0 }))
     .sort((a, b) => b.weight - a.weight || (a.name < b.name ? -1 : 1))
     .slice(0, n);
 }
