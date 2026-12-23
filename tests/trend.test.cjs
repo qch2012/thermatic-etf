@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { stockLines, trackRecord, consistent, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { stockLines, trackRecord, beatingRows, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -94,12 +94,12 @@ test('compare: best value per row, ties all bold, nothing bold with fewer than 2
   assert.deepEqual(bestOf([]), []);
 });
 
-test('consistent: ahead in all but one of the fund\'s periods, and in 3 or more; too young counts as not ahead', () => {
-  assert.equal(consistent([1, 1, -1, 1, 1], 5), true);
-  assert.equal(consistent([1, 1, -1, 1, 0], 5), false);
-  assert.equal(consistent([1, 1, 1, null, null], 5), false);
-  assert.equal(consistent([1, 1, 1, null, null], 3), true);
-  assert.equal(consistent([1, 1, null, null, null], 2), false);
+test('beating rows: the period\'s top 10 plus steady stocks ahead in it, by gap, 4 or 5 periods ahead marked', () => {
+  const now = { fund: 0.1, top: [{ ticker: 'A', return: 0.9, gaps: [0.8, -1, -1, null, null] }, { ticker: 'B', return: 0.5, gaps: [0.4, 1, 1, 1, -1] }] };
+  const steady = [{ ticker: 'B', gaps: [0.4, 1, 1, 1, -1] }, { ticker: 'C', gaps: [0.2, 1, 1, 1, 1] }, { ticker: 'D', gaps: [-0.1, 1, 1, 1, 1] }];
+  const rows = beatingRows(now, steady, 0);
+  assert.deepEqual(rows.map(r => [r.ticker, r.held]), [['A', false], ['B', true], ['C', true]]);  // D is behind in this period
+  assert.ok(Math.abs(rows[2].return - 0.3) < 1e-12);
 });
 
 test('shortStock drops share class, listing type and legal form, never the whole name', () => {
