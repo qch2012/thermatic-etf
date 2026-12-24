@@ -282,14 +282,14 @@ table.heatmap tr.top td:nth-child(-n+2) { background: var(--color-highlight); fo
 .stock-name a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 .charts-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs) var(--space-sm); }
 .charts-head h3 { margin: 0; font-size: var(--text-lg); }
-#charts-price, .charts-values { font-variant-numeric: tabular-nums; }
-.charts-values { font-size: var(--text-sm); min-height: 1.5em; }
+#charts-price { font-variant-numeric: tabular-nums; }
 #charts-star { font: inherit; font-size: var(--text-sm); cursor: pointer; margin-left: auto; background: var(--color-surface); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm); padding: var(--space-3xs) var(--space-xs); }
 #charts-star:hover { background: var(--color-hover); }
 #charts-star[aria-pressed=true] { background: var(--color-highlight); }
 #charts-controls .periods { margin: 0; }
-#charts-body { display: flex; gap: var(--space-2xs); height: calc(clamp(20rem, 60dvh, 46rem) + var(--panels, 0) * 6rem); }
-#charts-plot { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+#charts-body { display: flex; gap: var(--space-2xs); margin-top: var(--space-2xs); height: calc(clamp(20rem, 60dvh, 46rem) + var(--panels, 0) * 6rem); }
+#charts-stage { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+#charts-plot { position: absolute; inset: 0; }
 #charts-plot.drawing { cursor: crosshair; }
 #charts-plot.editing { touch-action: none; }
 #charts-tools { display: flex; flex-direction: column; gap: var(--space-3xs); }
@@ -298,15 +298,33 @@ table.heatmap tr.top td:nth-child(-n+2) { background: var(--color-highlight); fo
 #charts-tools button[aria-pressed=true] { background: var(--color-highlight); border-color: var(--color-ink); }
 #charts-tools button:disabled { opacity: .35; cursor: default; }
 #charts-tools svg { display: block; width: 1.1rem; height: 1.1rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-2xs); list-style: none; margin: var(--space-2xs) 0 0; padding: 0; font-size: var(--text-xs); }
-.chips li { display: flex; align-items: center; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-md); }
-.chips button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: var(--space-3xs) var(--space-2xs); }
-.chips button:hover { background: var(--color-hover); }
-.chips button[style]::before { content: ""; display: inline-block; width: 0.9rem; height: 3px; margin-right: var(--space-3xs); vertical-align: middle; background: var(--swatch); }
-.chips .note { padding-right: var(--space-2xs); color: var(--color-down); }
-.chart-tables table { width: 100%; font-size: var(--text-xs); border-collapse: collapse; }
-.chart-tables td { padding: 2px var(--space-3xs); }
-.chart-tables td:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Over the chart; only the buttons and names take the mouse. */
+#charts-head, #charts-legend, #charts-cards { position: absolute; z-index: 5; pointer-events: none; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+#charts-head { top: 2px; left: var(--space-2xs); right: 5rem; }
+#charts-values { white-space: pre-wrap; background: rgb(255 255 255 / .75); }
+#charts-fold button { font: inherit; margin-left: var(--space-2xs); padding: 0 var(--space-3xs); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; pointer-events: auto; }
+#charts-legend { inset: 0 5rem 0 0; }
+.legend-pane { position: absolute; left: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+.legend-pane li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2xs); width: fit-content; min-height: 1.4rem; padding-right: var(--space-3xs); border-radius: var(--radius-sm); background: rgb(255 255 255 / .75); pointer-events: auto; }
+.legend-pane li:hover, .legend-pane li:focus-within { background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-rule-strong); }
+.legend-pane li.off > span:first-child { opacity: .5; }
+.legend-values { display: flex; flex-wrap: wrap; gap: 0 var(--space-2xs); }
+.legend-problem { color: var(--color-down); }
+.legend-tools { display: flex; opacity: 0; }
+.legend-pane li:hover .legend-tools, .legend-pane li:focus-within .legend-tools, .legend-pane li.off .legend-tools { opacity: 1; }
+@media (hover: none) { .legend-tools { opacity: 1; } }
+.legend-tools button, .chart-card button { width: 1.4rem; height: 1.4rem; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-ink-2); cursor: pointer; }
+.legend-tools button:hover, .chart-card button:hover { background: var(--color-hover); color: var(--color-ink); }
+.legend-tools button[aria-pressed=true] { color: var(--color-accent); }
+.legend-tools svg, .chart-card svg { display: block; width: 0.95rem; height: 0.95rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
+#charts-cards { inset: 1.75rem 5rem 2.25rem 0.5rem; }
+@media (max-width: 40rem) { #charts-cards { right: 0.5rem; } }
+.chart-card { position: absolute; width: max-content; max-width: 100%; max-height: 100%; overflow: auto; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm); background: rgb(255 255 255 / .93); pointer-events: auto; }
+.chart-card header { display: flex; align-items: center; gap: var(--space-2xs); padding-left: var(--space-2xs); border-bottom: 1px solid var(--color-rule); }
+.chart-card h4 { flex: 1; margin: 0; padding: var(--space-3xs) 0; font-size: inherit; cursor: move; touch-action: none; user-select: none; }
+.chart-card table { border-collapse: collapse; font-size: inherit; }
+.chart-card td { padding: 1px var(--space-2xs); }
+.chart-card td:not(:first-child) { text-align: right; white-space: nowrap; }
 #charts dialog { width: min(28rem, 92vw); box-sizing: border-box; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md); color: var(--color-ink); background: var(--color-surface); font-size: var(--text-sm); }
 #charts dialog.wide { width: min(56rem, 92vw); }
 #charts dialog::backdrop { background: rgb(0 0 0 / .3); }

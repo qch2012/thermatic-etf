@@ -16,6 +16,16 @@ function weekly(candles) {
   return out;
 }
 
+// Heikin Ashi candles: averaged, so a trend shows as a run of one colour. Their prices are not real ones.
+function heikinAshi(candles) {
+  let open, close;
+  return candles.map(([date, o, h, l, c, volume], i) => {
+    open = i ? (open + close) / 2 : (o + c) / 2;
+    close = (o + h + l + c) / 4;
+    return [date, open, Math.max(h, open, close), Math.min(l, open, close), close, volume];
+  });
+}
+
 // What an address key means: {symbol, name, companies}, or null. `charts`: candles/index.json stocks; `stocks`: stockIndex().
 // plus etfIndex(). A key is a Yahoo symbol (an ETF's ticker) or a company key; without a price there is no symbol.
 function resolveStock(key, charts, stocks) {
@@ -25,12 +35,12 @@ function resolveStock(key, charts, stocks) {
   return stock ? { symbol: null, name: stock.names[0], companies: [key] } : null;
 }
 
-if (typeof module !== 'undefined') module.exports = { weekly, resolveStock };
+if (typeof module !== 'undefined') module.exports = { weekly, heikinAshi, resolveStock };
 
 if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const $ = id => document.getElementById(`charts-${id}`);
   const RANGES = [...CHART_PERIODS.map(([key, label]) => [key, label]), ['5y', '5Y']];
-  const state = { range: '1y', key: null, file: null, chart: null, layer: null };  // layer: the drawings
+  const state = { range: '1y', key: null, file: null, chart: null, layer: null, dates: [], at: null, folded: matchMedia('(max-width: 40rem)').matches };  // layer: the drawings; at: the candle under the cursor
 
   // Each loads once; a failure can be retried.
   const once = load => { let saved = null; return () => saved ??= load().catch(error => { saved = null; throw error; }); };
@@ -103,7 +113,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     ['volume', 'averages'].map(id => ({ id, params: {} })));
   const scripts = saved('scripts', s => Array.isArray(s) && s.every(x => isText(x?.code)), []);
   const results = new Map();  // Pine results per script, stock and candle size, so other settings redraw at once
-  const changeIndicators = () => { save('indicators', indicators.map(({ id, params, color }) => ({ id, params, color }))); save('scripts', scripts.map(({ code, on }) => ({ code, on }))); renderMenu(); renderChips(); draw(true); };
+  const changeIndicators = () => { save('indicators', indicators.map(({ id, params, color, hidden }) => ({ id, params, color, hidden }))); save('scripts', scripts.map(({ code, on, hidden }) => ({ code, on, hidden }))); renderMenu(); draw(true); };
 
   const renderMenu = () => {
     const option = (value, text) => Object.assign(node('option', text), { value });
@@ -116,7 +126,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     const value = $('add').value, d = builtIn(value);
     $('add').value = '';
     if (value === 'new') return editScript(null);
-    if (value.startsWith('script:')) scripts[value.slice(7)].on = true;
+    if (value.startsWith('script:')) Object.assign(scripts[value.slice(7)], { on: true, hidden: false });
     else if (Object.keys(d.params).length || !indicators.some(x => x.id === value)) {  // one without settings is needed only once
       const used = indicators.filter(x => x.id === value).map(x => x.color);
       indicators.push({ id: value, params: Object.fromEntries(Object.entries(d.params).map(([k, [, standard]]) => [k, standard])), color: LINE_COLORS.find(x => !used.includes(x)) ?? LINE_COLORS[0] });
@@ -125,24 +135,116 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     if (d && indicators.filter(x => x.id === value).length > 1) editIndicator(indicators.at(-1));  // a second one is for other settings
   });
 
-  // One chip per indicator on the chart: its name opens the settings, × takes it off.
-  const renderChips = () => {
-    const chip = (item, name, color, open, remove) => {
-      const li = document.createElement('li'), label = Object.assign(node('button', name), { type: 'button', title: 'Settings and explanation' });
-      const close = Object.assign(node('button', '×'), { type: 'button', title: `Remove ${name}` });
-      close.setAttribute('aria-label', `Remove ${name} from the chart`);
-      if (color) label.style.setProperty('--swatch', color);
-      label.addEventListener('click', open);
-      close.addEventListener('click', remove);
-      li.append(label, close);
-      if (item.status) li.append(node('span', item.status, 'note'));
-      return li;
-    };
-    $('chips').replaceChildren(...indicators.map(item => {
-      const d = builtIn(item.id), values = Object.values(item.params);
-      return chip(item, values.length && values.length <= 3 ? `${d.name} ${values.join(', ')}` : d.name, item.id === 'ema' && item.color, () => editIndicator(item), () => { indicators.splice(indicators.indexOf(item), 1); changeIndicators(); });
-    }), ...scripts.filter(s => s.on).map(s => chip(s, scriptName(s.code), null, () => editScript(s), () => { s.on = false; changeIndicators(); })));
+  const ICONS = {
+    show: '<path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10Z"/><circle cx="10" cy="10" r="2.5"/>',
+    hide: '<path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10ZM3 17 17 3"/>',
+    table: '<path d="M3 4h14v12H3ZM3 8h14M9 8v8"/>',
+    settings: '<circle cx="10" cy="10" r="2.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.3 4.3l2.2 2.2M13.5 13.5l2.2 2.2M4.3 15.7l2.2-2.2M13.5 6.5l2.2-2.2"/>',
+    remove: '<path d="M5 5l10 10M15 5 5 15"/>',
   };
+  const iconButton = (icon, title, action, pressed) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', title, innerHTML: `<svg viewBox="0 0 20 20" aria-hidden="true">${ICONS[icon]}</svg>` });
+    b.setAttribute('aria-label', title);
+    if (pressed !== undefined) b.setAttribute('aria-pressed', String(pressed));
+    b.addEventListener('click', action);
+    return b;
+  };
+
+  // The legend, as on TradingView: in the top left of each panel, one line per indicator with its values at the cursor and, when
+  // pointed at, buttons to hide it, show its table, set it up and remove it.
+  const nameOf = item => {
+    if (!item.id) return scriptName(item.code);
+    const values = Object.values(item.params), { name } = builtIn(item.id);
+    return values.length && values.length <= 3 ? `${name} ${values.join(' ')}` : name;
+  };
+  const renderLegend = () => {
+    const panes = state.chart.panes(), groups = panes.map((_, i) => { const ul = node('ul', null, 'legend-pane'); if (!i) ul.id = 'charts-legend-main'; return ul; });
+    for (const item of [...indicators, ...scripts.filter(s => s.on)]) {
+      const name = nameOf(item), li = node('li', null, item.hidden ? 'off' : ''), tools = node('span', null, 'legend-tools');
+      item.values = node('span', null, 'legend-values');
+      tools.append(iconButton(item.hidden ? 'hide' : 'show', `${item.hidden ? 'Show' : 'Hide'} ${name}`, () => { item.hidden = !item.hidden; changeIndicators(); }));
+      if (item.table) tools.append(iconButton('table', `Table of ${name}`, () => { cardAt(item).hidden = !cardAt(item).hidden; save('cards', cards); renderCards(); renderLegend(); }, !cardAt(item).hidden));
+      tools.append(iconButton('settings', `Settings of ${name}`, () => item.id ? editIndicator(item) : editScript(item)),
+        iconButton('remove', `Remove ${name}`, () => { if (item.id) indicators.splice(indicators.indexOf(item), 1); else item.on = false; changeIndicators(); }));
+      li.append(node('span', name), item.values, tools);
+      if (item.status) li.append(node('span', item.status, 'legend-problem'));
+      (groups[item.hidden ? 0 : item.pane ?? 0] ?? groups[0]).append(li);
+    }
+    const fold = Object.assign(node('button', state.folded ? `▾ ${groups[0].children.length}` : '▴'), { type: 'button', title: state.folded ? 'Show the indicators' : 'Fold the indicators' });
+    fold.setAttribute('aria-expanded', String(!state.folded));
+    fold.setAttribute('aria-label', 'Indicators on the price chart');
+    fold.setAttribute('aria-controls', 'charts-legend-main');
+    fold.addEventListener('click', () => { state.folded = !state.folded; renderLegend(); });
+    groups[0].hidden = state.folded;
+    $('legend').replaceChildren(...groups);
+    $('fold').replaceChildren(...(groups[0].children.length ? [fold] : []));
+    placeLegend();
+    showValues(state.at);
+  };
+  // Each panel's lines sit at its top; the first below the price line.
+  const placeLegend = () => {
+    const top = $('plot').getBoundingClientRect().top;
+    state.chart?.panes().forEach((pane, i) => {
+      const box = pane.getHTMLElement()?.getBoundingClientRect(), ul = $('legend').children[i];
+      if (box && ul) ul.style.top = `${box.top - top + (i ? 4 : $('head').offsetHeight + 6)}px`;
+    });
+  };
+  const paneSizes = new ResizeObserver(() => placeLegend());
+  const short = (v, format) => format === 'volume' ? v.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 }) : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // The values and signals of candle `i` (null = the last one).
+  const showValues = i => {
+    state.at = i;
+    const at = i ?? state.dates.length - 1;
+    state.header?.(at);
+    for (const item of [...indicators, ...scripts.filter(s => s.on)]) {
+      if (!item.values) continue;
+      const viz = item.hidden ? null : item.viz, off = viz && item.code ? hiddenPlots(item.code) : new Set();
+      const numbers = (viz?.plots ?? []).filter(p => !off.has(p.title)).slice(0, 6).flatMap(p => {
+        const v = p.values[at - p.offset];
+        if (v == null || Number.isNaN(v)) return [];
+        const span = node('span', short(v, p.strip ? 'volume' : p.format));
+        span.style.color = (p.colors ? p.colors[at - p.offset] : p.color)?.slice(0, 7) ?? '';
+        return [span];
+      });
+      const signals = (viz?.shapes ?? []).filter(s => s.about && s.condition[at]).map(s => { const span = node('span', `${GLYPHS[s.style] ?? ''} ${s.about}`); span.style.color = s.color; return span; });
+      item.values.replaceChildren(...numbers, ...signals);
+    }
+  };
+
+  // The indicators' tables, floating over the chart: drag the title (or use the arrow keys) to move, × to hide; the legend's table button
+  // brings one back. Kept as shares of the free room, so they stay inside at any size: {name: {x, y, hidden}}.
+  const cards = saved('cards', v => v && typeof v === 'object' && Object.values(v).every(p => p && [p.x, p.y].every(n => n >= 0 && n <= 1)), {});
+  const cardAt = item => cards[item.id] ??= { x: 0.2, y: item.id === 'momentum' ? 0.8 : 0.25, hidden: matchMedia('(max-width: 40rem)').matches };  // between the legend and the newest candles; a phone has no room
+  const renderCards = () => $('cards').replaceChildren(...indicators.filter(item => item.table && !item.hidden && !cardAt(item).hidden).map(item => {
+    const at = cardAt(item), card = node('section', null, 'chart-card'), head = node('header'), title = node('h4', item.table.title), table = document.createElement('table'), body = table.createTBody();
+    const put = (x, y) => {
+      at.x = Math.max(0, Math.min(1, x)); at.y = Math.max(0, Math.min(1, y));
+      card.style.left = `${at.x * 100}%`; card.style.top = `${at.y * 100}%`;
+      card.style.transform = `translate(${-at.x * 100}%, ${-at.y * 100}%)`;
+    };
+    const room = () => [Math.max(1, $('cards').clientWidth - card.offsetWidth), Math.max(1, $('cards').clientHeight - card.offsetHeight)];
+    for (const cells of item.table.rows) { const row = body.insertRow(); for (const text of cells) row.insertCell().textContent = text; }
+    title.tabIndex = 0;
+    title.title = 'Drag to move, or use the arrow keys';
+    title.addEventListener('keydown', event => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      put(at.x + step[0] * 0.05, at.y + step[1] * 0.05);
+      save('cards', cards);
+    });
+    title.addEventListener('pointerdown', event => {
+      if (event.button) return;
+      const { x, y } = at, [w, h] = room();
+      title.setPointerCapture(event.pointerId);
+      title.onpointermove = e => put(x + (e.clientX - event.clientX) / w, y + (e.clientY - event.clientY) / h);
+      title.onpointerup = title.onpointercancel = () => { title.onpointermove = title.onpointerup = title.onpointercancel = null; save('cards', cards); };
+    });
+    head.append(title, iconButton('remove', `Hide the table of ${nameOf(item)}`, () => { at.hidden = true; save('cards', cards); renderCards(); renderLegend(); }));
+    card.append(head, table);
+    put(at.x, at.y);
+    return card;
+  }));
 
   let editing = null;  // what the open dialog is about
   const editIndicator = item => {
@@ -189,9 +291,9 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
 
   // Adds the indicators one after another to `chart`, unless the chart was redrawn meanwhile.
   const addIndicators = async (L, chart, main, candles, week) => {
-    const tables = [];
     for (const item of [...indicators, ...scripts.filter(s => s.on)]) {
-      item.status = '';
+      Object.assign(item, { status: '', viz: null, table: null });
+      if (item.hidden) continue;
       try {
         let viz, code = 'max_lines_count=500, max_boxes_count=500, max_labels_count=500';
         if (item.id) {
@@ -207,18 +309,21 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
           if (error) throw new Error(error);
           viz = drawn;
         }
+        item.pane = viz.overlay ? 0 : chart.panes().length;
         const missing = drawScript(L, chart, main, candles, viz, code);
         if (missing.length) item.status = `Not drawn: ${missing.join(', ')}.`;
-        if (viz.table) tables.push(viz.table);
+        Object.assign(item, { viz, table: viz.table });
       } catch (error) { item.status = error.message; }
       layoutPanes(L, chart);
     }
-    renderChips();
-    $('tables').replaceChildren(...tables.flatMap(({ title, rows }) => {
-      const table = document.createElement('table'), body = table.createTBody();
-      for (const cells of rows) { const row = body.insertRow(); for (const text of cells) row.insertCell().textContent = text; }
-      return [node('h3', title), table];
-    }));
+    renderLegend();
+    renderCards();
+    requestAnimationFrame(() => {  // the panels exist once the chart is painted
+      if (state.chart !== chart) return;
+      paneSizes.disconnect();
+      for (const pane of chart.panes()) if (pane.getHTMLElement()) paneSizes.observe(pane.getHTMLElement());
+      placeLegend();
+    });
   };
 
   const price = v => v.toLocaleString('en-US', { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
@@ -239,16 +344,18 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     if (!state.file) return;
     const L = LightweightCharts, week = $('size').value === 'week', view = keepView && state.view;
     state.chart?.remove();
-    const candles = week ? weekly(state.file.candles) : state.file.candles, closes = candles.map(c => c[4]), last = closes.at(-1);
+    const style = $('style').value, candles = week ? weekly(state.file.candles) : state.file.candles, shown = style === 'heikin' ? heikinAshi(candles) : candles, closes = candles.map(c => c[4]), last = closes.at(-1);
     const chart = state.chart = L.createChart($('plot'), {
       autoSize: true, layout: { background: { color: 'transparent' }, textColor: '#4b5563', panes: { separatorColor: '#c9ced6' } },
       grid: { vertLines: { color: '#eceef1' }, horzLines: { color: '#eceef1' } }, crosshair: { mode: L.CrosshairMode.Normal },
       rightPriceScale: { borderColor: '#c9ced6' }, timeScale: { borderColor: '#c9ced6' },
       localization: { locale: 'en-US' },
     });
-    const digits = last < 1 ? 4 : 2;
-    const main = chart.addSeries(L.CandlestickSeries, { upColor: CHART_UP, wickUpColor: CHART_UP, downColor: CHART_DOWN, wickDownColor: CHART_DOWN, borderVisible: false, priceFormat: { type: 'price', precision: digits, minMove: 10 ** -digits } });
-    main.setData(candles.map(([time, open, high, low, close]) => ({ time, open, high, low, close })));
+    const digits = last < 1 ? 4 : 2, priceFormat = { type: 'price', precision: digits, minMove: 10 ** -digits };
+    const main = style === 'line' ? chart.addSeries(L.LineSeries, { color: '#1f2937', lineWidth: 2, priceFormat })
+      : chart.addSeries(L.CandlestickSeries, { upColor: CHART_UP, wickUpColor: CHART_UP, downColor: CHART_DOWN, wickDownColor: CHART_DOWN, borderVisible: false, priceFormat, lastValueVisible: style !== 'heikin', priceLineVisible: style !== 'heikin' });
+    main.setData(shown.map(([time, open, high, low, close]) => style === 'line' ? { time, value: close } : { time, open, high, low, close }));
+    if (style === 'heikin') main.createPriceLine({ price: last, color: CHART_GREY, lineWidth: 1, lineStyle: L.LineStyle.Dotted, axisLabelVisible: true });  // the real close
     main.priceScale().applyOptions({ mode: $('log').checked ? L.PriceScaleMode.Logarithmic : L.PriceScaleMode.Normal });
     state.layer = new DrawingLayer(drawings[state.file.symbol] ??= [], candles.map(c => c[0]), week, price);
     main.attachPrimitive(state.layer);
@@ -258,15 +365,17 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     state.view = view || { from: state.range === '5y' ? candles[0][0] : periodStart(end, state.range), to: end };
     chart.timeScale().setVisibleRange(state.view);
 
-    const values = i => {
+    state.dates = candles.map(c => c[0]);
+    state.at = null;
+    state.header = i => {
       const [date, open, high, low, close, volume] = candles[i];
-      $('values').textContent = `${week ? 'Week of ' : ''}${date} · Open ${price(open)} · High ${price(high)} · Low ${price(low)} · Close ${price(close)} ${change(close, candles[i - 1]?.[4])} · Volume ${volume.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 })}`;
+      $('values').textContent = `${week ? 'Week of ' : ''}${date}  O ${price(open)}  H ${price(high)}  L ${price(low)}  C ${price(close)}  ${change(close, candles[i - 1]?.[4])}  Vol ${short(volume, 'volume')}`;
     };
-    values(candles.length - 1);
-    chart.subscribeCrosshairMove(event => values(candles[event.logical] && event.point ? event.logical : candles.length - 1));  // logical = position in `candles`
+    state.header(candles.length - 1);
+    chart.subscribeCrosshairMove(event => showValues(candles[event.logical] && event.point ? event.logical : null));  // logical = position in `candles`
 
     const from = closes[Math.max(0, candles.findLastIndex(c => c[0] <= periodStart(end, state.range === '5y' ? '1y' : state.range)))];
-    $('plot').setAttribute('aria-label', `${week ? 'Weekly' : 'Daily'} candle chart of ${state.file.name}, ${candles[0][0]} to ${end}. Last close ${price(last)} ${state.file.currency}, ${change(last, from)} over ${state.range === '5y' ? '1Y' : RANGES.find(r => r[0] === state.range)[1]}.`);
+    $('plot').setAttribute('aria-label', `${week ? 'Weekly' : 'Daily'} ${{ line: 'line', heikin: 'Heikin Ashi' }[style] ?? 'candle'} chart of ${state.file.name}, ${candles[0][0]} to ${end}. Last close ${price(last)} ${state.file.currency}, ${change(last, from)} over ${state.range === '5y' ? '1Y' : RANGES.find(r => r[0] === state.range)[1]}.`);
     addIndicators(L, chart, main, candles, week);
   };
 
@@ -371,7 +480,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     return button;
   }));
   renderRanges();
-  for (const id of ['size', 'log']) $(id).addEventListener('change', () => draw(true));
+  for (const id of ['size', 'style', 'log']) $(id).addEventListener('change', () => draw(true));
 
   // Beside an ETF's chart: its theme and momentum. `fund` is missing for the benchmark and the sector funds, which are not screened.
   const renderEtf = fund => {
@@ -388,13 +497,14 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     state.key = key;
     state.file = null;
     $('holders').replaceChildren();
-    $('tables').replaceChildren();
     renderWatch();
     message('Loading…');
     try {
-      const [charts, holdings] = await Promise.all([loadChartIndex(), loadHoldingsIndex()]);
+      let [charts, holdings] = await Promise.all([loadChartIndex(), loadHoldingsIndex()]);
+      const find = () => resolveStock(key, charts?.stocks ?? [], [...holdings.stocks, ...holdings.etfs]);
+      if (!find()?.symbol) charts = await loadChartIndex(true);  // it may have been added since this tab was opened
       if (state.key !== key) return;  // another stock was opened meanwhile
-      const stock = resolveStock(key, charts?.stocks ?? [], [...holdings.stocks, ...holdings.etfs]);
+      const stock = find();
       if (!stock) return message(charts ? `No stock or ETF "${key}" here.` : 'No charts yet. They are added by the next weekday evening update.');
       const holders = holdings.stocks.filter(s => stock.companies.includes(s.company)).flatMap(s => s.funds).sort((a, b) => b.weight - a.weight);
       const etf = holdings.etfs.find(e => e.company === (stock.symbol ?? key));
@@ -434,6 +544,5 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   addEventListener('hashchange', open);
   renderWatch();
   renderMenu();
-  renderChips();
   open();
 }

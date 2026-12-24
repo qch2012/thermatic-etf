@@ -64,6 +64,9 @@ class PineCanvas {
   }
 }
 
+// Shapes drawn as a symbol, like TradingView's; the others become arrows, circles and squares.
+const GLYPHS = { triangleup: '▲', triangledown: '▼', xcross: '✕', cross: '+', diamond: '◆', flag: '⚑' };
+
 // Draws a script's or built-in indicator's `viz` on the chart: overlay scripts on the prices, others in a new panel. Returns what could not be drawn.
 function drawScript(L, chart, main, candles, viz, code) {
   const times = candles.map(c => c[0]), hidden = hiddenPlots(code), pane = viz.overlay ? 0 : chart.panes().length;
@@ -74,7 +77,7 @@ function drawScript(L, chart, main, candles, viz, code) {
   for (const plot of plots) {
     if (plot.hidden) continue;
     const bars = plot.style === 'histogram' || plot.style === 'columns', dots = plot.style === 'circles' || plot.style === 'cross';
-    const color = plot.color ?? PINE_BLUE, where = paneOf(plot), shared = { title: where ? plot.title : '', priceLineVisible: plot.trackprice, lastValueVisible: where > 0 && plot.title !== '',
+    const color = plot.color ?? PINE_BLUE, where = paneOf(plot), shared = { title: '', priceLineVisible: plot.trackprice, lastValueVisible: where > 0 && plot.title !== '',
       ...(plot.format ? { priceFormat: { type: plot.format } } : {}), ...(plot.strip ? { priceScaleId: 'strip', priceFormat: { type: 'volume' } } : {}) };  // strip: along the bottom of the prices
     const series = bars ? chart.addSeries(L.HistogramSeries, { ...shared, color, base: plot.histbase }, where)
       : chart.addSeries(L.LineSeries, { ...shared, color, lineWidth: Math.min(4, Math.max(1, plot.linewidth)), crosshairMarkerVisible: false, lineVisible: !dots, pointMarkersVisible: dots,
@@ -97,7 +100,7 @@ function drawScript(L, chart, main, candles, viz, code) {
   const markers = new Map();  // series -> markers
   const mark = (item, i, below, shape, color, text) => {
     const time = times[i + item.offset], on = item.forceOverlay ? main : anchor;
-    if (time !== undefined) markers.set(on, [...(markers.get(on) ?? []), { time, position: below ? 'belowBar' : 'aboveBar', shape, color: color ?? PINE_BLUE, text: text ?? '' }]);
+    if (time !== undefined) markers.set(on, [...(markers.get(on) ?? []), { time, position: below ? 'belowBar' : 'aboveBar', shape, color: color ?? PINE_BLUE, text: text ?? '', ...(GLYPHS[item.style] ? { size: 0, text: [GLYPHS[item.style], text].filter(Boolean).join(' ') } : {}) }]);
   };
   const isBelow = item => item.location === 'belowbar' || item.location === 'bottom';
   for (const s of viz.shapes) {
@@ -110,9 +113,9 @@ function drawScript(L, chart, main, candles, viz, code) {
 
   const bars = viz.barcolors.filter(b => b.color || b.colors);
   if (bars.length) {
-    main.setData(candles.map(([time, open, high, low, close], i) => {
+    main.setData(main.data().map((point, i) => {
       const color = bars.map(b => colorAt(b, i - b.offset)).findLast(Boolean);
-      return { time, open, high, low, close, ...(color ? { color, wickColor: color } : {}) };
+      return color ? { ...point, color, ...('open' in point ? { wickColor: color } : {}) } : point;
     }));
   }
 

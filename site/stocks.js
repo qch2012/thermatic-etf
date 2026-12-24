@@ -63,8 +63,9 @@ if (typeof module !== 'undefined') module.exports = { stockIndex, etfIndex, sear
 const chartLink = (name, key) => Object.assign(document.createElement('a'), { href: `#charts/${encodeURIComponent(key)}`, textContent: name });
 
 // The charts published by the nightly job: candles/index.json, or null before its first run. Loaded once; a failure is retried.
+// `fresh` asks again, as a tab can stay open over the nightly update.
 let chartIndex = null;
-const loadChartIndex = () => chartIndex ??= fetch('data/candles/index.json', { cache: 'no-cache' }).then(r => {
+const loadChartIndex = fresh => chartIndex = (!fresh && chartIndex) || fetch('data/candles/index.json', { cache: 'no-cache' }).then(r => {
   if (!r.ok && r.status !== 404) throw new Error(`HTTP ${r.status}`);
   return r.ok ? r.json() : null;
 }).catch(error => { chartIndex = null; throw error; });
@@ -98,6 +99,11 @@ function loadHoldingsIndex() {
       const symbol = symbols.get(s.company);
       return symbol ? { ...s, tickers: [symbol, ...s.tickers.filter(t => t !== symbol)] } : s;
     });
+    // Charted stocks that no eligible fund holds, only a defensive sector fund.
+    const known = new Set(stocks.flatMap(s => symbols.get(s.company) ?? []));
+    for (const c of charts?.stocks ?? []) {
+      if (c.company && !known.has(c.symbol)) { known.add(c.symbol); stocks.push({ company: c.company, names: [c.name], tickers: [c.symbol], funds: [] }); }
+    }
     return { stocks, etfs: etfIndex(screen), funds: new Map(screen.funds.map(f => [f.ticker, f])), missing: eligible.length - full.length - partial.length };
   })().catch(error => { holdingsIndex = null; throw error; });
 }

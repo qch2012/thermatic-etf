@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { weekly, resolveStock } = require('../site/charts.js');
+const { weekly, heikinAshi, resolveStock } = require('../site/charts.js');
 const { sma, ema, rsi, macd, atr, logChannel, momentumScore, INDICATORS } = require('../site/indicators.js');
 const { isDrawing, candleOf, dateOf, distance } = require('../site/drawings.js');
 
@@ -109,4 +109,8 @@ test('drawings: dates and candle numbers convert both ways, past the last candle
   assert.equal(distance(13, 4, 0, 0, 10, 0), 5);
   assert.ok(isDrawing({ kind: 'level', price: 5 }) && isDrawing({ kind: 'fib', t1: days[0], p1: 1, t2: days[1], p2: 2 }));
   assert.ok(![null, { kind: 'level' }, { kind: 'trend', t1: 'x', p1: 1, t2: days[1], p2: 2 }, { kind: 'other' }].some(isDrawing));
+});
+
+test('Heikin Ashi: the average of the candle, opening halfway through the one before', () => {
+  assert.deepEqual(heikinAshi([['a', 10, 14, 8, 12, 1], ['b', 12, 20, 11, 19, 2]]), [['a', 11, 14, 8, 11, 1], ['b', 11, 20, 11, 15.5, 2]]);
 });

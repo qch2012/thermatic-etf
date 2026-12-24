@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-24f">
+  <link rel="stylesheet" href="style.css?v=2026-12-24i">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-24b" defer></script>
   <script src="status.js?v=2026-12-21i" defer></script>
@@ -65,12 +65,11 @@
           </div>
           <div id="charts-controls" class="controls">
             <div id="charts-ranges" class="periods" role="group" aria-label="Period"></div>
-            <label>Candles <select id="charts-size"><option value="day">Daily</option><option value="week">Weekly</option></select></label>
-            <label><input id="charts-log" type="checkbox"> Log scale</label>
+            <label>Interval <select id="charts-size"><option value="day">Daily</option><option value="week">Weekly</option></select></label>
+            <label>Style <select id="charts-style"><option value="candle">Candles</option><option value="line">Line</option><option value="heikin">Heikin Ashi</option></select></label>
+            <label><input id="charts-log" type="checkbox" checked> Log scale</label>
             <label>Indicators <select id="charts-add"></select></label>
           </div>
-          <ul id="charts-chips" class="chips" aria-label="Indicators on the chart"></ul>
-          <p id="charts-values" class="charts-values"></p>
           <div id="charts-body">
             <div id="charts-tools" role="toolbar" aria-label="Drawing tools" aria-orientation="vertical">
               <button type="button" data-tool="level" aria-pressed="false" aria-label="Horizontal line" title="Horizontal line: click the chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16"/></svg></button>
@@ -78,7 +77,12 @@
               <button type="button" data-tool="fib" aria-pressed="false" aria-label="Fibonacci retracement" title="Fibonacci retracement: drag from one end of the move to the other"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16M2 8h16M2 12h16M2 17h16"/></svg></button>
               <button id="charts-erase" type="button" aria-label="Delete the selected drawing" title="Delete the selected drawing (or press Delete)" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12M8.5 8v6M11.5 8v6"/></svg></button>
             </div>
-            <div id="charts-plot" role="img"></div>
+            <div id="charts-stage">
+              <div id="charts-plot" role="img"></div>
+              <div id="charts-head"><span id="charts-values"></span><span id="charts-fold"></span></div>
+              <div id="charts-legend"></div>
+              <div id="charts-cards"></div>
+            </div>
           </div>
           <p id="charts-note" class="note"></p>
         </div>
@@ -90,7 +94,6 @@
             <button id="charts-watch-delete" type="button" class="chart-link">Delete</button>
           </div>
           <ul id="charts-watch-items" class="watch-items"></ul>
-          <div id="charts-tables" class="chart-tables"></div>
           <div id="charts-holders" aria-live="polite"></div>
         </aside>
       </div>
@@ -114,14 +117,14 @@
         </form>
       </dialog>
     </section>
-    <script src="stocks.js?v=2026-12-24c" defer></script>
-    <script src="pine.js?v=2026-12-24d" defer></script>
-    <script src="indicators.js?v=2026-12-24a" defer></script>
-    <script src="vendor/volume-divergence.js?v=2026-12-24a" defer></script>
-    <script src="vendor/support-resistance.js?v=2026-12-24a" defer></script>
+    <script src="stocks.js?v=2026-12-24d" defer></script>
+    <script src="pine.js?v=2026-12-24e" defer></script>
+    <script src="indicators.js?v=2026-12-24b" defer></script>
+    <script src="vendor/volume-divergence.js?v=2026-12-24b" defer></script>
+    <script src="vendor/support-resistance.js?v=2026-12-24b" defer></script>
     <script src="vendor/market-memory-average.js?v=2026-12-24a" defer></script>
     <script src="drawings.js?v=2026-12-24c" defer></script>
-    <script src="charts.js?v=2026-12-24i" defer></script>
+    <script src="charts.js?v=2026-12-24m" defer></script>
 
     <script src="overlap.js?v=2026-12-21b" defer></script>
 
@@ -156,8 +159,9 @@
       <h3>Charts</h3>
       <dl class="steps">
           <dt>Prices</dt><dd>Daily candles for up to 5 years, updated each weekday evening, in the stock's own currency. Adjusted for splits and dividends, so a payout doesn't look like a loss; older prices are therefore lower than those paid at the time. Returns can differ from Leading 10 for foreign stocks, which it converts to USD.</dd>
-          <dt>Log scale</dt><dd>Equal heights are equal percentages, so an early 10% move looks as big as a late one after a long rise.</dd>
-          <dt>Indicators</dt><dd>Pick one in the Indicators menu to add it. Click its name above the chart for what it means and its settings, or × to remove it. Volume and the averages start on and the rest off, so the chart stays readable.</dd>
+          <dt>Style</dt><dd>Candles, a line of closes, or Heikin Ashi: averaged candles, so a trend shows as a run of one colour. Their prices are not real, so the values, the dotted line and all indicators still use the real ones.</dd>
+          <dt>Log scale</dt><dd>On at first. Equal heights are equal percentages, so an early 10% move looks as big as a late one after a long rise.</dd>
+          <dt>Indicators</dt><dd>Pick one in the Indicators menu to add it. Its name and values are in the top left of its panel, for the candle under the cursor. Point at the name for buttons to hide it, set it up (with what it means) or remove it. Tables, like the nearest support and resistance, float on the chart: drag one by its title, or hide it. Signals are symbols so they don't cover the candles; point at one's candle to read it at the indicator's name. Volume and the averages start on and the rest off, so the chart stays readable.</dd>
           <dt>Drawing tools</dt><dd>Left of the chart: horizontal line, trend line and Fibonacci retracement. Click a line to select it, drag it to move it, press Delete to remove it. Saved per stock in this browser, by price, so check old lines after a dividend: the adjusted candles shift a little and the lines don't.</dd>
           <dt>Watchlist</dt><dd>Your own named lists. Pick one in the menu, and add the open chart to it with the ☆ button. Saved in this browser only, because the site has no accounts or server.</dd>
           <dt>TradingView scripts</dt><dd>Paste one through the Indicators menu. It runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>

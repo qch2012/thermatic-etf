@@ -4,7 +4,7 @@
  * Uses sma, rolling, deviation, result, plotOf and upDown from indicators.js. */
 INDICATORS.push({
   id: 'volume-divergence', name: 'Volume Divergence', credit: 'cyatophilum (MPL 2.0)',
-  about: 'Marks where volume disagrees with the price. Bull: lower lows in price but higher lows in volume, so selling is weakening. Bear: higher highs in price but lower highs in volume. Dots on the price: volume far above (yellow) or below (blue) normal. Strong / Weak: volume above / below its average for a while.',
+  about: 'Marks where volume disagrees with the price. ▲ bullish: lower lows in price but higher lows in volume, so selling is weakening. ▼ bearish: higher highs in price but lower highs in volume. On the price: a dot where volume is far above (yellow) or below (blue) normal, ◆ where it has stayed above (blue) or below (orange) its average for a while.',
   params: { lookback: ['Price lookback', 20, 1, 500, 1], bull: ['Bull sensitivity', 3, 1, 20, 1], bear: ['Bear sensitivity', 4, 1, 20, 1], period: ['Average period', 20, 2, 500, 1], spike: ['Spike, deviations', 3, 0.1, 10, 0.1], quiet: ['Quiet, deviations', 1, 0.1, 10, 0.1], trend: ['Trend, candles', 5, 1, 100, 1] },
   draw: (candles, p) => {
     const highs = candles.map(c => c[2]), lows = candles.map(c => c[3]), volume = candles.map(c => c[5]), n = p.lookback;
@@ -21,14 +21,14 @@ INDICATORS.push({
     const quiet = volume.map((v, i) => lower[i - 1] != null && v < lower[i] && volume[i - 1] >= lower[i - 1]);
     const since = on => { let last = null; return starts(on.map((v, i) => { if (v) last = i; return last != null && i - last > p.trend; })); };
     const strong = since(volume.map((v, i) => average[i] != null && v < average[i])), weak = since(volume.map((v, i) => average[i] != null && v > average[i]));
-    const mark = (condition, style, location, color, text, forceOverlay) => ({ condition, style, location, color, colors: null, text, offset: 0, forceOverlay });
+    const mark = (condition, style, location, color, about, forceOverlay) => ({ condition, style, location, color, colors: null, text: '', about, offset: 0, forceOverlay });
     const colors = upDown(candles).map((c, i) => spike[i] ? '#d4a800' : quiet[i] ? '#1e9bd7' : c);
     return result(false, {
       plots: [plotOf('Volume', volume, null, { style: 'columns', colors, format: 'volume' }), plotOf('', average, CHART_ORANGE, { format: 'volume' }),
         plotOf('', upper, CHART_GREY, { linewidth: 1, format: 'volume' }), plotOf('', lower, CHART_GREY, { linewidth: 1, format: 'volume' })],
-      shapes: [mark(bull, 'arrowup', 'belowbar', CHART_UP, 'Bull'), mark(bear, 'arrowdown', 'abovebar', CHART_DOWN, 'Bear'),
-        mark(spike, 'circle', 'abovebar', '#d4a800', '', true), mark(quiet, 'circle', 'belowbar', '#1e9bd7', '', true),
-        mark(strong, 'arrowup', 'belowbar', CHART_BLUE, 'Strong', true), mark(weak, 'arrowdown', 'abovebar', CHART_ORANGE, 'Weak', true)],
+      shapes: [mark(bull, 'triangleup', 'belowbar', CHART_UP, 'bullish divergence'), mark(bear, 'triangledown', 'abovebar', CHART_DOWN, 'bearish divergence'),
+        mark(spike, 'circle', 'abovebar', '#d4a800', 'volume spike', true), mark(quiet, 'circle', 'belowbar', '#1e9bd7', 'quiet volume', true),
+        mark(strong, 'diamond', 'belowbar', CHART_BLUE, 'volume staying high', true), mark(weak, 'diamond', 'abovebar', CHART_ORANGE, 'volume staying low', true)],
     });
   },
 });

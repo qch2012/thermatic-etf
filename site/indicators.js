@@ -125,9 +125,9 @@ const INDICATORS = [
   { id: 'macd', name: 'MACD', about: 'A fast average minus a slow one, with a signal line. Bars shrink when a move is losing pace.', params: { fast: ['Fast', 12, 1, 500, 1], slow: ['Slow', 26, 2, 500, 1], signal: ['Signal', 9, 1, 500, 1] },
     draw: (candles, { fast, slow, signal }) => {
       const m = macd(candles.map(c => c[4]), fast, slow, signal);
-      return result(false, { plots: [plotOf('', m.bars, null, { style: 'histogram', colors: m.bars.map(v => v >= 0 ? `${CHART_UP}88` : `${CHART_DOWN}88`) }), plotOf('MACD', m.line, CHART_BLUE), plotOf('Signal', m.signal, CHART_ORANGE)] });
+      return result(false, { plots: [plotOf('Gap', m.bars, null, { style: 'histogram', colors: m.bars.map(v => v >= 0 ? `${CHART_UP}88` : `${CHART_DOWN}88`) }), plotOf('MACD', m.line, CHART_BLUE), plotOf('Signal', m.signal, CHART_ORANGE)] });
     } },
-  { id: 'momentum', name: 'Momentum Score', about: '0 to 100 from 13 yes/no checks: trend, strength against the S&P 500, distance from the high, volume and range. 80 or more is strong, 60 to 79 developing. The checks are listed beside the chart. Needs a year of daily candles.', params: {}, benchmark: true,
+  { id: 'momentum', name: 'Momentum Score', about: '0 to 100 from 13 yes/no checks: trend, strength against the S&P 500, distance from the high, volume and range. 80 or more is strong, 60 to 79 developing. The checks are listed in the box on the chart. Needs a year of daily candles.', params: {}, benchmark: true,
     draw: (candles, _, { benchmark }) => {
       const { scores, last } = momentumScore(candles, benchmark), score = scores.at(-1);
       return result(false, { plots: [plotOf('Score', scores, '#6a4c93')], hlines: [levelOf(60), levelOf(80)],
