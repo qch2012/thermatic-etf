@@ -281,11 +281,15 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       ` · ${r.name}`, `${r.ticker} ${points(r.end * 100)}`)));
     return dots;
   };
+  // A redraw replaces the period buttons: was one focused, and focus the chosen one in the new row (keyboard use).
+  const onPeriods = box => Boolean(box.querySelector('.periods')?.contains(document.activeElement));
+  const focusPeriod = buttons => buttons.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
   // `track`: the side panel's chart, redrawn when the list's period changes. The defensive sectors chart in the list is
   // rebuilt with the list instead, so it doesn't take that slot.
   const renderChart = async (box, funds, benchmark, label, theme = null, track = true, colors = LINE_COLORS) => {
     if (track) redrawChart = () => renderChart(box, funds, benchmark, label, theme);
     const token = box.dataset.token = String(Math.random());  // a later click wins over a slow load
+    const refocus = onPeriods(box);
     box.replaceChildren(el('p', 'Loading chart…', 'note'));
     const gaps = theme && versus?.gaps[theme.name]?.[period], result = versusGroup(gaps);
     const tickers = funds.concat(benchmark ? [benchmark] : []);
@@ -308,7 +312,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const own = lines.filter(s => !s.dash), only = theme?.funds.length === 1;
     const peerLines = !base ? [] : peers.map((f, i) => f && { ticker: theme.funds[i].ticker, ...rebaseYear(f.dates, f.adjusted_close, end, start) }).filter(l => l?.dates);
     if (peerLines.length) {
-      if (only) lines.splice(lines.indexOf(own[0]), 1);  // the fund is the median: one line, not two on top of each other
+      if (only && own.length) lines.splice(lines.indexOf(own[0]), 1);  // the fund is the median: one line, not two on top of each other
       const peerGaps = peerLines.map(l => gapTo(base, l).values);  // benchmark minus fund, on the benchmark's days
       lines.unshift({ ticker: theme.name, short: short(theme.name), color: THEME_COLOR, area: true, bold: true, ...(result
         ? { dates: [base.dates[0], ...versus.dates[period]], values: [0, ...gaps.map(g => g * 100)] }
@@ -332,6 +336,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     }
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, base ? null : 100, summary, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
     box.prepend(buttons, ...(base ? [el('h3', `Performance vs ${benchmark}, in points`)] : []));
+    if (refocus && document.activeElement === document.body) focusPeriod(buttons);  // unless the reader moved on while it loaded
     if (full) {
       box.querySelector('.legend').before(versusStats(result, fundSplit(theme.funds, benchmarkTrend, period), versusDots(peerLines, base)));
     }
@@ -390,7 +395,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       return { fa, fb, a, b, result: overlap(a, b), gap: daysApart(a, b) > MAX_GAP_DAYS };
     })).sort((x, y) => y.result.value - x.result.value);
     const table = el('table', null, 'compare overlap');
-    table.append(el('caption', `Holdings in common · yellow ≥ ${HIGH * 100}% · ⚠ dates ${MAX_GAP_DAYS}+ days apart${left}`));
+    table.append(el('caption', `Holdings in common · yellow ≥ ${HIGH * 100}% · ⚠ dates over ${MAX_GAP_DAYS} days apart${left}`));
     const head = el('tr');
     ['Pair', 'Overlap', 'Shared stocks'].forEach(t => head.append(Object.assign(el('th', t), { scope: 'col' })));
     table.createTHead().append(head);
@@ -557,8 +562,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     });
     legend.append(all);
     if (series.length) draw();
+    const refocus = onPeriods(box);
     box.replaceChildren(buttons, el('h3', `Return over ${name}, in %`), ...(series.length ? [legend, plot] : []),
       el('p', `To ${end}, in USD with dividends.${left.length ? ` Not drawn: ${left.join(', ')}.` : ''}`, 'note'));
+    if (refocus) focusPeriod(buttons);
   };
 
   // Stocks ahead in all five periods, then in four: of the clicked fund, or without one of the theme's top 5 (each against the fund named).
@@ -845,6 +852,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       overlaps.replaceChildren(el('p', 'Loading holdings…', 'note'));
       holdings.replaceChildren(el('p', 'Loading holdings…', 'note'));
       loading.then(files => {
+        if (!holdings.isConnected) return;  // another theme was opened meanwhile; don't take over its period changes
         const mine = files.filter(file => ticked.has(file.ticker));
         renderCompare(compare, funds, mine);
         renderOverlap(overlaps, funds, mine);
@@ -865,7 +873,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       const token = holdings.dataset.token = String(Math.random());
       picks.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === chosen)));
       const file = await fetch(`data/holdings/${chosen}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null);
-      if (holdings.dataset.token !== token) return;
+      if (holdings.dataset.token !== token || !holdings.isConnected) return;
       const fund = { ticker: chosen, reference: true };
       renderHoldings(holdings, [fund], file ? [file] : [], fund, chosen);
     };
@@ -918,6 +926,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       line.append(change.arrow);
     }
     button.addEventListener('click', () => {
+      selected = button.dataset.theme;
       document.querySelectorAll('#trend-body .tile[aria-pressed=true]').forEach(t => t.setAttribute('aria-pressed', 'false'));
       button.setAttribute('aria-pressed', 'true');
       onClick();
@@ -974,6 +983,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   // (1M vs 3M, the BUCKETS); clicking a cell shows only those themes, clicking it again shows all. The vs-benchmark row
   // filters the same way. Ranks stay those of the full list. "Most improved" re-orders by the week's change in the period's return.
   let versusFilter = 'Beating', directionFilter = null, referenceFilter = null, order = 'Best';
+  let selected = null;  // the open tile's name, kept while a filter hides the tile
   // `rows`: what the list would show without the direction filter, so each count is what a click shows. `pick` gets the new filter.
   const directionGrid = (rows, selected, pick) => {
     const grid = el('div', null, 'quadrant');
@@ -990,9 +1000,14 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return grid;
   };
   const renderLeaders = (rows, reference, box = el('section', null, 'bucket bucket-leaders')) => {
-    const redraw = () => renderLeaders(rows, reference, box);
+    // Redrawing replaces every button, so give the focus back to the one that had it (keyboard use). Their order doesn't change.
+    const controls = () => [...box.querySelectorAll('.quad, .periods button')];
+    const redraw = () => {
+      const at = controls().indexOf(document.activeElement);
+      renderLeaders(rows, reference, box);
+      controls()[at]?.focus({ preventScroll: true });
+    };
     redrawLeaders = redraw;
-    const selected = box.querySelector('.tile[aria-pressed=true]')?.dataset.theme;
     const [, label, cap] = TREND_PERIODS.find(p => p[0] === period);
     const { ranked, up } = leaders(rows, period);
     const buttons = el('div', null, 'periods');
@@ -1092,6 +1107,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     showInMomentum = (theme, ticker) => {
       addEventListener('hashchange', () => {
         const r = rows.find(r => r.theme === theme);
+        selected = theme;
         document.querySelectorAll('#trend-body .tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.theme === theme)));
         renderDetail(theme, r.all, r.members.length, r.trend, ticker);
         const detail = document.getElementById('trend-detail');
