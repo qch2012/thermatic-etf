@@ -141,11 +141,17 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
   const SEARCH_SHOWN = 20;
   let index = null;
   const loadIndex = () => index ??= Promise.all(state.eligible.filter(f => f.top_holdings).map(f =>
-    fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))
+    fetch(`data/holdings/${f.ticker}.json`).then(r => {
+      if (r.ok) return r.json();
+      if (r.status === 404) return null;  // no such file: trying again won't help
+      throw new Error(`HTTP ${r.status}`);
+    }).catch(() => undefined)))
     .then(files => {
+      const failed = files.includes(undefined);
+      if (failed) index = null;  // the next search tries again
       const full = files.filter(Boolean);
       const partial = state.eligible.filter(f => f.partial_holdings).map(f => ({ ticker: f.ticker, holdings: f.partial_holdings }));
-      return { stocks: stockIndex([...full, ...partial]), loaded: full.length, partial: new Set(partial.map(f => f.ticker)) };
+      return { failed, stocks: stockIndex([...full, ...partial]), loaded: full.length, partial: new Set(partial.map(f => f.ticker)) };
     });
 
   const renderSearch = async query => {
@@ -222,7 +228,10 @@ if (typeof document !== 'undefined' && document.getElementById('stocks')) {
     }
     const [from, to] = stocks.holdings_as_of;
     document.getElementById('stocks-asof').textContent = `Holdings as of ${from} to ${to}.`;
-    document.getElementById('stocks-search').addEventListener('input', render);
+    document.getElementById('stocks-search').addEventListener('input', () => {
+      if (state.index?.failed) state.index = null;
+      render();
+    });
     document.getElementById('stocks-bucket').addEventListener('input', render);
     document.getElementById('stocks-via-etf').addEventListener('input', render);
     document.getElementById('stocks-more').addEventListener('click', () => { state.all = !state.all; render(); });

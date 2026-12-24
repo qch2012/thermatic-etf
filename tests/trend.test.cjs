@@ -15,12 +15,15 @@ test('theme trend is the median of funds per period, skipping missing values', (
   assert.equal(t['1y'], null);
 });
 
-test('bucket by 1M vs 3M sign; zero counts as up; null when too new', () => {
+test('bucket by 1M vs 3M sign; flat under 2%; null when too new', () => {
   assert.equal(bucket({ '1m': 0.02, '3m': 0.1 }), 'Rising');
   assert.equal(bucket({ '1m': 0.02, '3m': -0.1 }), 'Recovering');
   assert.equal(bucket({ '1m': -0.02, '3m': 0 }), 'Fading');
   assert.equal(bucket({ '1m': -0.02, '3m': -0.1 }), 'Falling');
   assert.equal(bucket({ '1m': 0.02, '3m': null }), null);
+  assert.equal(bucket({ '1m': 0.25, '3m': 0.22 }), 'Rising');  // last month more than made up an earlier dip
+  assert.equal(bucket({ '1m': 0.019, '3m': -0.3 }), 'Flat');
+  assert.equal(bucket({ '1m': -0.019, '3m': 0.3 }), 'Flat');
 });
 
 test('rebaseYear: starts at the last close on or before one year back, null when younger', () => {

@@ -225,11 +225,13 @@ svg.chart text.bold { font-weight: 700; }
 .bucket-recovering { --dot: var(--color-up-soft); }
 .bucket-fading { --dot: var(--color-warn); }
 .bucket-falling { --dot: var(--color-down); }
+.bucket-flat { --dot: var(--color-ink-2); }
+.quad.bucket-flat { grid-column: span 2; }
 .bucket-leaders { --dot: var(--color-ink); }
 .bucket-reference { --dot: var(--color-accent); background: var(--color-sunken); border-color: transparent; margin-top: var(--space-sm); }
 .bucket-reference .trend-chart .periods { display: none; }  /* follows the list's period buttons */
 .bucket-reference .trend-chart h3::before { content: none; }
-/* Leaders head: the count and a 2×2 direction grid (rows 1M up/down, columns 3M up/down), each cell a filter. */
+/* Leaders head: the count and a direction grid (rows 1M up/down/flat, columns 3M up/down), each cell a filter. */
 .leaders-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--space-xs) var(--space-md); margin-bottom: var(--space-2xs); }
 .leaders-head > div:first-child { flex: 1 1 16rem; }
 .quadrant { display: grid; grid-template-columns: auto repeat(2, 7.5rem); gap: 3px; align-items: center; font-size: var(--text-xs); }
