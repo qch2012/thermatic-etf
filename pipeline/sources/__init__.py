@@ -15,6 +15,15 @@ class Source(Protocol):
         low, close, volume]] over 5 years, adjusted for splits and dividends. Exchange rates: "JPY=X" is yen per USD. Only pipeline.beating uses it; the stub has none, since made-up prices can't pass its company-name check."""
         ...
 
+    def company(self, symbol: str) -> dict:
+        """name, sector, industry, category (ETFs), description, earnings_date (ISO), earnings_estimated, eps_estimate; each may be None.
+        Only pipeline.info uses it and news(); the stub has neither."""
+        ...
+
+    def news(self, symbol: str) -> list:
+        """Up to 5 headlines: [{title, source, url, time}]."""
+        ...
+
 
 def create(name: str) -> Source:
     if name == "yahoo":

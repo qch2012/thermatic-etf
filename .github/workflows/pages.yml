@@ -35,6 +35,8 @@ jobs:
           if [ -z "$(gh release list --json tagName --jq '.[] | select(.tagName == "candles") | .tagName')" ]; then echo "No candle files yet"; exit 0; fi
           for i in 1 2 3; do gh release download candles --pattern candles.tar.gz --clobber && break; sleep 20; done
           tar -xzf candles.tar.gz -C site/data
+          # Company details: the charts work without them.
+          if gh release download candles --pattern info.tar.gz --clobber; then tar -xzf info.tar.gz -C site/data; else echo "No company details"; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

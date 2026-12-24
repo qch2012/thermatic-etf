@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-24i">
+  <link rel="stylesheet" href="style.css?v=2026-12-24k">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-24b" defer></script>
   <script src="status.js?v=2026-12-21i" defer></script>
@@ -86,15 +86,24 @@
           </div>
           <p id="charts-note" class="note"></p>
         </div>
-        <aside class="trend-side" aria-label="Watchlist and funds">
+        <aside class="chart-side" aria-label="Watchlist and company">
+          <section class="side-box">
           <div class="watch-head">
             <label>Watchlist <select id="charts-watch"></select></label>
             <button id="charts-watch-new" type="button" class="chart-link">New</button>
             <button id="charts-watch-rename" type="button" class="chart-link">Rename</button>
             <button id="charts-watch-delete" type="button" class="chart-link">Delete</button>
           </div>
-          <ul id="charts-watch-items" class="watch-items"></ul>
-          <div id="charts-holders" aria-live="polite"></div>
+          <div class="watch-scroll">
+            <table class="watch-table">
+              <thead id="charts-watch-sort"></thead>
+              <tbody id="charts-watch-items"></tbody>
+            </table>
+          </div>
+          <p id="charts-watch-empty" class="note">Empty. Open a chart and click "Add to".</p>
+          </section>
+          <section id="charts-info" class="side-box company" aria-label="Company" aria-live="polite" hidden></section>
+          <section id="charts-holders" class="side-box" aria-live="polite" hidden></section>
         </aside>
       </div>
       <dialog id="charts-settings" aria-labelledby="charts-settings-title">
@@ -124,7 +133,7 @@
     <script src="vendor/support-resistance.js?v=2026-12-24b" defer></script>
     <script src="vendor/market-memory-average.js?v=2026-12-24a" defer></script>
     <script src="drawings.js?v=2026-12-24c" defer></script>
-    <script src="charts.js?v=2026-12-24m" defer></script>
+    <script src="charts.js?v=2026-12-24o" defer></script>
 
     <script src="overlap.js?v=2026-12-21b" defer></script>
 
@@ -163,7 +172,8 @@
           <dt>Log scale</dt><dd>On at first. Equal heights are equal percentages, so an early 10% move looks as big as a late one after a long rise.</dd>
           <dt>Indicators</dt><dd>Pick one in the Indicators menu to add it. Its name and values are in the top left of its panel, for the candle under the cursor. Point at the name for buttons to hide it, set it up (with what it means) or remove it. Tables, like the nearest support and resistance, float on the chart: drag one by its title, or hide it. Signals are symbols so they don't cover the candles; point at one's candle to read it at the indicator's name. Volume and the averages start on and the rest off, so the chart stays readable.</dd>
           <dt>Drawing tools</dt><dd>Left of the chart: horizontal line, trend line and Fibonacci retracement. Click a line to select it, drag it to move it, press Delete to remove it. Saved per stock in this browser, by price, so check old lines after a dividend: the adjusted candles shift a little and the lines don't.</dd>
-          <dt>Watchlist</dt><dd>Your own named lists. Pick one in the menu, and add the open chart to it with the ☆ button. Saved in this browser only, because the site has no accounts or server.</dd>
+          <dt>Watchlist</dt><dd>Your own named lists. Pick one in the menu, and add the open chart to it with the ☆ button. Last is the latest close in the stock's own currency, and % is the change from the close before. The biggest gain is on top, so the day's movers come first; click a heading to sort by it, again to reverse. Saved in this browser only, because the site has no accounts or server.</dd>
+          <dt>Company box</dt><dd>Sector, description, next earnings date with the average analyst estimate, and up to 5 headlines for the open stock, all from Yahoo. Updated once each weekday evening like the prices, so check the date before relying on it. An estimated earnings date is marked, because companies often confirm it late.</dd>
           <dt>TradingView scripts</dt><dd>Paste one through the Indicators menu. It runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>
           <dt>ETFs holding it</dt><dd>The 3 eligible funds with the largest weight in the stock, so you can see at a glance which theme funds own the most of it. Show all adds the rest, with each fund's own direction as bar colour.</dd>
           <dt>No chart</dt><dd>Yahoo's company name must match the fund's, because a ticker alone can belong to another company. Without a match there is no chart rather than a wrong one. After a 5x jump in a day, only later candles are shown, because such a jump is usually a data error.</dd>

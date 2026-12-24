@@ -35,12 +35,20 @@ function resolveStock(key, charts, stocks) {
   return stock ? { symbol: null, name: stock.names[0], companies: [key] } : null;
 }
 
-if (typeof module !== 'undefined') module.exports = { weekly, heikinAshi, resolveStock };
+// Watchlist rows in order. `key`: symbol, last or change; `down`: high to low. A stock without a price is always last.
+function sortWatch(rows, key, down) {
+  return [...rows].sort((a, b) => {
+    if (a[key] == null || b[key] == null) return (a[key] == null) - (b[key] == null);
+    return (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0) * (down ? -1 : 1);
+  });
+}
+
+if (typeof module !== 'undefined') module.exports = { weekly, heikinAshi, resolveStock, sortWatch };
 
 if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const $ = id => document.getElementById(`charts-${id}`);
   const RANGES = [...CHART_PERIODS.map(([key, label]) => [key, label]), ['5y', '5Y']];
-  const state = { range: '1y', key: null, file: null, chart: null, layer: null, dates: [], at: null, folded: matchMedia('(max-width: 40rem)').matches };  // layer: the drawings; at: the candle under the cursor
+  const state = { range: '1y', key: null, file: null, chart: null, layer: null, dates: [], at: null, quotes: new Map(), folded: matchMedia('(max-width: 40rem)').matches };  // layer: the drawings; at: the candle under the cursor
 
   // Each loads once; a failure can be retried.
   const once = load => { let saved = null; return () => saved ??= load().catch(error => { saved = null; throw error; }); };
@@ -58,11 +66,14 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const saved = (key, valid, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return valid(value) ? value : fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* kept until the page closes */ } };
 
+  const price = v => v.toLocaleString('en-US', { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
+
   // Watchlists: {active, lists: [{name, items: [{symbol, name}]}]}, always at least one list.
   const isText = v => typeof v === 'string';
   const watch = saved('watchlists', w => Array.isArray(w?.lists) && w.lists.length > 0 && w.lists.every(l => isText(l?.name) && Array.isArray(l.items) && l.items.every(s => isText(s?.symbol) && isText(s.name))),
     { active: 0, lists: [{ name: 'My watchlist', items: [] }] });
   if (!watch.lists[watch.active]) watch.active = 0;
+  let sort = { key: 'change', down: true };
   const renderWatch = () => {
     const list = watch.lists[watch.active], symbol = state.file?.symbol, on = list.items.some(s => s.symbol === symbol);
     $('star').setAttribute('aria-pressed', String(on));
@@ -70,17 +81,36 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     $('watch').replaceChildren(...watch.lists.map((l, i) => Object.assign(document.createElement('option'), { value: i, textContent: `${l.name} (${l.items.length})` })));
     $('watch').value = watch.active;
     $('watch-delete').disabled = watch.lists.length < 2;
-    $('watch-items').replaceChildren(...list.items.map(s => {
-      const item = document.createElement('li'), link = chartLink(s.symbol, s.symbol);
+    $('watch-sort').replaceChildren(node('tr'));
+    for (const [key, text] of [['symbol', 'Symbol'], ['last', 'Last'], ['change', '%']]) {
+      const th = Object.assign(document.createElement('th'), { scope: 'col' }), on = sort.key === key;
+      const button = Object.assign(node('button', text), { type: 'button' });
+      if (on) th.setAttribute('aria-sort', sort.down ? 'descending' : 'ascending');
+      button.addEventListener('click', () => {
+        sort = { key, down: on ? !sort.down : key !== 'symbol' };
+        renderWatch();
+        $('watch-sort').querySelector('[aria-sort] button').focus();
+      });
+      th.append(button);
+      $('watch-sort').firstChild.append(th);
+    }
+    $('watch-sort').firstChild.append(document.createElement('td'));
+    $('watch-items').replaceChildren(...sortWatch(list.items.map(s => ({ ...state.quotes.get(s.symbol), ...s })), sort.key, sort.down).map(s => {
+      const row = document.createElement('tr'), name = document.createElement('td'), link = chartLink(s.symbol, s.symbol);
       link.append(node('span', shortStock(s.name), 'note'));
-      if (s.symbol === symbol) link.setAttribute('aria-current', 'page');
-      const remove = Object.assign(node('button', '×'), { type: 'button', title: `Remove ${s.symbol}` });
+      if (s.symbol === symbol) { link.setAttribute('aria-current', 'page'); row.className = 'open'; }
+      name.append(link);
+      const last = node('td', s.last == null ? '–' : price(s.last)), moved = node('td', s.change == null ? '–' : `${s.change > 0 ? '+' : ''}${(s.change * 100).toFixed(2)}%`, s.change > 0 ? 'up' : s.change < 0 ? 'down' : '');
+      if (s.last != null) row.title = `${s.name}: close of ${s.date}, in ${s.currency}`;
+      const remove = Object.assign(node('button', '×'), { type: 'button', title: `Remove ${s.symbol}` }), end = document.createElement('td');
       remove.setAttribute('aria-label', `Remove ${s.symbol} from ${list.name}`);
-      remove.addEventListener('click', () => { list.items = list.items.filter(x => x !== s); changeWatch(); });
-      item.append(link, remove);
-      return item;
+      remove.addEventListener('click', () => { list.items = list.items.filter(x => x.symbol !== s.symbol); changeWatch(); });
+      end.append(remove);
+      row.append(name, last, moved, end);
+      return row;
     }));
-    if (!list.items.length) $('watch-items').append(node('li', 'Empty. Open a chart and click "Add to".', 'note'));
+    $('watch-empty').hidden = list.items.length > 0;
+    document.querySelector('.watch-table').hidden = !list.items.length;
   };
   const changeWatch = () => { save('watchlists', watch); renderWatch(); };
   const askName = (question, current = '') => prompt(question, current)?.trim();
@@ -326,7 +356,6 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     });
   };
 
-  const price = v => v.toLocaleString('en-US', { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
   const change = (now, before) => before ? `${now >= before ? '+' : ''}${((now / before - 1) * 100).toFixed(2)}%` : '';
 
   // The prices get 3 parts of the height, each panel below 1. The library copies the price scale's settings to those panels, but they
@@ -491,12 +520,40 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       node('p', `${eligible ? bucket(fund.trend ?? {}) ?? 'Too new' : fund.status} · 1M ${signedPercent(fund.trend?.['1m'])} · 3M ${signedPercent(fund.trend?.['3m'])}`, 'note'));
   };
 
+  // The open stock's details, as on the user's own trading page: name, sector, description, next earnings, headlines.
+  const showInfo = async (symbol, etf) => {
+    let info;
+    try { info = await getJson(`data/info/${encodeURIComponent(symbol)}.json`); } catch { info = null; }
+    if (state.key !== symbol) return;  // another stock was opened meanwhile
+    const box = $('info');
+    box.hidden = false;
+    if (!info) return box.replaceChildren(node('h3', 'Company'), node('p', `No details for ${symbol} yet.`, 'note'));
+    const parts = [node('h3', info.name ?? symbol)], about = [info.sector, info.industry].filter(Boolean).join(' • ') || info.category;
+    if (about) parts.push(node('p', about, 'note'));
+    if (info.description) parts.push(Object.assign(node('p', info.description, 'company-about'), { tabIndex: 0 }));
+    if (!etf) {
+      parts.push(node('p', info.earnings_date ? `Next earnings: ${info.earnings_date}${info.earnings_estimated ? ' (estimated)' : ''}${info.eps_estimate == null ? '' : ` | EPS est. ${info.eps_estimate}`}` : 'Next earnings: —', info.earnings_date ? 'company-earnings' : 'note'));
+    }
+    const list = node('ul', null, 'company-news');
+    for (const n of info.news) {
+      const item = document.createElement('li');
+      item.append(Object.assign(document.createElement('a'), { href: n.url, target: '_blank', rel: 'noopener noreferrer', textContent: n.title, title: n.title }),
+        node('div', [n.source, n.time.slice(0, 10)].filter(Boolean).join(' • '), 'note'));
+      list.append(item);
+    }
+    parts.push(node('h4', 'Recent news'), info.news.length ? list : node('p', 'No recent headlines.', 'note'), node('p', `From Yahoo, ${info.as_of}.`, 'note'));
+    box.replaceChildren(...parts);
+    box.scrollTop = 0;
+  };
+
   const message = text => { $('main').hidden = true; $('lede').textContent = text; };
 
   const showStock = async key => {
     state.key = key;
     state.file = null;
+    $('holders').hidden = $('info').hidden = true;
     $('holders').replaceChildren();
+    $('info').replaceChildren();
     renderWatch();
     message('Loading…');
     try {
@@ -505,9 +562,12 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       if (!find()?.symbol) charts = await loadChartIndex(true);  // it may have been added since this tab was opened
       if (state.key !== key) return;  // another stock was opened meanwhile
       const stock = find();
+      state.quotes = new Map((charts?.stocks ?? []).map(({ symbol, last, change, currency, date }) => [symbol, { last, change, currency, date }]));
+      renderWatch();
       if (!stock) return message(charts ? `No stock or ETF "${key}" here.` : 'No charts yet. They are added by the next weekday evening update.');
       const holders = holdings.stocks.filter(s => stock.companies.includes(s.company)).flatMap(s => s.funds).sort((a, b) => b.weight - a.weight);
       const etf = holdings.etfs.find(e => e.company === (stock.symbol ?? key));
+      $('holders').hidden = false;
       if (etf) renderEtf(holdings.funds.get(etf.company)); else renderHolders($('holders'), stock.name, holders, holdings.funds);
       if (!stock.symbol) {
         return message(charts ? `No chart for ${shortStock(stock.name)}: the last price update didn't include it.` : `No chart for ${shortStock(stock.name)} yet. Charts are added by the next weekday evening update.`);
@@ -527,6 +587,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       $('main').hidden = false;
       renderWatch();
       draw(false);
+      showInfo(stock.symbol, etf);
     } catch (error) {
       if (state.key === key) message(`Cannot load the chart: ${error.message}. Reload the page to retry.`);
     }

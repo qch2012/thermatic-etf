@@ -218,7 +218,11 @@ Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligibl
 `{"symbol": string, "name": string, "currency": string, "candles": [[date, open, high, low, close, volume], ...]}`
 
 - Oldest first, up to 5 years, each date once, 6 significant digits, in `currency` (Yahoo's code; `GBp` is pence), adjusted for splits and dividends. `name` is the issuer's.
-- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "etf"}]}`. `etf`: `true` for the site's own ETFs, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
+- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "currency", "date", "last", "change", "etf"}]}`. `last`: the close on `date`; `change`: from the close before, as a fraction, `null` with one candle. `etf`: `true` for the site's own ETFs, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
+
+Path: `site/data/info/<Yahoo symbol>.json`, written by `python -m pipeline.info` (last step of `stocks.yml`), kept in the same release as `info.tar.gz`. May be missing. Display only.
+
+`{"symbol", "as_of", "name", "sector", "industry", "category", "description", "earnings_date", "earnings_estimated", "eps_estimate", "news": [{"title", "source", "url", "time"}]}`. Everything except `symbol`, `as_of`, `earnings_estimated` and `news` may be `null`; `category` is for ETFs. `earnings_date` is never in the past on `as_of`.
 
 ## beating.json (SPEC 6.8)
 

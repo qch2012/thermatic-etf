@@ -1,5 +1,5 @@
 # Prices single stocks for the "Leading 10" tab, the stock charts, the track record and the Charts tab (SPEC 6.8, 6.9, 7). Separate from refresh.yml: about
-# 3,000 stocks and 380 ETFs take around 25 minutes, too long for that job, and a failure here must not hold back the main data. On failure the last file stays.
+# 3,000 stocks and 380 ETFs take around 25 minutes, and their company details about 45, too long for that job, and a failure here must not hold back the main data. On failure the last file stays.
 name: stocks
 on:
   schedule:
@@ -16,7 +16,7 @@ defaults:
 jobs:
   stocks:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,3 +43,13 @@ jobs:
           tar -czf candles.tar.gz -C site/data candles
           gh release view candles > /dev/null 2>&1 || gh release create candles --title "Candle chart data" --notes "Replaced each weekday evening by stocks.yml. Used by pages.yml."
           gh release upload candles candles.tar.gz --clobber
+      # Company details for the Charts tab. Last and allowed to fail: then the site keeps the previous ones and still gets the new prices.
+      - name: Fetch and upload company details
+        continue-on-error: true
+        timeout-minutes: 100
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pipeline.info
+          tar -czf info.tar.gz -C site/data info
+          gh release upload candles info.tar.gz --clobber

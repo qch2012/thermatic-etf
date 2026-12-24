@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { weekly, heikinAshi, resolveStock } = require('../site/charts.js');
+const { weekly, heikinAshi, resolveStock, sortWatch } = require('../site/charts.js');
 const { sma, ema, rsi, macd, atr, logChannel, momentumScore, INDICATORS } = require('../site/indicators.js');
 const { isDrawing, candleOf, dateOf, distance } = require('../site/drawings.js');
 
@@ -113,4 +113,9 @@ test('drawings: dates and candle numbers convert both ways, past the last candle
 
 test('Heikin Ashi: the average of the candle, opening halfway through the one before', () => {
   assert.deepEqual(heikinAshi([['a', 10, 14, 8, 12, 1], ['b', 12, 20, 11, 19, 2]]), [['a', 11, 14, 8, 11, 1], ['b', 11, 20, 11, 15.5, 2]]);
+});
+
+test('watchlist: biggest gain first, either way round, a stock without a price last', () => {
+  const rows = [{ symbol: 'B', change: -0.01 }, { symbol: 'C' }, { symbol: 'A', change: 0.02 }], order = (...by) => sortWatch(rows, ...by).map(r => r.symbol).join('');
+  assert.deepEqual([order('change', true), order('change', false), order('symbol', false)], ['ABC', 'BAC', 'ABC']);
 });

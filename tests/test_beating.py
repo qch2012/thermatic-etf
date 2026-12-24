@@ -68,7 +68,8 @@ class BeatingTest(unittest.TestCase):
             price_rest([fund(), fund("G")], rows_of, prices, result["companies"])
             self.assertEqual([(c["company"], c["symbol"]) for c in prices.charts], [("Alpha", "A"), ("Zulu", "Z")])
             price_etfs({"GONE": "No price", "A": "Alpha ETF"}, prices)
-            self.assertEqual(prices.charts[2:], [{"company": None, "symbol": "A", "name": "Alpha ETF", "etf": True}])
+            self.assertEqual(prices.charts[2:], [{"company": None, "symbol": "A", "name": "Alpha ETF", "currency": "USD", "date": DAYS[-1], "last": prices.charts[0]["last"],
+                                                   "change": prices.charts[0]["change"], "etf": True}])
             alpha = json.loads((Path(folder) / "A.json").read_text())
         self.assertEqual(source.calls[:3], ["A", "N", "Z"])  # each once; unpriced ones are not tried again
         self.assertEqual((alpha["currency"], alpha["candles"][0]), ("USD", [DAYS[300], 100, 100, 100, 100, 1000]))

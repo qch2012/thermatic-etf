@@ -158,7 +158,9 @@ class Prices:
             name = rows[0]["name"]
             rounded = [[day, *(float(f"{v:.6g}") for v in ohlc), volume] for day, *ohlc, volume in candles]
             write_json(self.folder / f"{symbol}.json", {"symbol": symbol, "name": name, "currency": data["currency"], "candles": rounded}, compact=True)
-            self.charts.append({"company": rows[0]["company"], "symbol": symbol, "name": name})
+            last, before = rounded[-1][4], rounded[-2][4] if len(rounded) > 1 else None
+            self.charts.append({"company": rows[0]["company"], "symbol": symbol, "name": name, "currency": data["currency"], "date": rounded[-1][0],
+                                "last": last, "change": round(last / before - 1, 5) if before else None})  # for the watchlist
 
     def rate(self, currency):
         currency = MINOR_UNITS.get(currency, currency)

@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import html
 import json
 import math
 import re
@@ -27,6 +28,14 @@ def top10(module):
             rows.append({"name": re.sub(r"\s+Ordinary Shares\b.*", "", h["holdingName"]), "ticker": symbol.replace(".", " ") or None,
                          "asset_type": "Equity" if stock else "Other", "weight": weight})
     return rows
+
+
+def plain(value, cap=None):
+    """Text without HTML tags, entities and control characters, or None."""
+    if not isinstance(value, str):
+        return None
+    text = re.sub(r"[\x00-\x1f\x7f]+", " ", html.unescape(re.sub(r"<[^>]+>", "", value))).strip()
+    return (text[:cap].rstrip() + "…" if cap and len(text) > cap else text) or None
 
 
 class Yahoo:
@@ -79,7 +88,7 @@ class Yahoo:
                 "prices": [{"date": d, "adjusted_close": c} for t, d, c in zip(stamps, days, closes)
                            if t >= recent and isinstance(c, (int, float)) and math.isfinite(c) and c > 0]}
 
-    def profile(self, ticker):
+    def sign_in(self):
         if self.crumb is None:
             try:
                 self.session.get("https://fc.yahoo.com")
@@ -89,6 +98,35 @@ class Yahoo:
             self.crumb = self.session.get("https://query1.finance.yahoo.com/v1/test/getcrumb").strip()
             if not self.crumb or "<" in self.crumb:
                 raise ValueError("Invalid Yahoo crumb")
+
+    def company(self, symbol):
+        """Sector, description and next earnings of a stock; category and description of an ETF (SPEC 6.9)."""
+        self.sign_in()
+        query = urlencode({"modules": "assetProfile,calendarEvents,fundProfile,price", "crumb": self.crumb})
+        data = json.loads(self.session.get(
+            f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{quote(symbol, safe='')}?{query}"
+        ))["quoteSummary"]
+        if data.get("error") or not data.get("result"):
+            raise ValueError(f"Yahoo details unavailable: {symbol}")
+        result = data["result"][0]
+        profile, earnings = result.get("assetProfile") or {}, (result.get("calendarEvents") or {}).get("earnings") or {}
+        when, eps = raw((earnings.get("earningsDate") or [None])[0]), raw(earnings.get("earningsAverage"))
+        return {"name": plain((result.get("price") or {}).get("longName")), "sector": plain(profile.get("sector")), "industry": plain(profile.get("industry")),
+                "category": plain((result.get("fundProfile") or {}).get("categoryName")), "description": plain(profile.get("longBusinessSummary"), 2000),
+                "earnings_date": day(when) if when else None, "earnings_estimated": bool(when and earnings.get("isEarningsDateEstimate")),
+                "eps_estimate": round(eps, 2) if isinstance(eps, (int, float)) and math.isfinite(eps) else None}
+
+    def news(self, symbol, count=5):
+        """The latest headlines Yahoo tags with this symbol: [{title, source, url, time (UTC)}]."""
+        data = json.loads(self.session.get(
+            "https://query1.finance.yahoo.com/v1/finance/search?" + urlencode({"q": symbol, "quotesCount": 0, "newsCount": 10})))
+        return [{"title": plain(n["title"]), "source": plain(n.get("publisher")), "url": n["link"],
+                 "time": datetime.fromtimestamp(n["providerPublishTime"], timezone.utc).isoformat(timespec="minutes")}
+                for n in data.get("news") or []
+                if symbol in (n.get("relatedTickers") or []) and plain(n.get("title")) and str(n.get("link")).startswith("https://")][:count]
+
+    def profile(self, ticker):
+        self.sign_in()
         query = urlencode({"modules": "summaryDetail,fundProfile,price,topHoldings", "crumb": self.crumb})
         data = json.loads(self.session.get(
             f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{quote(ticker, safe='')}?{query}"
