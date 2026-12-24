@@ -23,8 +23,8 @@ def gate(fund):
     if fund["net_assets"] is None:
         return "No net-asset data"
     established = fund["age"] >= 3
-    if fund["net_assets"] < (100e6 if established else 25e6):
-        return "Under $100M (established minimum)" if established else "Under $25M (emerging minimum)"
+    if fund["net_assets"] < (70e6 if established else 25e6):
+        return "Under $70M (established minimum)" if established else "Under $25M (emerging minimum)"
     if fund["dollar_volume"] < 0.5e6:
         return "Under $0.5M avg daily $ volume"
     return "Eligible"

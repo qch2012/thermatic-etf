@@ -89,9 +89,9 @@ class MethodTests(unittest.TestCase):
         f = fund()
         f["net_assets"] = None
         self.assertEqual(gate(f), "No net-asset data")
-        f["net_assets"] = 100e6 - 1
-        self.assertEqual(gate(f), "Under $100M (established minimum)")
-        f["net_assets"] = 100e6
+        f["net_assets"] = 70e6 - 1
+        self.assertEqual(gate(f), "Under $70M (established minimum)")
+        f["net_assets"] = 70e6
         self.assertEqual(gate(f), "Eligible")
         f["first_trade_date"] = f["prices"][-100]["date"]
         f["net_assets"] = 25e6 - 1
@@ -224,7 +224,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(len(result["no_eligible_themes"]), len(taxonomy) - 2)
             hydrogen = next(t for t in result["no_eligible_themes"] if t["theme"] == "Hydrogen")
             self.assertEqual(hydrogen, {"theme": "Hydrogen", "group": "Physical world", "candidates": [
-                {"ticker": "HHH", "name": "Hydrogen ETF", "status": "Under $100M (established minimum)"}]})
+                {"ticker": "HHH", "name": "Hydrogen ETF", "status": "Under $70M (established minimum)"}]})
             groups = [t["group"] for t in result["no_eligible_themes"]]
             self.assertEqual(list(dict.fromkeys(groups)), ["Technology", "Physical world", "Social", "Broad thematic"])
             semis = [f for f in result["funds"] if f["theme"] == "Semiconductors"]

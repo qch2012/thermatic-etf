@@ -24,9 +24,9 @@ const APPENDIX = SPEC.split('## Appendix: section 5 rules')[1] ?? '';
 
 test('Method panel and SPEC appendix state the SPEC section 5 numbers; every appendix rule has its reason', () => {
   // Literals from SPEC 5.2 to 5.6, typed here rather than parsed, so a wording change is caught.
-  const onPage = ['$100M', '$25M', '$0.5M', '3 years', '40%', '20%'];
+  const onPage = ['$70M', '$25M', '$0.5M', '3 years', '40%', '20%'];
   for (const needle of [...onPage, '63 trading days', '0.5 years', '365.25', '252',
-    'No price data', 'No net-asset data', 'Under $100M (established minimum)', 'Under $25M (emerging minimum)', 'Under $0.5M avg daily $ volume', 'Top 3']) {
+    'No price data', 'No net-asset data', 'Under $70M (established minimum)', 'Under $25M (emerging minimum)', 'Under $0.5M avg daily $ volume', 'Top 3']) {
     assert.ok(SECTION_5.includes(needle), `SPEC section 5 has no "${needle}" (fix the test)`);
     assert.ok(APPENDIX.includes(needle), `SPEC appendix is missing "${needle}"`);
     if (onPage.includes(needle)) assert.ok(strip(method).includes(needle), `Method panel is missing "${needle}"`);

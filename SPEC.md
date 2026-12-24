@@ -109,7 +109,7 @@ This is the method user approved on the Notion page. Do not change it without hi
 |---|---|---|
 | Price data | Has price history | `No price data` |
 | Net assets | Has a net-asset value from any source | `No net-asset data` |
-| Size | Age ≥ 3 years: net assets ≥ \$100M. Age < 3 years: ≥ \$25M | `Under $100M (established minimum)` / `Under $25M (emerging minimum)` |
+| Size | Age ≥ 3 years: net assets ≥ \$70M. Age < 3 years: ≥ \$25M | `Under $70M (established minimum)` / `Under $25M (emerging minimum)` |
 | Liquidity | Mean of (close × volume) over the last 63 trading days ≥ \$0.5M | `Under $0.5M avg daily $ volume` |
 
 Age = (last price date − first trade date) / 365.25 days.
@@ -254,7 +254,7 @@ A fund that fails stays in the data and shows the first gate it failed.
 
 - Price data: has a price history. If not: "No price data". Why: without prices there is no age, trading volume or return.
 - Net assets: has a figure from some source. If not: "No net-asset data". Fallback sources are marked *. Why: size is 40% of the score, so a guess would distort the ranking.
-- Size: at least \$100M, or \$25M if younger than 3 years. If not: "Under \$100M (established minimum)" or "Under \$25M (emerging minimum)". Why: tiny funds close more often. New funds get a lower bar because all start small.
+- Size: at least \$70M, or \$25M if younger than 3 years. If not: "Under \$70M (established minimum)" or "Under \$25M (emerging minimum)". Why: tiny funds close more often. New funds get a lower bar because all start small.
 - Liquidity: trades at least \$0.5M a day, averaged over 63 trading days. If not: "Under \$0.5M avg daily \$ volume". Why: thinly traded funds are hard to buy or sell at a fair price. 63 days smooths out a quiet week.
 
 ### Performance window: one per theme, shared by its funds
