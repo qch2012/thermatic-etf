@@ -53,19 +53,30 @@ class Yahoo:
         return {"first_trade_date": day(result["meta"]["firstTradeDate"]), "prices": prices}
 
     def stock(self, symbol):
-        """Two years of adjusted closes for a stock or exchange rate, with its currency and Yahoo's names for it (SPEC 6.8).
+        """Two years of adjusted closes for a stock or exchange rate, with its currency and Yahoo's names for it (SPEC 6.8), and
+        five years of daily candles for the Charts tab (6.9), which Yahoo adjusts for splits but not dividends.
         Dates are the exchange's own: Sydney opens on the previous day in UTC."""
         data = json.loads(self.session.get(
-            f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=2y&interval=1d"
+            f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=5y&interval=1d"
         ))["chart"]
         if data.get("error"):
             raise ValueError(str(data["error"]))
         result = data["result"][0]
         meta = result["meta"]
         closes = result["indicators"]["adjclose"][0].get("adjclose") or []
+        stamps = result.get("timestamp", [])
+        days = [day(t + (meta.get("gmtoffset") or 0)) for t in stamps]
+        recent = stamps[-1] - 731 * 86400 if stamps else 0
+        quotes = result["indicators"]["quote"][0]
+        candles = {}  # by day: Yahoo can repeat the last day, and the chart needs each day once
+        for i, date in enumerate(days):
+            ohlc = [quotes[k][i] for k in ("open", "high", "low", "close")] if quotes else [None]
+            if all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in ohlc):
+                candles[date] = [date, *ohlc, quotes["volume"][i] or 0]
         return {"currency": meta["currency"], "names": [meta[k] for k in ("longName", "shortName") if meta.get(k)],
-                "prices": [{"date": day(t + (meta.get("gmtoffset") or 0)), "adjusted_close": c} for t, c in zip(result.get("timestamp", []), closes)
-                           if isinstance(c, (int, float)) and math.isfinite(c) and c > 0]}
+                "candles": list(candles.values()),
+                "prices": [{"date": d, "adjusted_close": c} for t, d, c in zip(stamps, days, closes)
+                           if t >= recent and isinstance(c, (int, float)) and math.isfinite(c) and c > 0]}
 
     def profile(self, ticker):
         if self.crumb is None:

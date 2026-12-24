@@ -326,6 +326,17 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(yahoo.history("AAA")["prices"]), 1)
         self.assertEqual(yahoo.profile("AAA")["expense_ratio"], 0.005)
 
+    def test_yahoo_stock_keeps_two_years_of_closes_and_every_clean_candle_once(self):
+        day, end = 86400, 1766534400
+        stamps = [end - 1000 * day, end - day, end, end + 60]  # the last day twice, as Yahoo does while a market is open
+        quote = {"open": [1, None, 3, 3], "high": [2, 2, 4, 5], "low": [1, 1, 2, 2], "close": [1.5, 1.5, 3, 4], "volume": [10, 10, None, 30]}
+        yahoo = Yahoo()
+        yahoo.session.get = Mock(return_value=json.dumps({"chart": {"result": [{"meta": {"currency": "USD", "longName": "A"}, "timestamp": stamps,
+            "indicators": {"quote": [quote], "adjclose": [{"adjclose": [1, 1.5, 3, 4]}]}}]}}))
+        data = yahoo.stock("AAA")
+        self.assertEqual([c[1:] for c in data["candles"]], [[1, 2, 1, 1.5, 10], [3, 5, 2, 4, 30]])
+        self.assertEqual([p["adjusted_close"] for p in data["prices"]], [1.5, 3, 4])
+
     def test_missing_adjusted_close_preserves_liquidity_days(self):
         history = Stub().history("AAA")
         dates = [p["date"] for p in history["prices"]][-64:]

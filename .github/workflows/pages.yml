@@ -26,6 +26,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main   # workflow_run checks out the refresh run's start commit; main has the new data
+      # Candle files for the Charts tab, from stocks.yml. No release yet: deploy without them. A failed download stops the deploy, so
+      # the site keeps its charts instead of losing them.
+      - name: Add candle files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(gh release list --json tagName --jq '.[] | select(.tagName == "candles") | .tagName')" ]; then echo "No candle files yet"; exit 0; fi
+          for i in 1 2 3; do gh release download candles --pattern candles.tar.gz --clobber && break; sleep 20; done
+          tar -xzf candles.tar.gz -C site/data
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

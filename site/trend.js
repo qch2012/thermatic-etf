@@ -444,8 +444,12 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const loadHoldings = async funds => (await Promise.all(funds.filter(f => f.top_holdings).map(f =>
     fetch(`data/holdings/${f.ticker}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
 
-  // A holding's name on one line; the full name is in the tooltip.
-  const stockName = name => Object.assign(el('td', shortStock(name), 'stock-name'), { title: name });
+  // A holding's name on one line, linked to its chart; the full name is in the tooltip. `key`: Yahoo symbol or company key.
+  const stockName = (name, key) => {
+    const cell = Object.assign(el('td', null, 'stock-name'), { title: name });
+    cell.append(chartLink(shortStock(name), key));
+    return cell;
+  };
 
   // Cell with one dot per period, green where the stock was ahead of the fund; the points are in the tooltip.
   const gapDots = (gaps, ticker) => {
@@ -505,7 +509,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const body = table.createTBody();
     now.top.forEach((s, i) => {
       const row = el('tr', null, periodClass(s.gaps));
-      [i + 1, stockName(s.name), s.ticker, gapDots(s.gaps, fund.ticker), `${(s.weight * 100).toFixed(2)}%`, pct(s.return), points((s.return - now.fund) * 100)].forEach(t => row.append(t.nodeType ? t : el('td', t)));
+      [i + 1, stockName(s.name, s.ticker), s.ticker, gapDots(s.gaps, fund.ticker), `${(s.weight * 100).toFixed(2)}%`, pct(s.return), points((s.return - now.fund) * 100)].forEach(t => row.append(t.nodeType ? t : el('td', t)));
       body.append(row);
     });
     const scroll = el('div', null, 'table-scroll');
@@ -590,7 +594,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const body = table.createTBody();
     rows.forEach((s, i) => {
       const row = el('tr', null, periodClass(s.gaps));
-      row.append(el('td', i + 1), stockName(s.name), el('td', s.ticker), gapDots(s.gaps, s.from), ...(many ? [el('td', s.from)] : []),
+      row.append(el('td', i + 1), stockName(s.name, s.ticker), el('td', s.ticker), gapDots(s.gaps, s.from), ...(many ? [el('td', s.from)] : []),
         el('td', `${(s.weight * 100).toFixed(2)}%`), el('td', points(s.average * 100)));
       body.append(row);
     });
@@ -635,7 +639,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const body = table.createTBody();
     now.stocks.forEach((s, i) => {
       const row = el('tr', null, periodClass(s.gaps)), alone = s.held === 1 && !one;
-      row.append(el('td', i + 1), stockName(s.name), el('td', s.ticker), gapDots(s.gaps, s.from));
+      row.append(el('td', i + 1), stockName(s.name, s.ticker), el('td', s.ticker), gapDots(s.gaps, s.from));
       [...(one ? [] : [s.from]), points(s.lead * 100), s.average == null ? '—' : `${(s.average * 100).toFixed(2)}%`,
         ...(one ? [] : [`${s.held} of ${size}${alone ? ' ⚠' : ''}`])].forEach(t => row.append(el('td', t)));
       if (alone) row.lastChild.title = 'Held by only one of these funds, so it may not represent the theme';
@@ -781,7 +785,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const body = table.createTBody();
     stocks.forEach((s, i) => {
       const row = el('tr');
-      row.append(el('td', i + 1), stockName(s.name), el('td', s.ticker ?? '—'), el('td', share(s.weight)), ...(columns.length > 1 ? [el('td', last(s))] : []));
+      row.append(el('td', i + 1), stockName(s.name, s.company), el('td', s.ticker ?? '—'), el('td', share(s.weight)), ...(columns.length > 1 ? [el('td', last(s))] : []));
       body.append(row);
     });
     box.replaceChildren(table);
@@ -1102,7 +1106,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
     document.getElementById('trend-body').replaceChildren(renderLeaders(rows, reference));
 
-    // Called from the Stocks tab: switch to this tab with the fund's theme open and the fund selected. Back returns to the search.
+    // Called from the Charts tab: switch to this tab with the fund's theme open and the fund selected. Back returns to the chart.
     // Runs after tabs.js has shown the tab, since that scrolls to the top.
     showInMomentum = (theme, ticker) => {
       addEventListener('hashchange', () => {

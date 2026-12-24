@@ -119,7 +119,7 @@ def refresh(funds, out_dir, sources, aliases, get, write, never_merge=(), top10=
     """Fetch each eligible fund's issuer file, write site/data/holdings/<TICKER>.json and set Fund.top_holdings.
     A failed fetch or parse reuses the last good file (stale); with none, the fund gets no holdings.
     An eligible fund left without a file gets Fund.partial_holdings from `top10` (ticker → Yahoo rows) instead: only for the stock search and
-    the top-3 column, never for overlap or stocks.json, where partial and full lists don't compare."""
+    the top-3 column, never for overlap, where partial and full lists don't compare."""
     files, memo = {}, {}
     for fund in funds:
         ticker, source = fund["ticker"], sources.get(fund["ticker"])

@@ -211,15 +211,14 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 }
 ```
 
-## stocks.json (SPEC 6.9)
+## Candle files (SPEC 6.9)
 
-`site/data/stocks.json`, written with screen.json when this run has holdings files. Display only.
+Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds, written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
 
-| Field | Type | Meaning |
-|---|---|---|
-| `generated_at` | string | Same as screen.json. |
-| `holdings_as_of` | `[date, date]` | Oldest and newest `as_of` among the holdings files used. |
-| `stocks` | array | Stocks held at ≥ 1% by eligible, non-Broad-thematic funds in 2+ themes, most themes first. Each: `name`, `ticker` (US symbol when matched, else the fund's), `country` (or `null`), `direct` (bool), `listing` (why direct or not), `themes` (sorted names), `avg_weight`, `funds` (`{ticker, theme, weight}`, largest weight first), `holders` (`{ticker, weight}`, every eligible fund holding it at any weight, Broad thematic and `partial_holdings` funds included, largest first; used for the top 3 and the chart, not for ranking). |
+`{"symbol": string, "name": string, "currency": string, "candles": [[date, open, high, low, close, volume], ...]}`
+
+- Oldest first, up to 5 years, each date once, 6 significant digits, in `currency` (Yahoo's code; `GBp` is pence), adjusted for splits but not dividends. `name` is the issuer's.
+- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name"}]}`. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
 
 ## beating.json (SPEC 6.8)
 

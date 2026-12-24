@@ -16,7 +16,6 @@ import yaml
 from .__main__ import ROOT, trend, write_json
 from .holdings import normalize
 from .sources import create
-from .stocks import GENERIC_WORDS
 
 FUNDS_PER_THEME, POOL, SHOWN = 5, 50, 10
 CHART_POOL = 30  # charted per eligible fund outside the top 5 (those: POOL, priced anyway); shared top 10s rarely go deeper
@@ -24,6 +23,8 @@ PERIODS = ("1m", "3m", "6m", "ytd", "1y")
 STEADY = 4  # periods ahead, of the five, to be listed under "All time frames"
 MIN_PRICED = 0.5  # fewer stocks priced than this means Yahoo is failing: keep yesterday's file
 BREAK = 5  # a price 5x higher or lower the next day is a data error (unadjusted share consolidation, pence/pounds switch), not a return
+GENERIC_WORDS = {"group", "holding", "holdings", "technologies", "technology", "international", "intl", "energy", "systems",
+                 "industries", "global", "china", "american", "resources", "and", "of"}
 MAX_STALE_DAYS = 10  # a stock with no close this recent is suspended or delisted
 
 # Exchange code at the end of an issuer's ticker -> Yahoo suffixes to try. Issuers mix Bloomberg codes ("SS" = Stockholm) with
@@ -141,10 +142,23 @@ def returns_to(prices, end):
 
 
 class Prices:
-    """USD price series by company, each fetched once."""
+    """USD price series by company, each fetched once. With `folder`, each company's candle file (SPEC 6.9) is written there on the
+    way, from the same call, and listed in `charts`."""
 
-    def __init__(self, source, overrides):
-        self.source, self.overrides, self.rates = source, overrides, {}
+    def __init__(self, source, overrides, folder=None):
+        self.source, self.overrides, self.rates, self.folder, self.charts = source, overrides, {}, folder, []
+
+    def save_candles(self, rows, symbol, data):
+        candles = data["candles"]
+        for i in range(len(candles) - 1, 0, -1):  # as after_break: only the candles after a data error
+            if not 1 / BREAK < candles[i][4] / candles[i - 1][4] < BREAK:
+                candles = candles[i:]
+                break
+        if candles:
+            name = rows[0]["name"]
+            rounded = [[day, *(float(f"{v:.6g}") for v in ohlc), volume] for day, *ohlc, volume in candles]
+            write_json(self.folder / f"{symbol}.json", {"symbol": symbol, "name": name, "currency": data["currency"], "candles": rounded}, compact=True)
+            self.charts.append({"company": rows[0]["company"], "symbol": symbol, "name": name})
 
     def rate(self, currency):
         currency = MINOR_UNITS.get(currency, currency)
@@ -166,6 +180,8 @@ class Prices:
             try:
                 data = self.source.stock(symbol)
                 if data["prices"] and (fixed or any(same_company(n, m) for n in names for m in data["names"])):
+                    if self.folder:
+                        self.save_candles(rows, symbol, data)
                     return symbol, in_usd(after_break(data["prices"]), self.rate(data["currency"]))
             except Exception as error:  # one listing failing never stops the run; MIN_PRICED catches an outage
                 logging.info("%s: %s", symbol, error)
@@ -209,8 +225,22 @@ def steady(stocks):
     return {"count": len(ranked), "top": [{**s, "average": round(-average, 4)} for _, average, _, s in ranked[:SHOWN]]}
 
 
-def build(funds, rows_of, source, overrides):
-    """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp, plus `charts` (chart_files)."""
+def price_rest(funds, rows_of, prices, done):
+    """Candle files for the other companies eligible funds hold, so any stock in the search has a chart. `done`: companies already tried."""
+    rest = {}
+    for f in funds:
+        for h in rows_of.get(f["ticker"]) or []:
+            if h.get("company") and (h["weight"] or 0) > 0 and h["company"] not in done:
+                rest.setdefault(h["company"], []).append(h)
+    for i, rows in enumerate(rest.values(), 1):
+        prices.find(rows)
+        if i % 200 == 0:
+            logging.warning("%d of %d other charts done", i, len(rest))
+
+
+def build(funds, rows_of, source, overrides, prices=None):
+    """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp, plus `charts` (chart_files)
+    and `companies` (those looked up)."""
     eligible = [f for f in funds if f["status"] == "Eligible" and rows_of.get(f["ticker"])]
     chosen = [f for f in top_funds(funds) if rows_of.get(f["ticker"])]
     pools = {f["ticker"]: pool(rows_of[f["ticker"]], f.get("pool", POOL)) for f in chosen}
@@ -221,7 +251,7 @@ def build(funds, rows_of, source, overrides):
         for h in rows_of[f["ticker"]]:
             if h.get("company") in wanted and (f["ticker"] in pools or h["company"] not in ranked):
                 wanted[h["company"]].append(h)
-    prices = Prices(source, overrides)
+    prices = prices or Prices(source, overrides)
     found = {}
     for i, (company, rows) in enumerate(wanted.items(), 1):
         found[company] = prices.find(rows)
@@ -259,7 +289,8 @@ def build(funds, rows_of, source, overrides):
                        "steady": steady([s for _, s in measured])}
     unpriced = sorted(({"name": rows[0]["name"], "tickers": sorted({h["ticker"] for h in rows if h.get("ticker")})}
                        for company, rows in wanted.items() if not found[company]), key=lambda u: u["name"])
-    return {"stocks": len(wanted), "unpriced": unpriced, "funds": out, "charts": chart_files(eligible, lists, found, sorted(days))}
+    return {"stocks": len(wanted), "unpriced": unpriced, "funds": out, "companies": set(wanted),
+            "charts": chart_files(eligible, lists, found, sorted(days))}
 
 
 def main():
@@ -280,15 +311,17 @@ def main():
         rows_of[f["ticker"]] = f.get("partial_holdings") or (json.loads(path.read_text())["holdings"] if path.exists() else [])
     overrides = yaml.safe_load((ROOT / "config/stock_symbols.yaml").read_text())["symbols"] or []
     source = create(yaml.safe_load((ROOT / "config/settings.yaml").read_text())["data_source"])
-    result = build(funds, rows_of, source, {o["name"]: o["yahoo"] for o in overrides})
-    charts, chosen = result.pop("charts"), len(top_funds(funds))
+    output = args.output or args.data / "beating.json"
+    names = {o["name"]: o["yahoo"] for o in overrides}
+    prices = Prices(source, names, output.parent / "candles")
+    result = build(funds, rows_of, source, names, prices)
+    charts, done, chosen = result.pop("charts"), result.pop("companies"), len(top_funds(funds))
     priced = result["stocks"] - len(result["unpriced"])
     for u in result["unpriced"]:
         logging.warning("no price: %s (%s)", u["name"], ", ".join(u["tickers"]) or "no ticker")
     print(f"{priced} of {result['stocks']} stocks priced, {len(result['funds'])} of {chosen} funds")
     if not result["funds"] or priced < MIN_PRICED * result["stocks"] or len(result["funds"]) < MIN_PRICED * chosen:
         sys.exit("Not publishing: too few prices")
-    output = args.output or args.data / "beating.json"
     write_json(output, {"generated_at": datetime.now(timezone.utc).isoformat(), **result}, compact=True)
     folder = output.parent / "stock-prices"
     for theme, data in charts.items():
@@ -296,6 +329,13 @@ def main():
     for path in folder.glob("*.json"):  # themes that are gone
         if path.stem not in charts:
             path.unlink()
+    price_rest(funds, rows_of, prices, done)  # last, so the files above are safe if this is cut short
+    write_json(prices.folder / "index.json", {"generated_at": datetime.now(timezone.utc).isoformat(), "stocks": prices.charts}, compact=True)
+    kept = {c["symbol"] for c in prices.charts} | {"index"}
+    for path in prices.folder.glob("*.json"):
+        if path.stem not in kept:
+            path.unlink()
+    print(f"{len(prices.charts)} candle charts")
 
 
 if __name__ == "__main__":

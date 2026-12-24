@@ -271,12 +271,27 @@ table.heatmap tr.ahead-4 td:nth-child(-n+2), .key.ahead-4::before { background: 
 .key::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: var(--space-3xs); border: 1px solid var(--color-rule-strong); vertical-align: -0.05em; }
 table.heatmap tr.top td:nth-child(-n+2) { background: var(--color-highlight); font-weight: 650; }
 
-/* ---- Stocks -------------------------------------------------------------------------------- */
-.stocks-scroll { overflow-x: auto; }
-#stocks .controls { margin-top: var(--space-xs); }
-td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
-#stocks-more { cursor: pointer; margin-top: var(--space-xs); background: var(--color-surface); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm); padding: var(--space-3xs) var(--space-xs); }
-#stocks-more:hover { background: var(--color-hover); border-color: var(--color-ink-2); }
+/* ---- Charts tab and stock search --------------------------------------------------------------- */
+.stock-search { position: relative; margin-left: auto; font-size: var(--text-sm); color: var(--color-ink-2); }
+#stock-results { position: absolute; right: 0; top: 100%; z-index: 20; width: min(24rem, 80vw); margin: var(--space-3xs) 0 0; padding: 0; list-style: none; background: var(--color-surface); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-md); overflow: hidden; }
+#stock-results a { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-2xs) var(--space-xs); text-decoration: none; }
+#stock-results a:hover, #stock-results a:focus-visible { background: var(--color-hover); outline-offset: -2px; }
+#stock-results .note { white-space: nowrap; }
+.stock-name a { color: inherit; text-decoration-color: var(--color-rule-strong); }
+.stock-name a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.charts-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3xs) var(--space-sm); }
+.charts-head h3 { margin: 0; font-size: var(--text-lg); }
+#charts-price, .charts-values { font-variant-numeric: tabular-nums; }
+.charts-values { font-size: var(--text-sm); min-height: 1.5em; }
+#charts-star { font: inherit; font-size: var(--text-sm); cursor: pointer; margin-left: auto; background: var(--color-surface); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm); padding: var(--space-3xs) var(--space-xs); }
+#charts-star:hover { background: var(--color-hover); }
+#charts-star[aria-pressed=true] { background: var(--color-highlight); }
+#charts-controls .periods { margin: 0; }
+#charts-plot { height: clamp(22rem, 65vh, 46rem); }
+#charts .trend-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+.starred { list-style: none; margin: var(--space-2xs) 0; padding: 0; font-size: var(--text-sm); }
+.starred a { display: block; padding: var(--space-3xs) 0; }
+.starred a[aria-current] { font-weight: 700; }
 
 /* ---- Help ------------------------------------------------------------------------------------ */
 #help h3 { margin: var(--space-sm) 0 0; font-size: var(--text-base); }
@@ -308,9 +323,7 @@ td.via-etf { color: var(--color-banner-ink); font-weight: 600; }
 .periods button { font: inherit; font-size: var(--text-xs); cursor: pointer; border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: 0 var(--space-sm); background: var(--color-surface); }
 .periods button[aria-pressed=true], .periods button[aria-selected=true] { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); font-weight: 700; }
 
-/* Stocks: bar chart of the ETFs holding a stock. --dot comes from the .bucket-* colours. */
-#stocks-detail h3 { margin: var(--space-2xs) 0; font-size: var(--text-base); }
-#stocks .trend-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
+/* Charts: bar chart of the ETFs holding a stock. --dot comes from the .bucket-* colours. */
 ol.holders { list-style: none; margin: var(--space-xs) 0; padding: 0; }
 ol.holders li { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-rule); }
 .holder-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2xs); font-size: var(--text-sm); }
@@ -318,7 +331,7 @@ ol.holders li { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-r
 .holder-head .status::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: var(--space-3xs); border-radius: 50%; background: var(--dot, var(--color-baseline)); }
 .holder-weight { display: flex; align-items: center; gap: var(--space-2xs); margin-top: var(--space-3xs); font-weight: 650; font-variant-numeric: tabular-nums; }
 .holder-weight .bar { height: 1rem; width: calc((100% - 4.5rem) * var(--share)); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--dot, var(--color-baseline)); }
-@media (max-width: 64rem) { #stocks .trend-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 64rem) { #charts .trend-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* Phones: the period dots must fit next to the ticker, before the columns that need a sideways scroll. */
 @media (max-width: 480px) {
