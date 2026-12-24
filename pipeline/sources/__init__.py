@@ -16,12 +16,9 @@ class Source(Protocol):
         ...
 
     def company(self, symbol: str) -> dict:
-        """name, sector, industry, category (ETFs), description, earnings_date (ISO), earnings_estimated, eps_estimate; each may be None.
-        Only pipeline.info uses it and news(); the stub has neither."""
-        ...
-
-    def news(self, symbol: str) -> list:
-        """Up to 5 headlines: [{title, source, url, time}]."""
+        """name, sector, industry, category (ETFs), description, earnings_date (ISO), earnings_estimated, eps_estimate, eps_currency, currency
+        (each may be None), quarters [{end, eps, estimate}] and years [{year, revenue, profit}], oldest first. Only pipeline.info uses it;
+        the stub has none."""
         ...
 
 

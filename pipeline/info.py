@@ -1,5 +1,4 @@
-"""Company details beside the charts (SPEC 6.9): sector, description, next earnings and headlines of every symbol in
-candles/index.json. Display only, never scored. Runs after pipeline.beating in stocks.yml. Run: python -m pipeline.info"""
+"""Company details beside the charts (SPEC 6.9): sector, description and earnings of every symbol in candles/index.json. Display only, never scored. Runs after pipeline.beating in stocks.yml. Run: python -m pipeline.info"""
 import argparse
 from datetime import date
 import json
@@ -16,15 +15,10 @@ MIN_FOUND = 0.5  # fewer symbols with details than this means Yahoo is failing: 
 
 
 def details(source, symbol, today):
-    """One symbol's file. No headlines when only those fail."""
+    """One symbol's file."""
     info = source.company(symbol)
     if (info["earnings_date"] or "") < today:  # Yahoo keeps the last report's date until the next is known
         info.update(earnings_date=None, earnings_estimated=False, eps_estimate=None)
-    try:
-        info["news"] = source.news(symbol)
-    except Exception as error:
-        logging.info("%s: no news: %s", symbol, error)
-        info["news"] = []
     return {"symbol": symbol, "as_of": today, **info}
 
 

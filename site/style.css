@@ -358,11 +358,23 @@ table.heatmap tr.top td:nth-child(-n+2) { background: var(--color-highlight); fo
 .watch-table .down { color: var(--color-down); }
 .company p { margin: var(--space-3xs) 0; }
 .company h4 { margin: var(--space-2xs) 0 0; font-size: var(--text-sm); }
-.company-about { max-height: 11rem; overflow: auto; font-size: var(--text-sm); line-height: 1.4; }
+.company-about { font-size: var(--text-sm); line-height: 1.4; }
 .company-earnings { padding-left: var(--space-2xs); border-left: 3px solid var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
-.company-news { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
-.company-news li { padding: var(--space-3xs) 0; border-top: 1px solid var(--color-rule); }
-.company-news a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-bars { margin: var(--space-2xs) 0 0; min-width: 0; font-size: var(--text-xs); }
+.mini-bars figcaption { color: var(--color-ink-2); }
+.mini-row { display: flex; }
+.mini-row > div { flex: 1; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-row span { display: block; line-height: 1.35; font-size: inherit; }
+.mini-plot { position: relative; height: 3.25rem; margin: 2px 0; }
+.mini-plot i { position: absolute; left: 50%; width: min(1.5rem, 60%); min-height: 1px; transform: translateX(-50%); background: var(--color-accent); border-radius: 4px 4px 0 0; }
+.mini-plot i.below { border-radius: 0 0 4px 4px; }
+.mini-row > div:hover i { opacity: .75; }
+.mini-row .next i { box-sizing: border-box; background: none; border: 1px dashed var(--color-accent); }
+.mini-plot b { position: absolute; left: 50%; width: min(2.25rem, 85%); height: 2px; transform: translate(-50%, 1px); background: var(--color-ink); box-shadow: 0 0 0 1px var(--color-surface); }
+.mini-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); gap: 0 var(--space-xs); }
+.company .mini-key { margin: 0; font-size: var(--text-xs); }
+.company .up { color: var(--color-up); }
+.company .down { color: var(--color-down); }
 .holders-top li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: var(--space-2xs); padding: var(--space-3xs) 0; }
 .holders-top:has(+ details[open]) { display: none; }
 #charts-script-form label { display: block; font-size: var(--text-sm); color: var(--color-ink-2); }

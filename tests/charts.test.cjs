@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { weekly, heikinAshi, resolveStock, sortWatch } = require('../site/charts.js');
+const { weekly, heikinAshi, resolveStock, sortWatch, barSpans } = require('../site/charts.js');
 const { sma, ema, rsi, macd, atr, logChannel, momentumScore, INDICATORS } = require('../site/indicators.js');
 const { isDrawing, candleOf, dateOf, distance } = require('../site/drawings.js');
 
@@ -118,4 +118,9 @@ test('Heikin Ashi: the average of the candle, opening halfway through the one be
 test('watchlist: biggest gain first, either way round, a stock without a price last', () => {
   const rows = [{ symbol: 'B', change: -0.01 }, { symbol: 'C' }, { symbol: 'A', change: 0.02 }], order = (...by) => sortWatch(rows, ...by).map(r => r.symbol).join('');
   assert.deepEqual([order('change', true), order('change', false), order('symbol', false)], ['ABC', 'BAC', 'ABC']);
+});
+
+test('earnings bars share a zero line, below it for a loss', () => {
+  assert.deepEqual(barSpans([3, -1, null]), [{ bottom: 25, height: 75 }, { bottom: 0, height: 25 }, null]);
+  assert.deepEqual(barSpans([0]), [{ bottom: 0, height: 0 }]);
 });

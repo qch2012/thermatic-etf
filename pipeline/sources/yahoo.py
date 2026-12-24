@@ -30,12 +30,27 @@ def top10(module):
     return rows
 
 
-def plain(value, cap=None):
+def plain(value):
     """Text without HTML tags, entities and control characters, or None."""
     if not isinstance(value, str):
         return None
-    text = re.sub(r"[\x00-\x1f\x7f]+", " ", html.unescape(re.sub(r"<[^>]+>", "", value))).strip()
-    return (text[:cap].rstrip() + "…" if cap and len(text) > cap else text) or None
+    return re.sub(r"[\x00-\x1f\x7f]+", " ", html.unescape(re.sub(r"<[^>]+>", "", value))).strip() or None
+
+
+def first_sentence(text, cap=220):
+    """A description's first sentence, cut at a word if longer than `cap`: it must fit beside the chart without scrolling."""
+    if not text:
+        return None
+    text = re.sub(r",? together with its subsidiaries,?", "", text)
+    text = re.split(r"(?<=[a-z0-9)])(?<!\bInc)(?<!\bCo)(?<!\bCorp)(?<!\bLtd)(?<!\bNo)(?<!\bSt)\.\s+(?=[A-Z])", text)[0].rstrip(".") + "."
+    return text if len(text) <= cap else text[:cap].rsplit(" ", 1)[0].rstrip(",;") + "…"
+
+
+def number(value, digits=None):
+    value = raw(value)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return value if digits is None else round(value, digits)
 
 
 class Yahoo:
@@ -100,9 +115,9 @@ class Yahoo:
                 raise ValueError("Invalid Yahoo crumb")
 
     def company(self, symbol):
-        """Sector, description and next earnings of a stock; category and description of an ETF (SPEC 6.9)."""
+        """Sector, one-sentence description and earnings of a stock; category and description of an ETF (SPEC 6.9)."""
         self.sign_in()
-        query = urlencode({"modules": "assetProfile,calendarEvents,fundProfile,price", "crumb": self.crumb})
+        query = urlencode({"modules": "assetProfile,calendarEvents,earnings,earningsHistory,fundProfile,price", "crumb": self.crumb})
         data = json.loads(self.session.get(
             f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{quote(symbol, safe='')}?{query}"
         ))["quoteSummary"]
@@ -110,20 +125,17 @@ class Yahoo:
             raise ValueError(f"Yahoo details unavailable: {symbol}")
         result = data["result"][0]
         profile, earnings = result.get("assetProfile") or {}, (result.get("calendarEvents") or {}).get("earnings") or {}
-        when, eps = raw((earnings.get("earningsDate") or [None])[0]), raw(earnings.get("earningsAverage"))
+        when = raw((earnings.get("earningsDate") or [None])[0])
+        past = [q for q in (result.get("earningsHistory") or {}).get("history") or [] if raw(q.get("quarter")) and number(q.get("epsActual")) is not None]
+        reported = result.get("earnings") or {}
         return {"name": plain((result.get("price") or {}).get("longName")), "sector": plain(profile.get("sector")), "industry": plain(profile.get("industry")),
-                "category": plain((result.get("fundProfile") or {}).get("categoryName")), "description": plain(profile.get("longBusinessSummary"), 2000),
+                "category": plain((result.get("fundProfile") or {}).get("categoryName")), "description": first_sentence(plain(profile.get("longBusinessSummary"))),
                 "earnings_date": day(when) if when else None, "earnings_estimated": bool(when and earnings.get("isEarningsDateEstimate")),
-                "eps_estimate": round(eps, 2) if isinstance(eps, (int, float)) and math.isfinite(eps) else None}
-
-    def news(self, symbol, count=5):
-        """The latest headlines Yahoo tags with this symbol: [{title, source, url, time (UTC)}]."""
-        data = json.loads(self.session.get(
-            "https://query1.finance.yahoo.com/v1/finance/search?" + urlencode({"q": symbol, "quotesCount": 0, "newsCount": 10})))
-        return [{"title": plain(n["title"]), "source": plain(n.get("publisher")), "url": n["link"],
-                 "time": datetime.fromtimestamp(n["providerPublishTime"], timezone.utc).isoformat(timespec="minutes")}
-                for n in data.get("news") or []
-                if symbol in (n.get("relatedTickers") or []) and plain(n.get("title")) and str(n.get("link")).startswith("https://")][:count]
+                "eps_estimate": number(earnings.get("earningsAverage"), 2), "eps_currency": past[-1].get("currency") if past else None,
+                "quarters": [{"end": day(raw(q["quarter"])), "eps": number(q["epsActual"], 2), "estimate": number(q.get("epsEstimate"), 2)} for q in past],
+                "currency": reported.get("financialCurrency"),
+                "years": [{"year": raw(y["date"]), "revenue": number(y.get("revenue")), "profit": number(y.get("earnings"))}
+                          for y in (reported.get("financialsChart") or {}).get("yearly") or []]}
 
     def profile(self, ticker):
         self.sign_in()

@@ -43,7 +43,13 @@ function sortWatch(rows, key, down) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { weekly, heikinAshi, resolveStock, sortWatch };
+// Where each value's bar sits, as {bottom, height} in % of the plot, from a shared zero line. Null for a missing value.
+function barSpans(values) {
+  const known = values.filter(v => v != null), low = Math.min(0, ...known), size = Math.max(0, ...known) - low || 1;
+  return values.map(v => v == null ? null : { bottom: (Math.min(0, v) - low) / size * 100, height: Math.abs(v) / size * 100 });
+}
+
+if (typeof module !== 'undefined') module.exports = { weekly, heikinAshi, resolveStock, sortWatch, barSpans };
 
 if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const $ = id => document.getElementById(`charts-${id}`);
@@ -520,7 +526,55 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       node('p', `${eligible ? bucket(fund.trend ?? {}) ?? 'Too new' : fund.status} · 1M ${signedPercent(fund.trend?.['1m'])} · 3M ${signedPercent(fund.trend?.['3m'])}`, 'note'));
   };
 
-  // The open stock's details, as on the user's own trading page: name, sector, description, next earnings, headlines.
+  // Small bar chart: {label, value, text, under, mark (estimate), next (not reported yet), title} per bar. Every bar shows its value.
+  const bars = (heading, items) => {
+    const box = node('figure', null, 'mini-bars'), row = node('div', null, 'mini-row');
+    const spans = barSpans(items.flatMap(b => [b.value, b.mark ?? null]));
+    items.forEach((b, i) => {
+      const column = node('div', null, b.next ? 'next' : ''), plot = node('div', null, 'mini-plot'), bar = node('i'), at = spans[i * 2], mark = spans[i * 2 + 1];
+      column.title = b.title;
+      if (at) { bar.style.bottom = `${at.bottom}%`; bar.style.height = `${at.height}%`; bar.className = b.value < 0 ? 'below' : ''; plot.append(bar); }
+      if (mark) { const tick = node('b'); tick.style.bottom = `${b.mark < 0 ? mark.bottom : mark.bottom + mark.height}%`; plot.append(tick); }
+      column.append(node('span', b.text), plot, node('span', b.label, 'note'));
+      if (b.under != null) column.append(b.under);
+      row.append(column);
+    });
+    box.append(node('figcaption', heading), row);
+    return box;
+  };
+  const compact = v => v == null ? '–' : v.toLocaleString('en-US', { notation: 'compact', minimumSignificantDigits: 2, maximumSignificantDigits: 3 });
+  const eps = v => Math.abs(v) >= 1000 ? compact(v) : v.toFixed(2);
+  const earnings = info => {
+    const parts = [node('h4', 'Earnings')];
+    parts.push(node('p', info.earnings_date ? `Next: ${info.earnings_date}${info.earnings_estimated ? ' (estimated)' : ''}` : 'Next date not known.', info.earnings_date ? 'company-earnings' : 'note'));
+    if (info.quarters.length) {
+      const quarters = info.quarters.map(q => {
+        const gap = q.estimate == null ? null : Math.round((q.eps - q.estimate) * 100) / 100, month = new Date(q.end).toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+        const under = node('span', gap == null ? '' : gap ? `${gap > 0 ? '▲' : '▼'} ${eps(Math.abs(gap))}` : 'met', gap > 0 ? 'up' : gap < 0 ? 'down' : 'note');
+        return { label: month, value: q.eps, text: eps(q.eps), mark: q.estimate, under, title: `Quarter to ${q.end}: EPS ${q.eps}${q.estimate == null ? '' : `, estimate ${q.estimate}`}`, gap };
+      });
+      const judged = quarters.filter(q => q.gap != null), beat = judged.filter(q => q.gap > 0).length;
+      if (info.eps_estimate != null) quarters.push({ label: 'Next', value: info.eps_estimate, text: eps(info.eps_estimate), next: true, under: node('span', 'estimate', 'note'), title: `Next report: average estimate ${info.eps_estimate}` });
+      parts.push(bars(`EPS by quarter${info.eps_currency ? `, ${info.eps_currency}` : ''}${judged.length ? ` · beat estimates ${beat} of ${judged.length}` : ''}`, quarters));
+      if (judged.length) parts.push(node('p', '— analyst estimate · ▲▼ beat or missed by', 'note mini-key'));
+    }
+    const yearly = (key, name) => {
+      const years = info.years.filter(y => y[key] != null);
+      if (!years.length) return [];
+      return [bars(`${name} by year${info.currency ? `, ${info.currency}` : ''}`, years.map((y, i) => {
+        const before = years[i - 1]?.[key], growth = before > 0 ? y[key] / before - 1 : null;
+        const text = growth == null ? '' : Math.abs(growth) >= 10 ? '>10x' : `${growth > 0 ? '+' : ''}${(growth * 100).toFixed(0)}%`;
+        return { label: String(y.year), value: y[key], text: compact(y[key]), under: node('span', text, growth > 0 ? 'up' : growth < 0 ? 'down' : 'note'), title: `${y.year}: ${y[key].toLocaleString('en-US')}` };
+      }))];
+    };
+    const pair = node('div', null, 'mini-pair');
+    pair.append(...yearly('revenue', 'Revenue'), ...yearly('profit', 'Net profit'));
+    if (pair.children.length) parts.push(pair);
+    if (!info.quarters.length && !pair.children.length) parts.push(node('p', 'Yahoo has no earnings figures for it.', 'note'));
+    return parts;
+  };
+
+  // The open stock's details: name, sector, one sentence about it, and its earnings.
   const showInfo = async (symbol, etf) => {
     let info;
     try { info = await getJson(`data/info/${encodeURIComponent(symbol)}.json`); } catch { info = null; }
@@ -530,20 +584,10 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     if (!info) return box.replaceChildren(node('h3', 'Company'), node('p', `No details for ${symbol} yet.`, 'note'));
     const parts = [node('h3', info.name ?? symbol)], about = [info.sector, info.industry].filter(Boolean).join(' • ') || info.category;
     if (about) parts.push(node('p', about, 'note'));
-    if (info.description) parts.push(Object.assign(node('p', info.description, 'company-about'), { tabIndex: 0 }));
-    if (!etf) {
-      parts.push(node('p', info.earnings_date ? `Next earnings: ${info.earnings_date}${info.earnings_estimated ? ' (estimated)' : ''}${info.eps_estimate == null ? '' : ` | EPS est. ${info.eps_estimate}`}` : 'Next earnings: —', info.earnings_date ? 'company-earnings' : 'note'));
-    }
-    const list = node('ul', null, 'company-news');
-    for (const n of info.news) {
-      const item = document.createElement('li');
-      item.append(Object.assign(document.createElement('a'), { href: n.url, target: '_blank', rel: 'noopener noreferrer', textContent: n.title, title: n.title }),
-        node('div', [n.source, n.time.slice(0, 10)].filter(Boolean).join(' • '), 'note'));
-      list.append(item);
-    }
-    parts.push(node('h4', 'Recent news'), info.news.length ? list : node('p', 'No recent headlines.', 'note'), node('p', `From Yahoo, ${info.as_of}.`, 'note'));
+    if (info.description) parts.push(node('p', info.description, 'company-about'));
+    if (!etf) parts.push(...earnings(info));
+    parts.push(node('p', `From Yahoo, ${info.as_of}.`, 'note'));
     box.replaceChildren(...parts);
-    box.scrollTop = 0;
   };
 
   const message = text => { $('main').hidden = true; $('lede').textContent = text; };

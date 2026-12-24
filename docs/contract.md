@@ -222,7 +222,7 @@ Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligibl
 
 Path: `site/data/info/<Yahoo symbol>.json`, written by `python -m pipeline.info` (last step of `stocks.yml`), kept in the same release as `info.tar.gz`. May be missing. Display only.
 
-`{"symbol", "as_of", "name", "sector", "industry", "category", "description", "earnings_date", "earnings_estimated", "eps_estimate", "news": [{"title", "source", "url", "time"}]}`. Everything except `symbol`, `as_of`, `earnings_estimated` and `news` may be `null`; `category` is for ETFs. `earnings_date` is never in the past on `as_of`.
+`{"symbol", "as_of", "name", "sector", "industry", "category", "description", "earnings_date", "earnings_estimated", "eps_estimate", "eps_currency", "quarters": [{"end", "eps", "estimate"}], "currency", "years": [{"year", "revenue", "profit"}]}`. Lists are oldest first and may be empty; other values may be `null`, except `symbol`, `as_of` and `earnings_estimated`. `currency` is for `years`; `category` is for ETFs. `earnings_date` is never in the past on `as_of`.
 
 ## beating.json (SPEC 6.8)
 
