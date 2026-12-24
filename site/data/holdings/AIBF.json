@@ -1,7 +1,7 @@
 {
   "ticker": "AIBF",
-  "as_of": "2026-12-21",
-  "fetched_at": "2026-12-23T17:23:27.661411+00:00",
+  "as_of": "2026-12-22",
+  "fetched_at": "2026-12-24T02:57:21.083911+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/353593/ishares-future-ai-beneficiaries-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "PROCTER & GAMBLE",
       "ticker": "PG",
       "asset_type": "Equity",
-      "weight": 0.0394,
+      "weight": 0.0396,
       "location": "United States",
       "company": "name:procter gamble@united states"
     },
@@ -17,7 +17,7 @@
       "name": "WALMART",
       "ticker": "WMT",
       "asset_type": "Equity",
-      "weight": 0.039,
+      "weight": 0.0394,
       "location": "United States",
       "company": "cusip:931142103"
     },
@@ -25,7 +25,7 @@
       "name": "COSTCO WHOLESALE CORP",
       "ticker": "COST",
       "asset_type": "Equity",
-      "weight": 0.0379,
+      "weight": 0.0385,
       "location": "United States",
       "company": "name:costco wholesale@united states"
     },
@@ -33,33 +33,41 @@
       "name": "COCA-COLA",
       "ticker": "KO",
       "asset_type": "Equity",
-      "weight": 0.0372,
+      "weight": 0.0373,
       "location": "United States",
       "company": "cusip:191216100"
-    },
-    {
-      "name": "GE AEROSPACE",
-      "ticker": "GE",
-      "asset_type": "Equity",
-      "weight": 0.037,
-      "location": "United States",
-      "company": "cusip:369604301"
     },
     {
       "name": "PALO ALTO NETWORKS",
       "ticker": "PANW",
       "asset_type": "Equity",
-      "weight": 0.037,
+      "weight": 0.0369,
       "location": "United States",
       "company": "cusip:697435105"
+    },
+    {
+      "name": "GE AEROSPACE",
+      "ticker": "GE",
+      "asset_type": "Equity",
+      "weight": 0.0369,
+      "location": "United States",
+      "company": "cusip:369604301"
     },
     {
       "name": "ABBVIE",
       "ticker": "ABBV",
       "asset_type": "Equity",
-      "weight": 0.0356,
+      "weight": 0.0357,
       "location": "United States",
       "company": "cusip:00287Y109"
+    },
+    {
+      "name": "HOME DEPOT INC",
+      "ticker": "HD",
+      "asset_type": "Equity",
+      "weight": 0.0342,
+      "location": "United States",
+      "company": "cusip:437076102"
     },
     {
       "name": "JOHNSON & JOHNSON",
@@ -68,14 +76,6 @@
       "weight": 0.034,
       "location": "United States",
       "company": "cusip:478160104"
-    },
-    {
-      "name": "HOME DEPOT INC",
-      "ticker": "HD",
-      "asset_type": "Equity",
-      "weight": 0.0339,
-      "location": "United States",
-      "company": "cusip:437076102"
     },
     {
       "name": "MERCK & CO",
@@ -89,7 +89,7 @@
       "name": "RTX",
       "ticker": "RTX",
       "asset_type": "Equity",
-      "weight": 0.028,
+      "weight": 0.0281,
       "location": "United States",
       "company": "cusip:75513E101"
     },
@@ -97,7 +97,7 @@
       "name": "UNITEDHEALTH GROUP",
       "ticker": "UNH",
       "asset_type": "Equity",
-      "weight": 0.0268,
+      "weight": 0.0264,
       "location": "United States",
       "company": "cusip:91324P102"
     },
@@ -105,7 +105,7 @@
       "name": "CROWDSTRIKE HOLDINGS CLASS A",
       "ticker": "CRWD",
       "asset_type": "Equity",
-      "weight": 0.0252,
+      "weight": 0.0249,
       "location": "United States",
       "company": "cusip:22788C105"
     },
@@ -121,23 +121,15 @@
       "name": "AMGEN",
       "ticker": "AMGN",
       "asset_type": "Equity",
-      "weight": 0.0213,
+      "weight": 0.0212,
       "location": "United States",
       "company": "cusip:031162100"
-    },
-    {
-      "name": "MICROSOFT",
-      "ticker": "MSFT",
-      "asset_type": "Equity",
-      "weight": 0.0202,
-      "location": "United States",
-      "company": "cusip:594918104"
     },
     {
       "name": "MCDONALDS CORP",
       "ticker": "MCD",
       "asset_type": "Equity",
-      "weight": 0.0201,
+      "weight": 0.0203,
       "location": "United States",
       "company": "name:mcdonalds@united states"
     },
@@ -145,9 +137,17 @@
       "name": "PEPSICO",
       "ticker": "PEP",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0202,
       "location": "United States",
       "company": "name:pepsico@united states"
+    },
+    {
+      "name": "MICROSOFT",
+      "ticker": "MSFT",
+      "asset_type": "Equity",
+      "weight": 0.0201,
+      "location": "United States",
+      "company": "cusip:594918104"
     },
     {
       "name": "APPLE",
@@ -158,6 +158,14 @@
       "company": "cusip:037833100"
     },
     {
+      "name": "GILEAD SCIENCES INC",
+      "ticker": "GILD",
+      "asset_type": "Equity",
+      "weight": 0.0175,
+      "location": "United States",
+      "company": "cusip:375558103"
+    },
+    {
       "name": "BLACKROCK",
       "ticker": "BLK",
       "asset_type": "Equity",
@@ -166,18 +174,10 @@
       "company": "cusip:09290D101"
     },
     {
-      "name": "GILEAD SCIENCES",
-      "ticker": "GILD",
-      "asset_type": "Equity",
-      "weight": 0.0169,
-      "location": "United States",
-      "company": "cusip:375558103"
-    },
-    {
       "name": "ELI LILLY",
       "ticker": "LLY",
       "asset_type": "Equity",
-      "weight": 0.0165,
+      "weight": 0.0166,
       "location": "United States",
       "company": "cusip:532457108"
     },
@@ -185,7 +185,7 @@
       "name": "EATON PLC",
       "ticker": "ETN",
       "asset_type": "Equity",
-      "weight": 0.0136,
+      "weight": 0.0133,
       "location": "United States",
       "company": "cusip:G29183103"
     },
@@ -193,7 +193,7 @@
       "name": "PFIZER",
       "ticker": "PFE",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0128,
       "location": "United States",
       "company": "name:pfizer@united states"
     },
@@ -201,7 +201,7 @@
       "name": "LOWES COMPANIES INC",
       "ticker": "LOW",
       "asset_type": "Equity",
-      "weight": 0.0126,
+      "weight": 0.0127,
       "location": "United States",
       "company": "name:lowes companies@united states"
     },
@@ -209,23 +209,15 @@
       "name": "LOCKHEED MARTIN",
       "ticker": "LMT",
       "asset_type": "Equity",
-      "weight": 0.0122,
+      "weight": 0.0123,
       "location": "United States",
       "company": "cusip:539830109"
-    },
-    {
-      "name": "CLOUDFLARE CLASS A",
-      "ticker": "NET",
-      "asset_type": "Equity",
-      "weight": 0.0121,
-      "location": "United States",
-      "company": "cusip:18915M107"
     },
     {
       "name": "STARBUCKS",
       "ticker": "SBUX",
       "asset_type": "Equity",
-      "weight": 0.0121,
+      "weight": 0.0123,
       "location": "United States",
       "company": "name:starbucks@united states"
     },
@@ -238,36 +230,44 @@
       "company": "cusip:02079K107"
     },
     {
+      "name": "CLOUDFLARE INC CLASS A",
+      "ticker": "NET",
+      "asset_type": "Equity",
+      "weight": 0.0118,
+      "location": "United States",
+      "company": "cusip:18915M107"
+    },
+    {
       "name": "PARKER-HANNIFIN CORP",
       "ticker": "PH",
       "asset_type": "Equity",
-      "weight": 0.0116,
+      "weight": 0.0115,
       "location": "United States",
       "company": "cusip:701094104"
-    },
-    {
-      "name": "VERTEX PHARMACEUTICALS",
-      "ticker": "VRTX",
-      "asset_type": "Equity",
-      "weight": 0.0109,
-      "location": "United States",
-      "company": "cusip:92532F100"
-    },
-    {
-      "name": "FORTINET INC",
-      "ticker": "FTNT",
-      "asset_type": "Equity",
-      "weight": 0.0107,
-      "location": "United States",
-      "company": "cusip:34959E109"
     },
     {
       "name": "META PLATFORMS CLASS A",
       "ticker": "META",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0109,
       "location": "United States",
       "company": "cusip:30303M102"
+    },
+    {
+      "name": "FORTINET INC",
+      "ticker": "FTNT",
+      "asset_type": "Equity",
+      "weight": 0.0108,
+      "location": "United States",
+      "company": "cusip:34959E109"
+    },
+    {
+      "name": "VERTEX PHARMACEUTICALS",
+      "ticker": "VRTX",
+      "asset_type": "Equity",
+      "weight": 0.0108,
+      "location": "United States",
+      "company": "cusip:92532F100"
     },
     {
       "name": "BRISTOL MYERS SQUIBB",
@@ -278,20 +278,20 @@
       "company": "cusip:110122108"
     },
     {
-      "name": "EMERSON ELECTRIC",
-      "ticker": "EMR",
-      "asset_type": "Equity",
-      "weight": 0.0092,
-      "location": "United States",
-      "company": "cusip:291011104"
-    },
-    {
       "name": "GENERAL DYNAMICS",
       "ticker": "GD",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0092,
       "location": "United States",
       "company": "cusip:369550108"
+    },
+    {
+      "name": "EMERSON ELECTRIC",
+      "ticker": "EMR",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "location": "United States",
+      "company": "cusip:291011104"
     },
     {
       "name": "MARRIOTT INTERNATIONAL CLASS A",
@@ -302,14 +302,6 @@
       "company": "name:marriott international@united states"
     },
     {
-      "name": "MONDELEZ INTERNATIONAL CLASS A",
-      "ticker": "MDLZ",
-      "asset_type": "Equity",
-      "weight": 0.0083,
-      "location": "United States",
-      "company": "name:mondelez international@united states"
-    },
-    {
       "name": "REGENERON PHARMACEUTICALS INC",
       "ticker": "REGN",
       "asset_type": "Equity",
@@ -318,12 +310,20 @@
       "company": "cusip:75886F107"
     },
     {
-      "name": "VERTIV HOLDINGS CLASS A",
-      "ticker": "VRT",
+      "name": "MONDELEZ INTERNATIONAL CLASS A",
+      "ticker": "MDLZ",
       "asset_type": "Equity",
       "weight": 0.0082,
       "location": "United States",
-      "company": "cusip:92537N108"
+      "company": "name:mondelez international@united states"
+    },
+    {
+      "name": "NORTHROP GRUMMAN CORP",
+      "ticker": "NOC",
+      "asset_type": "Equity",
+      "weight": 0.0082,
+      "location": "United States",
+      "company": "cusip:666807102"
     },
     {
       "name": "ILLINOIS TOOL INC",
@@ -332,14 +332,6 @@
       "weight": 0.0081,
       "location": "United States",
       "company": "name:illinois tool@united states"
-    },
-    {
-      "name": "NORTHROP GRUMMAN CORP",
-      "ticker": "NOC",
-      "asset_type": "Equity",
-      "weight": 0.008,
-      "location": "United States",
-      "company": "cusip:666807102"
     },
     {
       "name": "ECOLAB",
@@ -358,28 +350,36 @@
       "company": "name:hilton worldwide holdings@united states"
     },
     {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0078,
-      "location": "United States",
-      "company": "cusip:67066G104"
-    },
-    {
       "name": "COLGATE-PALMOLIVE",
       "ticker": "CL",
       "asset_type": "Equity",
-      "weight": 0.0077,
+      "weight": 0.0078,
       "location": "United States",
       "company": "name:colgate palmolive@united states"
+    },
+    {
+      "name": "VERTIV HOLDINGS CLASS A",
+      "ticker": "VRT",
+      "asset_type": "Equity",
+      "weight": 0.0076,
+      "location": "United States",
+      "company": "cusip:92537N108"
     },
     {
       "name": "AIRBNB CLASS A",
       "ticker": "ABNB",
       "asset_type": "Equity",
-      "weight": 0.0076,
+      "weight": 0.0075,
       "location": "United States",
       "company": "cusip:009066101"
+    },
+    {
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0075,
+      "location": "United States",
+      "company": "cusip:67066G104"
     },
     {
       "name": "HONEYWELL INTERNATIONAL INC",
@@ -393,7 +393,7 @@
       "name": "MODERNA",
       "ticker": "MRNA",
       "asset_type": "Equity",
-      "weight": 0.0072,
+      "weight": 0.0073,
       "location": "United States",
       "company": "cusip:60770K107"
     },
@@ -401,7 +401,7 @@
       "name": "TARGET CORP",
       "ticker": "TGT",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.0072,
       "location": "United States",
       "company": "cusip:87612E106"
     },
@@ -417,17 +417,9 @@
       "name": "DATADOG INC CLASS A",
       "ticker": "DDOG",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.0066,
       "location": "United States",
       "company": "cusip:23804L103"
-    },
-    {
-      "name": "KIMBERLY CLARK",
-      "ticker": "KMB",
-      "asset_type": "Equity",
-      "weight": 0.0061,
-      "location": "United States",
-      "company": "name:kimberly clark@united states"
     },
     {
       "name": "ROBINHOOD MARKETS CLASS A",
@@ -438,10 +430,18 @@
       "company": "cusip:770700102"
     },
     {
+      "name": "KIMBERLY CLARK",
+      "ticker": "KMB",
+      "asset_type": "Equity",
+      "weight": 0.006,
+      "location": "United States",
+      "company": "name:kimberly clark@united states"
+    },
+    {
       "name": "AMETEK",
       "ticker": "AME",
       "asset_type": "Equity",
-      "weight": 0.0057,
+      "weight": 0.0056,
       "location": "United States",
       "company": "cusip:031100100"
     },
@@ -449,7 +449,7 @@
       "name": "HONEYWELL AEROSPACE INC",
       "ticker": "HONA",
       "asset_type": "Equity",
-      "weight": 0.0057,
+      "weight": 0.0056,
       "location": "United States",
       "company": "cusip:43849R105"
     },
@@ -462,26 +462,26 @@
       "company": "cusip:502431109"
     },
     {
-      "name": "ROCKWELL AUTOMATION",
-      "ticker": "ROK",
-      "asset_type": "Equity",
-      "weight": 0.0046,
-      "location": "United States",
-      "company": "cusip:773903109"
-    },
-    {
       "name": "CHIPOTLE MEXICAN GRILL",
       "ticker": "CMG",
       "asset_type": "Equity",
-      "weight": 0.0045,
+      "weight": 0.0046,
       "location": "United States",
       "company": "name:chipotle mexican grill@united states"
+    },
+    {
+      "name": "ROCKWELL AUTOMATION",
+      "ticker": "ROK",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "location": "United States",
+      "company": "cusip:773903109"
     },
     {
       "name": "YUM BRANDS",
       "ticker": "YUM",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0045,
       "location": "United States",
       "company": "name:yum brands@united states"
     },
@@ -489,17 +489,9 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0039,
       "location": "United States",
       "company": "cusip:11135F101"
-    },
-    {
-      "name": "AXON ENTERPRISE",
-      "ticker": "AXON",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "location": "United States",
-      "company": "cusip:05464C101"
     },
     {
       "name": "BIOGEN",
@@ -508,6 +500,14 @@
       "weight": 0.0033,
       "location": "United States",
       "company": "cusip:09062X103"
+    },
+    {
+      "name": "AXON ENTERPRISE",
+      "ticker": "AXON",
+      "asset_type": "Equity",
+      "weight": 0.0033,
+      "location": "United States",
+      "company": "cusip:05464C101"
     },
     {
       "name": "INGERSOLL RAND",
@@ -529,7 +529,7 @@
       "name": "ZSCALER",
       "ticker": "ZS",
       "asset_type": "Equity",
-      "weight": 0.0029,
+      "weight": 0.0028,
       "location": "United States",
       "company": "cusip:98980G102"
     },
@@ -553,7 +553,7 @@
       "name": "SPACE EXPLORATION TECHNOLOGIES COR",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0026,
+      "weight": 0.0025,
       "location": "United States",
       "company": "cusip:84615Q103"
     },
@@ -561,7 +561,7 @@
       "name": "HUBBELL",
       "ticker": "HUBB",
       "asset_type": "Equity",
-      "weight": 0.0023,
+      "weight": 0.0022,
       "location": "United States",
       "company": "cusip:443510607"
     },
@@ -577,7 +577,7 @@
       "name": "MICRON TECHNOLOGY INC",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0019,
+      "weight": 0.0018,
       "location": "United States",
       "company": "cusip:595112103"
     },
@@ -590,10 +590,18 @@
       "company": "cusip:02043Q107"
     },
     {
+      "name": "INTERNATIONAL BUSINESS MACHINES CO",
+      "ticker": "IBM",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "location": "United States",
+      "company": "cusip:459200101"
+    },
+    {
       "name": "INCYTE CORP",
       "ticker": "INCY",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0016,
       "location": "United States",
       "company": "cusip:45337C102"
     },
@@ -601,17 +609,9 @@
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0017,
+      "weight": 0.0016,
       "location": "United States",
       "company": "cusip:007903107"
-    },
-    {
-      "name": "INTERNATIONAL BUSINESS MACHINES CO",
-      "ticker": "IBM",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "location": "United States",
-      "company": "cusip:459200101"
     },
     {
       "name": "ALLEGION PLC",
@@ -633,7 +633,7 @@
       "name": "RIVIAN AUTOMOTIVE CLASS A",
       "ticker": "RIVN",
       "asset_type": "Equity",
-      "weight": 0.0014,
+      "weight": 0.0013,
       "location": "United States",
       "company": "cusip:76954A103"
     },
@@ -654,12 +654,12 @@
       "company": "cusip:10806X102"
     },
     {
-      "name": "DOMINOS PIZZA",
-      "ticker": "DPZ",
-      "asset_type": "Equity",
-      "weight": 0.0011,
+      "name": "USD CASH",
+      "ticker": "USD",
+      "asset_type": "Cash",
+      "weight": 0.0012,
       "location": "United States",
-      "company": "name:dominos pizza@united states"
+      "company": null
     },
     {
       "name": "SLB",
@@ -670,10 +670,18 @@
       "company": "name:slb@united states"
     },
     {
+      "name": "DOMINOS PIZZA",
+      "ticker": "DPZ",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "location": "United States",
+      "company": "name:dominos pizza@united states"
+    },
+    {
       "name": "BIOMARIN PHARMACEUTICAL",
       "ticker": "BMRN",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.001,
       "location": "United States",
       "company": "cusip:09061G101"
     },
@@ -681,17 +689,9 @@
       "name": "ANTHROPIC CLASS A",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.001,
       "location": "United States",
       "company": "cusip:03703U107"
-    },
-    {
-      "name": "PALANTIR TECHNOLOGIES CLASS A",
-      "ticker": "PLTR",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "location": "United States",
-      "company": "cusip:69608A108"
     },
     {
       "name": "CARMAX INC",
@@ -702,12 +702,12 @@
       "company": "cusip:143130102"
     },
     {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.0008,
+      "name": "PALANTIR TECHNOLOGIES CLASS A",
+      "ticker": "PLTR",
+      "asset_type": "Equity",
+      "weight": 0.0009,
       "location": "United States",
-      "company": null
+      "company": "cusip:69608A108"
     },
     {
       "name": "BAKER HUGHES CLASS A",
@@ -745,17 +745,9 @@
       "name": "SYNOPSYS",
       "ticker": "SNPS",
       "asset_type": "Equity",
-      "weight": 0.0007,
-      "location": "United States",
-      "company": "cusip:871607107"
-    },
-    {
-      "name": "CADENCE DESIGN SYSTEMS",
-      "ticker": "CDNS",
-      "asset_type": "Equity",
       "weight": 0.0006,
       "location": "United States",
-      "company": "cusip:127387108"
+      "company": "cusip:871607107"
     },
     {
       "name": "WYNDHAM HOTELS RESORTS",
@@ -766,20 +758,20 @@
       "company": "name:wyndham hotels resorts@united states"
     },
     {
+      "name": "CADENCE DESIGN SYSTEMS",
+      "ticker": "CDNS",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "location": "United States",
+      "company": "cusip:127387108"
+    },
+    {
       "name": "AUTONATION",
       "ticker": "AN",
       "asset_type": "Equity",
       "weight": 0.0005,
       "location": "United States",
       "company": "name:autonation@united states"
-    },
-    {
-      "name": "USD CASH",
-      "ticker": "USD",
-      "asset_type": "Cash",
-      "weight": 0.0004,
-      "location": "United States",
-      "company": null
     },
     {
       "name": "PENSKE AUTOMOTIVE GROUP VOTING",
@@ -812,6 +804,22 @@
       "weight": 0.0003,
       "location": "United States",
       "company": "cusip:H17182108"
+    },
+    {
+      "name": "CASH COLLATERAL BPSFT USD",
+      "ticker": "BPSFT",
+      "asset_type": "Cash Collateral and Margins",
+      "weight": 0.0001,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
     },
     {
       "name": "MICRO E-MINI NASDAQ 100 MAR 27",
