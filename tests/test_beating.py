@@ -4,7 +4,7 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from pipeline.beating import CHART_POOL, POOL, Prices, build, pool, price_rest, reference_funds, same_company, steady, yahoo_symbols
+from pipeline.beating import CHART_POOL, POOL, Prices, build, pool, price_etfs, price_rest, reference_funds, same_company, steady, yahoo_symbols
 
 DAYS = [(date(2025, 6, 1) + timedelta(days=i)).isoformat() for i in range(500)]
 
@@ -67,8 +67,10 @@ class BeatingTest(unittest.TestCase):
             result = build([fund()], rows_of, source, {}, prices)
             price_rest([fund(), fund("G")], rows_of, prices, result["companies"])
             self.assertEqual([(c["company"], c["symbol"]) for c in prices.charts], [("Alpha", "A"), ("Zulu", "Z")])
+            price_etfs({"GONE": "No price", "A": "Alpha ETF"}, prices)
+            self.assertEqual(prices.charts[2:], [{"company": None, "symbol": "A", "name": "Alpha ETF", "etf": True}])
             alpha = json.loads((Path(folder) / "A.json").read_text())
-        self.assertEqual(source.calls, ["A", "N", "Z"])  # each once; unpriced ones are not tried again
+        self.assertEqual(source.calls[:3], ["A", "N", "Z"])  # each once; unpriced ones are not tried again
         self.assertEqual((alpha["currency"], alpha["candles"][0]), ("USD", [DAYS[300], 100, 100, 100, 100, 1000]))
 
     def test_ranked_by_gap_above_the_fund_only(self):

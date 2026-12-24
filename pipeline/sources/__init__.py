@@ -12,7 +12,7 @@ class Source(Protocol):
 
     def stock(self, symbol: str) -> dict:
         """currency, names (the source's names for it), prices [{date, adjusted_close}] over 2 years, candles [[date, open, high,
-        low, close, volume]] over 5 years, adjusted for splits only. Exchange rates: "JPY=X" is yen per USD. Only pipeline.beating uses it; the stub has none, since made-up prices can't pass its company-name check."""
+        low, close, volume]] over 5 years, adjusted for splits and dividends. Exchange rates: "JPY=X" is yen per USD. Only pipeline.beating uses it; the stub has none, since made-up prices can't pass its company-name check."""
         ...
 
 

@@ -1,4 +1,4 @@
-// Stock search on the Momentum tab, and the ETFs holding a stock, shown on the Charts tab (SPEC 6.9). Display only, never scored.
+// Search for stocks and ETFs on the Momentum and Charts tabs, and the ETFs holding a stock (SPEC 6.9). Display only, never scored.
 // Uses themeTrend's bucket() and shortStock() from trend.js, which loads first.
 
 // Search index: every company in the funds' holdings files, at any weight. Share classes and listings of one company are
@@ -34,8 +34,8 @@ function searchStocks(index, query) {
     .map(c => ({ ...c, exact: c.tickers.includes(symbol) }))
     .filter(c => c.exact || c.tickers.some(t => t.startsWith(symbol))
       || c.names.some(n => words.every(w => n.toUpperCase().includes(w))))
-    .map(c => ({ company: c.company, name: c.names[0], ticker: c.exact ? symbol : c.tickers[0], exact: c.exact, funds: c.funds }))
-    .sort((a, b) => b.exact - a.exact || b.funds.length - a.funds.length || b.funds[0].weight - a.funds[0].weight);
+    .map(c => ({ company: c.company, name: c.names[0], ticker: c.exact ? symbol : c.tickers[0], exact: c.exact, funds: c.funds, etf: Boolean(c.etf) }))
+    .sort((a, b) => b.exact - a.exact || b.funds.length - a.funds.length || (b.funds[0]?.weight ?? 0) - (a.funds[0]?.weight ?? 0));
 }
 
 // A theme's shared holdings (Momentum tab): companies in 2+ of the files by average weight over all of them, a fund without the
@@ -57,87 +57,123 @@ function fundHoldings(file, files, n = 10) {
     .slice(0, n);
 }
 
-if (typeof module !== 'undefined') module.exports = { stockIndex, searchStocks, commonHoldings, fundHoldings };
+if (typeof module !== 'undefined') module.exports = { stockIndex, etfIndex, searchStocks, commonHoldings, fundHoldings };
 
 // Address of a stock on the Charts tab. `key`: Yahoo symbol or the holdings files' company key.
 const chartLink = (name, key) => Object.assign(document.createElement('a'), { href: `#charts/${encodeURIComponent(key)}`, textContent: name });
 
-// {stocks: stockIndex(), funds: ticker -> eligible fund, loaded, partial, failed}. Loaded once; again after a failed file.
+// The charts published by the nightly job: candles/index.json, or null before its first run. Loaded once; a failure is retried.
+let chartIndex = null;
+const loadChartIndex = () => chartIndex ??= fetch('data/candles/index.json', { cache: 'no-cache' }).then(r => {
+  if (!r.ok && r.status !== 404) throw new Error(`HTTP ${r.status}`);
+  return r.ok ? r.json() : null;
+}).catch(error => { chartIndex = null; throw error; });
+
+// The site's own ETFs as search entries, like stockIndex()'s, with the ticker as key.
+function etfIndex(screen) {
+  const entry = (ticker, name) => ({ company: ticker, names: [name], tickers: [ticker], funds: [], etf: true });
+  return [...screen.funds.map(f => entry(f.ticker, f.name)), ...(screen.reference ?? []).map(r => entry(r.ticker, `${r.label} sector fund`)),
+    ...(screen.benchmark ? [entry(screen.benchmark, `${screen.benchmark}, the benchmark`)] : [])];
+}
+
+// {stocks: stockIndex() with Yahoo's symbols added, etfs: etfIndex(), funds: ticker -> any screened fund, missing}. Loaded once; again after a failed file.
 // ponytail: loads every holdings file (~1.5 MB, 0.2 MB gzipped) on the first search or chart; have the pipeline write an index if it gets slow.
 let holdingsIndex = null;
 function loadHoldingsIndex() {
   return holdingsIndex ??= (async () => {
     const response = await fetch('data/screen.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const eligible = (await response.json()).funds.filter(f => f.status === 'Eligible');
+    const screen = await response.json(), eligible = screen.funds.filter(f => f.status === 'Eligible');
     const files = await Promise.all(eligible.filter(f => f.top_holdings).map(f =>
       fetch(`data/holdings/${f.ticker}.json`).then(r => {
         if (r.ok) return r.json();
         if (r.status === 404) return null;  // no such file: trying again won't help
         throw new Error(`HTTP ${r.status}`);
       }).catch(() => undefined)));
-    if (files.includes(undefined)) holdingsIndex = null;  // the next search tries again
-    const full = files.filter(Boolean);
+    const charts = await loadChartIndex().catch(() => undefined);
+    if (files.includes(undefined) || charts === undefined) holdingsIndex = null;  // the next search tries again
+    const full = files.filter(Boolean), symbols = new Map((charts?.stocks ?? []).map(c => [c.company, c.symbol]));
     const partial = eligible.filter(f => f.partial_holdings).map(f => ({ ticker: f.ticker, holdings: f.partial_holdings }));
-    return { stocks: stockIndex([...full, ...partial]), funds: new Map(eligible.map(f => [f.ticker, f])), missing: eligible.length - full.length - partial.length };
+    const stocks = stockIndex([...full, ...partial]).map(s => {
+      const symbol = symbols.get(s.company);
+      return symbol ? { ...s, tickers: [symbol, ...s.tickers.filter(t => t !== symbol)] } : s;
+    });
+    return { stocks, etfs: etfIndex(screen), funds: new Map(screen.funds.map(f => [f.ticker, f])), missing: eligible.length - full.length - partial.length };
   })().catch(error => { holdingsIndex = null; throw error; });
 }
 
-// The ETFs holding one stock: bar length = weight, bar colour and label = the ETF's own momentum status. `holders`: [{ticker, weight}].
+const node = (tag, text, className) => Object.assign(document.createElement(tag), { textContent: text ?? '', className: className ?? '' });
+const signedPercent = v => v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
+
+// The fund's theme as a button that opens the fund on the Momentum tab.
+function themeButton(fund) {
+  const button = Object.assign(node('button', `${fund.theme} →`, 'chart-link'), { type: 'button', title: `See ${fund.ticker} on the Momentum tab` });
+  button.setAttribute('aria-label', `${fund.theme}: see ${fund.ticker} on the Momentum tab`);
+  button.addEventListener('click', () => showInMomentum?.(fund.theme, fund.ticker));
+  return button;
+}
+
+// The ETFs holding one stock: the 3 largest weights, one line each, and all of them with momentum under "Show all".
+// `holders`: [{ticker, weight}], largest first. In the details, bar length = weight, bar colour and label = the ETF's own momentum status.
+const HOLDERS_SHOWN = 3;
 function renderHolders(box, name, holders, funds) {
-  const el = (tag, text, className) => Object.assign(document.createElement(tag), { textContent: text ?? '', className: className ?? '' });
-  const signed = v => v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
-  const HOLDERS_SHOWN = 10;
-  const shown = holders.slice(0, HOLDERS_SHOWN), star = fund => fund.partial_holdings ? '*' : '';  // * = known from Yahoo's top 10 only
-  if (!shown.length) return box.replaceChildren(el('h3', 'ETFs holding it'), el('p', 'None of the eligible thematic funds.', 'note'));
-  const count = `${holders.length > shown.length ? `Top ${shown.length} of ${holders.length}` : shown.length} ETF${holders.length === 1 ? '' : 's'}`;
-  const note = `${count}, largest weight first. Colour: the ETF's own momentum.`
-    + (shown.some(h => star(funds.get(h.ticker))) ? ' * From Yahoo, undated, so the weight may be old.' : '');
-  const list = el('ol', null, 'holders');
-  for (const h of shown) {
-    const fund = funds.get(h.ticker), status = bucket(fund.trend ?? {}), weight = `${(h.weight * 100).toFixed(2)}%${star(fund)}`;
-    const row = el('li', null, status ? `bucket-${status.toLowerCase()}` : '');
-    row.title = `${fund.name}: ${weight} in ${name}`;
-    const theme = Object.assign(el('button', `${fund.theme} →`, 'chart-link'), { type: 'button', title: `See ${fund.ticker} on the Momentum tab` });
-    theme.setAttribute('aria-label', `${fund.theme}: see ${fund.ticker} on the Momentum tab`);
-    theme.addEventListener('click', () => showInMomentum?.(fund.theme, fund.ticker));
-    const head = el('div', null, 'holder-head'), bar = el('span', null, 'bar'), line = el('div', null, 'holder-weight');
-    head.append(el('b', fund.ticker), theme, el('span', status ?? 'Too new', 'status'), el('span', `1M ${signed(fund.trend?.['1m'])} · 3M ${signed(fund.trend?.['3m'])}`, 'note'));
-    bar.style.setProperty('--share', h.weight / shown[0].weight);
-    line.append(bar, weight);
+  if (!holders.length) return box.replaceChildren(node('h3', 'ETFs holding it'), node('p', 'None of the eligible thematic funds.', 'note'));
+  const weight = h => `${(h.weight * 100).toFixed(2)}%${funds.get(h.ticker).partial_holdings ? '*' : ''}`;  // * = from Yahoo's top 10
+  const footnote = list => list.some(h => funds.get(h.ticker).partial_holdings) ? ' * From Yahoo, undated, so the weight may be old.' : '';
+  const top = node('ul', null, 'holders-top');
+  for (const h of holders.slice(0, HOLDERS_SHOWN)) {
+    const row = node('li');
+    row.append(chartLink(h.ticker, h.ticker), themeButton(funds.get(h.ticker)), node('b', weight(h)));
+    row.title = funds.get(h.ticker).name;
+    top.append(row);
+  }
+  const list = node('ol', null, 'holders');
+  for (const h of holders) {
+    const fund = funds.get(h.ticker), status = bucket(fund.trend ?? {});
+    const row = node('li', null, status ? `bucket-${status.toLowerCase()}` : '');
+    row.title = `${fund.name}: ${weight(h)} in ${name}`;
+    const head = node('div', null, 'holder-head'), bar = node('span', null, 'bar'), line = node('div', null, 'holder-weight');
+    head.append(chartLink(fund.ticker, fund.ticker), themeButton(fund), node('span', status ?? 'Too new', 'status'), node('span', `1M ${signedPercent(fund.trend?.['1m'])} · 3M ${signedPercent(fund.trend?.['3m'])}`, 'note'));
+    bar.style.setProperty('--share', h.weight / holders[0].weight);
+    line.append(bar, weight(h));
     row.append(head, line);
     list.append(row);
   }
-  box.replaceChildren(el('h3', 'ETFs holding it'), el('p', note, 'note'), list);
+  const details = node('details');
+  details.append(node('summary', holders.length > HOLDERS_SHOWN ? `Show all ${holders.length} with details` : 'Show details'), node('p', `Largest weight first. Colour: the ETF's own momentum.${footnote(holders)}`, 'note'), list);
+  box.replaceChildren(node('h3', 'ETFs holding it'), top, details);
 }
 
-if (typeof document !== 'undefined' && document.getElementById('stock-search')) {
-  const RESULTS_SHOWN = 8;
-  const input = document.getElementById('stock-search'), list = document.getElementById('stock-results'), status = document.getElementById('stock-status');
-  const show = (items, text) => { list.replaceChildren(...items); list.hidden = !items.length; status.textContent = text; };
-  const search = async () => {
-    const query = input.value.trim();
-    if (!query) return show([], '');
-    if (!holdingsIndex) show([], 'Loading holdings…');
-    let index;
-    try { index = await loadHoldingsIndex(); } catch { return show([], 'Cannot load holdings. Type again to retry.'); }
-    if (input.value.trim() !== query) return;  // the box changed while loading
-    const found = searchStocks(index.stocks, query);
-    const partly = index.missing ? ` ${index.missing} funds could not be searched.` : '';
-    show(found.slice(0, RESULTS_SHOWN).map(stock => {
-      const item = document.createElement('li'), link = chartLink(shortStock(stock.name), stock.company);
-      link.title = stock.name;
-      link.append(Object.assign(document.createElement('span'), { className: 'note', textContent: `${stock.ticker ?? '—'} · ${stock.funds.length} ETF${stock.funds.length === 1 ? '' : 's'}` }));
-      item.append(link);
-      return item;
-    }), !found.length ? `No eligible fund holds a stock matching "${query}".${partly}`
-      : `${found.length > RESULTS_SHOWN ? `First ${RESULTS_SHOWN} of ${found.length} matches.` : ''}${partly}`);
-  };
-  input.addEventListener('input', search);
-  document.getElementById('stock-form').addEventListener('submit', async event => {  // Enter opens the first match
-    event.preventDefault();
-    await search();
-    list.querySelector('a')?.click();
-  });
-  list.addEventListener('click', event => { if (event.target.closest('a')) { input.value = ''; show([], ''); } });
+// Search boxes: every form.stock-search on the page, with an input, a result list and a status line.
+if (typeof document !== 'undefined') {
+  const RESULTS_SHOWN = 6;  // of stocks and of ETFs, so neither hides the other
+  for (const form of document.querySelectorAll('form.stock-search')) {
+    const input = form.querySelector('input'), list = form.querySelector('ul'), status = form.querySelector('[role=status]');
+    const show = (items, text) => { list.replaceChildren(...items); list.hidden = !items.length; status.textContent = text; };
+    const search = async () => {
+      const query = input.value.trim();
+      if (!query) return show([], '');
+      if (!holdingsIndex) show([], 'Loading…');
+      let index;
+      try { index = await loadHoldingsIndex(); } catch { return show([], 'Cannot load the search. Type again to retry.'); }
+      if (input.value.trim() !== query) return;  // the box changed while loading
+      const stocks = searchStocks(index.stocks, query), etfs = searchStocks(index.etfs, query), count = stocks.length + etfs.length;
+      const found = [...stocks.slice(0, RESULTS_SHOWN), ...etfs.slice(0, RESULTS_SHOWN)].sort((a, b) => b.exact - a.exact);
+      const partly = index.missing ? ` ${index.missing} funds' holdings could not be searched.` : '';
+      show(found.map(match => {
+        const item = node('li'), link = chartLink(match.etf ? match.name : shortStock(match.name), match.company);
+        link.title = match.name;
+        link.append(node('span', `${match.ticker ?? '—'} · ${match.etf ? 'ETF' : 'Stock'}`, 'note'));
+        item.append(link);
+        return item;
+      }), !count ? `No stock or ETF here matches "${query}".${partly}` : `${count > found.length ? `${found.length} of ${count} matches.` : ''}${partly}`);
+    };
+    input.addEventListener('input', search);
+    form.addEventListener('submit', async event => {  // Enter opens the first match
+      event.preventDefault();
+      await search();
+      list.querySelector('a')?.click();
+    });
+    list.addEventListener('click', event => { if (event.target.closest('a')) { input.value = ''; show([], ''); } });
+  }
 }

@@ -238,6 +238,18 @@ def price_rest(funds, rows_of, prices, done):
             logging.warning("%d of %d other charts done", i, len(rest))
 
 
+def price_etfs(names, prices):
+    """Candle files for the site's own ETFs. `names`: ticker -> name."""
+    for ticker, name in names.items():
+        try:
+            data, count = prices.source.stock(ticker), len(prices.charts)
+            prices.save_candles([{"name": name, "company": None}], ticker, data)
+            for chart in prices.charts[count:]:
+                chart["etf"] = True
+        except Exception as error:  # no chart for this one
+            logging.warning("%s: %s", ticker, error)
+
+
 def build(funds, rows_of, source, overrides, prices=None):
     """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp, plus `charts` (chart_files)
     and `companies` (those looked up)."""
@@ -330,6 +342,10 @@ def main():
         if path.stem not in charts:
             path.unlink()
     price_rest(funds, rows_of, prices, done)  # last, so the files above are safe if this is cut short
+    etfs = {f["ticker"]: f["name"] for f in screen["funds"]} | {r["ticker"]: r["label"] for r in screen.get("reference") or []}
+    if screen.get("benchmark"):
+        etfs[screen["benchmark"]] = screen["benchmark"]
+    price_etfs({t: n for t, n in etfs.items() if not args.funds or t in args.funds}, prices)
     write_json(prices.folder / "index.json", {"generated_at": datetime.now(timezone.utc).isoformat(), "stocks": prices.charts}, compact=True)
     kept = {c["symbol"] for c in prices.charts} | {"index"}
     for path in prices.folder.glob("*.json"):

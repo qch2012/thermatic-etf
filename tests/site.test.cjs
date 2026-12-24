@@ -38,7 +38,7 @@ test('Method panel and SPEC appendix state the SPEC section 5 numbers; every app
 
 test('page is noindex and loads nothing from outside: no CDN, external font or tracker', () => {
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
-  for (const file of ['site/index.html', 'site/style.css', 'site/app.js', 'site/stocks.js', 'site/charts.js']) {
+  for (const file of ['site/index.html', 'site/style.css', 'site/app.js', 'site/stocks.js', 'site/charts.js', 'site/pine-worker.js']) {
     assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /(https?:)?\/\/[a-z0-9-]+\.[a-z]/i, file);  // any absolute or protocol-relative URL
   }
   assert.match(html, /<meta name="viewport" content="width=device-width/);

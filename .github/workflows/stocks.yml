@@ -1,5 +1,5 @@
 # Prices single stocks for the "Leading 10" tab, the stock charts, the track record and the Charts tab (SPEC 6.8, 6.9, 7). Separate from refresh.yml: about
-# 3,000 stocks take around 20 minutes, too long for that job, and a failure here must not hold back the main data. On failure the last file stays.
+# 3,000 stocks and 380 ETFs take around 25 minutes, too long for that job, and a failure here must not hold back the main data. On failure the last file stays.
 name: stocks
 on:
   schedule:

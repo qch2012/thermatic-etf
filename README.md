@@ -70,11 +70,19 @@ To fix a failure, read the run log, fix the cause, then run the job by hand.
 
 ## Daily stock prices
 
-`.github/workflows/stocks.yml` runs on weekdays at 23:30 UTC, or by hand. It runs `python -m pipeline.beating`, which prices the largest holdings of each theme's top 5 funds and writes `site/data/beating.json` for the "Leading 10" tab, plus `site/data/stock-prices/` for the 10-stock charts. It also saves 5 years of candles for every stock an eligible fund holds, for the Charts tab. Those files are too big for git (about 200 MB), so the job uploads them to the GitHub release `candles`, and `pages.yml` adds them to the site. Don't delete that release: the charts stay empty until the next run. Then `python -m pipeline.track` writes `site/data/track.json`: the "Leading 10" lists and the monthly track record. Never delete that file, as the saved picks can't be rebuilt. The job takes about 25 minutes. If it fails, the last file stays and the rest of the site is not affected.
+`.github/workflows/stocks.yml` runs on weekdays at 23:30 UTC, or by hand. It runs `python -m pipeline.beating`, which prices the largest holdings of each theme's top 5 funds and writes `site/data/beating.json` for the "Leading 10" tab, plus `site/data/stock-prices/` for the 10-stock charts. It also saves 5 years of candles for every stock an eligible fund holds and every ETF on the site, for the Charts tab. Those files are too big for git (about 200 MB), so the job uploads them to the GitHub release `candles`, and `pages.yml` adds them to the site. Don't delete that release: the charts stay empty until the next run. Then `python -m pipeline.track` writes `site/data/track.json`: the "Leading 10" lists and the monthly track record. Never delete that file, as the saved picks can't be rebuilt. The job takes about 30 minutes. If it fails, the last file stays and the rest of the site is not affected.
 
 For a quick local check, name a few funds: `python3 -m pipeline.beating --funds SOXX DRAM --output /tmp/beating.json`. To see their charts locally, copy `/tmp/candles` to `site/data/candles` (git ignores it).
 
 The charts are drawn with [TradingView Lightweight Charts](https://github.com/tradingview/lightweight-charts) 5.4.0 (Apache 2.0), copied to `site/vendor/` because the site loads nothing from outside.
+
+Custom indicators run with [Resin](https://github.com/nullarch/resin) 0.2.2 (Apache 2.0). It ships as TypeScript, so `site/vendor/resin-0.2.2.js` is a bundle of its unmodified source, made in the unpacked npm package `@nullarch/resin@0.2.2` with esbuild 0.25.9:
+
+```bash
+esbuild src/index.ts --bundle --minify --format=iife --global-name=Resin --target=es2022 --legal-comments=none --outfile=resin.js
+```
+
+Corrections for two of its functions are in `site/pine-worker.js`.
 
 ## Re-screen
 

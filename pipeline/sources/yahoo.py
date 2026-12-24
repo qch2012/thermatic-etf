@@ -54,7 +54,7 @@ class Yahoo:
 
     def stock(self, symbol):
         """Two years of adjusted closes for a stock or exchange rate, with its currency and Yahoo's names for it (SPEC 6.8), and
-        five years of daily candles for the Charts tab (6.9), which Yahoo adjusts for splits but not dividends.
+        five years of daily candles for the Charts tab (6.9). Yahoo adjusts those for splits only; here for dividends too.
         Dates are the exchange's own: Sydney opens on the previous day in UTC."""
         data = json.loads(self.session.get(
             f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=5y&interval=1d"
@@ -71,8 +71,9 @@ class Yahoo:
         candles = {}  # by day: Yahoo can repeat the last day, and the chart needs each day once
         for i, date in enumerate(days):
             ohlc = [quotes[k][i] for k in ("open", "high", "low", "close")] if quotes else [None]
-            if all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in ohlc):
-                candles[date] = [date, *ohlc, quotes["volume"][i] or 0]
+            adjusted = closes[i] if closes else None
+            if all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in (*ohlc, adjusted)):
+                candles[date] = [date, *(v * adjusted / ohlc[3] for v in ohlc), quotes["volume"][i] or 0]
         return {"currency": meta["currency"], "names": [meta[k] for k in ("longName", "shortName") if meta.get(k)],
                 "candles": list(candles.values()),
                 "prices": [{"date": d, "adjusted_close": c} for t, d, c in zip(stamps, days, closes)
