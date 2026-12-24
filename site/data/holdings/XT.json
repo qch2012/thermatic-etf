@@ -1,17 +1,17 @@
 {
   "ticker": "XT",
-  "as_of": "2026-12-22",
-  "fetched_at": "2026-12-24T02:58:23.370881+00:00",
+  "as_of": "2026-12-23",
+  "fetched_at": "2026-12-24T21:56:40.085635+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/272532/ishares-future-exponential-technologies-etf/latest-holdings.csv",
   "holdings": [
     {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.0565,
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0425,
       "location": "United States",
-      "company": null
+      "company": "cusip:67066G104"
     },
     {
       "name": "PALO ALTO NETWORKS",
@@ -25,23 +25,15 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.0415,
+      "weight": 0.0414,
       "location": "United States",
       "company": "cusip:88160R101"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0411,
-      "location": "United States",
-      "company": "cusip:67066G104"
     },
     {
       "name": "MICROSOFT",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.039,
+      "weight": 0.0388,
       "location": "United States",
       "company": "cusip:594918104"
     },
@@ -49,7 +41,7 @@
       "name": "ELI LILLY",
       "ticker": "LLY",
       "asset_type": "Equity",
-      "weight": 0.0361,
+      "weight": 0.036,
       "location": "United States",
       "company": "cusip:532457108"
     },
@@ -65,7 +57,7 @@
       "name": "AMAZON.COM INC",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0299,
+      "weight": 0.0297,
       "location": "United States",
       "company": "cusip:023135106"
     },
@@ -73,7 +65,7 @@
       "name": "CROWDSTRIKE HOLDINGS CLASS A",
       "ticker": "CRWD",
       "asset_type": "Equity",
-      "weight": 0.0291,
+      "weight": 0.0293,
       "location": "United States",
       "company": "cusip:22788C105"
     },
@@ -86,20 +78,20 @@
       "company": "cusip:00287Y109"
     },
     {
-      "name": "MURATA MANUFACTURING",
-      "ticker": "6981",
-      "asset_type": "Equity",
-      "weight": 0.0271,
-      "location": "Japan",
-      "company": "cusip:J46840104"
-    },
-    {
       "name": "GE VERNOVA",
       "ticker": "GEV",
       "asset_type": "Equity",
-      "weight": 0.0266,
+      "weight": 0.0269,
       "location": "United States",
       "company": "cusip:36828A101"
+    },
+    {
+      "name": "MURATA MANUFACTURING",
+      "ticker": "6981",
+      "asset_type": "Equity",
+      "weight": 0.026,
+      "location": "Japan",
+      "company": "cusip:J46840104"
     },
     {
       "name": "XIAOMI",
@@ -113,7 +105,7 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0233,
+      "weight": 0.0237,
       "location": "United States",
       "company": "cusip:11135F101"
     },
@@ -121,7 +113,7 @@
       "name": "ALPHABET CLASS A",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.0187,
       "location": "United States",
       "company": "cusip:02079K107"
     },
@@ -137,41 +129,41 @@
       "name": "IBERDROLA",
       "ticker": "IBE",
       "asset_type": "Equity",
-      "weight": 0.0181,
+      "weight": 0.018,
       "location": "Spain",
       "company": "cusip:B288C9908"
-    },
-    {
-      "name": "META PLATFORMS CLASS A",
-      "ticker": "META",
-      "asset_type": "Equity",
-      "weight": 0.0172,
-      "location": "United States",
-      "company": "cusip:30303M102"
     },
     {
       "name": "MERCK & CO",
       "ticker": "MRK",
       "asset_type": "Equity",
-      "weight": 0.0171,
+      "weight": 0.0172,
       "location": "United States",
       "company": "cusip:58933Y105"
     },
     {
-      "name": "NOVARTIS AG",
-      "ticker": "NOVN",
+      "name": "META PLATFORMS CLASS A",
+      "ticker": "META",
       "asset_type": "Equity",
-      "weight": 0.0133,
-      "location": "Switzerland",
-      "company": "cusip:66987V109"
+      "weight": 0.0171,
+      "location": "United States",
+      "company": "cusip:30303M102"
     },
     {
       "name": "SIEMENS ENERGY N AG",
       "ticker": "ENR",
       "asset_type": "Equity",
-      "weight": 0.0132,
+      "weight": 0.0135,
       "location": "Germany",
       "company": "cusip:D6T47E106"
+    },
+    {
+      "name": "NOVARTIS AG",
+      "ticker": "NOVN",
+      "asset_type": "Equity",
+      "weight": 0.0132,
+      "location": "Switzerland",
+      "company": "cusip:66987V109"
     },
     {
       "name": "ASTRAZENECA PLC",
@@ -185,7 +177,7 @@
       "name": "FORTINET INC",
       "ticker": "FTNT",
       "asset_type": "Equity",
-      "weight": 0.0125,
+      "weight": 0.0126,
       "location": "United States",
       "company": "cusip:34959E109"
     },
@@ -193,7 +185,7 @@
       "name": "AMGEN",
       "ticker": "AMGN",
       "asset_type": "Equity",
-      "weight": 0.0124,
+      "weight": 0.0125,
       "location": "United States",
       "company": "cusip:031162100"
     },
@@ -201,7 +193,7 @@
       "name": "NXP SEMICONDUCTORS NV",
       "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0123,
+      "weight": 0.012,
       "location": "United States",
       "company": "cusip:N6596X109"
     },
@@ -214,26 +206,26 @@
       "company": "cusip:74762E102"
     },
     {
-      "name": "EMERSON ELECTRIC",
-      "ticker": "EMR",
-      "asset_type": "Equity",
-      "weight": 0.0106,
-      "location": "United States",
-      "company": "cusip:291011104"
-    },
-    {
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0107,
       "location": "United States",
       "company": "cusip:007903107"
+    },
+    {
+      "name": "EMERSON ELECTRIC",
+      "ticker": "EMR",
+      "asset_type": "Equity",
+      "weight": 0.0107,
+      "location": "United States",
+      "company": "cusip:291011104"
     },
     {
       "name": "MICRON TECHNOLOGY INC",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0099,
+      "weight": 0.0097,
       "location": "United States",
       "company": "cusip:595112103"
     },
@@ -241,7 +233,7 @@
       "name": "NORTHROP GRUMMAN CORP",
       "ticker": "NOC",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0096,
       "location": "United States",
       "company": "cusip:666807102"
     },
@@ -257,7 +249,7 @@
       "name": "SAMSUNG SDI LTD",
       "ticker": "006400",
       "asset_type": "Equity",
-      "weight": 0.0095,
+      "weight": 0.0092,
       "location": "Korea (South)",
       "company": "cusip:Y74866107"
     },
@@ -281,7 +273,7 @@
       "name": "DANAHER",
       "ticker": "DHR",
       "asset_type": "Equity",
-      "weight": 0.0076,
+      "weight": 0.0075,
       "location": "United States",
       "company": "cusip:235851102"
     },
@@ -307,7 +299,7 @@
       "asset_type": "Equity",
       "weight": 0.0063,
       "location": "Korea (South)",
-      "company": "name:lg energy solution@south korea"
+      "company": "cusip:Y5S5CG102"
     },
     {
       "name": "NOVO NORDISK CLASS B",
@@ -334,28 +326,28 @@
       "company": "cusip:92532F100"
     },
     {
-      "name": "RIVIAN AUTOMOTIVE CLASS A",
-      "ticker": "RIVN",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "location": "United States",
-      "company": "cusip:76954A103"
-    },
-    {
-      "name": "NASDAQ INC",
-      "ticker": "NDAQ",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "location": "United States",
-      "company": "cusip:631103108"
-    },
-    {
       "name": "SANOFI SA",
       "ticker": "SAN",
       "asset_type": "Equity",
       "weight": 0.0059,
       "location": "France",
       "company": "name:sanofi@france"
+    },
+    {
+      "name": "NASDAQ INC",
+      "ticker": "NDAQ",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "location": "United States",
+      "company": "cusip:631103108"
+    },
+    {
+      "name": "RIVIAN AUTOMOTIVE CLASS A",
+      "ticker": "RIVN",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "location": "United States",
+      "company": "cusip:76954A103"
     },
     {
       "name": "ASML HOLDING",
@@ -374,20 +366,20 @@
       "company": "cusip:882508104"
     },
     {
-      "name": "SK HYNIX",
-      "ticker": "000660",
-      "asset_type": "Equity",
-      "weight": 0.0057,
-      "location": "Korea (South)",
-      "company": "cusip:78392B206"
-    },
-    {
       "name": "BRISTOL MYERS SQUIBB",
       "ticker": "BMY",
       "asset_type": "Equity",
       "weight": 0.0056,
       "location": "United States",
       "company": "cusip:110122108"
+    },
+    {
+      "name": "SK HYNIX",
+      "ticker": "000660",
+      "asset_type": "Equity",
+      "weight": 0.0056,
+      "location": "Korea (South)",
+      "company": "cusip:78392B206"
     },
     {
       "name": "GEELY AUTOMOBILE HOLDINGS LTD",
@@ -401,7 +393,7 @@
       "name": "ROCKWELL AUTOMATION",
       "ticker": "ROK",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0055,
       "location": "United States",
       "company": "cusip:773903109"
     },
@@ -414,6 +406,14 @@
       "company": "cusip:476896907"
     },
     {
+      "name": "RHEINMETALL AG",
+      "ticker": "RHM",
+      "asset_type": "Equity",
+      "weight": 0.005,
+      "location": "Germany",
+      "company": "cusip:76206K107"
+    },
+    {
       "name": "REGENERON PHARMACEUTICALS INC",
       "ticker": "REGN",
       "asset_type": "Equity",
@@ -422,18 +422,10 @@
       "company": "cusip:75886F107"
     },
     {
-      "name": "RHEINMETALL AG",
-      "ticker": "RHM",
-      "asset_type": "Equity",
-      "weight": 0.0049,
-      "location": "Germany",
-      "company": "cusip:76206K107"
-    },
-    {
       "name": "BLOCK CLASS A",
       "ticker": "XYZ",
       "asset_type": "Equity",
-      "weight": 0.0048,
+      "weight": 0.0047,
       "location": "United States",
       "company": "cusip:852234103"
     },
@@ -457,7 +449,7 @@
       "name": "PALANTIR TECHNOLOGIES CLASS A",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0045,
+      "weight": 0.0046,
       "location": "United States",
       "company": "cusip:69608A108"
     },
@@ -489,7 +481,7 @@
       "name": "FANUC CORP",
       "ticker": "6954",
       "asset_type": "Equity",
-      "weight": 0.0038,
+      "weight": 0.0037,
       "location": "Japan",
       "company": "cusip:J13440102"
     },
@@ -505,7 +497,7 @@
       "name": "SUMITOMO ELECTRIC INDUSTRIES",
       "ticker": "5802",
       "asset_type": "Equity",
-      "weight": 0.0035,
+      "weight": 0.0034,
       "location": "Japan",
       "company": "cusip:J77411114"
     },
@@ -526,14 +518,6 @@
       "company": "cusip:458140100"
     },
     {
-      "name": "ZSCALER",
-      "ticker": "ZS",
-      "asset_type": "Equity",
-      "weight": 0.0033,
-      "location": "United States",
-      "company": "cusip:98980G102"
-    },
-    {
       "name": "SOCIEDAD QUIMICA Y MINERA DE CHILE",
       "ticker": "SQM.B",
       "asset_type": "Equity",
@@ -542,20 +526,28 @@
       "company": "cusip:833635105"
     },
     {
-      "name": "TAKEDA PHARMACEUTICAL",
-      "ticker": "4502",
+      "name": "ZSCALER",
+      "ticker": "ZS",
       "asset_type": "Equity",
-      "weight": 0.0032,
-      "location": "Japan",
-      "company": "name:takeda pharmaceutical@japan"
+      "weight": 0.0033,
+      "location": "United States",
+      "company": "cusip:98980G102"
     },
     {
       "name": "SAAB CLASS B",
       "ticker": "SAAB B",
       "asset_type": "Equity",
-      "weight": 0.0031,
+      "weight": 0.0032,
       "location": "Sweden",
       "company": "cusip:W72838175"
+    },
+    {
+      "name": "TAKEDA PHARMACEUTICAL",
+      "ticker": "4502",
+      "asset_type": "Equity",
+      "weight": 0.0031,
+      "location": "Japan",
+      "company": "name:takeda pharmaceutical@japan"
     },
     {
       "name": "ORACLE",
@@ -564,6 +556,14 @@
       "weight": 0.003,
       "location": "United States",
       "company": "cusip:68389X105"
+    },
+    {
+      "name": "LI AUTO CLASS A",
+      "ticker": "2015",
+      "asset_type": "Equity",
+      "weight": 0.0029,
+      "location": "China",
+      "company": "cusip:50202M102"
     },
     {
       "name": "ADYEN",
@@ -577,25 +577,9 @@
       "name": "LEONARDO FINMECCANICA SPA",
       "ticker": "LDO",
       "asset_type": "Equity",
-      "weight": 0.0029,
+      "weight": 0.0028,
       "location": "Italy",
       "company": "cusip:52660W101"
-    },
-    {
-      "name": "LI AUTO CLASS A",
-      "ticker": "2015",
-      "asset_type": "Equity",
-      "weight": 0.0029,
-      "location": "China",
-      "company": "cusip:50202M102"
-    },
-    {
-      "name": "XPENG CLASS A",
-      "ticker": "9868",
-      "asset_type": "Equity",
-      "weight": 0.0029,
-      "location": "China",
-      "company": "cusip:98422D105"
     },
     {
       "name": "BROADRIDGE FINANCIAL SOLUTIONS",
@@ -611,7 +595,23 @@
       "asset_type": "Equity",
       "weight": 0.0028,
       "location": "Denmark",
-      "company": "name:vestas wind systems@denmark"
+      "company": "cusip:K9773J201"
+    },
+    {
+      "name": "HUBBELL",
+      "ticker": "HUBB",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "location": "United States",
+      "company": "cusip:443510607"
+    },
+    {
+      "name": "XPENG CLASS A",
+      "ticker": "9868",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "location": "China",
+      "company": "cusip:98422D105"
     },
     {
       "name": "INTERNATIONAL BUSINESS MACHINES CO",
@@ -628,14 +628,6 @@
       "weight": 0.0028,
       "location": "Belgium",
       "company": "cusip:N0610Q109"
-    },
-    {
-      "name": "HUBBELL",
-      "ticker": "HUBB",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "location": "United States",
-      "company": "cusip:443510607"
     },
     {
       "name": "AGILENT TECHNOLOGIES",
@@ -657,7 +649,7 @@
       "name": "TAIYO YUDEN LTD",
       "ticker": "6976",
       "asset_type": "Equity",
-      "weight": 0.0027,
+      "weight": 0.0025,
       "location": "Japan",
       "company": "name:taiyo yuden@japan"
     },
@@ -668,6 +660,14 @@
       "weight": 0.0025,
       "location": "Australia",
       "company": "name:pls group@australia"
+    },
+    {
+      "name": "USD CASH",
+      "ticker": "USD",
+      "asset_type": "Cash",
+      "weight": 0.0024,
+      "location": "United States",
+      "company": null
     },
     {
       "name": "F5",
@@ -694,36 +694,20 @@
       "company": "cusip:62914V106"
     },
     {
-      "name": "AURORA INNOVATION CLASS A",
-      "ticker": "AUR",
+      "name": "ARISTA NETWORKS",
+      "ticker": "ANET",
       "asset_type": "Equity",
       "weight": 0.0023,
       "location": "United States",
-      "company": "cusip:051774107"
+      "company": "cusip:040413205"
     },
     {
       "name": "QUALCOMM",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0022,
+      "weight": 0.0023,
       "location": "United States",
       "company": "cusip:747525103"
-    },
-    {
-      "name": "MEDIATEK",
-      "ticker": "2454",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "location": "Taiwan",
-      "company": "cusip:Y5945U103"
-    },
-    {
-      "name": "ARISTA NETWORKS",
-      "ticker": "ANET",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "location": "United States",
-      "company": "cusip:040413205"
     },
     {
       "name": "ALIBABA GROUP HOLDING",
@@ -742,10 +726,18 @@
       "company": "cusip:00827B106"
     },
     {
+      "name": "AURORA INNOVATION CLASS A",
+      "ticker": "AUR",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "location": "United States",
+      "company": "cusip:051774107"
+    },
+    {
       "name": "ANALOG DEVICES",
       "ticker": "ADI",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.0022,
       "location": "United States",
       "company": "cusip:032654105"
     },
@@ -758,20 +750,28 @@
       "company": "cusip:668771108"
     },
     {
-      "name": "FIRST SOLAR",
-      "ticker": "FSLR",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "location": "United States",
-      "company": "cusip:336433107"
-    },
-    {
       "name": "SOFI TECHNOLOGIES",
       "ticker": "SOFI",
       "asset_type": "Equity",
-      "weight": 0.002,
+      "weight": 0.0021,
       "location": "United States",
       "company": "cusip:83406F102"
+    },
+    {
+      "name": "MEDIATEK",
+      "ticker": "2454",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "location": "Taiwan",
+      "company": "cusip:Y5945U103"
+    },
+    {
+      "name": "FIRST SOLAR",
+      "ticker": "FSLR",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "location": "United States",
+      "company": "cusip:336433107"
     },
     {
       "name": "BYD A",
@@ -780,6 +780,14 @@
       "weight": 0.0019,
       "location": "China",
       "company": "cusip:Y1023R104"
+    },
+    {
+      "name": "ANTHROPIC CLASS A",
+      "ticker": "ANT",
+      "asset_type": "Equity",
+      "weight": 0.0019,
+      "location": "United States",
+      "company": "cusip:03703U107"
     },
     {
       "name": "AKAMAI TECHNOLOGIES",
@@ -830,14 +838,6 @@
       "company": "name:kongsberg gruppen@norway"
     },
     {
-      "name": "ROCKET COMPANIES INC CLASS A",
-      "ticker": "RKT",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "location": "United States",
-      "company": "cusip:77311W101"
-    },
-    {
       "name": "BIOGEN",
       "ticker": "BIIB",
       "asset_type": "Equity",
@@ -846,20 +846,12 @@
       "company": "cusip:09062X103"
     },
     {
-      "name": "ANTHROPIC CLASS A",
-      "ticker": "ANT",
+      "name": "ROCKET COMPANIES INC CLASS A",
+      "ticker": "RKT",
       "asset_type": "Equity",
       "weight": 0.0017,
       "location": "United States",
-      "company": "cusip:03703U107"
-    },
-    {
-      "name": "ILLUMINA",
-      "ticker": "ILMN",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "location": "United States",
-      "company": "cusip:452327109"
+      "company": "cusip:77311W101"
     },
     {
       "name": "MARVELL TECHNOLOGY",
@@ -870,12 +862,12 @@
       "company": "cusip:573874104"
     },
     {
-      "name": "ADVANTEST",
-      "ticker": "6857",
+      "name": "ILLUMINA",
+      "ticker": "ILMN",
       "asset_type": "Equity",
-      "weight": 0.0016,
-      "location": "Japan",
-      "company": "name:advantest@japan"
+      "weight": 0.0017,
+      "location": "United States",
+      "company": "cusip:452327109"
     },
     {
       "name": "SEAGATE TECHNOLOGY HOLDINGS PLC",
@@ -902,10 +894,18 @@
       "company": "cusip:F86921107"
     },
     {
+      "name": "ADVANTEST",
+      "ticker": "6857",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "location": "Japan",
+      "company": "name:advantest@japan"
+    },
+    {
       "name": "TOKYO ELECTRON",
       "ticker": "8035",
       "asset_type": "Equity",
-      "weight": 0.0015,
+      "weight": 0.0014,
       "location": "Japan",
       "company": "name:tokyo electron@japan"
     },
@@ -926,7 +926,7 @@
       "company": "cusip:372303206"
     },
     {
-      "name": "APPLOVIN CORP CLASS A",
+      "name": "APPLOVIN CLASS A",
       "ticker": "APP",
       "asset_type": "Equity",
       "weight": 0.0014,
@@ -1006,52 +1006,20 @@
       "company": "cusip:40131M109"
     },
     {
-      "name": "HKD CASH",
-      "ticker": "HKD",
-      "asset_type": "Cash",
-      "weight": 0.0011,
-      "location": "Hong Kong",
-      "company": null
-    },
-    {
       "name": "DAIFUKU",
       "ticker": "6383",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.001,
       "location": "Japan",
       "company": "cusip:J08988107"
     },
     {
-      "name": "SYNOPSYS",
-      "ticker": "SNPS",
-      "asset_type": "Equity",
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
       "weight": 0.001,
       "location": "United States",
-      "company": "cusip:871607107"
-    },
-    {
-      "name": "SOFTBANK GROUP CORP",
-      "ticker": "9984",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "location": "Japan",
-      "company": "cusip:J7596P109"
-    },
-    {
-      "name": "SNOWFLAKE",
-      "ticker": "SNOW",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "location": "United States",
-      "company": "cusip:833445109"
-    },
-    {
-      "name": "CORNING",
-      "ticker": "GLW",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "location": "United States",
-      "company": "cusip:219350105"
+      "company": null
     },
     {
       "name": "IGO",
@@ -1062,12 +1030,44 @@
       "company": "name:igo@australia"
     },
     {
+      "name": "SYNOPSYS",
+      "ticker": "SNPS",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "location": "United States",
+      "company": "cusip:871607107"
+    },
+    {
       "name": "DELL TECHNOLOGIES INC CLASS C",
       "ticker": "DELL",
       "asset_type": "Equity",
       "weight": 0.001,
       "location": "United States",
       "company": "cusip:24703L202"
+    },
+    {
+      "name": "CORNING",
+      "ticker": "GLW",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "location": "United States",
+      "company": "cusip:219350105"
+    },
+    {
+      "name": "SNOWFLAKE",
+      "ticker": "SNOW",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "location": "United States",
+      "company": "cusip:833445109"
+    },
+    {
+      "name": "SOFTBANK GROUP CORP",
+      "ticker": "9984",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "location": "Japan",
+      "company": "cusip:J7596P109"
     },
     {
       "name": "WISE PLC CLASS A",
@@ -1089,17 +1089,9 @@
       "name": "CADENCE DESIGN SYSTEMS",
       "ticker": "CDNS",
       "asset_type": "Equity",
-      "weight": 0.001,
-      "location": "United States",
-      "company": "cusip:127387108"
-    },
-    {
-      "name": "SENTINELONE INC CLASS A",
-      "ticker": "S",
-      "asset_type": "Equity",
       "weight": 0.0009,
       "location": "United States",
-      "company": "cusip:81730H109"
+      "company": "cusip:127387108"
     },
     {
       "name": "MONOLITHIC POWER SYSTEMS",
@@ -1108,6 +1100,14 @@
       "weight": 0.0009,
       "location": "United States",
       "company": "cusip:609839105"
+    },
+    {
+      "name": "SENTINELONE INC CLASS A",
+      "ticker": "S",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "location": "United States",
+      "company": "cusip:81730H109"
     },
     {
       "name": "INFINEON TECHNOLOGIES AG",
@@ -1134,20 +1134,20 @@
       "company": "cusip:02043Q107"
     },
     {
-      "name": "YASKAWA ELECTRIC",
-      "ticker": "6506",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "location": "Japan",
-      "company": "cusip:J9690T102"
-    },
-    {
       "name": "PENUMBRA",
       "ticker": "PEN",
       "asset_type": "Equity",
       "weight": 0.0008,
       "location": "United States",
       "company": "cusip:70975L107"
+    },
+    {
+      "name": "YASKAWA ELECTRIC",
+      "ticker": "6506",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "Japan",
+      "company": "cusip:J9690T102"
     },
     {
       "name": "MELEXIS NV",
@@ -1166,6 +1166,14 @@
       "company": "cusip:42701C107"
     },
     {
+      "name": "REPLIGEN",
+      "ticker": "RGEN",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "location": "United States",
+      "company": "cusip:759916109"
+    },
+    {
       "name": "TWD CASH",
       "ticker": "TWD",
       "asset_type": "Cash",
@@ -1182,14 +1190,6 @@
       "company": "name:innovent biologics@china"
     },
     {
-      "name": "REPLIGEN",
-      "ticker": "RGEN",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "location": "United States",
-      "company": "cusip:759916109"
-    },
-    {
       "name": "MICROCHIP TECHNOLOGY INC",
       "ticker": "MCHP",
       "asset_type": "Equity",
@@ -1203,7 +1203,7 @@
       "asset_type": "Equity",
       "weight": 0.0006,
       "location": "Portugal",
-      "company": "name:edp renewables@portugal"
+      "company": "cusip:E3847K101"
     },
     {
       "name": "TERADYNE INC",
@@ -1214,28 +1214,12 @@
       "company": "cusip:880770102"
     },
     {
-      "name": "CHF CASH",
-      "ticker": "CHF",
-      "asset_type": "Cash",
-      "weight": 0.0006,
-      "location": "Switzerland",
-      "company": null
-    },
-    {
       "name": "BRIDGEBIO PHARMA",
       "ticker": "BBIO",
       "asset_type": "Equity",
-      "weight": 0.0006,
+      "weight": 0.0005,
       "location": "United States",
       "company": "cusip:10806X102"
-    },
-    {
-      "name": "STMICROELECTRONICS",
-      "ticker": "STMPA",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "location": "France",
-      "company": "cusip:861012102"
     },
     {
       "name": "BLOOM ENERGY CLASS A",
@@ -1254,6 +1238,22 @@
       "company": "cusip:682189105"
     },
     {
+      "name": "STMICROELECTRONICS",
+      "ticker": "STMPA",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "location": "France",
+      "company": "cusip:861012102"
+    },
+    {
+      "name": "COHERENT",
+      "ticker": "COHR",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "location": "United States",
+      "company": "cusip:19247G107"
+    },
+    {
       "name": "ASM INTERNATIONAL NV",
       "ticker": "ASM",
       "asset_type": "Equity",
@@ -1268,22 +1268,6 @@
       "weight": 0.0005,
       "location": "China",
       "company": "name:china resources power@china"
-    },
-    {
-      "name": "GBP CASH",
-      "ticker": "GBP",
-      "asset_type": "Cash",
-      "weight": 0.0005,
-      "location": "United Kingdom",
-      "company": null
-    },
-    {
-      "name": "COHERENT",
-      "ticker": "COHR",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "location": "United States",
-      "company": "cusip:19247G107"
     },
     {
       "name": "LUMENTUM HOLDINGS",
@@ -1318,12 +1302,12 @@
       "company": "name:bio rad laboratories@united states"
     },
     {
-      "name": "CASH COLLATERAL USD HBCFT",
-      "ticker": "HBCFT",
-      "asset_type": "Cash Collateral and Margins",
+      "name": "LEGRAND SA",
+      "ticker": "LR",
+      "asset_type": "Equity",
       "weight": 0.0004,
-      "location": "United Kingdom",
-      "company": null
+      "location": "France",
+      "company": "cusip:F56196185"
     },
     {
       "name": "LASERTEC",
@@ -1334,12 +1318,12 @@
       "company": "name:lasertec@japan"
     },
     {
-      "name": "LEGRAND SA",
-      "ticker": "LR",
+      "name": "SINO BIOPHARMACEUTICAL",
+      "ticker": "1177",
       "asset_type": "Equity",
-      "weight": 0.0004,
-      "location": "France",
-      "company": "cusip:F56196185"
+      "weight": 0.0003,
+      "location": "China",
+      "company": "name:sino biopharmaceutical@china"
     },
     {
       "name": "CHINA LONGYUAN POWER GROUP H",
@@ -1348,14 +1332,6 @@
       "weight": 0.0003,
       "location": "China",
       "company": "cusip:B4Q2TX906"
-    },
-    {
-      "name": "SINO BIOPHARMACEUTICAL",
-      "ticker": "1177",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "location": "China",
-      "company": "name:sino biopharmaceutical@china"
     },
     {
       "name": "BE SEMICONDUCTOR INDUSTRIES NV",
@@ -1374,44 +1350,12 @@
       "company": "name:longi green energy technology@china"
     },
     {
-      "name": "SCREEN HOLDINGS LTD",
-      "ticker": "7735",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "location": "Japan",
-      "company": "name:screen holdings@japan"
-    },
-    {
       "name": "NABTESCO",
       "ticker": "6268",
       "asset_type": "Equity",
       "weight": 0.0003,
       "location": "Japan",
       "company": "isin:JP3651210001"
-    },
-    {
-      "name": "KOKUSAI ELECTRIC",
-      "ticker": "6525",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "location": "Japan",
-      "company": "name:kokusai electric@japan"
-    },
-    {
-      "name": "TONGWEI LTD A",
-      "ticker": "600438",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "location": "China",
-      "company": "name:tongwei@china"
-    },
-    {
-      "name": "EUR CASH",
-      "ticker": "EUR",
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "location": "European Union",
-      "company": null
     },
     {
       "name": "COREWEAVE CLASS A",
@@ -1422,12 +1366,52 @@
       "company": "cusip:21873S108"
     },
     {
+      "name": "SCREEN HOLDINGS LTD",
+      "ticker": "7735",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "location": "Japan",
+      "company": "name:screen holdings@japan"
+    },
+    {
+      "name": "EUR CASH",
+      "ticker": "EUR",
+      "asset_type": "Cash",
+      "weight": 0.0003,
+      "location": "European Union",
+      "company": null
+    },
+    {
+      "name": "TONGWEI LTD A",
+      "ticker": "600438",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "location": "China",
+      "company": "name:tongwei@china"
+    },
+    {
+      "name": "CASH COLLATERAL USD HBCFT",
+      "ticker": "HBCFT",
+      "asset_type": "Cash Collateral and Margins",
+      "weight": 0.0003,
+      "location": "United Kingdom",
+      "company": null
+    },
+    {
       "name": "BIONTECH SE ADR",
       "ticker": "BNTX",
       "asset_type": "Equity",
       "weight": 0.0003,
       "location": "Germany",
       "company": "cusip:09075V102"
+    },
+    {
+      "name": "KOKUSAI ELECTRIC",
+      "ticker": "6525",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "location": "Japan",
+      "company": "name:kokusai electric@japan"
     },
     {
       "name": "HARMONIC DRIVE SYSTEMS",
@@ -1446,20 +1430,20 @@
       "company": "isin:CNE100005R96"
     },
     {
-      "name": "TCL ZHONGHUAN RENEWABLE ENERGY TEC",
-      "ticker": "002129",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "location": "China",
-      "company": "name:tcl zhonghuan renewable energy tec@china"
-    },
-    {
       "name": "OCADO GROUP PLC",
       "ticker": "OCDO",
       "asset_type": "Equity",
       "weight": 0.0002,
       "location": "United Kingdom",
       "company": "cusip:G6718L106"
+    },
+    {
+      "name": "TCL ZHONGHUAN RENEWABLE ENERGY TEC",
+      "ticker": "002129",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "location": "China",
+      "company": "name:tcl zhonghuan renewable energy tec@china"
     },
     {
       "name": "SARTORIUS PREF AG",
@@ -1486,20 +1470,20 @@
       "company": "isin:CNE100006KH6"
     },
     {
-      "name": "ASMPT LTD",
-      "ticker": "522",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "location": "Hong Kong",
-      "company": "name:asmpt@hong kong"
-    },
-    {
       "name": "TRINA SOLAR A",
       "ticker": "688599",
       "asset_type": "Equity",
       "weight": 0.0002,
       "location": "China",
       "company": "name:trina solar@china"
+    },
+    {
+      "name": "ASMPT LTD",
+      "ticker": "522",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "location": "Hong Kong",
+      "company": "name:asmpt@hong kong"
     },
     {
       "name": "JA SOLAR TECHNOLOGY LTD A",
@@ -1550,12 +1534,12 @@
       "company": "cusip:462222100"
     },
     {
-      "name": "KRW CASH",
-      "ticker": "KRW",
-      "asset_type": "Cash",
+      "name": "H. LUNDBECK CLASS B",
+      "ticker": "HLUN B",
+      "asset_type": "Equity",
       "weight": 0.0001,
-      "location": "Korea (South)",
-      "company": null
+      "location": "Denmark",
+      "company": "name:h lundbeck@denmark"
     },
     {
       "name": "CNH CASH",
@@ -1571,15 +1555,7 @@
       "asset_type": "Equity",
       "weight": 0.0001,
       "location": "China",
-      "company": "name:ganfeng lithium group@china"
-    },
-    {
-      "name": "H. LUNDBECK CLASS B",
-      "ticker": "HLUN B",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "location": "Denmark",
-      "company": "name:h lundbeck@denmark"
+      "company": "cusip:Y2690M105"
     },
     {
       "name": "FUJIKURA",
@@ -1614,11 +1590,11 @@
       "company": null
     },
     {
-      "name": "CLP CASH",
-      "ticker": "CLP",
+      "name": "GBP CASH",
+      "ticker": "GBP",
       "asset_type": "Cash",
       "weight": 0.0001,
-      "location": "Chile",
+      "location": "United Kingdom",
       "company": null
     },
     {
@@ -1627,6 +1603,14 @@
       "asset_type": "Cash",
       "weight": 0.0001,
       "location": "Australia",
+      "company": null
+    },
+    {
+      "name": "HKD CASH",
+      "ticker": "HKD",
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "location": "Hong Kong",
       "company": null
     },
     {
@@ -1646,14 +1630,6 @@
       "company": null
     },
     {
-      "name": "CASH COLLATERAL EUR HBCFT",
-      "ticker": "HBCFT",
-      "asset_type": "Cash Collateral and Margins",
-      "weight": 0.0,
-      "location": "European Union",
-      "company": null
-    },
-    {
       "name": "GOTION HIGH-TECH LTD A",
       "ticker": "002074",
       "asset_type": "Equity",
@@ -1668,6 +1644,22 @@
       "weight": 0.0,
       "location": "Australia",
       "company": "name:zip@australia"
+    },
+    {
+      "name": "CASH COLLATERAL EUR HBCFT",
+      "ticker": "HBCFT",
+      "asset_type": "Cash Collateral and Margins",
+      "weight": 0.0,
+      "location": "European Union",
+      "company": null
+    },
+    {
+      "name": "CHF CASH",
+      "ticker": "CHF",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "Switzerland",
+      "company": null
     },
     {
       "name": "SGD CASH",
@@ -1691,6 +1683,14 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Sweden",
+      "company": null
+    },
+    {
+      "name": "CLP CASH",
+      "ticker": "CLP",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "Chile",
       "company": null
     },
     {
@@ -1742,8 +1742,16 @@
       "company": null
     },
     {
-      "name": "HKD/USD",
-      "ticker": "HKD",
+      "name": "CLP/USD",
+      "ticker": "CLP",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "KRW/USD",
+      "ticker": "KRW",
       "asset_type": "FX",
       "weight": 0.0,
       "location": "United States",
@@ -1760,30 +1768,6 @@
     {
       "name": "CLP/USD",
       "ticker": "CLP",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CHF/USD",
-      "ticker": "CHF",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "TWD/USD",
-      "ticker": "TWD",
       "asset_type": "FX",
       "weight": 0.0,
       "location": "United States",
@@ -1812,14 +1796,6 @@
       "company": null
     },
     {
-      "name": "KRW/USD",
-      "ticker": "KRW",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "CLP/USD",
       "ticker": "CLP",
       "asset_type": "FX",
@@ -1828,11 +1804,27 @@
       "company": null
     },
     {
-      "name": "USD CASH",
-      "ticker": "USD",
-      "asset_type": "Cash",
-      "weight": -0.057,
+      "name": "KRW/USD",
+      "ticker": "KRW",
+      "asset_type": "FX",
+      "weight": 0.0,
       "location": "United States",
+      "company": null
+    },
+    {
+      "name": "TWD/USD",
+      "ticker": "TWD",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "KRW CASH",
+      "ticker": "KRW",
+      "asset_type": "Cash",
+      "weight": -0.0007,
+      "location": "Korea (South)",
       "company": null
     }
   ]

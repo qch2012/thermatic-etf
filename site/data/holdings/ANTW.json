@@ -1,7 +1,7 @@
 {
   "ticker": "ANTW",
-  "as_of": "2026-12-22",
-  "fetched_at": "2026-12-24T02:57:25.009781+00:00",
+  "as_of": "2026-12-23",
+  "fetched_at": "2026-12-24T21:55:44.198536+00:00",
   "stale": false,
   "source": "https://www.harborcapital.com/etf/ANTW/",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "ANTHROPIC PBC-CL A",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.209,
+      "weight": 0.225,
       "cusip": "03703U107",
       "company": "cusip:03703U107"
     },
@@ -17,17 +17,9 @@
       "name": "TERAWULF INC",
       "ticker": "WULF",
       "asset_type": "Equity",
-      "weight": 0.089,
+      "weight": 0.091,
       "cusip": "88080T104",
       "company": "cusip:88080T104"
-    },
-    {
-      "name": "ALPHABET INC-CL A",
-      "ticker": "GOOGL",
-      "asset_type": "Equity",
-      "weight": 0.054,
-      "cusip": "02079K305",
-      "company": "cusip:02079K107"
     },
     {
       "name": "RIOT PLATFORMS INC",
@@ -38,26 +30,34 @@
       "company": "cusip:767292105"
     },
     {
-      "name": "AMAZON.COM INC",
-      "ticker": "AMZN",
+      "name": "ALPHABET INC-CL A",
+      "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.052,
-      "cusip": "023135106",
-      "company": "cusip:023135106"
+      "weight": 0.053,
+      "cusip": "02079K305",
+      "company": "cusip:02079K107"
     },
     {
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.052,
+      "weight": 0.051,
       "cusip": "11135F101",
       "company": "cusip:11135F101"
+    },
+    {
+      "name": "AMAZON.COM INC",
+      "ticker": "AMZN",
+      "asset_type": "Equity",
+      "weight": 0.051,
+      "cusip": "023135106",
+      "company": "cusip:023135106"
     },
     {
       "name": "MICROSOFT CORP",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.035,
+      "weight": 0.034,
       "cusip": "594918104",
       "company": "cusip:594918104"
     },
@@ -65,7 +65,7 @@
       "name": "AKAMAI TECHNOLOGIES INC",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.035,
+      "weight": 0.034,
       "cusip": "00971T101",
       "company": "cusip:00971T101"
     },
@@ -86,20 +86,20 @@
       "company": "cusip:84615Q103"
     },
     {
-      "name": "MICRON TECHNOLOGY INC",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.03,
-      "cusip": "595112103",
-      "company": "cusip:595112103"
-    },
-    {
       "name": "HUT 8 CORP",
       "ticker": "HUT",
       "asset_type": "Equity",
       "weight": 0.03,
       "cusip": "44812J104",
       "company": "cusip:44812J104"
+    },
+    {
+      "name": "MICRON TECHNOLOGY INC",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.029,
+      "cusip": "595112103",
+      "company": "cusip:595112103"
     },
     {
       "name": "CIPHER DIGITAL INC",
@@ -118,10 +118,18 @@
       "company": "cusip:04626A103"
     },
     {
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.027,
+      "cusip": "67066G104",
+      "company": "cusip:67066G104"
+    },
+    {
       "name": "BLACKSTONE INC",
       "ticker": "BX",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.026,
       "cusip": "09260D107",
       "company": "cusip:09260D107"
     },
@@ -129,31 +137,15 @@
       "name": "SALESFORCE INC",
       "ticker": "CRM",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.025,
       "cusip": "79466L302",
       "company": "cusip:79466L302"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.026,
-      "cusip": "67066G104",
-      "company": "cusip:67066G104"
-    },
-    {
-      "name": "ALCHIP TECHNOLOGIES LTD",
-      "ticker": "3661",
-      "asset_type": "Equity",
-      "weight": 0.022,
-      "cusip": "B4TPSL909",
-      "company": "cusip:B4TPSL909"
     },
     {
       "name": "SAMSUNG ELECTRONICS CO LTD",
       "ticker": "005930",
       "asset_type": "Equity",
-      "weight": 0.021,
+      "weight": 0.02,
       "cusip": "677172009",
       "company": "cusip:677172009"
     },
@@ -174,12 +166,12 @@
       "company": "cusip:78440P306"
     },
     {
-      "name": "ZOOM COMMUNICATIONS INC",
-      "ticker": "ZM",
+      "name": "ALCHIP TECHNOLOGIES LTD",
+      "ticker": "3661",
       "asset_type": "Equity",
       "weight": 0.019,
-      "cusip": "98980L101",
-      "company": "cusip:98980L101"
+      "cusip": "B4TPSL909",
+      "company": "cusip:B4TPSL909"
     },
     {
       "name": "MARVELL TECHNOLOGY INC",
@@ -188,6 +180,14 @@
       "weight": 0.019,
       "cusip": "573874104",
       "company": "cusip:573874104"
+    },
+    {
+      "name": "ZOOM COMMUNICATIONS INC",
+      "ticker": "ZM",
+      "asset_type": "Equity",
+      "weight": 0.019,
+      "cusip": "98980L101",
+      "company": "cusip:98980L101"
     },
     {
       "name": "AMERICAN ELECTRIC POWER",
@@ -201,9 +201,23 @@
       "name": "APOLLO GLOBAL MANAGEMENT INC",
       "ticker": "APO",
       "asset_type": "Equity",
-      "weight": 0.017,
+      "weight": 0.016,
       "cusip": "03769M106",
       "company": "cusip:03769M106"
+    },
+    {
+      "name": "NEW TAIWAN DOLLAR",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.001,
+      "company": null
+    },
+    {
+      "name": "SOUTH KOREAN WON",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.001,
+      "company": null
     },
     {
       "name": "KRW999999",
@@ -213,10 +227,17 @@
       "company": null
     },
     {
+      "name": "TWD999999",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.0,
+      "company": null
+    },
+    {
       "name": "Cash and Other Assets Less Liabilities",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.01,
+      "weight": 0.003,
       "company": null
     }
   ]

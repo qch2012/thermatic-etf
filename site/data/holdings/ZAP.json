@@ -1,113 +1,10 @@
 {
   "ticker": "ZAP",
   "as_of": "2026-12-23",
-  "fetched_at": "2026-12-24T02:58:24.277228+00:00",
+  "fetched_at": "2026-12-24T21:56:40.650802+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/zap_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "FORGENT POWER SOLUTIONS-CL A",
-      "ticker": "FPS",
-      "asset_type": "Equity",
-      "weight": 0.0064,
-      "sedol": "BV9C843",
-      "company": "cusip:34631F102"
-    },
-    {
-      "name": "PORTLAND GENERAL ELECTRIC CO",
-      "ticker": "POR",
-      "asset_type": "Equity",
-      "weight": 0.0059,
-      "sedol": "B125XQ6",
-      "company": "cusip:736508847"
-    },
-    {
-      "name": "ORMAT TECHNOLOGIES INC",
-      "ticker": "ORA",
-      "asset_type": "Equity",
-      "weight": 0.0059,
-      "sedol": "B03L311",
-      "company": "cusip:686688102"
-    },
-    {
-      "name": "ENERSYS",
-      "ticker": "ENS",
-      "asset_type": "Equity",
-      "weight": 0.0055,
-      "sedol": "B020GQ5",
-      "company": "cusip:29275Y102"
-    },
-    {
-      "name": "CLEARWAY ENERGY INC-C",
-      "ticker": "CWEN",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "BGJRH57",
-      "company": "cusip:18539C204"
-    },
-    {
-      "name": "AVISTA CORP",
-      "ticker": "AVA",
-      "asset_type": "Equity",
-      "weight": 0.0032,
-      "sedol": "2942605",
-      "company": "cusip:05379B107"
-    },
-    {
-      "name": "PLUG POWER INC",
-      "ticker": "PLUG",
-      "asset_type": "Equity",
-      "weight": 0.002,
-      "sedol": "2508386",
-      "company": "cusip:72919P202"
-    },
-    {
-      "name": "NUSCALE POWER CORP",
-      "ticker": "SMR",
-      "asset_type": "Equity",
-      "weight": 0.0016,
-      "sedol": "BNXK803",
-      "company": "cusip:67079K100"
-    },
-    {
-      "name": "AMERICAN SUPERCONDUCTOR CORP",
-      "ticker": "AMSC",
-      "asset_type": "Equity",
-      "weight": 0.0016,
-      "sedol": "BWH64F7",
-      "company": "cusip:030111207"
-    },
-    {
-      "name": "CHARGEPOINT HOLDINGS INC",
-      "ticker": "CHPT",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BVN2B39",
-      "company": "cusip:15961R303"
-    },
-    {
-      "name": "EROCK INC-A",
-      "ticker": "EROC",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BM927N2",
-      "company": "cusip:296013105"
-    },
-    {
-      "name": "EVGO INC",
-      "ticker": "EVGO",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BP2Q7L0",
-      "company": "cusip:30052F100"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0003,
-      "company": null
-    },
     {
       "name": "HAWAIIAN ELECTRIC INDS",
       "ticker": "HE",
@@ -146,6 +43,37 @@
       "weight": 0.0007,
       "sedol": "BSPS0J3",
       "company": "cusip:35952H700"
+    },
+    {
+      "name": "CHARGEPOINT HOLDINGS INC",
+      "ticker": "CHPT",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BVN2B39",
+      "company": "cusip:15961R303"
+    },
+    {
+      "name": "EROCK INC-A",
+      "ticker": "EROC",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BM927N2",
+      "company": "cusip:296013105"
+    },
+    {
+      "name": "EVGO INC",
+      "ticker": "EVGO",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BP2Q7L0",
+      "company": "cusip:30052F100"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0003,
+      "company": null
     },
     {
       "name": "QUANTA SERVICES INC",
@@ -394,6 +322,78 @@
       "weight": 0.0071,
       "sedol": "2707826",
       "company": "cusip:69349H107"
+    },
+    {
+      "name": "FORGENT POWER SOLUTIONS-CL A",
+      "ticker": "FPS",
+      "asset_type": "Equity",
+      "weight": 0.0064,
+      "sedol": "BV9C843",
+      "company": "cusip:34631F102"
+    },
+    {
+      "name": "PORTLAND GENERAL ELECTRIC CO",
+      "ticker": "POR",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "sedol": "B125XQ6",
+      "company": "cusip:736508847"
+    },
+    {
+      "name": "ORMAT TECHNOLOGIES INC",
+      "ticker": "ORA",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "sedol": "B03L311",
+      "company": "cusip:686688102"
+    },
+    {
+      "name": "ENERSYS",
+      "ticker": "ENS",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "sedol": "B020GQ5",
+      "company": "cusip:29275Y102"
+    },
+    {
+      "name": "CLEARWAY ENERGY INC-C",
+      "ticker": "CWEN",
+      "asset_type": "Equity",
+      "weight": 0.0043,
+      "sedol": "BGJRH57",
+      "company": "cusip:18539C204"
+    },
+    {
+      "name": "AVISTA CORP",
+      "ticker": "AVA",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "2942605",
+      "company": "cusip:05379B107"
+    },
+    {
+      "name": "PLUG POWER INC",
+      "ticker": "PLUG",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "sedol": "2508386",
+      "company": "cusip:72919P202"
+    },
+    {
+      "name": "NUSCALE POWER CORP",
+      "ticker": "SMR",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "sedol": "BNXK803",
+      "company": "cusip:67079K100"
+    },
+    {
+      "name": "AMERICAN SUPERCONDUCTOR CORP",
+      "ticker": "AMSC",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "sedol": "BWH64F7",
+      "company": "cusip:030111207"
     }
   ]
 }

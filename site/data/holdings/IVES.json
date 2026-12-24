@@ -1,7 +1,7 @@
 {
   "ticker": "IVES",
-  "as_of": "2026-12-22",
-  "fetched_at": "2026-12-24T02:57:53.756417+00:00",
+  "as_of": "2026-12-23",
+  "fetched_at": "2026-12-24T21:56:09.880513+00:00",
   "stale": false,
   "source": "https://wedbushfunds.com/assets/feeds/feeds.php?fund=IVES",
   "holdings": [
@@ -9,15 +9,31 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0467836386,
+      "weight": 0.0475384377,
       "sedol": "BDZ78H9",
       "company": "cusip:11135F101"
+    },
+    {
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "asset_type": "Equity",
+      "weight": 0.0468755579,
+      "sedol": "2379504",
+      "company": "cusip:67066G104"
+    },
+    {
+      "name": "ADVANCED MICRO DEVICES INC",
+      "ticker": "AMD",
+      "asset_type": "Equity",
+      "weight": 0.0465408725,
+      "sedol": "2007849",
+      "company": "cusip:007903107"
     },
     {
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.0466860844,
+      "weight": 0.0463872509,
       "sedol": "B616C79",
       "company": "cusip:88160R101"
     },
@@ -25,39 +41,23 @@
       "name": "AMAZON COM INC",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0462324467,
+      "weight": 0.0457877381,
       "sedol": "2000019",
       "company": "cusip:023135106"
-    },
-    {
-      "name": "ADVANCED MICRO DEVICES INC",
-      "ticker": "AMD",
-      "asset_type": "Equity",
-      "weight": 0.0459089263,
-      "sedol": "2007849",
-      "company": "cusip:007903107"
     },
     {
       "name": "ALPHABET INC CLASS A",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.045438766,
+      "weight": 0.0448566528,
       "sedol": "BYVY8G0",
       "company": "cusip:02079K107"
-    },
-    {
-      "name": "NVIDIA CORP",
-      "ticker": "NVDA",
-      "asset_type": "Equity",
-      "weight": 0.0454229756,
-      "sedol": "2379504",
-      "company": "cusip:67066G104"
     },
     {
       "name": "MICROSOFT COM",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.0449381525,
+      "weight": 0.0445658544,
       "sedol": "2588173",
       "company": "cusip:594918104"
     },
@@ -65,7 +65,7 @@
       "name": "META PLATFORMS INC",
       "ticker": "META",
       "asset_type": "Equity",
-      "weight": 0.0447693692,
+      "weight": 0.0441633472,
       "sedol": "B7TL820",
       "company": "cusip:30303M102"
     },
@@ -73,7 +73,7 @@
       "name": "TAIWAN SEMICONDUCTOR M TWD 10.0 ADR",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0442906756,
+      "weight": 0.0441459074,
       "sedol": "2113382",
       "company": "cusip:874039100"
     },
@@ -81,31 +81,31 @@
       "name": "APPLE INC",
       "ticker": "AAPL",
       "asset_type": "Equity",
-      "weight": 0.0441642061,
+      "weight": 0.0437867746,
       "sedol": "2046251",
       "company": "cusip:037833100"
-    },
-    {
-      "name": "MICRON TECHNOLOGY INC",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.0425753341,
-      "sedol": "2588184",
-      "company": "cusip:595112103"
     },
     {
       "name": "SPACE EXPL TECHNOLOGIES C",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0415004439,
+      "weight": 0.0422838342,
       "sedol": "BXCVG25",
       "company": "cusip:84615Q103"
+    },
+    {
+      "name": "MICRON TECHNOLOGY INC",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.0419454065,
+      "sedol": "2588184",
+      "company": "cusip:595112103"
     },
     {
       "name": "SK HYNIX INC KRW 5000.0 ADR",
       "ticker": "SKHY",
       "asset_type": "Equity",
-      "weight": 0.0404762864,
+      "weight": 0.040713172,
       "sedol": "BTCL6W7",
       "company": "cusip:78392B206"
     },
@@ -113,7 +113,7 @@
       "name": "PALANTIR TECHNOLOGIES INC",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0404416363,
+      "weight": 0.040397044,
       "sedol": "BN78DQ4",
       "company": "cusip:69608A108"
     },
@@ -121,7 +121,7 @@
       "name": "PALO ALTO NETWORKS INC",
       "ticker": "PANW",
       "asset_type": "Equity",
-      "weight": 0.0385021235,
+      "weight": 0.0383627745,
       "sedol": "B87ZMX0",
       "company": "cusip:697435105"
     },
@@ -129,7 +129,7 @@
       "name": "GE VERNOVA INC",
       "ticker": "GEV",
       "asset_type": "Equity",
-      "weight": 0.0337606013,
+      "weight": 0.0340357318,
       "sedol": "BP6H4Y1",
       "company": "cusip:36828A101"
     },
@@ -137,7 +137,7 @@
       "name": "CROWDSTRIKE HLDGS INC",
       "ticker": "CRWD",
       "asset_type": "Equity",
-      "weight": 0.0337430185,
+      "weight": 0.0338439435,
       "sedol": "BJJP138",
       "company": "cusip:22788C105"
     },
@@ -145,7 +145,7 @@
       "name": "INTERNATIONAL BUSINESS MACH",
       "ticker": "IBM",
       "asset_type": "Equity",
-      "weight": 0.0322614947,
+      "weight": 0.0318250118,
       "sedol": "2005973",
       "company": "cusip:459200101"
     },
@@ -153,7 +153,7 @@
       "name": "DELL TECHNOLOGIES INC",
       "ticker": "DELL",
       "asset_type": "Equity",
-      "weight": 0.0278357489,
+      "weight": 0.0284768922,
       "sedol": "BHKD3S6",
       "company": "cusip:24703L202"
     },
@@ -161,7 +161,7 @@
       "name": "SNOWFLAKE INC",
       "ticker": "SNOW",
       "asset_type": "Equity",
-      "weight": 0.0271297126,
+      "weight": 0.0266794211,
       "sedol": "BN134B7",
       "company": "cusip:833445109"
     },
@@ -169,7 +169,7 @@
       "name": "DATADOG INC",
       "ticker": "DDOG",
       "asset_type": "Equity",
-      "weight": 0.0255621994,
+      "weight": 0.025117638,
       "sedol": "BKT9Y49",
       "company": "cusip:23804L103"
     },
@@ -177,7 +177,7 @@
       "name": "SALESFORCE INC",
       "ticker": "CRM",
       "asset_type": "Equity",
-      "weight": 0.024923108,
+      "weight": 0.024504613,
       "sedol": "2310525",
       "company": "cusip:79466L302"
     },
@@ -185,7 +185,7 @@
       "name": "SERVICENOW INC",
       "ticker": "NOW",
       "asset_type": "Equity",
-      "weight": 0.0244416896,
+      "weight": 0.0239187998,
       "sedol": "B80NXX8",
       "company": "cusip:81762P102"
     },
@@ -193,7 +193,7 @@
       "name": "COREWEAVE INC",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0201486875,
+      "weight": 0.0212473652,
       "sedol": "BTTRKN7",
       "company": "cusip:21873S108"
     },
@@ -201,31 +201,31 @@
       "name": "ZSCALER INC",
       "ticker": "ZS",
       "asset_type": "Equity",
-      "weight": 0.0198537353,
+      "weight": 0.0199453107,
       "sedol": "BZ00V34",
       "company": "cusip:98980G102"
-    },
-    {
-      "name": "MONGODB INC",
-      "ticker": "MDB",
-      "asset_type": "Equity",
-      "weight": 0.0186424079,
-      "sedol": "BF2FJ99",
-      "company": "cusip:60937P106"
     },
     {
       "name": "NEBIUS GROUP N.V.",
       "ticker": "NBIS",
       "asset_type": "Equity",
-      "weight": 0.0185987133,
+      "weight": 0.0188427147,
       "sedol": "B5BSZB3",
       "company": "cusip:N97284108"
+    },
+    {
+      "name": "MONGODB INC",
+      "ticker": "MDB",
+      "asset_type": "Equity",
+      "weight": 0.0184101685,
+      "sedol": "BF2FJ99",
+      "company": "cusip:60937P106"
     },
     {
       "name": "IREN LTD",
       "ticker": "IREN",
       "asset_type": "Equity",
-      "weight": 0.0119255972,
+      "weight": 0.0120893144,
       "sedol": "BMQ80V2",
       "company": "cusip:Q4982L109"
     },
@@ -233,7 +233,7 @@
       "name": "OKLO INC",
       "ticker": "OKLO",
       "asset_type": "Equity",
-      "weight": 0.0118372427,
+      "weight": 0.0117573599,
       "sedol": "BMD78K7",
       "company": "cusip:02156V109"
     },
@@ -241,7 +241,7 @@
       "name": "INNODATA INC",
       "ticker": "INOD",
       "asset_type": "Equity",
-      "weight": 0.0110838923,
+      "weight": 0.0107736359,
       "sedol": "2226741",
       "company": "cusip:457642205"
     },
@@ -249,7 +249,7 @@
       "name": "DREYFUS TR & AG CSH MGMT-INS",
       "ticker": "DTRXX",
       "asset_type": "Other",
-      "weight": 0.0001210857,
+      "weight": 0.0001814547,
       "company": null
     }
   ]
