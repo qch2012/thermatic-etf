@@ -213,7 +213,7 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 
 ## Candle files (SPEC 6.9)
 
-Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
+Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, plus SPY for the Momentum Score, written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
 
 `{"symbol": string, "name": string, "currency": string, "candles": [[date, open, high, low, close, volume], ...]}`
 

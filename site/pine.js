@@ -64,7 +64,7 @@ class PineCanvas {
   }
 }
 
-// Draws a script's `viz` on the chart: overlay scripts on the prices, others in a new panel. Returns what could not be drawn.
+// Draws a script's or built-in indicator's `viz` on the chart: overlay scripts on the prices, others in a new panel. Returns what could not be drawn.
 function drawScript(L, chart, main, candles, viz, code) {
   const times = candles.map(c => c[0]), hidden = hiddenPlots(code), pane = viz.overlay ? 0 : chart.panes().length;
   const paneOf = item => item.forceOverlay ? 0 : pane;
@@ -74,11 +74,16 @@ function drawScript(L, chart, main, candles, viz, code) {
   for (const plot of plots) {
     if (plot.hidden) continue;
     const bars = plot.style === 'histogram' || plot.style === 'columns', dots = plot.style === 'circles' || plot.style === 'cross';
-    const color = plot.color ?? PINE_BLUE, where = paneOf(plot), shared = { title: where ? plot.title : '', priceLineVisible: plot.trackprice, lastValueVisible: where > 0 };
+    const color = plot.color ?? PINE_BLUE, where = paneOf(plot), shared = { title: where ? plot.title : '', priceLineVisible: plot.trackprice, lastValueVisible: where > 0 && plot.title !== '',
+      ...(plot.format ? { priceFormat: { type: plot.format } } : {}), ...(plot.strip ? { priceScaleId: 'strip', priceFormat: { type: 'volume' } } : {}) };  // strip: along the bottom of the prices
     const series = bars ? chart.addSeries(L.HistogramSeries, { ...shared, color, base: plot.histbase }, where)
       : chart.addSeries(L.LineSeries, { ...shared, color, lineWidth: Math.min(4, Math.max(1, plot.linewidth)), crosshairMarkerVisible: false, lineVisible: !dots, pointMarkersVisible: dots,
         lineType: plot.style.startsWith('stepline') ? L.LineType.WithSteps : L.LineType.Simple }, where);
     series.setData(plotPoints(plot, times));
+    if (plot.strip) {
+      series.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+      main.priceScale().applyOptions({ scaleMargins: { top: 0.06, bottom: 0.22 } });
+    }
     if (where === pane) anchor ??= series;
   }
   if (!anchor && (viz.hlines.length || viz.shapes.length || viz.chars.length || viz.arrows.length || viz.fills.length || viz.bgcolors.length || viz.drawings.length)) {

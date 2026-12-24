@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-24d">
+  <link rel="stylesheet" href="style.css?v=2026-12-24f">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-24b" defer></script>
   <script src="status.js?v=2026-12-21i" defer></script>
@@ -66,25 +66,21 @@
           <div id="charts-controls" class="controls">
             <div id="charts-ranges" class="periods" role="group" aria-label="Period"></div>
             <label>Candles <select id="charts-size"><option value="day">Daily</option><option value="week">Weekly</option></select></label>
-            <label><input id="charts-volume" type="checkbox" checked> Volume</label>
-            <label><input id="charts-average" type="checkbox" checked> 50 / 200-day average</label>
             <label><input id="charts-log" type="checkbox"> Log scale</label>
-            <label><input id="charts-rsi" type="checkbox"> RSI</label>
-            <label><input id="charts-macd" type="checkbox"> MACD</label>
+            <label>Indicators <select id="charts-add"></select></label>
           </div>
+          <ul id="charts-chips" class="chips" aria-label="Indicators on the chart"></ul>
           <p id="charts-values" class="charts-values"></p>
-          <div id="charts-plot" role="img"></div>
+          <div id="charts-body">
+            <div id="charts-tools" role="toolbar" aria-label="Drawing tools" aria-orientation="vertical">
+              <button type="button" data-tool="level" aria-pressed="false" aria-label="Horizontal line" title="Horizontal line: click the chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16"/></svg></button>
+              <button type="button" data-tool="trend" aria-pressed="false" aria-label="Trend line" title="Trend line: drag, or click both ends"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16 17 4"/></svg></button>
+              <button type="button" data-tool="fib" aria-pressed="false" aria-label="Fibonacci retracement" title="Fibonacci retracement: drag from one end of the move to the other"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16M2 8h16M2 12h16M2 17h16"/></svg></button>
+              <button id="charts-erase" type="button" aria-label="Delete the selected drawing" title="Delete the selected drawing (or press Delete)" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12M8.5 8v6M11.5 8v6"/></svg></button>
+            </div>
+            <div id="charts-plot" role="img"></div>
+          </div>
           <p id="charts-note" class="note"></p>
-          <details id="charts-scripts">
-            <summary>Custom indicators (Pine Script)</summary>
-            <ul id="charts-script-list" class="scripts"></ul>
-            <form id="charts-script-form">
-              <label for="charts-script-code">Paste a TradingView script (Pine v5 or v6). To change its settings, edit the default values in the code.</label>
-              <textarea id="charts-script-code" rows="10" spellcheck="false" autocomplete="off" placeholder="//@version=6&#10;indicator(&quot;My average&quot;, overlay=true)&#10;plot(ta.ema(close, 21))"></textarea>
-              <button id="charts-script-save" type="submit">Add to chart</button>
-              <button id="charts-script-cancel" type="button" hidden>Cancel</button>
-            </form>
-          </details>
         </div>
         <aside class="trend-side" aria-label="Watchlist and funds">
           <div class="watch-head">
@@ -94,13 +90,38 @@
             <button id="charts-watch-delete" type="button" class="chart-link">Delete</button>
           </div>
           <ul id="charts-watch-items" class="watch-items"></ul>
+          <div id="charts-tables" class="chart-tables"></div>
           <div id="charts-holders" aria-live="polite"></div>
         </aside>
       </div>
+      <dialog id="charts-settings" aria-labelledby="charts-settings-title">
+        <form id="charts-settings-form" method="dialog">
+          <h3 id="charts-settings-title"></h3>
+          <p id="charts-settings-about"></p>
+          <div id="charts-settings-fields"></div>
+          <button id="charts-settings-save" type="submit">Save</button>
+          <button id="charts-settings-close" type="button">Close</button>
+        </form>
+      </dialog>
+      <dialog id="charts-script" class="wide" aria-labelledby="charts-script-title">
+        <form id="charts-script-form" method="dialog">
+          <h3 id="charts-script-title">TradingView script</h3>
+          <label for="charts-script-code">Paste a script (Pine v5 or v6). To change its settings, edit the default values in the code.</label>
+          <textarea id="charts-script-code" rows="16" spellcheck="false" autocomplete="off" placeholder="//@version=6&#10;indicator(&quot;My average&quot;, overlay=true)&#10;plot(ta.ema(close, 21))"></textarea>
+          <button id="charts-script-save" type="submit">Save and show</button>
+          <button id="charts-script-delete" type="button">Delete</button>
+          <button id="charts-script-close" type="button">Close</button>
+        </form>
+      </dialog>
     </section>
     <script src="stocks.js?v=2026-12-24c" defer></script>
-    <script src="pine.js?v=2026-12-24c" defer></script>
-    <script src="charts.js?v=2026-12-24e" defer></script>
+    <script src="pine.js?v=2026-12-24d" defer></script>
+    <script src="indicators.js?v=2026-12-24a" defer></script>
+    <script src="vendor/volume-divergence.js?v=2026-12-24a" defer></script>
+    <script src="vendor/support-resistance.js?v=2026-12-24a" defer></script>
+    <script src="vendor/market-memory-average.js?v=2026-12-24a" defer></script>
+    <script src="drawings.js?v=2026-12-24c" defer></script>
+    <script src="charts.js?v=2026-12-24i" defer></script>
 
     <script src="overlap.js?v=2026-12-21b" defer></script>
 
@@ -135,16 +156,15 @@
       <h3>Charts</h3>
       <dl class="steps">
           <dt>Prices</dt><dd>Daily candles for up to 5 years, updated each weekday evening, in the stock's own currency. Adjusted for splits and dividends, so a payout doesn't look like a loss; older prices are therefore lower than those paid at the time. Returns can differ from Leading 10 for foreign stocks, which it converts to USD.</dd>
-          <dt>Averages</dt><dd>The mean close of the last 50 and 200 days (10 and 40 weeks on weekly candles, about the same span), because they show the medium and long trend without the daily noise.</dd>
           <dt>Log scale</dt><dd>Equal heights are equal percentages, so an early 10% move looks as big as a late one after a long rise.</dd>
-          <dt>RSI</dt><dd>0 to 100, from the average gain and loss of the last 14 candles. Lines at 30 and 70, because those are the usual marks for a fall or a rise that may be stretched. A strong trend can stay beyond them for weeks.</dd>
-          <dt>MACD</dt><dd>The 12-candle average minus the 26-candle one, with its own 9-candle average as the signal line. The bars are the gap between the two, so they shrink when a move is losing pace.</dd>
+          <dt>Indicators</dt><dd>Pick one in the Indicators menu to add it. Click its name above the chart for what it means and its settings, or × to remove it. Volume and the averages start on and the rest off, so the chart stays readable.</dd>
+          <dt>Drawing tools</dt><dd>Left of the chart: horizontal line, trend line and Fibonacci retracement. Click a line to select it, drag it to move it, press Delete to remove it. Saved per stock in this browser, by price, so check old lines after a dividend: the adjusted candles shift a little and the lines don't.</dd>
           <dt>Watchlist</dt><dd>Your own named lists. Pick one in the menu, and add the open chart to it with the ☆ button. Saved in this browser only, because the site has no accounts or server.</dd>
-          <dt>Custom indicators</dt><dd>Runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>
+          <dt>TradingView scripts</dt><dd>Paste one through the Indicators menu. It runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>
           <dt>ETFs holding it</dt><dd>The 3 eligible funds with the largest weight in the stock, so you can see at a glance which theme funds own the most of it. Show all adds the rest, with each fund's own direction as bar colour.</dd>
           <dt>No chart</dt><dd>Yahoo's company name must match the fund's, because a ticker alone can belong to another company. Without a match there is no chart rather than a wrong one. After a 5x jump in a day, only later candles are shown, because such a jump is usually a data error.</dd>
       </dl>
-      <p class="note">For reading only: none of this changes scores or ranks. Charts drawn with <a href="vendor/lightweight-charts-LICENSE.txt">TradingView Lightweight Charts™</a>, scripts run with <a href="vendor/resin-LICENSE.txt">Resin</a>. Not affiliated with TradingView.</p>
+      <p class="note">For reading only: none of this changes scores or ranks. Charts drawn with <a href="vendor/lightweight-charts-LICENSE.txt">TradingView Lightweight Charts™</a>, scripts run with <a href="vendor/resin-LICENSE.txt">Resin</a>. Three indicators are adapted from published scripts, credited in <a href="vendor/volume-divergence.js">Volume Divergence</a> (cyatophilum), <a href="vendor/support-resistance.js">Support / resistance zones</a> (BigBeluga) and <a href="vendor/market-memory-average.js">Market Memory Average</a> (Zeiierman); the last two are for non-commercial use only. Not affiliated with TradingView.</p>
       <h3>Method</h3>
       <dl class="steps">
         <dt>1. Collect</dt><dd>Every US-listed ETF whose name matches a theme. Leveraged, bond and crypto funds are out, as they don't compare.</dd>

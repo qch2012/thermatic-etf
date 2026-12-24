@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { scriptName, versionProblem, hiddenPlots, keptDrawings, plotPoints } = require('../site/pine.js');
-const { rsi } = require('../site/charts.js');
+const { rsi } = require('../site/indicators.js');
 
 // The worker as the browser loads it, with a fake importScripts and postMessage.
 const out = [];

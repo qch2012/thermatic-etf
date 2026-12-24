@@ -84,6 +84,8 @@ esbuild src/index.ts --bundle --minify --format=iife --global-name=Resin --targe
 
 Corrections for two of its functions are in `site/pine-worker.js`.
 
+Three built-in indicators in `site/vendor/` are adapted from published TradingView scripts: `volume-divergence.js` (cyatophilum, MPL 2.0), `support-resistance.js` (BigBeluga) and `market-memory-average.js` (Zeiierman), the last two under CC BY-NC-SA 4.0, so the site must stay non-commercial while it includes them.
+
 ## Re-screen
 
 A re-screen reviews the fund list and updates the rules. Ask Claude Code to run `/rescreen`. It follows `.claude/commands/rescreen.md` and `SPEC.md` section 9.

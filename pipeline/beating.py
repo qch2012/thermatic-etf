@@ -343,6 +343,7 @@ def main():
             path.unlink()
     price_rest(funds, rows_of, prices, done)  # last, so the files above are safe if this is cut short
     etfs = {f["ticker"]: f["name"] for f in screen["funds"]} | {r["ticker"]: r["label"] for r in screen.get("reference") or []}
+    etfs["SPY"] = "S&P 500 (SPY)"  # the Charts tab's Momentum Score compares with it
     if screen.get("benchmark"):
         etfs[screen["benchmark"]] = screen["benchmark"]
     price_etfs({t: n for t, n in etfs.items() if not args.funds or t in args.funds}, prices)

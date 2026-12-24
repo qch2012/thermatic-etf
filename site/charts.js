@@ -1,6 +1,6 @@
-// Charts tab (SPEC 6.9): daily or weekly candles of one stock or ETF, the user's watchlists and Pine scripts, and the ETFs holding
-// the stock. The address is "#charts/<Yahoo symbol>", so Back and reload work. Display only, never scored.
-// Uses trend.js, stocks.js and pine.js, which load first.
+// Charts tab (SPEC 6.9): daily or weekly candles of one stock or ETF with indicators and the user's own lines, watchlists, and the
+// ETFs holding the stock. The address is "#charts/<Yahoo symbol>", so Back and reload work. Display only, never scored.
+// Uses trend.js, stocks.js, pine.js, indicators.js, vendor/ and drawings.js, which load first.
 const CHART_LIBRARY = 'vendor/lightweight-charts-5.4.0.js';
 
 // Candles are [date, open, high, low, close, volume], oldest first. A week is dated by its first trading day.
@@ -16,43 +16,6 @@ function weekly(candles) {
   return out;
 }
 
-// The indicators return one value per input, null until there are enough.
-function sma(values, n) {
-  let sum = 0;
-  return values.map((v, i) => {
-    sum += v - (i >= n ? values[i - n] : 0);
-    return i >= n - 1 ? sum / n : null;
-  });
-}
-
-// Starts from the mean of the first n values, like most chart tools. Leading nulls are skipped.
-function ema(values, n) {
-  const first = values.findIndex(v => v != null), out = values.map(() => null);
-  if (first < 0 || values.length < first + n) return out;
-  let last = values.slice(first, first + n).reduce((a, b) => a + b) / n;
-  out[first + n - 1] = last;
-  for (let i = first + n; i < values.length; i++) out[i] = last += (values[i] - last) * 2 / (n + 1);
-  return out;
-}
-
-// Wilder's RSI: average gain against average loss.
-function rsi(values, n = 14) {
-  let gain = 0, loss = 0;
-  return values.map((v, i) => {
-    if (!i) return null;
-    const up = Math.max(v - values[i - 1], 0), down = Math.max(values[i - 1] - v, 0);
-    if (i <= n) { gain += up / n; loss += down / n; } else { gain += (up - gain) / n; loss += (down - loss) / n; }
-    if (i < n) return null;
-    return gain + loss ? 100 * gain / (gain + loss) : 50;
-  });
-}
-
-function macd(values) {
-  const fast = ema(values, 12), slow = ema(values, 26);
-  const line = values.map((_, i) => slow[i] == null ? null : fast[i] - slow[i]), signal = ema(line, 9);
-  return { line, signal, bars: line.map((v, i) => signal[i] == null ? null : v - signal[i]) };
-}
-
 // What an address key means: {symbol, name, companies}, or null. `charts`: candles/index.json stocks; `stocks`: stockIndex().
 // plus etfIndex(). A key is a Yahoo symbol (an ETF's ticker) or a company key; without a price there is no symbol.
 function resolveStock(key, charts, stocks) {
@@ -62,13 +25,12 @@ function resolveStock(key, charts, stocks) {
   return stock ? { symbol: null, name: stock.names[0], companies: [key] } : null;
 }
 
-if (typeof module !== 'undefined') module.exports = { weekly, sma, ema, rsi, macd, resolveStock };
+if (typeof module !== 'undefined') module.exports = { weekly, resolveStock };
 
 if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const $ = id => document.getElementById(`charts-${id}`);
   const RANGES = [...CHART_PERIODS.map(([key, label]) => [key, label]), ['5y', '5Y']];
-  const UP = '#1b7f4b', DOWN = '#c0392b', FAST = '#00599b', SLOW = '#c2570c';
-  const state = { range: '1y', key: null, file: null, chart: null };
+  const state = { range: '1y', key: null, file: null, chart: null, layer: null };  // layer: the drawings
 
   // Each loads once; a failure can be retried.
   const once = load => { let saved = null; return () => saved ??= load().catch(error => { saved = null; throw error; }); };
@@ -134,55 +96,129 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     changeWatch();
   });
 
-  // Pine scripts: [{code, on}]. A result is kept per script, stock and candle size, so other settings redraw at once.
-  const scripts = saved('scripts', s => Array.isArray(s) && s.every(x => isText(x?.code)), []), results = new Map();
-  let editing = null;  // the script being edited; null = a new one
-  const edit = script => {
+  // Indicators on the chart: [{id, params, color}], in the order added. The user's Pine scripts: [{code, on}], where on = on the chart.
+  const builtIn = id => INDICATORS.find(d => d.id === id);
+  const isParams = (d, params) => Object.keys(d.params).every(k => Number.isFinite(params?.[k]));
+  const indicators = saved('indicators', v => Array.isArray(v) && v.every(x => builtIn(x?.id) && isParams(builtIn(x.id), x.params)),
+    ['volume', 'averages'].map(id => ({ id, params: {} })));
+  const scripts = saved('scripts', s => Array.isArray(s) && s.every(x => isText(x?.code)), []);
+  const results = new Map();  // Pine results per script, stock and candle size, so other settings redraw at once
+  const changeIndicators = () => { save('indicators', indicators.map(({ id, params, color }) => ({ id, params, color }))); save('scripts', scripts.map(({ code, on }) => ({ code, on }))); renderMenu(); renderChips(); draw(true); };
+
+  const renderMenu = () => {
+    const option = (value, text) => Object.assign(node('option', text), { value });
+    const group = (label, options) => { const g = Object.assign(document.createElement('optgroup'), { label }); g.append(...options); return g; };
+    const off = scripts.flatMap((s, i) => s.on ? [] : [option(`script:${i}`, scriptName(s.code))]);
+    $('add').replaceChildren(option('', '+ Add'), group('Indicators', INDICATORS.map(d => option(d.id, d.name))),
+      group('Your TradingView scripts', [...off, option('new', 'Paste a script…')]));
+  };
+  $('add').addEventListener('change', () => {
+    const value = $('add').value, d = builtIn(value);
+    $('add').value = '';
+    if (value === 'new') return editScript(null);
+    if (value.startsWith('script:')) scripts[value.slice(7)].on = true;
+    else if (Object.keys(d.params).length || !indicators.some(x => x.id === value)) {  // one without settings is needed only once
+      const used = indicators.filter(x => x.id === value).map(x => x.color);
+      indicators.push({ id: value, params: Object.fromEntries(Object.entries(d.params).map(([k, [, standard]]) => [k, standard])), color: LINE_COLORS.find(x => !used.includes(x)) ?? LINE_COLORS[0] });
+    }
+    changeIndicators();
+    if (d && indicators.filter(x => x.id === value).length > 1) editIndicator(indicators.at(-1));  // a second one is for other settings
+  });
+
+  // One chip per indicator on the chart: its name opens the settings, × takes it off.
+  const renderChips = () => {
+    const chip = (item, name, color, open, remove) => {
+      const li = document.createElement('li'), label = Object.assign(node('button', name), { type: 'button', title: 'Settings and explanation' });
+      const close = Object.assign(node('button', '×'), { type: 'button', title: `Remove ${name}` });
+      close.setAttribute('aria-label', `Remove ${name} from the chart`);
+      if (color) label.style.setProperty('--swatch', color);
+      label.addEventListener('click', open);
+      close.addEventListener('click', remove);
+      li.append(label, close);
+      if (item.status) li.append(node('span', item.status, 'note'));
+      return li;
+    };
+    $('chips').replaceChildren(...indicators.map(item => {
+      const d = builtIn(item.id), values = Object.values(item.params);
+      return chip(item, values.length && values.length <= 3 ? `${d.name} ${values.join(', ')}` : d.name, item.id === 'ema' && item.color, () => editIndicator(item), () => { indicators.splice(indicators.indexOf(item), 1); changeIndicators(); });
+    }), ...scripts.filter(s => s.on).map(s => chip(s, scriptName(s.code), null, () => editScript(s), () => { s.on = false; changeIndicators(); })));
+  };
+
+  let editing = null;  // what the open dialog is about
+  const editIndicator = item => {
+    const d = builtIn(item.id), entries = Object.entries(d.params);
+    editing = item;
+    $('settings-title').textContent = d.name;
+    $('settings-about').textContent = d.about + (d.credit ? ` After ${d.credit}.` : '');
+    $('settings-fields').replaceChildren(...entries.map(([key, [text, , min, max, step]]) => {
+      const label = node('label', text);
+      label.append(Object.assign(document.createElement('input'), { type: 'number', name: key, min, max, step, value: item.params[key], required: true }));
+      return label;
+    }));
+    $('settings-save').hidden = !entries.length;
+    $('settings').showModal();
+  };
+  $('settings-form').addEventListener('submit', () => {
+    for (const input of $('settings-fields').querySelectorAll('input')) editing.params[input.name] = input.valueAsNumber;
+    changeIndicators();
+  });
+  $('settings-close').addEventListener('click', () => $('settings').close());
+
+  const editScript = script => {
     editing = script;
     $('script-code').value = script?.code ?? '';
-    $('script-save').textContent = script ? 'Save changes' : 'Add to chart';
-    $('script-cancel').hidden = !script;
+    $('script-delete').hidden = !script;
+    $('script').showModal();
   };
-  const changeScripts = () => { save('scripts', scripts); renderScripts(); draw(true); };
-  const renderScripts = () => $('script-list').replaceChildren(...scripts.map(script => {
-    const item = document.createElement('li'), label = document.createElement('label'), name = scriptName(script.code);
-    const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: script.on });
-    box.addEventListener('change', () => { script.on = box.checked; changeScripts(); });
-    label.append(box, ` ${name}`);
-    const button = (text, action) => { const b = Object.assign(node('button', text, 'chart-link'), { type: 'button' }); b.setAttribute('aria-label', `${text} ${name}`); b.addEventListener('click', action); return b; };
-    item.append(label, button('Edit', () => { edit(script); $('script-code').focus(); }), button('Delete', () => {
-      if (!confirm(`Delete the script "${name}"?`)) return;
-      scripts.splice(scripts.indexOf(script), 1);
-      if (editing === script) edit(null);
-      changeScripts();
-    }), node('span', script.on ? script.status : '', 'note'));
-    return item;
-  }));
-  $('script-form').addEventListener('submit', event => {
-    event.preventDefault();
+  $('script-form').addEventListener('submit', () => {
     const code = $('script-code').value;
     if (!code.trim()) return;
     if (editing) Object.assign(editing, { code, on: true }); else scripts.push({ code, on: true });
-    edit(null);
-    changeScripts();
+    changeIndicators();
   });
-  $('script-cancel').addEventListener('click', () => edit(null));
+  $('script-delete').addEventListener('click', () => {
+    if (!confirm(`Delete the script "${scriptName(editing.code)}"?`)) return;
+    scripts.splice(scripts.indexOf(editing), 1);
+    $('script').close();
+    changeIndicators();
+  });
+  $('script-close').addEventListener('click', () => $('script').close());
 
-  // Runs the ticked scripts one after another and adds each to `chart`, unless the chart was redrawn meanwhile.
-  const addScripts = async (L, chart, main, candles, week) => {
-    for (const script of scripts.filter(s => s.on)) {
-      const key = JSON.stringify([state.file.symbol, week, script.code]);
-      if (!results.has(key)) results.set(key, runScript(script.code, candles, week));
-      const { viz, error } = await results.get(key);
-      if (state.chart !== chart) return;
-      let missing = [];
-      if (viz) {
-        try { missing = drawScript(L, chart, main, candles, viz, script.code); } catch (e) { script.status = `Cannot draw it: ${e.message}`; continue; }
-      }
-      script.status = error ?? (missing.length ? `Not drawn: ${missing.join(', ')}.` : '');
+  // S&P 500 candles for the Momentum Score.
+  const loadBenchmark = once(async () => (await getJson('data/candles/SPY.json'))?.candles);
+
+  // Adds the indicators one after another to `chart`, unless the chart was redrawn meanwhile.
+  const addIndicators = async (L, chart, main, candles, week) => {
+    const tables = [];
+    for (const item of [...indicators, ...scripts.filter(s => s.on)]) {
+      item.status = '';
+      try {
+        let viz, code = 'max_lines_count=500, max_boxes_count=500, max_labels_count=500';
+        if (item.id) {
+          const d = builtIn(item.id), benchmark = d.benchmark && await loadBenchmark();
+          if (state.chart !== chart) return;
+          viz = d.draw(candles, item.params, { color: item.color, week, benchmark: benchmark && (week ? weekly(benchmark) : benchmark) });
+        } else {
+          code = item.code;
+          const key = JSON.stringify([state.file.symbol, week, code]);
+          if (!results.has(key)) results.set(key, runScript(code, candles, week));
+          const { viz: drawn, error } = await results.get(key);
+          if (state.chart !== chart) return;
+          if (error) throw new Error(error);
+          viz = drawn;
+        }
+        const missing = drawScript(L, chart, main, candles, viz, code);
+        if (missing.length) item.status = `Not drawn: ${missing.join(', ')}.`;
+        if (viz.table) tables.push(viz.table);
+      } catch (error) { item.status = error.message; }
       layoutPanes(L, chart);
     }
-    renderScripts();
+    renderChips();
+    $('tables').replaceChildren(...tables.flatMap(({ title, rows }) => {
+      const table = document.createElement('table'), body = table.createTBody();
+      for (const cells of rows) { const row = body.insertRow(); for (const text of cells) row.insertCell().textContent = text; }
+      return [node('h3', title), table];
+    }));
   };
 
   const price = v => v.toLocaleString('en-US', { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
@@ -195,7 +231,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       p.setStretchFactor(i ? 1 : 3);
       if (i) chart.priceScale('right', i).applyOptions({ mode: L.PriceScaleMode.Normal, scaleMargins: { top: 0.1, bottom: 0.1 } });
     });
-    $('plot').style.setProperty('--panels', Math.max(0, chart.panes().length - 3));  // room for more than two
+    $('body').style.setProperty('--panels', chart.panes().length - 1);
   };
 
   // `keepView`: a changed setting keeps the zoom; a new stock or period sets it.
@@ -210,35 +246,13 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       rightPriceScale: { borderColor: '#c9ced6' }, timeScale: { borderColor: '#c9ced6' },
       localization: { locale: 'en-US' },
     });
-    const points = (values, extra = () => ({})) => values.flatMap((value, i) => value == null ? [] : [{ time: candles[i][0], value, ...extra(i) }]);
-    const line = (values, color, title, pane) => chart.addSeries(L.LineSeries, { color, title, lineWidth: 2, priceLineVisible: false, lastValueVisible: pane > 0, crosshairMarkerVisible: false }, pane).setData(points(values));
     const digits = last < 1 ? 4 : 2;
-    const main = chart.addSeries(L.CandlestickSeries, { upColor: UP, wickUpColor: UP, downColor: DOWN, wickDownColor: DOWN, borderVisible: false, priceFormat: { type: 'price', precision: digits, minMove: 10 ** -digits } });
+    const main = chart.addSeries(L.CandlestickSeries, { upColor: CHART_UP, wickUpColor: CHART_UP, downColor: CHART_DOWN, wickDownColor: CHART_DOWN, borderVisible: false, priceFormat: { type: 'price', precision: digits, minMove: 10 ** -digits } });
     main.setData(candles.map(([time, open, high, low, close]) => ({ time, open, high, low, close })));
     main.priceScale().applyOptions({ mode: $('log').checked ? L.PriceScaleMode.Logarithmic : L.PriceScaleMode.Normal });
-    if ($('volume').checked) {
-      const bars = chart.addSeries(L.HistogramSeries, { priceScaleId: '', priceFormat: { type: 'volume' }, priceLineVisible: false, lastValueVisible: false });
-      bars.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
-      bars.setData(points(candles.map(c => c[5]), i => ({ color: candles[i][4] >= candles[i][1] ? `${UP}55` : `${DOWN}55` })));
-      main.priceScale().applyOptions({ scaleMargins: { top: 0.06, bottom: 0.22 } });
-    }
-    if ($('average').checked) {
-      line(sma(closes, week ? 10 : 50), FAST, week ? '10w' : '50d', 0);
-      line(sma(closes, week ? 40 : 200), SLOW, week ? '40w' : '200d', 0);
-    }
-    let pane = 0;
-    if ($('rsi').checked) {
-      const series = chart.addSeries(L.LineSeries, { color: '#8e1b57', title: 'RSI 14', lineWidth: 2, priceLineVisible: false }, ++pane);
-      series.setData(points(rsi(closes)));
-      for (const level of [30, 70]) series.createPriceLine({ price: level, color: '#7d8a96', lineWidth: 1, lineStyle: L.LineStyle.Dashed, axisLabelVisible: false });
-    }
-    if ($('macd').checked) {
-      const m = macd(closes);
-      chart.addSeries(L.HistogramSeries, { priceLineVisible: false, lastValueVisible: false }, ++pane).setData(points(m.bars, i => ({ color: m.bars[i] >= 0 ? `${UP}88` : `${DOWN}88` })));
-      line(m.line, FAST, 'MACD', pane);
-      line(m.signal, SLOW, 'Signal', pane);
-    }
-    layoutPanes(L, chart);
+    state.layer = new DrawingLayer(drawings[state.file.symbol] ??= [], candles.map(c => c[0]), week, price);
+    main.attachPrimitive(state.layer);
+    renderTools();
 
     const end = candles.at(-1)[0];
     state.view = view || { from: state.range === '5y' ? candles[0][0] : periodStart(end, state.range), to: end };
@@ -253,7 +267,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
 
     const from = closes[Math.max(0, candles.findLastIndex(c => c[0] <= periodStart(end, state.range === '5y' ? '1y' : state.range)))];
     $('plot').setAttribute('aria-label', `${week ? 'Weekly' : 'Daily'} candle chart of ${state.file.name}, ${candles[0][0]} to ${end}. Last close ${price(last)} ${state.file.currency}, ${change(last, from)} over ${state.range === '5y' ? '1Y' : RANGES.find(r => r[0] === state.range)[1]}.`);
-    addScripts(L, chart, main, candles, week);
+    addIndicators(L, chart, main, candles, week);
   };
 
   // The view to keep is the one last asked for, or what the user zoomed or dragged to. Reading it back from a chart that was only just
@@ -261,6 +275,90 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   for (const event of ['wheel', 'pointerup', 'touchend']) {
     $('plot').addEventListener(event, () => requestAnimationFrame(() => { state.view = state.chart?.timeScale().getVisibleRange() ?? state.view; }), { passive: true });
   }
+
+  // Drawing: pick a tool, then drag, or click both ends. A finished line can be clicked, dragged by itself or its ends, and deleted.
+  const drawings = saved('drawings', d => d && typeof d === 'object' && Object.values(d).every(list => Array.isArray(list) && list.every(isDrawing)), {});  // per symbol
+  const saveDrawings = () => save('drawings', Object.fromEntries(Object.entries(drawings).filter(([, list]) => list.length)));
+  let tool = null, grip = null;  // grip: the drawing being moved, or the start of a new one
+  const renderTools = () => {
+    for (const b of $('tools').querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
+    $('erase').disabled = !state.layer?.selected;
+    $('plot').classList.toggle('drawing', Boolean(tool));
+    $('plot').classList.toggle('editing', Boolean(tool || state.layer?.selected));
+    state.layer?.refresh?.();
+  };
+  const setTool = name => { tool = name; grip = null; if (state.layer) Object.assign(state.layer, { draft: null, selected: null }); renderTools(); };
+  const erase = () => {
+    const { items, selected } = state.layer;
+    if (!selected) return;
+    items.splice(items.indexOf(selected), 1);
+    state.layer.selected = null;
+    saveDrawings();
+    renderTools();
+  };
+  for (const b of $('tools').querySelectorAll('[data-tool]')) b.addEventListener('click', () => setTool(tool === b.dataset.tool ? null : b.dataset.tool));
+  $('erase').addEventListener('click', erase);
+  document.addEventListener('keydown', event => {
+    if (!state.chart || $('main').hidden || $('main').closest('[hidden]') || event.target.closest?.('input, textarea, select, dialog')) return;
+    if (event.key === 'Escape' && (tool || state.layer.selected)) setTool(null);
+    if ((event.key === 'Delete' || event.key === 'Backspace') && state.layer.selected) { event.preventDefault(); erase(); }
+  });
+  const place = event => { const box = $('plot').getBoundingClientRect(); return [event.clientX - box.left, event.clientY - box.top]; };
+  const finish = () => {  // the new drawing is done
+    const { layer } = state, item = layer.draft;
+    layer.items.push(item);
+    saveDrawings();
+    setTool(null);
+    layer.selected = item;
+    renderTools();
+  };
+  $('plot').addEventListener('pointerdown', event => {
+    if (event.button || !event.isPrimary || !state.chart) return;
+    const { layer, chart } = state, [x, y] = place(event);
+    if (x > chart.timeScale().width() || y > chart.panes()[0].getHeight()) return;  // the axes and the lower panels
+    if (tool) {
+      const { t, p } = layer.spot(x, y);
+      if (layer.draft) Object.assign(layer.draft, { t2: t, p2: p });  // the second click
+      else { layer.draft = tool === 'level' ? { kind: tool, price: p } : { kind: tool, t1: t, p1: p, t2: t, p2: p }; grip = { x, y }; }
+    } else {
+      const hit = layer.hit(x, y);
+      layer.selected = hit?.item ?? null;
+      grip = hit && { ...hit, x, y, before: { ...hit.item } };
+    }
+    if (tool || grip) $('plot').setPointerCapture(event.pointerId);
+    renderTools();
+  }, true);
+  $('plot').addEventListener('pointermove', event => {
+    const { layer } = state;
+    if (!layer || !(layer.draft || grip)) return;
+    const [x, y] = place(event), { t, p } = layer.spot(x, y);
+    if (p == null) return;
+    if (layer.draft) Object.assign(layer.draft, tool === 'level' ? { price: p } : { t2: t, p2: p });
+    else if (grip.item.kind === 'level') grip.item.price = p;
+    else if (grip.part) Object.assign(grip.item, { [`t${grip.part}`]: t, [`p${grip.part}`]: p });
+    else {
+      const [x1, y1, x2, y2] = layer.ends(grip.before), a = layer.spot(x1 + x - grip.x, y1 + y - grip.y), b = layer.spot(x2 + x - grip.x, y2 + y - grip.y);
+      Object.assign(grip.item, { t1: a.t, p1: a.p, t2: b.t, p2: b.p });
+    }
+    layer.refresh();
+  }, true);
+  $('plot').addEventListener('pointerup', event => {
+    const { layer } = state;
+    if (!layer) return;
+    if (layer.draft) {
+      const [x, y] = place(event), moved = !grip || Math.hypot(x - grip.x, y - grip.y) > 4;
+      if (tool === 'level' || (moved && (layer.draft.t1 !== layer.draft.t2 || layer.draft.p1 !== layer.draft.p2))) finish();
+      else grip = null;  // only a click: the next one sets the other end
+    } else if (grip) { grip = null; saveDrawings(); }
+  }, true);
+  $('plot').addEventListener('pointercancel', () => {
+    if (grip?.item) Object.assign(grip.item, grip.before);
+    if (tool) setTool(null);
+    grip = null;
+    state.layer?.refresh();
+  }, true);
+  // While drawing or moving a line, the chart itself must not pan.
+  for (const type of ['mousedown', 'touchstart']) $('plot').addEventListener(type, event => { if (tool || grip) event.stopPropagation(); }, true);
 
   const renderRanges = () => $('ranges').replaceChildren(...RANGES.map(([key, label]) => {
     const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
@@ -273,7 +371,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     return button;
   }));
   renderRanges();
-  for (const id of ['size', 'volume', 'average', 'log', 'rsi', 'macd']) $(id).addEventListener('change', () => draw(true));
+  for (const id of ['size', 'log']) $(id).addEventListener('change', () => draw(true));
 
   // Beside an ETF's chart: its theme and momentum. `fund` is missing for the benchmark and the sector funds, which are not screened.
   const renderEtf = fund => {
@@ -290,6 +388,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     state.key = key;
     state.file = null;
     $('holders').replaceChildren();
+    $('tables').replaceChildren();
     renderWatch();
     message('Loading…');
     try {
@@ -301,7 +400,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       const etf = holdings.etfs.find(e => e.company === (stock.symbol ?? key));
       if (etf) renderEtf(holdings.funds.get(etf.company)); else renderHolders($('holders'), stock.name, holders, holdings.funds);
       if (!stock.symbol) {
-        return message(charts ? `No chart for ${shortStock(stock.name)}: Yahoo has no price for it under a matching name.` : `No chart for ${shortStock(stock.name)} yet. Charts are added by the next weekday evening update.`);
+        return message(charts ? `No chart for ${shortStock(stock.name)}: the last price update didn't include it.` : `No chart for ${shortStock(stock.name)} yet. Charts are added by the next weekday evening update.`);
       }
       const [file] = await Promise.all([getJson(`data/candles/${encodeURIComponent(stock.symbol)}.json`), loadLibrary()]);
       if (state.key !== key) return;
@@ -334,6 +433,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   };
   addEventListener('hashchange', open);
   renderWatch();
-  renderScripts();
+  renderMenu();
+  renderChips();
   open();
 }

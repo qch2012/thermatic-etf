@@ -38,7 +38,7 @@ test('Method panel and SPEC appendix state the SPEC section 5 numbers; every app
 
 test('page is noindex and loads nothing from outside: no CDN, external font or tracker', () => {
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
-  for (const file of ['site/index.html', 'site/style.css', 'site/app.js', 'site/stocks.js', 'site/charts.js', 'site/pine-worker.js']) {
+  for (const file of ['site/index.html', 'site/style.css', 'site/app.js', 'site/stocks.js', 'site/charts.js', 'site/pine.js', 'site/pine-worker.js', 'site/indicators.js', 'site/drawings.js']) {
     assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /(https?:)?\/\/[a-z0-9-]+\.[a-z]/i, file);  // any absolute or protocol-relative URL
   }
   assert.match(html, /<meta name="viewport" content="width=device-width/);
@@ -81,4 +81,10 @@ test('chartSvg draws one escaped line per series and a dashed baseline', () => {
   assert.match(svg, /data-ticker="A&lt;b&gt;"/);
   assert.match(svg, /stroke-dasharray="6 4"/);
   assert.match(svg, /class="base"/);
+});
+
+test('the page scripts share one scope without clashing names', () => {
+  const files = [...html.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
+  assert.ok(files.length >= 10);
+  assert.doesNotThrow(() => new vm.Script(files.map(f => fs.readFileSync(`site/${f}`, 'utf8')).join('\n;')));
 });
