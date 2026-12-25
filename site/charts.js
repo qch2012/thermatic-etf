@@ -586,7 +586,6 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     if (about) parts.push(node('p', about, 'note'));
     if (info.description) parts.push(node('p', info.description, 'company-about'));
     if (!etf) parts.push(...earnings(info));
-    parts.push(node('p', `From Yahoo, ${info.as_of}.`, 'note'));
     box.replaceChildren(...parts);
   };
 
