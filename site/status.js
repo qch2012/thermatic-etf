@@ -25,13 +25,19 @@ function describe(data, now) {
 }
 
 // Our Fear & Greed gauge (SPEC 6.10, pipeline/gauge.py), for the top bar: red at Extreme fear, the one reading with an
-// edge in the backtest (docs/fear-greed-backtest.md); null, so nothing is shown, at any other reading or when the run has none.
+// edge in the backtest (docs/fear-greed-backtest.md); a grey "No signal" chip at any other reading; null when the run has none.
 // Depth in σ, drawn on a bar from BAR_FROM (where Extreme fear starts) to BAR_TO; `fill` is 0–1, null for older files.
 const BAR_FROM = 1.5, BAR_TO = 6;
 function fearGreed(data) {
   const g = data.fear_greed;
-  if (g?.label !== 'Extreme fear') return null;
+  if (!g) return null;
   const about = `Our own gauge, not CNN's. As of ${g.as_of}.`;
+  if (g.label !== 'Extreme fear') return {
+    text: `○ No signal · ${g.label} ${g.score}`,
+    fill: g.sigma == null ? null : 0,
+    title: `No signal. Turns red at Extreme fear (under 25), the only reading followed by better returns. ${about}`,
+    className: 'fear-greed fg-quiet',
+  };
   const depth = g.sigma == null ? null : -g.sigma;
   return {
     text: `${g.backwardation ? '●●' : '●'} Extreme fear ${depth == null ? g.score : `· ${depth.toFixed(1)}σ`}`,
