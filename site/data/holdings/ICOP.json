@@ -1,7 +1,7 @@
 {
   "ticker": "ICOP",
-  "as_of": "2026-12-23",
-  "fetched_at": "2026-12-25T02:48:17.048001+00:00",
+  "as_of": "2026-12-24",
+  "fetched_at": "2026-12-25T21:55:32.379237+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/332280/ishares-copper-and-metals-mining-etf/latest-holdings.csv",
   "holdings": [
@@ -9,31 +9,31 @@
       "name": "GRUPO MEXICO B",
       "ticker": "GMEXICOB",
       "asset_type": "Equity",
-      "weight": 0.0851,
+      "weight": 0.0848,
       "location": "Mexico",
       "company": "name:grupo mexico@mexico"
-    },
-    {
-      "name": "FREEPORT MCMORAN INC",
-      "ticker": "FCX",
-      "asset_type": "Equity",
-      "weight": 0.0813,
-      "location": "United States",
-      "company": "cusip:35671D857"
     },
     {
       "name": "BHP GROUP LTD",
       "ticker": "BHP",
       "asset_type": "Equity",
-      "weight": 0.0794,
+      "weight": 0.0806,
       "location": "Australia",
       "company": "name:bhp group@australia"
+    },
+    {
+      "name": "FREEPORT MCMORAN INC",
+      "ticker": "FCX",
+      "asset_type": "Equity",
+      "weight": 0.0803,
+      "location": "United States",
+      "company": "cusip:35671D857"
     },
     {
       "name": "ANGLO AMERICAN PLC",
       "ticker": "AAL",
       "asset_type": "Equity",
-      "weight": 0.0724,
+      "weight": 0.0732,
       "location": "United Kingdom",
       "company": "name:anglo american@united kingdom"
     },
@@ -41,7 +41,7 @@
       "name": "TECK RESOURCES SUBORDINATE VOTING",
       "ticker": "TECK.B",
       "asset_type": "Equity",
-      "weight": 0.0536,
+      "weight": 0.0534,
       "location": "Canada",
       "company": "name:teck resources subordinate voting@canada"
     },
@@ -49,7 +49,7 @@
       "name": "NEWMONT",
       "ticker": "NEM",
       "asset_type": "Equity",
-      "weight": 0.0515,
+      "weight": 0.0516,
       "location": "United States",
       "company": "name:newmont@united states"
     },
@@ -57,7 +57,7 @@
       "name": "FIRST QUANTUM MINERALS",
       "ticker": "FM",
       "asset_type": "Equity",
-      "weight": 0.0468,
+      "weight": 0.047,
       "location": "Canada",
       "company": "name:first quantum minerals@canada"
     },
@@ -65,31 +65,31 @@
       "name": "LUNDIN MINING",
       "ticker": "LUN",
       "asset_type": "Equity",
-      "weight": 0.0467,
+      "weight": 0.0464,
       "location": "Canada",
       "company": "name:lundin mining@canada"
-    },
-    {
-      "name": "SOUTHERN COPPER CORP",
-      "ticker": "SCCO",
-      "asset_type": "Equity",
-      "weight": 0.0454,
-      "location": "Peru",
-      "company": "name:southern copper@peru"
     },
     {
       "name": "ANTOFAGASTA PLC",
       "ticker": "ANTO",
       "asset_type": "Equity",
-      "weight": 0.045,
+      "weight": 0.0451,
       "location": "United Kingdom",
       "company": "name:antofagasta@united kingdom"
+    },
+    {
+      "name": "SOUTHERN COPPER CORP",
+      "ticker": "SCCO",
+      "asset_type": "Equity",
+      "weight": 0.0448,
+      "location": "Peru",
+      "company": "name:southern copper@peru"
     },
     {
       "name": "BARRICK MINING",
       "ticker": "ABX",
       "asset_type": "Equity",
-      "weight": 0.0338,
+      "weight": 0.034,
       "location": "Canada",
       "company": "name:barrick mining@canada"
     },
@@ -97,7 +97,7 @@
       "name": "HUDBAY MINERALS",
       "ticker": "HBM",
       "asset_type": "Equity",
-      "weight": 0.0334,
+      "weight": 0.0331,
       "location": "Canada",
       "company": "cusip:443628102"
     },
@@ -113,7 +113,7 @@
       "name": "RIO TINTO ADR REPTG ONE",
       "ticker": "RIO",
       "asset_type": "Equity",
-      "weight": 0.0304,
+      "weight": 0.0302,
       "location": "United Kingdom",
       "company": "name:rio tinto"
     },
@@ -121,7 +121,7 @@
       "name": "GLENCORE PLC",
       "ticker": "GLEN",
       "asset_type": "Equity",
-      "weight": 0.0304,
+      "weight": 0.0302,
       "location": "United Kingdom",
       "company": "name:glencore@united kingdom"
     },
@@ -129,7 +129,7 @@
       "name": "SANDFIRE RESOURCES",
       "ticker": "SFR",
       "asset_type": "Equity",
-      "weight": 0.0231,
+      "weight": 0.0234,
       "location": "Australia",
       "company": "name:sandfire resources@australia"
     },
@@ -137,9 +137,17 @@
       "name": "VALE ADR REPRESENTING ONE",
       "ticker": "VALE",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0221,
       "location": "Brazil",
       "company": "name:vale adr representing one@brazil"
+    },
+    {
+      "name": "CAPSTONE COPPER CORP",
+      "ticker": "CS",
+      "asset_type": "Equity",
+      "weight": 0.0173,
+      "location": "Canada",
+      "company": "name:capstone copper@canada"
     },
     {
       "name": "CHINA GOLD INTERNATIONAL RESOURCES",
@@ -150,18 +158,10 @@
       "company": "name:china gold international resources@china"
     },
     {
-      "name": "CAPSTONE COPPER CORP",
-      "ticker": "CS",
-      "asset_type": "Equity",
-      "weight": 0.0172,
-      "location": "Canada",
-      "company": "name:capstone copper@canada"
-    },
-    {
       "name": "MMG LTD",
       "ticker": "1208",
       "asset_type": "Equity",
-      "weight": 0.0134,
+      "weight": 0.0135,
       "location": "China",
       "company": "name:mmg@china"
     },
@@ -169,7 +169,7 @@
       "name": "AURA MINERALS INC",
       "ticker": "AUGO",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.0117,
       "location": "Brazil",
       "company": "name:aura minerals@brazil"
     },
@@ -177,7 +177,7 @@
       "name": "IVANHOE MINES CLASS A",
       "ticker": "IVN",
       "asset_type": "Equity",
-      "weight": 0.0117,
+      "weight": 0.0115,
       "location": "Canada",
       "company": "name:ivanhoe mines@canada"
     },
@@ -185,7 +185,7 @@
       "name": "EVOLUTION MINING",
       "ticker": "EVN",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0099,
       "location": "Australia",
       "company": "name:evolution mining@australia"
     },
@@ -193,7 +193,7 @@
       "name": "TREKOR METALS",
       "ticker": "TKO",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.009,
       "location": "Canada",
       "company": "name:trekor metals@canada"
     },
@@ -201,7 +201,7 @@
       "name": "ERO COPPER",
       "ticker": "ERO",
       "asset_type": "Equity",
-      "weight": 0.0085,
+      "weight": 0.0084,
       "location": "Canada",
       "company": "cusip:296006109"
     },
@@ -217,7 +217,7 @@
       "name": "NGEX MINERALS",
       "ticker": "NGEX",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.007,
       "location": "Canada",
       "company": "name:ngex minerals@canada"
     },
@@ -230,14 +230,6 @@
       "company": "name:china nonferrous mining corporatio@china"
     },
     {
-      "name": "TWO POINT ZERO GROUP",
-      "ticker": "2POINTZERO",
-      "asset_type": "Equity",
-      "weight": 0.0055,
-      "location": "United Arab Emirates",
-      "company": "name:two point zero group@united arab emirates"
-    },
-    {
       "name": "ATALAYA MINING COPPER SA",
       "ticker": "ATYM",
       "asset_type": "Equity",
@@ -246,20 +238,28 @@
       "company": "name:atalaya mining copper@united kingdom"
     },
     {
+      "name": "TWO POINT ZERO GROUP",
+      "ticker": "2POINTZERO",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "location": "United Arab Emirates",
+      "company": "name:two point zero group@united arab emirates"
+    },
+    {
+      "name": "NITTETSU MINING LTD",
+      "ticker": "1515",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "location": "Japan",
+      "company": "name:nittetsu mining@japan"
+    },
+    {
       "name": "INDUST PENOLES",
       "ticker": "PE&OLES*",
       "asset_type": "Equity",
       "weight": 0.0039,
       "location": "Mexico",
       "company": "name:indust penoles@mexico"
-    },
-    {
-      "name": "NITTETSU MINING LTD",
-      "ticker": "1515",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "location": "Japan",
-      "company": "name:nittetsu mining@japan"
     },
     {
       "name": "FIREFLY METALS LTD",
@@ -273,7 +273,7 @@
       "name": "AMERIGO RESOURCES LTD",
       "ticker": "ARG",
       "asset_type": "Equity",
-      "weight": 0.0031,
+      "weight": 0.0032,
       "location": "Canada",
       "company": "name:amerigo resources@canada"
     },
@@ -313,7 +313,7 @@
       "name": "JIANGXI COPPER LTD A",
       "ticker": "600362",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.0022,
       "location": "China",
       "company": "name:jiangxi copper@china"
     },
@@ -390,12 +390,12 @@
       "company": "name:atex resources@canada"
     },
     {
-      "name": "AERIS RESOURCES LTD",
-      "ticker": "AIS",
+      "name": "BAIYIN NONFERROUS GROUP LTD A",
+      "ticker": "601212",
       "asset_type": "Equity",
-      "weight": 0.0011,
-      "location": "Australia",
-      "company": "name:aeris resources@australia"
+      "weight": 0.0012,
+      "location": "China",
+      "company": "name:baiyin nonferrous group@china"
     },
     {
       "name": "IMPERIAL METALS",
@@ -414,12 +414,12 @@
       "company": "name:china molybdenum@china"
     },
     {
-      "name": "BAIYIN NONFERROUS GROUP LTD A",
-      "ticker": "601212",
+      "name": "AERIS RESOURCES LTD",
+      "ticker": "AIS",
       "asset_type": "Equity",
       "weight": 0.0011,
-      "location": "China",
-      "company": "name:baiyin nonferrous group@china"
+      "location": "Australia",
+      "company": "name:aeris resources@australia"
     },
     {
       "name": "ATLAS CONSOLIDATED MINING AND DEVE",
@@ -449,7 +449,7 @@
       "name": "JCHX MINING MANAGEMENT LTD A",
       "ticker": "603979",
       "asset_type": "Equity",
-      "weight": 0.001,
+      "weight": 0.0011,
       "location": "China",
       "company": "name:jchx mining management@china"
     },
@@ -478,6 +478,14 @@
       "company": "name:cobre@australia"
     },
     {
+      "name": "NORTHERN DYNASTY MINERALS",
+      "ticker": "NDM",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "location": "Canada",
+      "company": "name:northern dynasty minerals@canada"
+    },
+    {
       "name": "NORTH COPPER LTD A",
       "ticker": "000737",
       "asset_type": "Equity",
@@ -492,14 +500,6 @@
       "weight": 0.0006,
       "location": "United States",
       "company": null
-    },
-    {
-      "name": "NORTHERN DYNASTY MINERALS",
-      "ticker": "NDM",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "location": "Canada",
-      "company": "name:northern dynasty minerals@canada"
     },
     {
       "name": "AUD CASH",
@@ -627,6 +627,14 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Japan",
+      "company": null
+    },
+    {
+      "name": "ETD USD BALANCE WITH R93533",
+      "ticker": "ETD_USD",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "United States",
       "company": null
     },
     {

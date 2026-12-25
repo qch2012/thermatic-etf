@@ -1,29 +1,158 @@
 {
   "ticker": "DRIV",
-  "as_of": "2026-12-23",
-  "fetched_at": "2026-12-25T02:48:03.973763+00:00",
+  "as_of": "2026-12-24",
+  "fetched_at": "2026-12-25T21:55:24.875754+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/driv_full-holdings_{date}.csv",
   "holdings": [
     {
-      "name": "CASH",
+      "name": "OTHER PAYABLE & RECEIVABLES",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0001,
+      "weight": 0.0016,
       "company": null
     },
     {
-      "name": "EURO",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0,
-      "company": null
+      "name": "SERES GROUP CO LTD-H",
+      "ticker": "9927 HK",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "sedol": "BRDWN24",
+      "company": "name:seres group@china"
+    },
+    {
+      "name": "REPT BATTERO ENERGY CO LTD-H",
+      "ticker": "666 HK",
+      "asset_type": "Equity",
+      "weight": 0.0079,
+      "sedol": "BNDWG50",
+      "company": "cusip:Y72553103"
+    },
+    {
+      "name": "STELLANTIS NV",
+      "ticker": "STLAM IM",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "sedol": "BMD8KX7",
+      "company": "cusip:N82405106"
+    },
+    {
+      "name": "NIO INC - ADR",
+      "ticker": "NIO",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "sedol": "BFZX9H8",
+      "company": "cusip:62914V106"
+    },
+    {
+      "name": "HYSTER-YALE INC",
+      "ticker": "HY",
+      "asset_type": "Equity",
+      "weight": 0.0076,
+      "sedol": "B7LG306",
+      "company": "cusip:449172105"
+    },
+    {
+      "name": "LITHIUM ARGENTINA AG",
+      "ticker": "LAR CN",
+      "asset_type": "Equity",
+      "weight": 0.0071,
+      "sedol": "BS891B2",
+      "company": "cusip:H5012F103"
+    },
+    {
+      "name": "AEVA TECHNOLOGIES INC",
+      "ticker": "AEVA",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "sedol": "BSB8D21",
+      "company": "cusip:00835Q202"
+    },
+    {
+      "name": "PLUG POWER INC",
+      "ticker": "PLUG",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "sedol": "2508386",
+      "company": "cusip:72919P202"
+    },
+    {
+      "name": "MOBILEYE GLOBAL INC-A",
+      "ticker": "MBLY",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "sedol": "BLFH8G4",
+      "company": "cusip:60741F104"
+    },
+    {
+      "name": "GANFENG LITHIUM GROUP CO L-H",
+      "ticker": "1772 HK",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "sedol": "BZ9NS11",
+      "company": "cusip:Y2690M105"
+    },
+    {
+      "name": "AMBARELLA INC",
+      "ticker": "AMBA",
+      "asset_type": "Equity",
+      "weight": 0.0066,
+      "sedol": "B7KH3G6",
+      "company": "cusip:G037AX101"
+    },
+    {
+      "name": "LUCID GROUP INC",
+      "ticker": "LCID",
+      "asset_type": "Equity",
+      "weight": 0.0066,
+      "sedol": "BVY4KF9",
+      "company": "cusip:549498202"
+    },
+    {
+      "name": "BLACK SESAME INTERNATIONAL H",
+      "ticker": "2533 HK",
+      "asset_type": "Equity",
+      "weight": 0.006,
+      "sedol": "BR4V8Z8",
+      "company": "name:black sesame international"
+    },
+    {
+      "name": "QUANTUMSCAPE CORP",
+      "ticker": "QS",
+      "asset_type": "Equity",
+      "weight": 0.0056,
+      "sedol": "BMC73Z8",
+      "company": "cusip:74767V109"
+    },
+    {
+      "name": "LIONTOWN LTD",
+      "ticker": "LTR AU",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "sedol": "B1J89V5",
+      "company": "name:liontown@australia"
+    },
+    {
+      "name": "INDIE SEMICONDUCTOR INC-A",
+      "ticker": "INDI",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "sedol": "BP4W0C8",
+      "company": "cusip:45569U101"
+    },
+    {
+      "name": "LITHIUM AMERICAS CORP",
+      "ticker": "LAC CN",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "sedol": "BRBS357",
+      "company": "cusip:53681J103"
     },
     {
       "name": "MICROSOFT CORP",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.0439,
+      "weight": 0.0443,
       "sedol": "2588173",
       "company": "cusip:594918104"
     },
@@ -31,7 +160,7 @@
       "name": "TESLA INC",
       "ticker": "TSLA",
       "asset_type": "Equity",
-      "weight": 0.0378,
+      "weight": 0.0376,
       "sedol": "B616C79",
       "company": "cusip:88160R101"
     },
@@ -39,9 +168,17 @@
       "name": "TOYOTA MOTOR CORP",
       "ticker": "7203 JP",
       "asset_type": "Equity",
-      "weight": 0.0362,
+      "weight": 0.0356,
       "sedol": "6900643",
       "company": "cusip:892331307"
+    },
+    {
+      "name": "ALPHABET INC-CL A",
+      "ticker": "GOOGL",
+      "asset_type": "Equity",
+      "weight": 0.0297,
+      "sedol": "BYVY8G0",
+      "company": "cusip:02079K107"
     },
     {
       "name": "QUALCOMM INC",
@@ -52,18 +189,10 @@
       "company": "cusip:747525103"
     },
     {
-      "name": "ALPHABET INC-CL A",
-      "ticker": "GOOGL",
-      "asset_type": "Equity",
-      "weight": 0.0294,
-      "sedol": "BYVY8G0",
-      "company": "cusip:02079K107"
-    },
-    {
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0251,
+      "weight": 0.0252,
       "sedol": "2379504",
       "company": "cusip:67066G104"
     },
@@ -71,7 +200,7 @@
       "name": "GENERAL MOTORS CO",
       "ticker": "GM",
       "asset_type": "Equity",
-      "weight": 0.0236,
+      "weight": 0.0237,
       "sedol": "B665KZ5",
       "company": "cusip:37045V100"
     },
@@ -79,7 +208,7 @@
       "name": "INTEL CORP",
       "ticker": "INTC",
       "asset_type": "Equity",
-      "weight": 0.0213,
+      "weight": 0.0209,
       "sedol": "2463247",
       "company": "cusip:458140100"
     },
@@ -95,7 +224,7 @@
       "name": "NXP SEMICONDUCTORS NV",
       "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0198,
+      "weight": 0.0196,
       "sedol": "B505PN7",
       "company": "cusip:N6596X109"
     },
@@ -111,7 +240,7 @@
       "name": "ATI INC",
       "ticker": "ATI",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0186,
       "sedol": "2526117",
       "company": "cusip:01741R102"
     },
@@ -124,12 +253,12 @@
       "company": "cusip:45073V108"
     },
     {
-      "name": "BLOOM ENERGY CORP- A",
-      "ticker": "BE",
+      "name": "NEXTEER AUTOMOTIVE GROUP LTD",
+      "ticker": "1316 HK",
       "asset_type": "Equity",
-      "weight": 0.018,
-      "sedol": "BDD1BB8",
-      "company": "cusip:093712107"
+      "weight": 0.0181,
+      "sedol": "BBPD5F0",
+      "company": "name:nexteer automotive group"
     },
     {
       "name": "RIO TINTO PLC",
@@ -140,34 +269,26 @@
       "company": "name:rio tinto"
     },
     {
-      "name": "NEXTEER AUTOMOTIVE GROUP LTD",
-      "ticker": "1316 HK",
+      "name": "BLOOM ENERGY CORP- A",
+      "ticker": "BE",
       "asset_type": "Equity",
-      "weight": 0.0176,
-      "sedol": "BBPD5F0",
-      "company": "name:nexteer automotive group"
+      "weight": 0.0175,
+      "sedol": "BDD1BB8",
+      "company": "cusip:093712107"
     },
     {
       "name": "BLACKBERRY LTD",
       "ticker": "BB",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0174,
       "sedol": "BCBHZ42",
       "company": "cusip:09228F103"
-    },
-    {
-      "name": "LG ENERGY SOLUTION",
-      "ticker": "373220 KS",
-      "asset_type": "Equity",
-      "weight": 0.0169,
-      "sedol": "BNSP8W5",
-      "company": "cusip:Y5S5CG102"
     },
     {
       "name": "FORD MOTOR CO",
       "ticker": "F",
       "asset_type": "Equity",
-      "weight": 0.0168,
+      "weight": 0.017,
       "sedol": "2615468",
       "company": "cusip:345370860"
     },
@@ -175,15 +296,31 @@
       "name": "COHERENT CORP",
       "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.0167,
+      "weight": 0.0163,
       "sedol": "BNG8Z81",
       "company": "cusip:19247G107"
+    },
+    {
+      "name": "LG ENERGY SOLUTION",
+      "ticker": "373220 KS",
+      "asset_type": "Equity",
+      "weight": 0.0163,
+      "sedol": "BNSP8W5",
+      "company": "cusip:Y5S5CG102"
+    },
+    {
+      "name": "DENSO CORP",
+      "ticker": "6902 JP",
+      "asset_type": "Equity",
+      "weight": 0.0161,
+      "sedol": "6640381",
+      "company": "cusip:J12075107"
     },
     {
       "name": "SAMSUNG SDI CO LTD",
       "ticker": "006400 KS",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.0159,
       "sedol": "6771645",
       "company": "cusip:Y74866107"
     },
@@ -191,55 +328,47 @@
       "name": "INFINEON TECHNOLOGIES AG",
       "ticker": "IFX GR",
       "asset_type": "Equity",
-      "weight": 0.016,
+      "weight": 0.0159,
       "sedol": "5889505",
       "company": "cusip:D35415104"
-    },
-    {
-      "name": "DENSO CORP",
-      "ticker": "6902 JP",
-      "asset_type": "Equity",
-      "weight": 0.0159,
-      "sedol": "6640381",
-      "company": "cusip:J12075107"
     },
     {
       "name": "HL MANDO CORPORATION",
       "ticker": "204320 KS",
       "asset_type": "Equity",
-      "weight": 0.015,
+      "weight": 0.0152,
       "sedol": "BQJZQJ8",
       "company": "name:hl mando"
-    },
-    {
-      "name": "WNC CORP",
-      "ticker": "6285 TT",
-      "asset_type": "Equity",
-      "weight": 0.0143,
-      "sedol": "6682598",
-      "company": "name:wnc"
-    },
-    {
-      "name": "LI AUTO INC-CLASS A",
-      "ticker": "2015 HK",
-      "asset_type": "Equity",
-      "weight": 0.0141,
-      "sedol": "BMW5M00",
-      "company": "cusip:50202M102"
     },
     {
       "name": "RENAULT SA",
       "ticker": "RNO FP",
       "asset_type": "Equity",
-      "weight": 0.014,
+      "weight": 0.0143,
       "sedol": "4712798",
       "company": "name:renault@france"
+    },
+    {
+      "name": "LI AUTO INC-CLASS A",
+      "ticker": "2015 HK",
+      "asset_type": "Equity",
+      "weight": 0.0142,
+      "sedol": "BMW5M00",
+      "company": "cusip:50202M102"
+    },
+    {
+      "name": "WNC CORP",
+      "ticker": "6285 TT",
+      "asset_type": "Equity",
+      "weight": 0.0141,
+      "sedol": "6682598",
+      "company": "name:wnc"
     },
     {
       "name": "VOLKSWAGEN AG",
       "ticker": "VOW3 GR",
       "asset_type": "Equity",
-      "weight": 0.0133,
+      "weight": 0.0132,
       "sedol": "5497168",
       "company": "name:volkswagen"
     },
@@ -247,7 +376,7 @@
       "name": "TOKAI CARBON CO LTD",
       "ticker": "5301 JP",
       "asset_type": "Equity",
-      "weight": 0.013,
+      "weight": 0.0132,
       "sedol": "6894003",
       "company": "name:tokai carbon"
     },
@@ -255,23 +384,23 @@
       "name": "ON SEMICONDUCTOR",
       "ticker": "ON",
       "asset_type": "Equity",
-      "weight": 0.0128,
+      "weight": 0.0127,
       "sedol": "2583576",
       "company": "cusip:682189105"
     },
     {
-      "name": "SITIME CORP",
-      "ticker": "SITM",
+      "name": "NISSAN MOTOR CO LTD",
+      "ticker": "7201 JP",
       "asset_type": "Equity",
-      "weight": 0.0118,
-      "sedol": "BKS48R6",
-      "company": "cusip:82982T106"
+      "weight": 0.0127,
+      "sedol": "6642860",
+      "company": "name:nissan motor"
     },
     {
       "name": "STMICROELECTRONICS NV",
       "ticker": "STMPA FP",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.012,
       "sedol": "5962332",
       "company": "cusip:861012102"
     },
@@ -279,7 +408,7 @@
       "name": "GEELY AUTOMOBILE HOLDINGS LT",
       "ticker": "175 HK",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.0119,
       "sedol": "6531827",
       "company": "name:geely automobile holdings lt"
     },
@@ -287,55 +416,55 @@
       "name": "FORVIA",
       "ticker": "FRVIA FP",
       "asset_type": "Equity",
-      "weight": 0.0117,
+      "weight": 0.0119,
       "sedol": "4400446",
       "company": "name:forvia@france"
+    },
+    {
+      "name": "SITIME CORP",
+      "ticker": "SITM",
+      "asset_type": "Equity",
+      "weight": 0.0115,
+      "sedol": "BKS48R6",
+      "company": "cusip:82982T106"
     },
     {
       "name": "BYD CO LTD-H",
       "ticker": "1211 HK",
       "asset_type": "Equity",
-      "weight": 0.0114,
+      "weight": 0.0115,
       "sedol": "6536651",
       "company": "cusip:Y1023R104"
-    },
-    {
-      "name": "ERAMET",
-      "ticker": "ERA FP",
-      "asset_type": "Equity",
-      "weight": 0.0113,
-      "sedol": "4017017",
-      "company": "name:eramet"
-    },
-    {
-      "name": "NISSAN MOTOR CO LTD",
-      "ticker": "7201 JP",
-      "asset_type": "Equity",
-      "weight": 0.0113,
-      "sedol": "6642860",
-      "company": "name:nissan motor"
-    },
-    {
-      "name": "SKC CO LTD",
-      "ticker": "011790 KS",
-      "asset_type": "Equity",
-      "weight": 0.0112,
-      "sedol": "6018085",
-      "company": "name:skc"
     },
     {
       "name": "VISTEON CORP",
       "ticker": "VC",
       "asset_type": "Equity",
-      "weight": 0.011,
+      "weight": 0.0112,
       "sedol": "B4N0JJ6",
       "company": "cusip:92839U206"
+    },
+    {
+      "name": "ERAMET",
+      "ticker": "ERA FP",
+      "asset_type": "Equity",
+      "weight": 0.0112,
+      "sedol": "4017017",
+      "company": "name:eramet"
+    },
+    {
+      "name": "SKC CO LTD",
+      "ticker": "011790 KS",
+      "asset_type": "Equity",
+      "weight": 0.0111,
+      "sedol": "6018085",
+      "company": "name:skc"
     },
     {
       "name": "DAUCH CORPORATION",
       "ticker": "DCH",
       "asset_type": "Equity",
-      "weight": 0.011,
+      "weight": 0.0108,
       "sedol": "2382416",
       "company": "cusip:024061103"
     },
@@ -343,7 +472,7 @@
       "name": "GENTHERM INC",
       "ticker": "THRM",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0105,
       "sedol": "B8JFD24",
       "company": "cusip:37253A103"
     },
@@ -356,6 +485,14 @@
       "company": "cusip:J1770L109"
     },
     {
+      "name": "XPENG INC - ADR",
+      "ticker": "XPEV",
+      "asset_type": "Equity",
+      "weight": 0.0102,
+      "sedol": "BMXR2T4",
+      "company": "cusip:98422D105"
+    },
+    {
       "name": "SOCIONEXT INC",
       "ticker": "6526 JP",
       "asset_type": "Equity",
@@ -364,18 +501,18 @@
       "company": "name:socionext"
     },
     {
-      "name": "XPENG INC - ADR",
-      "ticker": "XPEV",
+      "name": "AMPRIUS TECHNOLOGIES INC",
+      "ticker": "AMPX",
       "asset_type": "Equity",
-      "weight": 0.0101,
-      "sedol": "BMXR2T4",
-      "company": "cusip:98422D105"
+      "weight": 0.0099,
+      "sedol": "BPSKN52",
+      "company": "cusip:03214Q108"
     },
     {
       "name": "QUIMICA Y MINERA CHIL-SP ADR",
       "ticker": "SQM",
       "asset_type": "Equity",
-      "weight": 0.01,
+      "weight": 0.0099,
       "sedol": "2771122",
       "company": "cusip:833635105"
     },
@@ -396,28 +533,20 @@
       "company": "cusip:127055101"
     },
     {
-      "name": "AMPRIUS TECHNOLOGIES INC",
-      "ticker": "AMPX",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "sedol": "BPSKN52",
-      "company": "cusip:03214Q108"
-    },
-    {
       "name": "IGO LTD",
       "ticker": "IGO AU",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0095,
       "sedol": "6439567",
       "company": "name:igo@australia"
     },
     {
-      "name": "ALLEGRO MICROSYSTEMS INC",
-      "ticker": "ALGM",
+      "name": "BAIDU INC - SPON ADR",
+      "ticker": "BIDU",
       "asset_type": "Equity",
-      "weight": 0.0095,
-      "sedol": "BN4LSB6",
-      "company": "cusip:01749D105"
+      "weight": 0.0094,
+      "sedol": "B0FXT17",
+      "company": "cusip:056752108"
     },
     {
       "name": "ENERSYS",
@@ -428,28 +557,20 @@
       "company": "cusip:29275Y102"
     },
     {
-      "name": "BAIDU INC - SPON ADR",
-      "ticker": "BIDU",
+      "name": "ALLEGRO MICROSYSTEMS INC",
+      "ticker": "ALGM",
       "asset_type": "Equity",
       "weight": 0.0093,
-      "sedol": "B0FXT17",
-      "company": "cusip:056752108"
+      "sedol": "BN4LSB6",
+      "company": "cusip:01749D105"
     },
     {
       "name": "ROBOSENSE TECHNOLOGY CO LTD",
       "ticker": "2498 HK",
       "asset_type": "Equity",
-      "weight": 0.0085,
+      "weight": 0.0086,
       "sedol": "BNG5JM4",
       "company": "name:robosense technology@china"
-    },
-    {
-      "name": "NEBIUS GROUP NV",
-      "ticker": "NBIS",
-      "asset_type": "Equity",
-      "weight": 0.0084,
-      "sedol": "B5BSZB3",
-      "company": "cusip:N97284108"
     },
     {
       "name": "ADVANCED ENERGY SOLUTION HOL",
@@ -458,6 +579,14 @@
       "weight": 0.0084,
       "sedol": "BMXC4S2",
       "company": "name:advanced energy solution hol"
+    },
+    {
+      "name": "NEBIUS GROUP NV",
+      "ticker": "NBIS",
+      "asset_type": "Equity",
+      "weight": 0.0083,
+      "sedol": "B5BSZB3",
+      "company": "cusip:N97284108"
     },
     {
       "name": "TIANQI LITHIUM CORP-H",
@@ -476,146 +605,17 @@
       "company": "name:pls group@australia"
     },
     {
-      "name": "SERES GROUP CO LTD-H",
-      "ticker": "9927 HK",
-      "asset_type": "Equity",
-      "weight": 0.0081,
-      "sedol": "BRDWN24",
-      "company": "name:seres group@china"
-    },
-    {
-      "name": "REPT BATTERO ENERGY CO LTD-H",
-      "ticker": "666 HK",
-      "asset_type": "Equity",
-      "weight": 0.0078,
-      "sedol": "BNDWG50",
-      "company": "cusip:Y72553103"
-    },
-    {
-      "name": "STELLANTIS NV",
-      "ticker": "STLAM IM",
-      "asset_type": "Equity",
-      "weight": 0.0078,
-      "sedol": "BMD8KX7",
-      "company": "cusip:N82405106"
-    },
-    {
-      "name": "HYSTER-YALE INC",
-      "ticker": "HY",
-      "asset_type": "Equity",
-      "weight": 0.0077,
-      "sedol": "B7LG306",
-      "company": "cusip:449172105"
-    },
-    {
-      "name": "NIO INC - ADR",
-      "ticker": "NIO",
-      "asset_type": "Equity",
-      "weight": 0.0077,
-      "sedol": "BFZX9H8",
-      "company": "cusip:62914V106"
-    },
-    {
-      "name": "LITHIUM ARGENTINA AG",
-      "ticker": "LAR CN",
-      "asset_type": "Equity",
-      "weight": 0.0072,
-      "sedol": "BS891B2",
-      "company": "cusip:H5012F103"
-    },
-    {
-      "name": "AEVA TECHNOLOGIES INC",
-      "ticker": "AEVA",
-      "asset_type": "Equity",
-      "weight": 0.007,
-      "sedol": "BSB8D21",
-      "company": "cusip:00835Q202"
-    },
-    {
-      "name": "PLUG POWER INC",
-      "ticker": "PLUG",
-      "asset_type": "Equity",
-      "weight": 0.007,
-      "sedol": "2508386",
-      "company": "cusip:72919P202"
-    },
-    {
-      "name": "GANFENG LITHIUM GROUP CO L-H",
-      "ticker": "1772 HK",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "BZ9NS11",
-      "company": "cusip:Y2690M105"
-    },
-    {
-      "name": "MOBILEYE GLOBAL INC-A",
-      "ticker": "MBLY",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "BLFH8G4",
-      "company": "cusip:60741F104"
-    },
-    {
-      "name": "AMBARELLA INC",
-      "ticker": "AMBA",
-      "asset_type": "Equity",
-      "weight": 0.0067,
-      "sedol": "B7KH3G6",
-      "company": "cusip:G037AX101"
-    },
-    {
-      "name": "LUCID GROUP INC",
-      "ticker": "LCID",
-      "asset_type": "Equity",
-      "weight": 0.0066,
-      "sedol": "BVY4KF9",
-      "company": "cusip:549498202"
-    },
-    {
-      "name": "BLACK SESAME INTERNATIONAL H",
-      "ticker": "2533 HK",
-      "asset_type": "Equity",
-      "weight": 0.0059,
-      "sedol": "BR4V8Z8",
-      "company": "name:black sesame international"
-    },
-    {
-      "name": "INDIE SEMICONDUCTOR INC-A",
-      "ticker": "INDI",
-      "asset_type": "Equity",
-      "weight": 0.0056,
-      "sedol": "BP4W0C8",
-      "company": "cusip:45569U101"
-    },
-    {
-      "name": "QUANTUMSCAPE CORP",
-      "ticker": "QS",
-      "asset_type": "Equity",
-      "weight": 0.0056,
-      "sedol": "BMC73Z8",
-      "company": "cusip:74767V109"
-    },
-    {
-      "name": "LIONTOWN LTD",
-      "ticker": "LTR AU",
-      "asset_type": "Equity",
-      "weight": 0.0054,
-      "sedol": "B1J89V5",
-      "company": "name:liontown@australia"
-    },
-    {
-      "name": "LITHIUM AMERICAS CORP",
-      "ticker": "LAC CN",
-      "asset_type": "Equity",
-      "weight": 0.0052,
-      "sedol": "BRBS357",
-      "company": "cusip:53681J103"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
+      "name": "CASH",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0016,
+      "weight": 0.0001,
+      "company": null
+    },
+    {
+      "name": "EURO",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0,
       "company": null
     }
   ]

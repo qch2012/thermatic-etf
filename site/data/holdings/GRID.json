@@ -1,7 +1,7 @@
 {
   "ticker": "GRID",
-  "as_of": "2026-12-23",
-  "fetched_at": "2026-12-25T02:48:16.290830+00:00",
+  "as_of": "2026-12-24",
+  "fetched_at": "2026-12-25T21:55:31.629381+00:00",
   "stale": false,
   "source": "https://www.ftportfolios.com/retail/etf/EtfHoldings.aspx?Ticker=GRID",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Quanta Services, Inc.",
       "ticker": "PWR",
       "asset_type": "Equity",
-      "weight": 0.0863,
+      "weight": 0.0867,
       "cusip": "74762E102",
       "company": "cusip:74762E102"
     },
@@ -17,23 +17,15 @@
       "name": "Schneider Electric SE",
       "ticker": "SU.FP",
       "asset_type": "Equity",
-      "weight": 0.0802,
+      "weight": 0.0798,
       "cusip": "F86921107",
       "company": "cusip:F86921107"
-    },
-    {
-      "name": "ABB Ltd",
-      "ticker": "ABBN.SW",
-      "asset_type": "Equity",
-      "weight": 0.079,
-      "cusip": "H0010V101",
-      "company": "cusip:000375204"
     },
     {
       "name": "Johnson Controls International Plc",
       "ticker": "JCI",
       "asset_type": "Equity",
-      "weight": 0.079,
+      "weight": 0.0789,
       "cusip": "G51502105",
       "company": "cusip:G51502105"
     },
@@ -41,9 +33,17 @@
       "name": "Eaton Corporation Plc",
       "ticker": "ETN",
       "asset_type": "Equity",
-      "weight": 0.0787,
+      "weight": 0.0786,
       "cusip": "G29183103",
       "company": "cusip:G29183103"
+    },
+    {
+      "name": "ABB Ltd",
+      "ticker": "ABBN.SW",
+      "asset_type": "Equity",
+      "weight": 0.0785,
+      "cusip": "H0010V101",
+      "company": "cusip:000375204"
     },
     {
       "name": "E.ON SE",
@@ -57,7 +57,7 @@
       "name": "National Grid Plc",
       "ticker": "NG/.LN",
       "asset_type": "Equity",
-      "weight": 0.0383,
+      "weight": 0.0386,
       "cusip": "G6S9A7120",
       "company": "cusip:636274409"
     },
@@ -65,7 +65,7 @@
       "name": "Prysmian SpA",
       "ticker": "PRY.IM",
       "asset_type": "Equity",
-      "weight": 0.0383,
+      "weight": 0.038,
       "cusip": "T7630L105",
       "company": "cusip:T7630L105"
     },
@@ -73,7 +73,7 @@
       "name": "Hubbell Incorporated",
       "ticker": "HUBB",
       "asset_type": "Equity",
-      "weight": 0.0276,
+      "weight": 0.0277,
       "cusip": "443510607",
       "company": "cusip:443510607"
     },
@@ -81,7 +81,7 @@
       "name": "nVent Electric plc",
       "ticker": "NVT",
       "asset_type": "Equity",
-      "weight": 0.0253,
+      "weight": 0.0254,
       "cusip": "G6700G107",
       "company": "cusip:G6700G107"
     },
@@ -89,7 +89,7 @@
       "name": "Cisco Systems, Inc.",
       "ticker": "CSCO",
       "asset_type": "Equity",
-      "weight": 0.0235,
+      "weight": 0.0238,
       "cusip": "17275R102",
       "company": "cusip:17275R102"
     },
@@ -97,7 +97,7 @@
       "name": "TERNA - Rete Elettrica Nazionale SpA",
       "ticker": "TRN.IM",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.019,
       "cusip": "T9471R100",
       "company": "cusip:T9471R100"
     },
@@ -121,7 +121,7 @@
       "name": "NVIDIA Corporation",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0179,
+      "weight": 0.018,
       "cusip": "67066G104",
       "company": "cusip:67066G104"
     },
@@ -129,15 +129,31 @@
       "name": "Belimo Holding AG",
       "ticker": "BEAN.SE",
       "asset_type": "Equity",
-      "weight": 0.0125,
+      "weight": 0.0124,
       "cusip": "H07171129",
       "company": "cusip:H07171129"
+    },
+    {
+      "name": "International Business Machines Corporation",
+      "ticker": "IBM",
+      "asset_type": "Equity",
+      "weight": 0.0122,
+      "cusip": "459200101",
+      "company": "cusip:459200101"
+    },
+    {
+      "name": "Oracle Corporation",
+      "ticker": "ORCL",
+      "asset_type": "Equity",
+      "weight": 0.0122,
+      "cusip": "68389X105",
+      "company": "cusip:68389X105"
     },
     {
       "name": "HD Hyundai Electric Co., Ltd.",
       "ticker": "267260.KS",
       "asset_type": "Equity",
-      "weight": 0.0122,
+      "weight": 0.0121,
       "cusip": "Y3R1DD103",
       "company": "cusip:Y3R1DD103"
     },
@@ -150,14 +166,6 @@
       "company": "cusip:803054204"
     },
     {
-      "name": "International Business Machines Corporation",
-      "ticker": "IBM",
-      "asset_type": "Equity",
-      "weight": 0.012,
-      "cusip": "459200101",
-      "company": "cusip:459200101"
-    },
-    {
       "name": "Texas Instruments Incorporated",
       "ticker": "TXN",
       "asset_type": "Equity",
@@ -166,18 +174,10 @@
       "company": "cusip:882508104"
     },
     {
-      "name": "Oracle Corporation",
-      "ticker": "ORCL",
-      "asset_type": "Equity",
-      "weight": 0.0119,
-      "cusip": "68389X105",
-      "company": "cusip:68389X105"
-    },
-    {
       "name": "SPIE S.A.",
       "ticker": "SPIE.FP",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.0119,
       "cusip": "F8691R101",
       "company": "cusip:F8691R101"
     },
@@ -193,7 +193,7 @@
       "name": "LS Electric Co., Ltd.",
       "ticker": "010120.KS",
       "asset_type": "Equity",
-      "weight": 0.0109,
+      "weight": 0.0107,
       "cusip": "Y5355Q105",
       "company": "cusip:Y5275U103"
     },
@@ -201,7 +201,7 @@
       "name": "Red Electrica Corporacion S.A.",
       "ticker": "RED.SM",
       "asset_type": "Equity",
-      "weight": 0.0104,
+      "weight": 0.0105,
       "cusip": "E42807110",
       "company": "cusip:E42807110"
     },
@@ -238,14 +238,6 @@
       "company": "cusip:J20454112"
     },
     {
-      "name": "Analog Devices, Inc.",
-      "ticker": "ADI",
-      "asset_type": "Equity",
-      "weight": 0.0079,
-      "cusip": "032654105",
-      "company": "cusip:032654105"
-    },
-    {
       "name": "NKT A/S",
       "ticker": "NKT.DC",
       "asset_type": "Equity",
@@ -254,10 +246,18 @@
       "company": "cusip:K7037A107"
     },
     {
+      "name": "Analog Devices, Inc.",
+      "ticker": "ADI",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "cusip": "032654105",
+      "company": "cusip:032654105"
+    },
+    {
       "name": "Iberdrola S.A.",
       "ticker": "IBE.SM",
       "asset_type": "Equity",
-      "weight": 0.0076,
+      "weight": 0.0077,
       "cusip": "E6165F166",
       "company": "cusip:B288C9908"
     },
@@ -265,7 +265,7 @@
       "name": "Fortune Electric Co., Ltd.",
       "ticker": "1519.TT",
       "asset_type": "Equity",
-      "weight": 0.0074,
+      "weight": 0.0075,
       "cusip": "Y26168107",
       "company": "cusip:Y26168107"
     },
@@ -281,7 +281,7 @@
       "name": "Forgent Power Solutions, Inc. (Class A)",
       "ticker": "FPS",
       "asset_type": "Equity",
-      "weight": 0.0066,
+      "weight": 0.0065,
       "cusip": "34631F102",
       "company": "cusip:34631F102"
     },
@@ -297,7 +297,7 @@
       "name": "MYR Group Inc.",
       "ticker": "MYRG",
       "asset_type": "Equity",
-      "weight": 0.0056,
+      "weight": 0.0057,
       "cusip": "55405W104",
       "company": "cusip:55405W104"
     },
@@ -334,20 +334,20 @@
       "company": "cusip:714456902"
     },
     {
+      "name": "Honeywell International Inc.",
+      "ticker": "HON",
+      "asset_type": "Equity",
+      "weight": 0.0036,
+      "cusip": "438516205",
+      "company": "cusip:438516205"
+    },
+    {
       "name": "Mitsubishi Electric Corporation",
       "ticker": "6503.JP",
       "asset_type": "Equity",
       "weight": 0.0036,
       "cusip": "J43873116",
       "company": "cusip:J43873116"
-    },
-    {
-      "name": "Honeywell International Inc.",
-      "ticker": "HON",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "cusip": "438516205",
-      "company": "cusip:438516205"
     },
     {
       "name": "Transmissora Alianca de Energia Electrica S.A. (Unit)",
@@ -358,20 +358,20 @@
       "company": "cusip:P9T5CD126"
     },
     {
+      "name": "Enphase Energy, Inc.",
+      "ticker": "ENPH",
+      "asset_type": "Equity",
+      "weight": 0.0033,
+      "cusip": "29355A107",
+      "company": "cusip:29355A107"
+    },
+    {
       "name": "Infineon Technologies AG",
       "ticker": "IFX.GY",
       "asset_type": "Equity",
       "weight": 0.0033,
       "cusip": "D35415104",
       "company": "cusip:D35415104"
-    },
-    {
-      "name": "Enphase Energy, Inc.",
-      "ticker": "ENPH",
-      "asset_type": "Equity",
-      "weight": 0.0032,
-      "cusip": "29355A107",
-      "company": "cusip:29355A107"
     },
     {
       "name": "Meidensha Corporation",
@@ -390,12 +390,12 @@
       "company": "cusip:N6596X109"
     },
     {
-      "name": "Voltronic Power Technology Corp.",
-      "ticker": "6409.TT",
+      "name": "Stella-Jones Inc.",
+      "ticker": "SJ.CT",
       "asset_type": "Equity",
       "weight": 0.0028,
-      "cusip": "Y937BE103",
-      "company": "cusip:Y937BE103"
+      "cusip": "85853F105",
+      "company": "cusip:85853F105"
     },
     {
       "name": "Alupar Investimento S.A (Unit)",
@@ -406,12 +406,12 @@
       "company": "cusip:P0R676126"
     },
     {
-      "name": "Stella-Jones Inc.",
-      "ticker": "SJ.CT",
+      "name": "Voltronic Power Technology Corp.",
+      "ticker": "6409.TT",
       "asset_type": "Equity",
       "weight": 0.0027,
-      "cusip": "85853F105",
-      "company": "cusip:85853F105"
+      "cusip": "Y937BE103",
+      "company": "cusip:Y937BE103"
     },
     {
       "name": "Daihen Corporation",
@@ -446,20 +446,20 @@
       "company": "cusip:Y7T3Q2108"
     },
     {
-      "name": "Taihan Cable & Solution Co., Ltd.",
-      "ticker": "001440.KS",
-      "asset_type": "Equity",
-      "weight": 0.0024,
-      "cusip": "Y8373R105",
-      "company": "cusip:Y8373R105"
-    },
-    {
       "name": "Panasonic Holdings Corporation",
       "ticker": "6752.JP",
       "asset_type": "Equity",
       "weight": 0.0023,
       "cusip": "J6354Y104",
       "company": "cusip:J6354Y104"
+    },
+    {
+      "name": "Taihan Cable & Solution Co., Ltd.",
+      "ticker": "001440.KS",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "cusip": "Y8373R105",
+      "company": "cusip:Y8373R105"
     },
     {
       "name": "Isa Energia Brasil SA (Preference)",
@@ -478,20 +478,20 @@
       "company": "cusip:H893NZ107"
     },
     {
-      "name": "Sanil Electric Co., Ltd.",
-      "ticker": "062040.KS",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "cusip": "Y7T0PL103",
-      "company": "cusip:Y7T0PL103"
-    },
-    {
       "name": "Cenergy Holdings SA",
       "ticker": "CENER.GA",
       "asset_type": "Equity",
       "weight": 0.0021,
       "cusip": "B1R3JD102",
       "company": "cusip:B1R3JD102"
+    },
+    {
+      "name": "Sanil Electric Co., Ltd.",
+      "ticker": "062040.KS",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "cusip": "Y7T0PL103",
+      "company": "cusip:Y7T0PL103"
     },
     {
       "name": "Legrand S.A.",
@@ -542,10 +542,18 @@
       "company": "cusip:349553107"
     },
     {
+      "name": "Astor Enerji A.S.",
+      "ticker": "ASTOR.TI",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "cusip": "M1505L115",
+      "company": "cusip:M1505L115"
+    },
+    {
       "name": "Hammond Power Solutions Inc.",
       "ticker": "HPS/A.CT",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0015,
       "cusip": "408549103",
       "company": "cusip:408549103"
     },
@@ -553,17 +561,9 @@
       "name": "Iljin Electric Co., Ltd.",
       "ticker": "103590.KS",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0015,
       "cusip": "Y3878F102",
       "company": "cusip:Y3878F102"
-    },
-    {
-      "name": "Astor Enerji A.S.",
-      "ticker": "ASTOR.TI",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "cusip": "M1505L115",
-      "company": "cusip:M1505L115"
     },
     {
       "name": "SolarEdge Technologies, Inc.",
@@ -709,6 +709,14 @@
       "company": "cusip:X67925119"
     },
     {
+      "name": "Energy Vault Holdings, Inc.",
+      "ticker": "NRGV",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "cusip": "29280W109",
+      "company": "cusip:29280W109"
+    },
+    {
       "name": "PFISTERER Holding SE",
       "ticker": "PFS0.GY",
       "asset_type": "Equity",
@@ -732,14 +740,6 @@
       "company": "cusip:95082P105"
     },
     {
-      "name": "Energy Vault Holdings, Inc.",
-      "ticker": "NRGV",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "cusip": "29280W109",
-      "company": "cusip:29280W109"
-    },
-    {
       "name": "Fuji Electric Co., Ltd.",
       "ticker": "6504.JP",
       "asset_type": "Equity",
@@ -756,6 +756,14 @@
       "company": "cusip:368736104"
     },
     {
+      "name": "MasTec, Inc.",
+      "ticker": "MTZ",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "cusip": "576323109",
+      "company": "cusip:576323109"
+    },
+    {
       "name": "Preformed Line Products Company",
       "ticker": "PLPC",
       "asset_type": "Equity",
@@ -764,20 +772,12 @@
       "company": "cusip:740444104"
     },
     {
-      "name": "LS Eco Energy Ltd.",
-      "ticker": "229640.KS",
+      "name": "Trimble Inc.",
+      "ticker": "TRMB",
       "asset_type": "Equity",
-      "weight": 0.0005,
-      "cusip": "Y5S4B9102",
-      "company": "cusip:Y5S4B9102"
-    },
-    {
-      "name": "MasTec, Inc.",
-      "ticker": "MTZ",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "cusip": "576323109",
-      "company": "cusip:576323109"
+      "weight": 0.0006,
+      "cusip": "896239100",
+      "company": "cusip:896239100"
     },
     {
       "name": "Takaoka Toko Co., Ltd.",
@@ -786,14 +786,6 @@
       "weight": 0.0005,
       "cusip": "J80551104",
       "company": "cusip:J80551104"
-    },
-    {
-      "name": "Trimble Inc.",
-      "ticker": "TRMB",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "cusip": "896239100",
-      "company": "cusip:896239100"
     },
     {
       "name": "Advanced Energy Industries, Inc.",
@@ -834,6 +826,14 @@
       "weight": 0.0004,
       "cusip": "537008104",
       "company": "cusip:537008104"
+    },
+    {
+      "name": "LS Eco Energy Ltd.",
+      "ticker": "229640.KS",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "cusip": "Y5S4B9102",
+      "company": "cusip:Y5S4B9102"
     },
     {
       "name": "NGK Corp.",
