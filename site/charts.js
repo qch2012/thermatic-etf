@@ -519,7 +519,8 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
 
   // Beside an ETF's chart: its theme and momentum. `fund` is missing for the benchmark and the sector funds, which are not screened.
   const renderEtf = fund => {
-    if (!fund) return $('holders').replaceChildren(node('h3', 'This ETF'), node('p', 'Shown for comparison only, not screened.', 'note'));
+    $('holders').hidden = !fund;
+    if (!fund) return;
     const line = node('p'), eligible = fund.status === 'Eligible';
     line.append(eligible ? themeButton(fund) : fund.theme, ' · issuer page: ', tickerCell(fund));
     $('holders').replaceChildren(node('h3', 'This ETF'), line,
@@ -546,7 +547,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const eps = v => Math.abs(v) >= 1000 ? compact(v) : v.toFixed(2);
   const earnings = info => {
     const parts = [node('h4', 'Earnings')];
-    parts.push(node('p', info.earnings_date ? `Next: ${info.earnings_date}${info.earnings_estimated ? ' (estimated)' : ''}` : 'Next date not known.', info.earnings_date ? 'company-earnings' : 'note'));
+    if (info.earnings_date) parts.push(node('p', `Next: ${info.earnings_date}${info.earnings_estimated ? ' (estimated)' : ''}`, 'company-earnings'));
     if (info.quarters.length) {
       const quarters = info.quarters.map(q => {
         const gap = q.estimate == null ? null : Math.round((q.eps - q.estimate) * 100) / 100, month = new Date(q.end).toLocaleDateString('en-US', { month: 'short', year: '2-digit', timeZone: 'UTC' });
@@ -570,8 +571,7 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     const pair = node('div', null, 'mini-pair');
     pair.append(...yearly('revenue', 'Revenue'), ...yearly('profit', 'Net profit'));
     if (pair.children.length) parts.push(pair);
-    if (!info.quarters.length && !pair.children.length) parts.push(node('p', 'Yahoo has no earnings figures for it.', 'note'));
-    return parts;
+    return parts.length > 1 ? parts : [];  // no heading over nothing
   };
 
   // The open stock's details: name, sector, one sentence about it, and its earnings.
@@ -626,7 +626,6 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
       $('name').textContent = `${etf ? etf.names[0] : shortStock(file.name)} (${file.symbol})`;
       $('name').title = file.name;
       $('price').textContent = now == null ? `${price(before)} ${file.currency}` : `${price(now)} ${file.currency} ${change(now, before)}`;
-      $('note').textContent = `Prices to ${file.candles.at(-1)[0]}, in ${file.currency}, adjusted for splits and dividends, so older prices are lower than those paid then.`;
       $('main').hidden = false;
       renderWatch();
       draw(false);

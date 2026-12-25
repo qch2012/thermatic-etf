@@ -57,7 +57,7 @@ test('mount point is filled from data/screen.json; banner is added when stale', 
   assert.match(missing[0][2], /^Stale data: cannot read/);
 });
 
-test('Fear & Greed chip: red only at Extreme fear, the only reading the backtest found useful; grey otherwise', () => {
+test('Fear & Greed chip: red only at Extreme fear, the only reading the backtest found useful; hidden otherwise', () => {
   const g = { as_of: '2026-12-21', score: 20, label: 'Extreme fear', week_ago: 30, parts: { Momentum: 13, Volatility: 9, 'Safe haven': 10, 'Junk bonds': 58 } };
   // Older files have no sigma or backwardation: score only, no bar.
   const old = fearGreed(data({ fear_greed: g }));
@@ -66,15 +66,9 @@ test('Fear & Greed chip: red only at Extreme fear, the only reading the backtest
   assert.equal(old.className, 'fear-greed fg-extreme-fear');
   assert.equal(old.title, "Since 2010, QQQ rose 11% on average over the next 3 months, often after falling further first. Our own gauge, not CNN's. As of 2026-12-21.");
   assert.doesNotMatch(old.title, /Momentum/);  // no per-signal scores: too much detail
-  // Any other reading: a grey "No signal" chip, so its place is always visible; an empty bar when σ is known.
   for (const label of ['Fear', 'Neutral', 'Greed', 'Extreme greed']) {
-    const quiet = fearGreed(data({ fear_greed: { ...g, score: 50, label, sigma: 0.4 } }));
-    assert.equal(quiet.text, `○ No signal · ${label} 50`);
-    assert.equal(quiet.className, 'fear-greed fg-quiet');
-    assert.equal(quiet.fill, 0);
-    assert.match(quiet.title, /^No signal\. Turns red at Extreme fear/);
+    assert.equal(fearGreed(data({ fear_greed: { ...g, score: 50, label, sigma: 0.4 } })), null);
   }
-  assert.equal(fearGreed(data({ fear_greed: { ...g, score: 50, label: 'Greed' } })).fill, null);  // older file: no bar
   assert.equal(fearGreed(data()), null);
 });
 

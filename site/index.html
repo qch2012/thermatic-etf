@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-24m">
+  <link rel="stylesheet" href="style.css?v=2026-12-24n">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-24b" defer></script>
-  <script src="status.js?v=2026-12-21i" defer></script>
+  <script src="status.js?v=2026-12-24a" defer></script>
   <script src="tabs.js?v=2026-12-24b" defer></script>
 </head>
 <body>
@@ -31,7 +31,6 @@
     <section id="trend" class="panel" aria-labelledby="trend-title">
       <div class="section-head">
         <h2 id="trend-title">Momentum</h2>
-        <p class="lede">Themes ranked by return, opening on those beating QQQ. Click a tile for its funds.</p>
         <form class="stock-search">
           <label>Find a stock or ETF <input id="stock-search" type="search" placeholder="Symbol or name" autocomplete="off"></label>
           <ul hidden></ul>
@@ -43,13 +42,13 @@
         <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
       </div>
     </section>
-    <script src="trend.js?v=2026-12-24b" defer></script>
+    <script src="trend.js?v=2026-12-24c" defer></script>
 
     <!-- Charts (SPEC 6.9) -->
     <section id="charts" class="panel" aria-labelledby="charts-title" hidden>
       <div class="section-head">
         <h2 id="charts-title">Charts</h2>
-        <p id="charts-lede" class="lede">Search for a stock or ETF, or click one on the <a href="#trend">Momentum</a> tab.</p>
+        <p id="charts-lede" class="lede"></p>
         <form class="stock-search">
           <label>Find a stock or ETF <input id="chart-search" type="search" placeholder="Symbol or name" autocomplete="off"></label>
           <ul hidden></ul>
@@ -84,7 +83,6 @@
               <div id="charts-cards"></div>
             </div>
           </div>
-          <p id="charts-note" class="note"></p>
         </div>
         <aside class="chart-side" aria-label="Watchlist and company">
           <section class="side-box">
@@ -126,14 +124,14 @@
         </form>
       </dialog>
     </section>
-    <script src="stocks.js?v=2026-12-24d" defer></script>
+    <script src="stocks.js?v=2026-12-24e" defer></script>
     <script src="pine.js?v=2026-12-24e" defer></script>
     <script src="indicators.js?v=2026-12-24b" defer></script>
     <script src="vendor/volume-divergence.js?v=2026-12-24b" defer></script>
     <script src="vendor/support-resistance.js?v=2026-12-24b" defer></script>
     <script src="vendor/market-memory-average.js?v=2026-12-24a" defer></script>
     <script src="drawings.js?v=2026-12-24c" defer></script>
-    <script src="charts.js?v=2026-12-24q" defer></script>
+    <script src="charts.js?v=2026-12-24r" defer></script>
 
     <script src="overlap.js?v=2026-12-21b" defer></script>
 
@@ -144,36 +142,33 @@
       <dl class="steps">
           <dt>Number, colour</dt><dd>The theme's return: the median of its funds, so one wild fund can't skew it.</dd>
           <dt>▲ ▼</dt><dd>Better or worse than a week ago. Hover for the last 7 days, as an old bad week dropping out also gives a ▲.</dd>
-          <dt>Direction grid</dt><dd>Themes counted by last month against the last 3 months (Rising, Recovering, Fading, Falling), to show the trend and whether it is turning. Why 3 months: it shows whether last month's gain has made up for an earlier fall. If it has, the theme is Rising; if not, Recovering. Comparing with only the 2 months before called too many themes near their one-year high Recovering (23% of those labels in a two-year test, against 2% with 3 months). <b>Flat</b> = moved less than 2% last month, because in the same test the up or down sign of so small a move was right only 56% of the time, close to a coin flip, against 74% for bigger moves. A theme's direction is the same whichever period you pick, because it describes now; the counts change with the period, as they cover only the themes the vs QQQ filter lists. The defensive sectors have their own grid, so you can see whether they are turning when the themes are. The dot on each tile is its direction. Click a cell to list only those themes, again to list all.</dd>
-          <dt>Sort</dt><dd>Best = highest return first. Most improved = biggest gain in that return over the last week, to spot themes turning up early.</dd>
+          <dt>Direction grid</dt><dd>Themes counted by last month against the last 3 months, because 3 months shows whether last month's gain has made up for an earlier fall: if so the theme is Rising, if not Recovering. <b>Flat</b> = moved less than 2% last month, because in our test the direction of so small a move was close to a coin flip. Click a cell to list only those themes, again to list all.</dd>
           <dt>vs QQQ</dt><dd>Compared every day, as one good week can flatter the end. Ahead = by over 1 point, since tracking isn't beating.</dd>
           <dt>Results</dt><dd><b>Beating</b>: ahead most days and at the end. <b>Late jump</b>: only at the end. <b>Faded</b>: only most days. <b>Lagging</b>: neither. The page opens on Beating, because those themes are the ones to look at first; click All for every theme.</dd>
           <dt>◐ 1/2</dt><dd>The funds disagree: 1 of 2 ended ahead of QQQ. Which fund you pick matters more than the theme.</dd>
           <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose.</dd>
           <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
-          <dt>Dots</dt><dd>One per fund: green ended ahead of QQQ, hollow level, red behind.</dd>
           <dt>Tick boxes</dt><dd>Pick up to 5 funds; the chart, Compare, Overlap and Common holdings follow them. The top 3 by score start ticked, as those are the theme's best candidates. 5 at most, so every line keeps a colour you can tell apart.</dd>
           <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Holdings = companies held, because fewer means each one moves the fund more; cash and swaps aren't counted. Bold = best in the row.</dd>
           <dt>Overlap</dt><dd>How much of two funds is the same companies (the smaller weight of each shared stock, summed). Two funds with high overlap are nearly one bet, so owning both adds little. Click a pair for the shared stocks, again to hide them.</dd>
           <dt>Common holdings</dt><dd>Average weight across the ticked funds. A fund without the stock counts as 0%, so widely held stocks rank first.</dd>
-          <dt>Leading 10</dt><dd>What leads the theme, next to what it owns most. From each of the theme's top 5 funds in turn, the stock furthest ahead of that fund itself over the chosen period, skipping repeats, until there are 10. In turn, so one fund can't fill the list. Only each fund's 30 largest companies count, because with smaller ones the list drifted off the theme and did worse in our test of defense. The list is worked out again for each period, because a stock can lead for a month and lag over a year. Always those 5 funds, whatever you tick, so the list describes the theme and not your selection. Click a fund to see that fund's own list instead: which of its 50 largest holdings returned more than the fund itself. Only those 50, as smaller positions barely move it, and only for each theme's top 5 funds by score, as every stock needs its own price lookup. We only tested the 6-month list, so treat the others as a view of what leads now. ⚠ = held by only one of the 5, so it may not represent the theme. Past leaders don't always keep leading: our test looked good partly because it used today's holdings, so treat this as a list to study, not a proven way to beat the funds.</dd>
+          <dt>Leading 10</dt><dd>From each of the theme's top 5 funds in turn, the stock furthest ahead of that fund over the chosen period, so one fund can't fill the list; click a fund for its own list. ⚠ = held by only one of the 5, so it may not represent the theme. Treat it as a list to study, because past leaders don't always keep leading and only the 6-month list was tested, on today's holdings, which flatters it.</dd>
           <dt>Stock chart</dt><dd>The chart button next to the holdings tabs: how much each of the 10 stocks returned over the chosen period, so you can see whether a gain was steady or one jump. In USD with dividends, so foreign stocks compare fairly. Click a stock in the legend to hide or show it, or Hide all and then pick a few, because ten lines at once are hard to compare. Stocks 6 to 10 are dashed, because only five colours are easy to tell apart. A stock too new for the period is named under the chart, not drawn, as it can't be compared over the same days.</dd>
           <dt>Dots after a ticker</dt><dd>1M, 3M, 6M, YTD and 1Y: green = the stock beat the fund it is compared with. Green row = all five, yellow row = four, because a lead that holds across periods says more than one lucky month. Hollow or dotted = behind, or too new to tell.</dd>
           <dt>Only all time frames</dt><dd>A tick box that filters Leading 10 to the steadiest stocks: ahead of their fund in all five periods, then in four. The chart opens with only the all-five ones, so you can compare just those. With a fund clicked, or a defensive sector, they are measured against that fund; otherwise against the theme's top 5 funds, each against the one named in its row. Dots count before the gap, so one huge month can't outrank a steady lead. The period buttons then only change the chart. Untick it for the normal Leading 10.</dd>
           <dt>Track record</dt><dd>On the first run of each month we save the 6-month Leading 10 (the only one we tested) and the top 10 by weight of the same 5 funds, and never edit them, so hindsight can't flatter the result. Returns are for equal amounts of each stock, in USD with dividends, before trading costs. They start at the next trading day's close, because the picks use that day's close and nobody could still buy at it. Typical fund = median of the 5. A few good months prove little: give it about a year.</dd>
-          <dt>Find a stock or ETF</dt><dd>Searches by symbol or name and opens the chart, here and on the Charts tab. It covers this site's ETFs and every stock the eligible ones hold, because the page is about what the themes own.</dd>
-          <dt>Fear &amp; Greed</dt><dd>Our own gauge in the top bar, 0 to 100, from six signals: the S&amp;P 500 against its 125-day average, VIX against its 50-day average, stocks against Treasuries and junk against safer bonds over 20 days, the share of our ETFs above their 50-day average (breadth), and our ETFs at 52-week highs minus those at lows (strength). The last two show how wide a move is, not just how fast, so a quick bounce in a weak market doesn't read as greed. Each is compared with its own last two years: 50 is its average, and 0 or 100 means 3 standard deviations (an unusually big move) toward fear or greed. Why that scale: a crash then reads lower than a mild scare, which a simple ranking couldn't tell apart. It is built from data we already fetch, so it never goes missing, but it is not CNN's number. In the top bar it is a grey "No signal" chip, and turns red only at Extreme fear, the one reading that was followed by better returns. There it gives the depth in σ (how many typical moves from normal) instead of a score, because the score stops at 0 and a crash can go well past that (COVID reached 5.8σ). The bar runs from 1.5σ, where Extreme fear starts, to 6σ; past lows came near the 4σ tick, but you only know the peak afterwards. ●● = VIX is also above the 3-month VIX (backwardation), a sign of deeper panic, which was followed by larger gains; on its own it showed no edge, so it never appears alone.</dd>
-          <dt>Defensive sectors</dt><dd>For comparison, with their own chart against QQQ over the chosen period. If they rise while themes fall, investors may be playing it safe. Click one for the same stock tabs and chart as a theme, so you can see whether the whole sector moves or just a few names. Its Leading 10 are the stocks furthest ahead of that fund over the chosen period, among its 30 largest, the same rule as for themes. No track record is kept, because these funds are here only to compare.</dd>
+          <dt>Fear &amp; Greed</dt><dd>Our own gauge, not CNN's, shown in the top bar only at Extreme fear, because that was the one reading followed by better returns. σ = how many typical moves from normal, because a 0 to 100 score stops at 0 while a crash keeps going; past lows came near the 4σ tick on the bar. ●● = VIX is also above the 3-month VIX, a sign of deeper panic, which was followed by larger gains.</dd>
+          <dt>Defensive sectors</dt><dd>For comparison: if they rise while themes fall, investors may be playing it safe. Click one for its stocks, so you can see whether the whole sector moves or just a few names.</dd>
         </dl>
       <h3>Charts</h3>
       <dl class="steps">
           <dt>Prices</dt><dd>Daily candles for up to 5 years, updated each weekday evening, in the stock's own currency. Adjusted for splits and dividends, so a payout doesn't look like a loss; older prices are therefore lower than those paid at the time. Returns can differ from Leading 10 for foreign stocks, which it converts to USD.</dd>
-          <dt>Style</dt><dd>Candles, a line of closes, or Heikin Ashi: averaged candles, so a trend shows as a run of one colour. Their prices are not real, so the values, the dotted line and all indicators still use the real ones.</dd>
+          <dt>Style</dt><dd>Heikin Ashi candles are averaged, so a trend shows as a run of one colour. Their prices are not real, so the values, the dotted line and all indicators still use the real ones.</dd>
           <dt>Log scale</dt><dd>On at first. Equal heights are equal percentages, so an early 10% move looks as big as a late one after a long rise.</dd>
           <dt>Indicators</dt><dd>Pick one in the Indicators menu to add it. Its name and values are in the top left of its panel, for the candle under the cursor. Point at the name for buttons to hide it, set it up (with what it means) or remove it. Tables, like the nearest support and resistance, float on the chart: drag one by its title, or hide it. Signals are symbols so they don't cover the candles; point at one's candle to read it at the indicator's name. Volume and the averages start on and the rest off, so the chart stays readable.</dd>
           <dt>Drawing tools</dt><dd>Left of the chart: horizontal line, trend line and Fibonacci retracement. Click a line to select it, drag it to move it, press Delete to remove it. Saved per stock in this browser, by price, so check old lines after a dividend: the adjusted candles shift a little and the lines don't.</dd>
           <dt>Watchlist</dt><dd>Your own named lists. Pick one in the menu, and add the open chart to it with the ☆ button. Last is the latest close in the stock's own currency, and % is the change from the close before. The biggest gain is on top, so the day's movers come first; click a heading to sort by it, again to reverse. Saved in this browser only, because the site has no accounts or server.</dd>
-          <dt>Company box</dt><dd>What the company does in one sentence, and its earnings, from Yahoo. EPS (profit per share) by quarter shows the trend; the dark line is what analysts expected, because a stock often moves on beating or missing that rather than on the profit itself. The dashed bar is the estimate for the next report. Revenue and net profit cover the last 4 financial years, with the change from the year before, so growth shows at a glance. Updated once each weekday evening. An estimated date is marked, because companies often confirm it late.</dd>
+          <dt>Company box</dt><dd>In the EPS (profit per share) bars, the dark line is what analysts expected, because a stock often moves on beating or missing that rather than on the profit itself. The dashed bar is the estimate for the next report. An estimated date is marked, because companies often confirm it late.</dd>
           <dt>TradingView scripts</dt><dd>Paste one through the Indicators menu. It runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>
           <dt>ETFs holding it</dt><dd>The 3 eligible funds with the largest weight in the stock, so you can see at a glance which theme funds own the most of it. Show all adds the rest, with each fund's own direction as bar colour.</dd>
           <dt>No chart</dt><dd>Yahoo's company name must match the fund's, because a ticker alone can belong to another company. Without a match there is no chart rather than a wrong one. After a 5x jump in a day, only later candles are shown, because such a jump is usually a data error.</dd>

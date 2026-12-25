@@ -882,7 +882,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       renderHoldings(holdings, [fund], file ? [file] : [], fund, chosen);
     };
     const table = el('table', null, 'heatmap');
-    table.append(el('caption', 'Defensive sectors: reference only, not screened or scored.'));
+    table.append(el('caption', 'Defensive sectors'));
     const head = el('tr');
     ['Sector', 'Fund', ...TREND_PERIODS.map(p => p[1])].forEach(t => head.append(el('th', t)));
     table.createTHead().append(head);
@@ -963,7 +963,6 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, summary,
       Math.max(56, ...named.map(s => 14 + 7 * s.short.length)))}`;
     box.prepend(el('h3', `Gap to ${benchmark}, in points`));
-    if (others) box.append(el('p', 'Hover over a theme to find its line.', 'note'));
     const svg = box.querySelector('svg');
     svg.querySelectorAll('text[fill]').forEach(t => { t.style.fill = t.getAttribute('fill'); });  // line-end names in the line's colour
     for (const t of shown) {

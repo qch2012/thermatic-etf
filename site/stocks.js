@@ -125,7 +125,7 @@ const HOLDERS_SHOWN = 3;
 function renderHolders(box, name, holders, funds) {
   if (!holders.length) return box.replaceChildren(node('h3', 'ETFs holding it'), node('p', 'None of the eligible thematic funds.', 'note'));
   const weight = h => `${(h.weight * 100).toFixed(2)}%${funds.get(h.ticker).partial_holdings ? '*' : ''}`;  // * = from Yahoo's top 10
-  const footnote = list => list.some(h => funds.get(h.ticker).partial_holdings) ? ' * From Yahoo, undated, so the weight may be old.' : '';
+  const footnote = list => list.some(h => funds.get(h.ticker).partial_holdings) ? '* From Yahoo, undated, so the weight may be old.' : '';
   const top = node('ul', null, 'holders-top');
   for (const h of holders.slice(0, HOLDERS_SHOWN)) {
     const row = node('li');
@@ -146,7 +146,7 @@ function renderHolders(box, name, holders, funds) {
     list.append(row);
   }
   const details = node('details');
-  details.append(node('summary', holders.length > HOLDERS_SHOWN ? `Show all ${holders.length} with details` : 'Show details'), node('p', `Largest weight first. Colour: the ETF's own momentum.${footnote(holders)}`, 'note'), list);
+  details.append(node('summary', holders.length > HOLDERS_SHOWN ? `Show all ${holders.length} with details` : 'Show details'), ...(footnote(holders) ? [node('p', footnote(holders), 'note')] : []), list);
   box.replaceChildren(node('h3', 'ETFs holding it'), top, details);
 }
 
