@@ -1,7 +1,10 @@
+import json
+import tempfile
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
 
-from pipeline.beating import CHART_POOL, POOL, build, pool, reference_funds, same_company, steady, yahoo_symbols
+from pipeline.beating import CHART_POOL, POOL, Prices, build, pool, price_etfs, price_rest, reference_funds, same_company, steady, yahoo_symbols
 
 DAYS = [(date(2025, 6, 1) + timedelta(days=i)).isoformat() for i in range(500)]
 
@@ -21,7 +24,8 @@ class Source:
     def stock(self, symbol):
         self.calls.append(symbol)
         names, currency, prices = self.stocks[symbol]
-        return {"names": names, "currency": currency, "prices": prices}
+        candles = [[p["date"], *[p["adjusted_close"]] * 4, 1000] for p in prices]
+        return {"names": names, "currency": currency, "prices": prices, "candles": candles}
 
 
 def fund(ticker="F", rank=1):
@@ -53,6 +57,22 @@ class BeatingTest(unittest.TestCase):
         result = build([fund()], {"F": [row("ACCTON TECHNOLOGY", "2345")]}, source, {})
         self.assertEqual([u["name"] for u in result["unpriced"]], ["ACCTON TECHNOLOGY"])
         self.assertEqual(result["funds"]["F"]["periods"]["1m"]["top"], [])
+
+    def test_every_held_stock_gets_a_candle_file_from_one_call(self):
+        jump = [{**p, "adjusted_close": p["adjusted_close"] * (10 if i < 300 else 1)} for i, p in enumerate(series(0.2))]  # data error at 300
+        source = Source({"A": (["Alpha"], "USD", jump), "Z": (["Zulu"], "USD", series(0.1))})
+        rows_of = {"F": [row("Alpha", "A"), row("Nobody", "N")], "G": [row("Alpha", "A"), row("Zulu", "Z"), row("Zero", "ZERO", 0)]}
+        with tempfile.TemporaryDirectory() as folder:
+            prices = Prices(source, {}, Path(folder))
+            result = build([fund()], rows_of, source, {}, prices)
+            price_rest([fund(), fund("G")], rows_of, prices, result["companies"])
+            self.assertEqual([(c["company"], c["symbol"]) for c in prices.charts], [("Alpha", "A"), ("Zulu", "Z")])
+            price_etfs({"GONE": "No price", "A": "Alpha ETF"}, prices)
+            self.assertEqual(prices.charts[2:], [{"company": None, "symbol": "A", "name": "Alpha ETF", "currency": "USD", "date": DAYS[-1], "last": prices.charts[0]["last"],
+                                                   "change": prices.charts[0]["change"], "etf": True}])
+            alpha = json.loads((Path(folder) / "A.json").read_text())
+        self.assertEqual(source.calls[:3], ["A", "N", "Z"])  # each once; unpriced ones are not tried again
+        self.assertEqual((alpha["currency"], alpha["candles"][0]), ("USD", [DAYS[300], 100, 100, 100, 100, 1000]))
 
     def test_ranked_by_gap_above_the_fund_only(self):
         source = Source({t: ([n], "USD", series(g)) for t, n, g in [("A", "Alpha", 0.2), ("B", "Bravo", 0.5), ("C", "Charlie", 0.05), ("D", "Delta", 0.10)]})

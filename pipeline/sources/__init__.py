@@ -11,8 +11,14 @@ class Source(Protocol):
         ...
 
     def stock(self, symbol: str) -> dict:
-        """currency, names (the source's names for it), prices [{date, adjusted_close}] over 2 years. Exchange rates: "JPY=X" is yen
-        per USD. Only pipeline.beating uses it; the stub has none, since made-up prices can't pass its company-name check."""
+        """currency, names (the source's names for it), prices [{date, adjusted_close}] over 2 years, candles [[date, open, high,
+        low, close, volume]] over 5 years, adjusted for splits and dividends. Exchange rates: "JPY=X" is yen per USD. Only pipeline.beating uses it; the stub has none, since made-up prices can't pass its company-name check."""
+        ...
+
+    def company(self, symbol: str) -> dict:
+        """name, sector, industry, category (ETFs), description, earnings_date (ISO), earnings_estimated, eps_estimate, eps_currency, currency
+        (each may be None), quarters [{end, eps, estimate}] and years [{year, revenue, profit}], oldest first. Only pipeline.info uses it;
+        the stub has none."""
         ...
 
 

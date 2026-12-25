@@ -15,7 +15,6 @@ from .gauge import TICKERS as GAUGE_TICKERS, gauge
 from .holdings import fill_holdings
 from .method import WEIGHTS, classify, score
 from .sources import create
-from .stocks import build as build_stocks, listings
 from .sources.directory import URL, parse
 from .sources.http import Session
 
@@ -106,8 +105,7 @@ def run(settings, output, cache_dir, directory_text=None):
     themes = {rule["theme"]: rule["group"] for rule in taxonomy["themes"]}
     source_name = settings["data_source"]
     source = create(source_name)
-    directory_text = directory_text if directory_text is not None else Session().get(URL)
-    directory = parse(directory_text)
+    directory = parse(directory_text if directory_text is not None else Session().get(URL))
     candidates = []
     for f in directory:
         theme = classify(f["ticker"], f["name"], taxonomy)
@@ -219,7 +217,7 @@ def run(settings, output, cache_dir, directory_text=None):
             for fund in funds:
                 fund.pop("top_holdings", None)
                 fund.pop("partial_holdings", None)
-    reference_files = []  # apart from the funds' files, so they never reach matching, overlap or stocks.json
+    reference_files = []  # apart from the funds' files, so they never reach matching or overlap
     if source_name != "stub":
         try:
             fill_holdings([{"ticker": r["ticker"], "status": "Eligible"} for r in reference], output.parent / "holdings",
@@ -240,13 +238,6 @@ def run(settings, output, cache_dir, directory_text=None):
         logging.warning(note)
     if errors:
         raise CheckFailed("; ".join(errors))
-    # SPEC 6.9: stocks held across themes, from this run's holdings. Display only; no holdings, no new file.
-    stocks = None
-    if holdings_files:
-        files = {data["ticker"]: data for _, data in holdings_files}
-        dates = sorted(data["as_of"] for data in files.values())
-        stocks = {"generated_at": result["generated_at"], "holdings_as_of": [dates[0], dates[-1]],
-                  "stocks": build_stocks(result["funds"], files, listings(directory_text))}
     gaps = versus({t["theme"]: [f["ticker"] for f in funds if f["theme"] == t["theme"] and f["status"] == "Eligible"] for t in summaries},
                   price_files, benchmark)
     # Publish: price files, then drop files of tickers not in this run, then the main file.
@@ -258,8 +249,6 @@ def run(settings, output, cache_dir, directory_text=None):
     for old in (output.parent / "prices").glob("*.json"):
         if old.stem not in tickers:
             old.unlink()
-    if stocks:
-        write_json(output.parent / "stocks.json", stocks)
     write_json(output.parent / "versus.json", gaps, compact=True)
     write_history(output.parent / "history", result)
     write_json(output, result)

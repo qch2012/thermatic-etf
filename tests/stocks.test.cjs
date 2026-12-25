@@ -1,18 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { filterStocks, stockIndex, searchStocks, commonHoldings, fundHoldings } = require('../site/stocks.js');
-
-const fund = (ticker, theme, weight) => ({ ticker, theme, weight });
-const STOCKS = [
-  { name: 'Wide', direct: true, funds: [fund('A', 'T1', 0.02), fund('B', 'T2', 0.02), fund('C', 'T3', 0.02)] },
-  { name: 'Narrow', direct: false, funds: [fund('A', 'T1', 0.05), fund('D', 'T3', 0.05)] },
-];
-
-test('stocks: ranked by themes, then funds; theme filter recounts and drops one-theme stocks; via-ETF filter', () => {
-  assert.deepEqual(filterStocks(STOCKS, null, false).map(s => [s.name, s.themes.length]), [['Wide', 3], ['Narrow', 2]]);
-  assert.deepEqual(filterStocks(STOCKS, new Set(['T1', 'T2']), false).map(s => [s.name, s.funds.length]), [['Wide', 2]]);
-  assert.deepEqual(filterStocks(STOCKS, null, true).map(s => s.name), ['Narrow']);
-});
+const { stockIndex, etfIndex, searchStocks, commonHoldings, fundHoldings } = require('../site/stocks.js');
 
 test('stock search: funds by weight, share classes summed, exact ticker first, cash and zero weights ignored', () => {
   const h = (company, name, ticker, weight) => ({ company, name, ticker, weight });
@@ -23,6 +11,7 @@ test('stock search: funds by weight, share classes summed, exact ticker first, c
   ]);
   const [alphabet] = searchStocks(index, 'goog');
   assert.equal(alphabet.ticker, 'GOOG');
+  assert.equal(alphabet.company, 'goog');
   assert.deepEqual(alphabet.funds.map(f => f.ticker), ['A', 'B', 'C']);
   assert.ok(Math.abs(alphabet.funds[0].weight - 0.06) < 1e-12);
   assert.equal(searchStocks(index, 'a')[0].name, 'Agilent');  // exact ticker beats the wider-held name match
@@ -50,4 +39,11 @@ test('fundHoldings lists one fund\'s largest stocks with the theme average, 0 wh
   assert.deepEqual(show(fundHoldings(a, [a, b])), [['y', '0.200', '0.100'], ['x', '0.100', '0.060']]);
   const partial = { ticker: 'P', holdings: [row('z', 0.3), row('x', 0.1)] };
   assert.deepEqual(show(fundHoldings(partial, [a, b])), [['z', '0.300', '0.000'], ['x', '0.100', '0.060']]);
+});
+
+test('ETF search: by ticker or name, screened funds, sector funds and the benchmark', () => {
+  const index = etfIndex({ funds: [{ ticker: 'SMH', name: 'VanEck Semiconductor ETF' }, { ticker: 'SOXX', name: 'iShares Semiconductor ETF' }], reference: [{ ticker: 'XLU', label: 'Utilities' }], benchmark: 'QQQ' });
+  assert.deepEqual(searchStocks(index, 'semiconductor').map(e => e.ticker), ['SMH', 'SOXX']);
+  assert.deepEqual(['smh', 'utilities', 'qqq'].map(q => searchStocks(index, q)[0].company), ['SMH', 'XLU', 'QQQ']);
+  assert.ok(searchStocks(index, 'smh')[0].etf);
 });

@@ -2,3 +2,7 @@
 __pycache__/
 .cache/
 # site/data/ is committed: the daily refresh job publishes it by committing the generated JSON.
+# Except the candle files: about 200 MB, replaced nightly, so stocks.yml keeps them in a release instead.
+site/data/candles/
+# The company details beside the charts, likewise.
+site/data/info/

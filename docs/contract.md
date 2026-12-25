@@ -211,15 +211,18 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 }
 ```
 
-## stocks.json (SPEC 6.9)
+## Candle files (SPEC 6.9)
 
-`site/data/stocks.json`, written with screen.json when this run has holdings files. Display only.
+Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, plus SPY for the Momentum Score, written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
 
-| Field | Type | Meaning |
-|---|---|---|
-| `generated_at` | string | Same as screen.json. |
-| `holdings_as_of` | `[date, date]` | Oldest and newest `as_of` among the holdings files used. |
-| `stocks` | array | Stocks held at ≥ 1% by eligible, non-Broad-thematic funds in 2+ themes, most themes first. Each: `name`, `ticker` (US symbol when matched, else the fund's), `country` (or `null`), `direct` (bool), `listing` (why direct or not), `themes` (sorted names), `avg_weight`, `funds` (`{ticker, theme, weight}`, largest weight first), `holders` (`{ticker, weight}`, every eligible fund holding it at any weight, Broad thematic and `partial_holdings` funds included, largest first; used for the top 3 and the chart, not for ranking). |
+`{"symbol": string, "name": string, "currency": string, "candles": [[date, open, high, low, close, volume], ...]}`
+
+- Oldest first, up to 5 years, each date once, 6 significant digits, in `currency` (Yahoo's code; `GBp` is pence), adjusted for splits and dividends. `name` is the issuer's.
+- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "currency", "date", "last", "change", "etf"}]}`. `last`: the close on `date`; `change`: from the close before, as a fraction, `null` with one candle. `etf`: `true` for the site's own ETFs, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
+
+Path: `site/data/info/<Yahoo symbol>.json`, written by `python -m pipeline.info` (last step of `stocks.yml`), kept in the same release as `info.tar.gz`. May be missing. Display only.
+
+`{"symbol", "as_of", "name", "sector", "industry", "category", "description", "earnings_date", "earnings_estimated", "eps_estimate", "eps_currency", "quarters": [{"end", "eps", "estimate"}], "currency", "years": [{"year", "revenue", "profit"}]}`. Lists are oldest first and may be empty; other values may be `null`, except `symbol`, `as_of` and `earnings_estimated`. `currency` is for `years`; `category` is for ETFs. `earnings_date` is never in the past on `as_of`.
 
 ## beating.json (SPEC 6.8)
 

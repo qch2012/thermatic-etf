@@ -38,7 +38,7 @@ test('Method panel and SPEC appendix state the SPEC section 5 numbers; every app
 
 test('page is noindex and loads nothing from outside: no CDN, external font or tracker', () => {
   assert.match(html, /<meta name="robots" content="[^"]*noindex/);
-  for (const file of ['site/index.html', 'site/style.css', 'site/app.js']) {
+  for (const file of ['site/index.html', 'site/style.css', 'site/app.js', 'site/stocks.js', 'site/charts.js', 'site/pine.js', 'site/pine-worker.js', 'site/indicators.js', 'site/drawings.js']) {
     assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /(https?:)?\/\/[a-z0-9-]+\.[a-z]/i, file);  // any absolute or protocol-relative URL
   }
   assert.match(html, /<meta name="viewport" content="width=device-width/);
@@ -60,11 +60,12 @@ test('SPEC appendix: the Gates list holds exactly the four gates; age is explain
   assert.match(APPENDIX, /Age is the days between the first trade date/);
 });
 
-test('Help tab: every Momentum entry says why, and only the three tabs remain', () => {
-  const momentum = help.split('<h3>Method</h3>')[0];
+test('Help tab: every Momentum and Charts entry says why, and only the three tabs remain', () => {
+  const [momentum, charts] = help.split('<h3>Method</h3>')[0].split('<h3>Charts</h3>');
+  for (const [, , text] of charts.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)) assert.match(text, /because|\bso\b/, text);
   const entries = [...momentum.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)];
   assert.ok(entries.length >= 10);
-  assert.deepEqual([...html.matchAll(/<nav[\s\S]*?<\/nav>/g)][0][0].match(/href="#(\w+)"/g), ['href="#trend"', 'href="#stocks"', 'href="#help"']);
+  assert.deepEqual([...html.matchAll(/<nav[\s\S]*?<\/nav>/g)][0][0].match(/href="#(\w+)"/g), ['href="#trend"', 'href="#charts"', 'href="#help"']);
   assert.doesNotMatch(html, /id="(screen|overlap|method|chart-panel)"/);
 });
 
@@ -80,4 +81,10 @@ test('chartSvg draws one escaped line per series and a dashed baseline', () => {
   assert.match(svg, /data-ticker="A&lt;b&gt;"/);
   assert.match(svg, /stroke-dasharray="6 4"/);
   assert.match(svg, /class="base"/);
+});
+
+test('the page scripts share one scope without clashing names', () => {
+  const files = [...html.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
+  assert.ok(files.length >= 10);
+  assert.doesNotThrow(() => new vm.Script(files.map(f => fs.readFileSync(`site/${f}`, 'utf8')).join('\n;')));
 });

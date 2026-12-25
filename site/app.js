@@ -1,4 +1,4 @@
-// Shared helpers for the Momentum and Stocks tabs (trend.js, stocks.js): number formats, the issuer link,
+// Shared helpers for the Momentum and Charts tabs (trend.js, stocks.js, charts.js): number formats, the issuer link,
 // lazy price loading and the hand-written SVG line chart (no library).
 const money = value => value == null ? '—' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumSignificantDigits: 3 }).format(value);
 const number = (value, digits = 2) => value == null ? '—' : value.toFixed(digits);
