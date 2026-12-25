@@ -1,10 +1,41 @@
 {
   "ticker": "ZAP",
   "as_of": "2026-12-23",
-  "fetched_at": "2026-12-24T21:56:40.650802+00:00",
+  "fetched_at": "2026-12-25T02:48:56.154142+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/zap_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "CHARGEPOINT HOLDINGS INC",
+      "ticker": "CHPT",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BVN2B39",
+      "company": "cusip:15961R303"
+    },
+    {
+      "name": "EROCK INC-A",
+      "ticker": "EROC",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BM927N2",
+      "company": "cusip:296013105"
+    },
+    {
+      "name": "EVGO INC",
+      "ticker": "EVGO",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BP2Q7L0",
+      "company": "cusip:30052F100"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0003,
+      "company": null
+    },
     {
       "name": "HAWAIIAN ELECTRIC INDS",
       "ticker": "HE",
@@ -43,37 +74,6 @@
       "weight": 0.0007,
       "sedol": "BSPS0J3",
       "company": "cusip:35952H700"
-    },
-    {
-      "name": "CHARGEPOINT HOLDINGS INC",
-      "ticker": "CHPT",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BVN2B39",
-      "company": "cusip:15961R303"
-    },
-    {
-      "name": "EROCK INC-A",
-      "ticker": "EROC",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BM927N2",
-      "company": "cusip:296013105"
-    },
-    {
-      "name": "EVGO INC",
-      "ticker": "EVGO",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BP2Q7L0",
-      "company": "cusip:30052F100"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0003,
-      "company": null
     },
     {
       "name": "QUANTA SERVICES INC",

@@ -1,10 +1,40 @@
 {
   "ticker": "SNSR",
   "as_of": "2026-12-23",
-  "fetched_at": "2026-12-24T21:56:29.542155+00:00",
+  "fetched_at": "2026-12-25T02:48:45.939819+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/snsr_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "ZEPP HEALTH CORP-ADR",
+      "ticker": "ZEPP",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BQ95T22",
+      "company": "name:zepp health"
+    },
+    {
+      "name": "ROCKET LAB CORP",
+      "ticker": "RKLB",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BT6C8Z3",
+      "company": "cusip:773121108"
+    },
+    {
+      "name": "TAIWAN DOLLAR",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0002,
+      "company": null
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0027,
+      "company": null
+    },
     {
       "name": "RESIDEO TECHNOLOGIES INC",
       "ticker": "REZI",
@@ -52,36 +82,6 @@
       "weight": 0.0007,
       "sedol": "BSRJ298",
       "company": "name:pateo connect technology"
-    },
-    {
-      "name": "ZEPP HEALTH CORP-ADR",
-      "ticker": "ZEPP",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BQ95T22",
-      "company": "name:zepp health"
-    },
-    {
-      "name": "ROCKET LAB CORP",
-      "ticker": "RKLB",
-      "asset_type": "Equity",
-      "weight": 0.0,
-      "sedol": "BT6C8Z3",
-      "company": "cusip:773121108"
-    },
-    {
-      "name": "TAIWAN DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0002,
-      "company": null
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0027,
-      "company": null
     },
     {
       "name": "LATTICE SEMICONDUCTOR CORP",

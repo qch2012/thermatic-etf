@@ -1,7 +1,7 @@
 {
   "ticker": "ELFY",
-  "as_of": "2026-12-23",
-  "fetched_at": "2026-12-24T21:55:57.719132+00:00",
+  "as_of": "2026-12-24",
+  "fetched_at": "2026-12-25T02:48:05.546064+00:00",
   "stale": false,
   "source": "https://www.alpsfunds.com/_hcms/api/getData?api_url=https://secure.alpsinc.com/MarketingAPI/api/v1/Holding/ELFY/Full",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Argan Inc.",
       "ticker": "AGX",
       "asset_type": "Equity",
-      "weight": 0.012,
+      "weight": 0.0119,
       "cusip": "04010E109",
       "sedol": "2804501",
       "isin": "US04010E1091",
@@ -31,7 +31,7 @@
       "name": "Constellation Energy Corp.",
       "ticker": "CEG",
       "asset_type": "Equity",
-      "weight": 0.0111,
+      "weight": 0.011,
       "cusip": "21037T109",
       "sedol": "BMH4FS1",
       "isin": "US21037T1097",
@@ -39,21 +39,10 @@
       "company": "cusip:21037T109"
     },
     {
-      "name": "Bloom Energy Corp.",
-      "ticker": "BE",
-      "asset_type": "Equity",
-      "weight": 0.011,
-      "cusip": "093712107",
-      "sedol": "BDD1BB8",
-      "isin": "US0937121079",
-      "location": "United States",
-      "company": "cusip:093712107"
-    },
-    {
       "name": "MYR Group Inc.",
       "ticker": "MYRG",
       "asset_type": "Equity",
-      "weight": 0.0108,
+      "weight": 0.0109,
       "cusip": "55405W104",
       "sedol": "B3CLS18",
       "isin": "US55405W1045",
@@ -61,26 +50,37 @@
       "company": "cusip:55405W104"
     },
     {
+      "name": "Generac Holdings Inc.",
+      "ticker": "GNRC",
+      "asset_type": "Equity",
+      "weight": 0.0107,
+      "cusip": "368736104",
+      "sedol": "B6197Q2",
+      "isin": "US3687361044",
+      "location": "United States",
+      "company": "cusip:368736104"
+    },
+    {
+      "name": "Bloom Energy Corp.",
+      "ticker": "BE",
+      "asset_type": "Equity",
+      "weight": 0.0107,
+      "cusip": "093712107",
+      "sedol": "BDD1BB8",
+      "isin": "US0937121079",
+      "location": "United States",
+      "company": "cusip:093712107"
+    },
+    {
       "name": "GE Vernova Inc.",
       "ticker": "GEV",
       "asset_type": "Equity",
-      "weight": 0.0108,
+      "weight": 0.0107,
       "cusip": "36828A101",
       "sedol": "BP6H4Y1",
       "isin": "US36828A1016",
       "location": "United States",
       "company": "cusip:36828A101"
-    },
-    {
-      "name": "Powell Industries Inc.",
-      "ticker": "POWL",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "cusip": "739128106",
-      "sedol": "2697422",
-      "isin": "US7391281067",
-      "location": "United States",
-      "company": "cusip:739128106"
     },
     {
       "name": "Everus Construction Group Inc.",
@@ -94,26 +94,26 @@
       "company": "cusip:300426103"
     },
     {
-      "name": "Forgent Power Solutions Inc.",
-      "ticker": "FPS",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "cusip": "34631F102",
-      "sedol": "BV9C843",
-      "isin": "US34631F1021",
-      "location": "United States",
-      "company": "cusip:34631F102"
-    },
-    {
       "name": "MasTec Inc.",
       "ticker": "MTZ",
       "asset_type": "Equity",
-      "weight": 0.0103,
+      "weight": 0.0104,
       "cusip": "576323109",
       "sedol": "2155306",
       "isin": "US5763231090",
       "location": "United States",
       "company": "cusip:576323109"
+    },
+    {
+      "name": "MP Materials Corp.",
+      "ticker": "MP",
+      "asset_type": "Equity",
+      "weight": 0.0104,
+      "cusip": "553368101",
+      "sedol": "BN15Y35",
+      "isin": "US5533681012",
+      "location": "United States",
+      "company": "cusip:553368101"
     },
     {
       "name": "Vistra Corp.",
@@ -127,37 +127,37 @@
       "company": "cusip:92840M102"
     },
     {
-      "name": "Comfort Systems USA Inc.",
-      "ticker": "FIX",
+      "name": "Powell Industries Inc.",
+      "ticker": "POWL",
       "asset_type": "Equity",
-      "weight": 0.0102,
-      "cusip": "199908104",
-      "sedol": "2036047",
-      "isin": "US1999081045",
+      "weight": 0.0103,
+      "cusip": "739128106",
+      "sedol": "2697422",
+      "isin": "US7391281067",
       "location": "United States",
-      "company": "cusip:199908104"
+      "company": "cusip:739128106"
+    },
+    {
+      "name": "Forgent Power Solutions Inc.",
+      "ticker": "FPS",
+      "asset_type": "Equity",
+      "weight": 0.0103,
+      "cusip": "34631F102",
+      "sedol": "BV9C843",
+      "isin": "US34631F1021",
+      "location": "United States",
+      "company": "cusip:34631F102"
     },
     {
       "name": "Oklo Inc.",
       "ticker": "OKLO",
       "asset_type": "Equity",
-      "weight": 0.0102,
+      "weight": 0.0103,
       "cusip": "02156V109",
       "sedol": "BMD78K7",
       "isin": "US02156V1098",
       "location": "United States",
       "company": "cusip:02156V109"
-    },
-    {
-      "name": "nVent Electric PLC",
-      "ticker": "NVT",
-      "asset_type": "Equity",
-      "weight": 0.0102,
-      "cusip": "G6700G107",
-      "sedol": "BDVJJQ5",
-      "isin": "IE00BDVJJQ56",
-      "location": "Great Britain",
-      "company": "cusip:G6700G107"
     },
     {
       "name": "Quanta Services Inc.",
@@ -174,7 +174,7 @@
       "name": "NRG Energy Inc.",
       "ticker": "NRG",
       "asset_type": "Equity",
-      "weight": 0.0101,
+      "weight": 0.0102,
       "cusip": "629377508",
       "sedol": "2212922",
       "isin": "US6293775085",
@@ -182,54 +182,21 @@
       "company": "cusip:629377508"
     },
     {
-      "name": "Generac Holdings Inc.",
-      "ticker": "GNRC",
+      "name": "nVent Electric PLC",
+      "ticker": "NVT",
       "asset_type": "Equity",
       "weight": 0.0101,
-      "cusip": "368736104",
-      "sedol": "B6197Q2",
-      "isin": "US3687361044",
-      "location": "United States",
-      "company": "cusip:368736104"
-    },
-    {
-      "name": "MP Materials Corp.",
-      "ticker": "MP",
-      "asset_type": "Equity",
-      "weight": 0.0101,
-      "cusip": "553368101",
-      "sedol": "BN15Y35",
-      "isin": "US5533681012",
-      "location": "United States",
-      "company": "cusip:553368101"
-    },
-    {
-      "name": "Nextpower Inc.",
-      "ticker": "NXT",
-      "asset_type": "Equity",
-      "weight": 0.0101,
-      "cusip": "65290E101",
-      "sedol": "BR1GTS6",
-      "isin": "US65290E1010",
-      "location": "United States",
-      "company": "cusip:65290E101"
-    },
-    {
-      "name": "Vertiv Holdings Co.",
-      "ticker": "VRT",
-      "asset_type": "Equity",
-      "weight": 0.01,
-      "cusip": "92537N108",
-      "sedol": "BL3LWS8",
-      "isin": "US92537N1081",
-      "location": "United States",
-      "company": "cusip:92537N108"
+      "cusip": "G6700G107",
+      "sedol": "BDVJJQ5",
+      "isin": "IE00BDVJJQ56",
+      "location": "Great Britain",
+      "company": "cusip:G6700G107"
     },
     {
       "name": "TE Connectivity PLC",
       "ticker": "TEL",
       "asset_type": "Equity",
-      "weight": 0.01,
+      "weight": 0.0101,
       "cusip": "G87052109",
       "sedol": "BRC3N84",
       "isin": "IE000IVNQZ81",
@@ -240,12 +207,45 @@
       "name": "Ormat Technologies Inc.",
       "ticker": "ORA",
       "asset_type": "Equity",
-      "weight": 0.01,
+      "weight": 0.0101,
       "cusip": "686688102",
       "sedol": "B03L311",
       "isin": "US6866881021",
       "location": "United States",
       "company": "cusip:686688102"
+    },
+    {
+      "name": "Comfort Systems USA Inc.",
+      "ticker": "FIX",
+      "asset_type": "Equity",
+      "weight": 0.01,
+      "cusip": "199908104",
+      "sedol": "2036047",
+      "isin": "US1999081045",
+      "location": "United States",
+      "company": "cusip:199908104"
+    },
+    {
+      "name": "Nextpower Inc.",
+      "ticker": "NXT",
+      "asset_type": "Equity",
+      "weight": 0.01,
+      "cusip": "65290E101",
+      "sedol": "BR1GTS6",
+      "isin": "US65290E1010",
+      "location": "United States",
+      "company": "cusip:65290E101"
+    },
+    {
+      "name": "Trimble Inc.",
+      "ticker": "TRMB",
+      "asset_type": "Equity",
+      "weight": 0.01,
+      "cusip": "896239100",
+      "sedol": "2903958",
+      "isin": "US8962391004",
+      "location": "United States",
+      "company": "cusip:896239100"
     },
     {
       "name": "EMCOR Group Inc.",
@@ -259,158 +259,15 @@
       "company": "cusip:29084Q100"
     },
     {
-      "name": "Coherent Corp.",
-      "ticker": "COHR",
-      "asset_type": "Equity",
-      "weight": 0.01,
-      "cusip": "19247G107",
-      "sedol": "BNG8Z81",
-      "isin": "US19247G1076",
-      "location": "United States",
-      "company": "cusip:19247G107"
-    },
-    {
-      "name": "Keysight Technologies Inc.",
-      "ticker": "KEYS",
-      "asset_type": "Equity",
-      "weight": 0.01,
-      "cusip": "49338L103",
-      "sedol": "BQZJ0Q9",
-      "isin": "US49338L1035",
-      "location": "United States",
-      "company": "cusip:49338L103"
-    },
-    {
-      "name": "Sterling Infrastructure Inc.",
-      "ticker": "STRL",
+      "name": "Vertiv Holdings Co.",
+      "ticker": "VRT",
       "asset_type": "Equity",
       "weight": 0.0099,
-      "cusip": "859241101",
-      "sedol": "2632876",
-      "isin": "US8592411016",
+      "cusip": "92537N108",
+      "sedol": "BL3LWS8",
+      "isin": "US92537N1081",
       "location": "United States",
-      "company": "cusip:859241101"
-    },
-    {
-      "name": "Cameco Corp.",
-      "ticker": "CCJ",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "13321L108",
-      "sedol": "2158684",
-      "isin": "CA13321L1085",
-      "location": "Canada",
-      "company": "cusip:13321L108"
-    },
-    {
-      "name": "Corning Inc.",
-      "ticker": "GLW",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "219350105",
-      "sedol": "2224701",
-      "isin": "US2193501051",
-      "location": "United States",
-      "company": "cusip:219350105"
-    },
-    {
-      "name": "Vicor Corp.",
-      "ticker": "VICR",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "925815102",
-      "sedol": "2930774",
-      "isin": "US9258151029",
-      "location": "United States",
-      "company": "cusip:925815102"
-    },
-    {
-      "name": "Fluor Corp.",
-      "ticker": "FLR",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "343412102",
-      "sedol": "2696838",
-      "isin": "US3434121022",
-      "location": "United States",
-      "company": "cusip:343412102"
-    },
-    {
-      "name": "Littelfuse Inc.",
-      "ticker": "LFUS",
-      "asset_type": "Equity",
-      "weight": 0.0099,
-      "cusip": "537008104",
-      "sedol": "2531832",
-      "isin": "US5370081045",
-      "location": "United States",
-      "company": "cusip:537008104"
-    },
-    {
-      "name": "Emerson Electric Co.",
-      "ticker": "EMR",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "cusip": "291011104",
-      "sedol": "2313405",
-      "isin": "US2910111044",
-      "location": "United States",
-      "company": "cusip:291011104"
-    },
-    {
-      "name": "AMETEK Inc.",
-      "ticker": "AME",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "cusip": "031100100",
-      "sedol": "2089212",
-      "isin": "US0311001004",
-      "location": "United States",
-      "company": "cusip:031100100"
-    },
-    {
-      "name": "Core Natural Resources Inc.",
-      "ticker": "CNR",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "cusip": "218937100",
-      "sedol": "BR1Z682",
-      "isin": "US2189371006",
-      "location": "United States",
-      "company": "cusip:218937100"
-    },
-    {
-      "name": "First Solar Inc.",
-      "ticker": "FSLR",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "cusip": "336433107",
-      "sedol": "B1HMF22",
-      "isin": "US3364331070",
-      "location": "United States",
-      "company": "cusip:336433107"
-    },
-    {
-      "name": "Brookfield Renewable Corp.",
-      "ticker": "BEPC",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "cusip": "11285B108",
-      "sedol": "BSPS5J8",
-      "isin": "CA11285B1085",
-      "location": "United States",
-      "company": "cusip:11285B108"
-    },
-    {
-      "name": "Amphenol Corp.",
-      "ticker": "APH",
-      "asset_type": "Equity",
-      "weight": 0.0098,
-      "cusip": "032095101",
-      "sedol": "2145084",
-      "isin": "US0320951017",
-      "location": "United States",
-      "company": "cusip:032095101"
+      "company": "cusip:92537N108"
     },
     {
       "name": "DT Midstream Inc.",
@@ -424,26 +281,158 @@
       "company": "cusip:23345M107"
     },
     {
-      "name": "Trimble Inc.",
-      "ticker": "TRMB",
+      "name": "Cameco Corp.",
+      "ticker": "CCJ",
       "asset_type": "Equity",
-      "weight": 0.0097,
-      "cusip": "896239100",
-      "sedol": "2903958",
-      "isin": "US8962391004",
+      "weight": 0.0098,
+      "cusip": "13321L108",
+      "sedol": "2158684",
+      "isin": "CA13321L1085",
+      "location": "Canada",
+      "company": "cusip:13321L108"
+    },
+    {
+      "name": "Fluor Corp.",
+      "ticker": "FLR",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "343412102",
+      "sedol": "2696838",
+      "isin": "US3434121022",
       "location": "United States",
-      "company": "cusip:896239100"
+      "company": "cusip:343412102"
+    },
+    {
+      "name": "AMETEK Inc.",
+      "ticker": "AME",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "031100100",
+      "sedol": "2089212",
+      "isin": "US0311001004",
+      "location": "United States",
+      "company": "cusip:031100100"
+    },
+    {
+      "name": "Coherent Corp.",
+      "ticker": "COHR",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "19247G107",
+      "sedol": "BNG8Z81",
+      "isin": "US19247G1076",
+      "location": "United States",
+      "company": "cusip:19247G107"
+    },
+    {
+      "name": "Emerson Electric Co.",
+      "ticker": "EMR",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "291011104",
+      "sedol": "2313405",
+      "isin": "US2910111044",
+      "location": "United States",
+      "company": "cusip:291011104"
+    },
+    {
+      "name": "Core Natural Resources Inc.",
+      "ticker": "CNR",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "218937100",
+      "sedol": "BR1Z682",
+      "isin": "US2189371006",
+      "location": "United States",
+      "company": "cusip:218937100"
+    },
+    {
+      "name": "Littelfuse Inc.",
+      "ticker": "LFUS",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "537008104",
+      "sedol": "2531832",
+      "isin": "US5370081045",
+      "location": "United States",
+      "company": "cusip:537008104"
+    },
+    {
+      "name": "PG&E Corp.",
+      "ticker": "PCG",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "69331C108",
+      "sedol": "2689560",
+      "isin": "US69331C1080",
+      "location": "United States",
+      "company": "cusip:69331C108"
+    },
+    {
+      "name": "Amphenol Corp.",
+      "ticker": "APH",
+      "asset_type": "Equity",
+      "weight": 0.0098,
+      "cusip": "032095101",
+      "sedol": "2145084",
+      "isin": "US0320951017",
+      "location": "United States",
+      "company": "cusip:032095101"
     },
     {
       "name": "Brookfield Infrastructure Partners LP",
       "ticker": "BIP",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0098,
       "cusip": "11275T101",
       "sedol": "BVMJGD6",
       "isin": "CA11275T1012",
       "location": "Bermuda",
       "company": "cusip:11275T101"
+    },
+    {
+      "name": "Keysight Technologies Inc.",
+      "ticker": "KEYS",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "49338L103",
+      "sedol": "BQZJ0Q9",
+      "isin": "US49338L1035",
+      "location": "United States",
+      "company": "cusip:49338L103"
+    },
+    {
+      "name": "Sterling Infrastructure Inc.",
+      "ticker": "STRL",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "859241101",
+      "sedol": "2632876",
+      "isin": "US8592411016",
+      "location": "United States",
+      "company": "cusip:859241101"
+    },
+    {
+      "name": "First Solar Inc.",
+      "ticker": "FSLR",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "336433107",
+      "sedol": "B1HMF22",
+      "isin": "US3364331070",
+      "location": "United States",
+      "company": "cusip:336433107"
+    },
+    {
+      "name": "Kinder Morgan Inc.",
+      "ticker": "KMI",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "49456B101",
+      "sedol": "B3NQ4P8",
+      "isin": "US49456B1017",
+      "location": "United States",
+      "company": "cusip:49456B101"
     },
     {
       "name": "Hubbell Inc.",
@@ -457,26 +446,48 @@
       "company": "cusip:443510607"
     },
     {
+      "name": "Vicor Corp.",
+      "ticker": "VICR",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "925815102",
+      "sedol": "2930774",
+      "isin": "US9258151029",
+      "location": "United States",
+      "company": "cusip:925815102"
+    },
+    {
+      "name": "Golar LNG Ltd.",
+      "ticker": "GLNG",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "G9456A100",
+      "sedol": "2367963",
+      "isin": "BMG9456A1009",
+      "location": "Bermuda",
+      "company": "cusip:G9456A100"
+    },
+    {
+      "name": "Corning Inc.",
+      "ticker": "GLW",
+      "asset_type": "Equity",
+      "weight": 0.0097,
+      "cusip": "219350105",
+      "sedol": "2224701",
+      "isin": "US2193501051",
+      "location": "United States",
+      "company": "cusip:219350105"
+    },
+    {
       "name": "Dycom Industries Inc.",
       "ticker": "DY",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0096,
       "cusip": "267475101",
       "sedol": "2289841",
       "isin": "US2674751019",
       "location": "United States",
       "company": "cusip:267475101"
-    },
-    {
-      "name": "PG&E Corp.",
-      "ticker": "PCG",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "cusip": "69331C108",
-      "sedol": "2689560",
-      "isin": "US69331C1080",
-      "location": "United States",
-      "company": "cusip:69331C108"
     },
     {
       "name": "Cognex Corp.",
@@ -490,28 +501,6 @@
       "company": "cusip:192422103"
     },
     {
-      "name": "Eaton Corp. PLC",
-      "ticker": "ETN",
-      "asset_type": "Equity",
-      "weight": 0.0096,
-      "cusip": "G29183103",
-      "sedol": "B8KQN82",
-      "isin": "IE00B8KQN827",
-      "location": "Ireland",
-      "company": "cusip:G29183103"
-    },
-    {
-      "name": "Kinder Morgan Inc.",
-      "ticker": "KMI",
-      "asset_type": "Equity",
-      "weight": 0.0096,
-      "cusip": "49456B101",
-      "sedol": "B3NQ4P8",
-      "isin": "US49456B1017",
-      "location": "United States",
-      "company": "cusip:49456B101"
-    },
-    {
       "name": "Rockwell Automation Inc.",
       "ticker": "ROK",
       "asset_type": "Equity",
@@ -521,6 +510,28 @@
       "isin": "US7739031091",
       "location": "United States",
       "company": "cusip:773903109"
+    },
+    {
+      "name": "Williams Cos. Inc.",
+      "ticker": "WMB",
+      "asset_type": "Equity",
+      "weight": 0.0096,
+      "cusip": "969457100",
+      "sedol": "2967181",
+      "isin": "US9694571004",
+      "location": "United States",
+      "company": "cusip:969457100"
+    },
+    {
+      "name": "Eaton Corp. PLC",
+      "ticker": "ETN",
+      "asset_type": "Equity",
+      "weight": 0.0096,
+      "cusip": "G29183103",
+      "sedol": "B8KQN82",
+      "isin": "IE00B8KQN827",
+      "location": "Ireland",
+      "company": "cusip:G29183103"
     },
     {
       "name": "International Seaways Inc.",
@@ -534,15 +545,15 @@
       "company": "cusip:Y41053102"
     },
     {
-      "name": "Williams Cos. Inc.",
-      "ticker": "WMB",
+      "name": "TC Energy Corp.",
+      "ticker": "TRP",
       "asset_type": "Equity",
       "weight": 0.0095,
-      "cusip": "969457100",
-      "sedol": "2967181",
-      "isin": "US9694571004",
-      "location": "United States",
-      "company": "cusip:969457100"
+      "cusip": "87807B107",
+      "sedol": "BJMY6F9",
+      "isin": "CA87807B1076",
+      "location": "Canada",
+      "company": "cusip:87807B107"
     },
     {
       "name": "Regal Rexnord Corp.",
@@ -556,26 +567,15 @@
       "company": "cusip:758750103"
     },
     {
-      "name": "Valmont Industries Inc.",
-      "ticker": "VMI",
+      "name": "Antero Midstream Corp.",
+      "ticker": "AM",
       "asset_type": "Equity",
       "weight": 0.0095,
-      "cusip": "920253101",
-      "sedol": "2926825",
-      "isin": "US9202531011",
+      "cusip": "03676B102",
+      "sedol": "BJBT0Q4",
+      "isin": "US03676B1026",
       "location": "United States",
-      "company": "cusip:920253101"
-    },
-    {
-      "name": "TC Energy Corp.",
-      "ticker": "TRP",
-      "asset_type": "Equity",
-      "weight": 0.0095,
-      "cusip": "87807B107",
-      "sedol": "BJMY6F9",
-      "isin": "CA87807B1076",
-      "location": "Canada",
-      "company": "cusip:87807B107"
+      "company": "cusip:03676B102"
     },
     {
       "name": "Edison International",
@@ -589,26 +589,26 @@
       "company": "cusip:281020107"
     },
     {
-      "name": "NexGen Energy Ltd.",
-      "ticker": "NXE",
+      "name": "Valmont Industries Inc.",
+      "ticker": "VMI",
       "asset_type": "Equity",
       "weight": 0.0094,
-      "cusip": "65340P106",
-      "sedol": "BCH0BB4",
-      "isin": "CA65340P1062",
-      "location": "Canada",
-      "company": "cusip:65340P106"
+      "cusip": "920253101",
+      "sedol": "2926825",
+      "isin": "US9202531011",
+      "location": "United States",
+      "company": "cusip:920253101"
     },
     {
-      "name": "Antero Midstream Corp.",
-      "ticker": "AM",
+      "name": "Brookfield Renewable Partners LP",
+      "ticker": "BEP",
       "asset_type": "Equity",
       "weight": 0.0094,
-      "cusip": "03676B102",
-      "sedol": "BJBT0Q4",
-      "isin": "US03676B1026",
-      "location": "United States",
-      "company": "cusip:03676B102"
+      "cusip": "11284G108",
+      "sedol": "BX70KF8",
+      "isin": "CA11284G1081",
+      "location": "Canada",
+      "company": "cusip:11284G108"
     },
     {
       "name": "South Bow Corp.",
@@ -636,7 +636,7 @@
       "name": "Algonquin Power & Utilities Corp.",
       "ticker": "AQN",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.0094,
       "cusip": "015857105",
       "sedol": "B58XG74",
       "isin": "CA0158571053",
@@ -644,48 +644,37 @@
       "company": "cusip:015857105"
     },
     {
-      "name": "Sensata Technologies Holding PLC",
-      "ticker": "ST",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "G8060N102",
-      "sedol": "BFMBMT8",
-      "isin": "GB00BFMBMT84",
-      "location": "United States",
-      "company": "cusip:G8060N102"
-    },
-    {
-      "name": "Hudbay Minerals Inc.",
-      "ticker": "HBM",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "443628102",
-      "sedol": "B05BQ98",
-      "isin": "CA4436281022",
-      "location": "Canada",
-      "company": "cusip:443628102"
-    },
-    {
-      "name": "IES Holdings Inc.",
-      "ticker": "IESC",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "44951W106",
-      "sedol": "BD978B9",
-      "isin": "US44951W1062",
-      "location": "United States",
-      "company": "cusip:44951W106"
-    },
-    {
       "name": "Xcel Energy Inc.",
       "ticker": "XEL",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.0094,
       "cusip": "98389B100",
       "sedol": "2614807",
       "isin": "US98389B1008",
       "location": "United States",
       "company": "cusip:98389B100"
+    },
+    {
+      "name": "Targa Resources Corp.",
+      "ticker": "TRGP",
+      "asset_type": "Equity",
+      "weight": 0.0094,
+      "cusip": "87612G101",
+      "sedol": "B55PZY3",
+      "isin": "US87612G1013",
+      "location": "United States",
+      "company": "cusip:87612G101"
+    },
+    {
+      "name": "ONEOK Inc.",
+      "ticker": "OKE",
+      "asset_type": "Equity",
+      "weight": 0.0094,
+      "cusip": "30609A109",
+      "sedol": "BWJJFW8",
+      "isin": "US30609A1097",
+      "location": "United States",
+      "company": "cusip:30609A109"
     },
     {
       "name": "Public Service Enterprise Group Inc.",
@@ -699,70 +688,15 @@
       "company": "cusip:744573106"
     },
     {
-      "name": "Dominion Energy Inc.",
-      "ticker": "D",
+      "name": "NexGen Energy Ltd.",
+      "ticker": "NXE",
       "asset_type": "Equity",
       "weight": 0.0093,
-      "cusip": "25746U109",
-      "sedol": "2542049",
-      "isin": "US25746U1097",
-      "location": "United States",
-      "company": "cusip:25746U109"
-    },
-    {
-      "name": "EnerSys",
-      "ticker": "ENS",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "29275Y102",
-      "sedol": "B020GQ5",
-      "isin": "US29275Y1029",
-      "location": "United States",
-      "company": "cusip:29275Y102"
-    },
-    {
-      "name": "Golar LNG Ltd.",
-      "ticker": "GLNG",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "G9456A100",
-      "sedol": "2367963",
-      "isin": "BMG9456A1009",
-      "location": "Bermuda",
-      "company": "cusip:G9456A100"
-    },
-    {
-      "name": "NextEra Energy Inc.",
-      "ticker": "NEE",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "65339F101",
-      "sedol": "2328915",
-      "isin": "US65339F1012",
-      "location": "United States",
-      "company": "cusip:65339F101"
-    },
-    {
-      "name": "Targa Resources Corp.",
-      "ticker": "TRGP",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "87612G101",
-      "sedol": "B55PZY3",
-      "isin": "US87612G1013",
-      "location": "United States",
-      "company": "cusip:87612G101"
-    },
-    {
-      "name": "ONEOK Inc.",
-      "ticker": "OKE",
-      "asset_type": "Equity",
-      "weight": 0.0093,
-      "cusip": "30609A109",
-      "sedol": "BWJJFW8",
-      "isin": "US30609A1097",
-      "location": "United States",
-      "company": "cusip:30609A109"
+      "cusip": "65340P106",
+      "sedol": "BCH0BB4",
+      "isin": "CA65340P1062",
+      "location": "Canada",
+      "company": "cusip:65340P106"
     },
     {
       "name": "American Electric Power Co. Inc.",
@@ -776,32 +710,10 @@
       "company": "cusip:025537101"
     },
     {
-      "name": "Pembina Pipeline Corp.",
-      "ticker": "PBA",
-      "asset_type": "Equity",
-      "weight": 0.0092,
-      "cusip": "706327103",
-      "sedol": "B4PPQG5",
-      "isin": "CA7063271034",
-      "location": "Canada",
-      "company": "cusip:706327103"
-    },
-    {
-      "name": "Acuity Inc.",
-      "ticker": "AYI",
-      "asset_type": "Equity",
-      "weight": 0.0092,
-      "cusip": "00508Y102",
-      "sedol": "2818461",
-      "isin": "US00508Y1029",
-      "location": "United States",
-      "company": "cusip:00508Y102"
-    },
-    {
       "name": "Entergy Corp.",
       "ticker": "ETR",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.0093,
       "cusip": "29364G103",
       "sedol": "2317087",
       "isin": "US29364G1031",
@@ -809,26 +721,103 @@
       "company": "cusip:29364G103"
     },
     {
-      "name": "Freeport-McMoRan Inc.",
-      "ticker": "FCX",
+      "name": "Sensata Technologies Holding PLC",
+      "ticker": "ST",
       "asset_type": "Equity",
-      "weight": 0.0092,
-      "cusip": "35671D857",
-      "sedol": "2352118",
-      "isin": "US35671D8570",
+      "weight": 0.0093,
+      "cusip": "G8060N102",
+      "sedol": "BFMBMT8",
+      "isin": "GB00BFMBMT84",
       "location": "United States",
-      "company": "cusip:35671D857"
+      "company": "cusip:G8060N102"
+    },
+    {
+      "name": "Dominion Energy Inc.",
+      "ticker": "D",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "25746U109",
+      "sedol": "2542049",
+      "isin": "US25746U1097",
+      "location": "United States",
+      "company": "cusip:25746U109"
+    },
+    {
+      "name": "Pembina Pipeline Corp.",
+      "ticker": "PBA",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "706327103",
+      "sedol": "B4PPQG5",
+      "isin": "CA7063271034",
+      "location": "Canada",
+      "company": "cusip:706327103"
+    },
+    {
+      "name": "EnerSys",
+      "ticker": "ENS",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "29275Y102",
+      "sedol": "B020GQ5",
+      "isin": "US29275Y1029",
+      "location": "United States",
+      "company": "cusip:29275Y102"
+    },
+    {
+      "name": "NextEra Energy Inc.",
+      "ticker": "NEE",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "65339F101",
+      "sedol": "2328915",
+      "isin": "US65339F1012",
+      "location": "United States",
+      "company": "cusip:65339F101"
+    },
+    {
+      "name": "Acuity Inc.",
+      "ticker": "AYI",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "cusip": "00508Y102",
+      "sedol": "2818461",
+      "isin": "US00508Y1029",
+      "location": "United States",
+      "company": "cusip:00508Y102"
     },
     {
       "name": "DTE Energy Co.",
       "ticker": "DTE",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.0093,
       "cusip": "233331107",
       "sedol": "2280220",
       "isin": "US2333311072",
       "location": "United States",
       "company": "cusip:233331107"
+    },
+    {
+      "name": "Venture Global Inc.",
+      "ticker": "VG",
+      "asset_type": "Equity",
+      "weight": 0.0092,
+      "cusip": "92333F101",
+      "sedol": "BSZBFJ7",
+      "isin": "US92333F1012",
+      "location": "United States",
+      "company": "cusip:92333F101"
+    },
+    {
+      "name": "Hudbay Minerals Inc.",
+      "ticker": "HBM",
+      "asset_type": "Equity",
+      "weight": 0.0092,
+      "cusip": "443628102",
+      "sedol": "B05BQ98",
+      "isin": "CA4436281022",
+      "location": "Canada",
+      "company": "cusip:443628102"
     },
     {
       "name": "Evergy Inc.",
@@ -840,6 +829,39 @@
       "isin": "US30034W1062",
       "location": "United States",
       "company": "cusip:30034W106"
+    },
+    {
+      "name": "CMS Energy Corp.",
+      "ticker": "CMS",
+      "asset_type": "Equity",
+      "weight": 0.0092,
+      "cusip": "125896100",
+      "sedol": "2219224",
+      "isin": "US1258961002",
+      "location": "United States",
+      "company": "cusip:125896100"
+    },
+    {
+      "name": "Ameren Corp.",
+      "ticker": "AEE",
+      "asset_type": "Equity",
+      "weight": 0.0092,
+      "cusip": "023608102",
+      "sedol": "2050832",
+      "isin": "US0236081024",
+      "location": "United States",
+      "company": "cusip:023608102"
+    },
+    {
+      "name": "Sempra",
+      "ticker": "SRE",
+      "asset_type": "Equity",
+      "weight": 0.0092,
+      "cusip": "816851109",
+      "sedol": "2138158",
+      "isin": "US8168511090",
+      "location": "United States",
+      "company": "cusip:816851109"
     },
     {
       "name": "Fortis Inc.",
@@ -856,7 +878,7 @@
       "name": "Emera Inc.",
       "ticker": "EMA",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0092,
       "cusip": "290876101",
       "sedol": "B11JS64",
       "isin": "CA2908761018",
@@ -864,54 +886,10 @@
       "company": "cusip:290876101"
     },
     {
-      "name": "Sempra",
-      "ticker": "SRE",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "816851109",
-      "sedol": "2138158",
-      "isin": "US8168511090",
-      "location": "United States",
-      "company": "cusip:816851109"
-    },
-    {
-      "name": "CMS Energy Corp.",
-      "ticker": "CMS",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "125896100",
-      "sedol": "2219224",
-      "isin": "US1258961002",
-      "location": "United States",
-      "company": "cusip:125896100"
-    },
-    {
-      "name": "Venture Global Inc.",
-      "ticker": "VG",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "92333F101",
-      "sedol": "BSZBFJ7",
-      "isin": "US92333F1012",
-      "location": "United States",
-      "company": "cusip:92333F101"
-    },
-    {
-      "name": "TXNM Energy Inc.",
-      "ticker": "TXNM",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "69349H107",
-      "sedol": "2707826",
-      "isin": "US69349H1077",
-      "location": "United States",
-      "company": "cusip:69349H107"
-    },
-    {
       "name": "FirstEnergy Corp.",
       "ticker": "FE",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0092,
       "cusip": "337932107",
       "sedol": "2100920",
       "isin": "US3379321074",
@@ -919,37 +897,15 @@
       "company": "cusip:337932107"
     },
     {
-      "name": "Ameren Corp.",
-      "ticker": "AEE",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "023608102",
-      "sedol": "2050832",
-      "isin": "US0236081024",
-      "location": "United States",
-      "company": "cusip:023608102"
-    },
-    {
       "name": "Southern Co.",
       "ticker": "SO",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0092,
       "cusip": "842587107",
       "sedol": "2829601",
       "isin": "US8425871071",
       "location": "United States",
       "company": "cusip:842587107"
-    },
-    {
-      "name": "AECOM",
-      "ticker": "ACM",
-      "asset_type": "Equity",
-      "weight": 0.0091,
-      "cusip": "00766T100",
-      "sedol": "B1VZ431",
-      "isin": "US00766T1007",
-      "location": "United States",
-      "company": "cusip:00766T100"
     },
     {
       "name": "WEC Energy Group Inc.",
@@ -974,6 +930,39 @@
       "company": "cusip:723484101"
     },
     {
+      "name": "IDACORP Inc.",
+      "ticker": "IDA",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "451107106",
+      "sedol": "2296937",
+      "isin": "US4511071064",
+      "location": "United States",
+      "company": "cusip:451107106"
+    },
+    {
+      "name": "IES Holdings Inc.",
+      "ticker": "IESC",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "44951W106",
+      "sedol": "BD978B9",
+      "isin": "US44951W1062",
+      "location": "United States",
+      "company": "cusip:44951W106"
+    },
+    {
+      "name": "Duke Energy Corp.",
+      "ticker": "DUK",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "26441C204",
+      "sedol": "B7VD3F2",
+      "isin": "US26441C2044",
+      "location": "United States",
+      "company": "cusip:26441C204"
+    },
+    {
       "name": "Portland General Electric Co.",
       "ticker": "POR",
       "asset_type": "Equity",
@@ -985,15 +974,81 @@
       "company": "cusip:736508847"
     },
     {
-      "name": "IDACORP Inc.",
-      "ticker": "IDA",
+      "name": "Eversource Energy",
+      "ticker": "ES",
       "asset_type": "Equity",
       "weight": 0.0091,
-      "cusip": "451107106",
-      "sedol": "2296937",
-      "isin": "US4511071064",
+      "cusip": "30040W108",
+      "sedol": "BVVN4Q8",
+      "isin": "US30040W1080",
       "location": "United States",
-      "company": "cusip:451107106"
+      "company": "cusip:30040W108"
+    },
+    {
+      "name": "TXNM Energy Inc.",
+      "ticker": "TXNM",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "69349H107",
+      "sedol": "2707826",
+      "isin": "US69349H1077",
+      "location": "United States",
+      "company": "cusip:69349H107"
+    },
+    {
+      "name": "Freeport-McMoRan Inc.",
+      "ticker": "FCX",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "35671D857",
+      "sedol": "2352118",
+      "isin": "US35671D8570",
+      "location": "United States",
+      "company": "cusip:35671D857"
+    },
+    {
+      "name": "Alliant Energy Corp.",
+      "ticker": "LNT",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "018802108",
+      "sedol": "2973821",
+      "isin": "US0188021085",
+      "location": "United States",
+      "company": "cusip:018802108"
+    },
+    {
+      "name": "OGE Energy Corp.",
+      "ticker": "OGE",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "670837103",
+      "sedol": "2657802",
+      "isin": "US6708371033",
+      "location": "United States",
+      "company": "cusip:670837103"
+    },
+    {
+      "name": "NiSource Inc.",
+      "ticker": "NI",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "65473P105",
+      "sedol": "2645409",
+      "isin": "US65473P1057",
+      "location": "United States",
+      "company": "cusip:65473P105"
+    },
+    {
+      "name": "Consolidated Edison Inc.",
+      "ticker": "ED",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "209115104",
+      "sedol": "2216850",
+      "isin": "US2091151041",
+      "location": "United States",
+      "company": "cusip:209115104"
     },
     {
       "name": "Bright Horizon Energy Corp.",
@@ -1007,81 +1062,15 @@
       "company": "cusip:092113109"
     },
     {
-      "name": "Duke Energy Corp.",
-      "ticker": "DUK",
+      "name": "AECOM",
+      "ticker": "ACM",
       "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "26441C204",
-      "sedol": "B7VD3F2",
-      "isin": "US26441C2044",
+      "weight": 0.0091,
+      "cusip": "00766T100",
+      "sedol": "B1VZ431",
+      "isin": "US00766T1007",
       "location": "United States",
-      "company": "cusip:26441C204"
-    },
-    {
-      "name": "PPL Corp.",
-      "ticker": "PPL",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "69351T106",
-      "sedol": "2680905",
-      "isin": "US69351T1060",
-      "location": "United States",
-      "company": "cusip:69351T106"
-    },
-    {
-      "name": "OGE Energy Corp.",
-      "ticker": "OGE",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "670837103",
-      "sedol": "2657802",
-      "isin": "US6708371033",
-      "location": "United States",
-      "company": "cusip:670837103"
-    },
-    {
-      "name": "Eversource Energy",
-      "ticker": "ES",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "30040W108",
-      "sedol": "BVVN4Q8",
-      "isin": "US30040W1080",
-      "location": "United States",
-      "company": "cusip:30040W108"
-    },
-    {
-      "name": "NiSource Inc.",
-      "ticker": "NI",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "65473P105",
-      "sedol": "2645409",
-      "isin": "US65473P1057",
-      "location": "United States",
-      "company": "cusip:65473P105"
-    },
-    {
-      "name": "Exelon Corp.",
-      "ticker": "EXC",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "30161N101",
-      "sedol": "2670519",
-      "isin": "US30161N1019",
-      "location": "United States",
-      "company": "cusip:30161N101"
-    },
-    {
-      "name": "Alliant Energy Corp.",
-      "ticker": "LNT",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "018802108",
-      "sedol": "2973821",
-      "isin": "US0188021085",
-      "location": "United States",
-      "company": "cusip:018802108"
+      "company": "cusip:00766T100"
     },
     {
       "name": "CenterPoint Energy Inc.",
@@ -1095,15 +1084,26 @@
       "company": "cusip:15189T107"
     },
     {
-      "name": "Consolidated Edison Inc.",
-      "ticker": "ED",
+      "name": "PPL Corp.",
+      "ticker": "PPL",
       "asset_type": "Equity",
       "weight": 0.009,
-      "cusip": "209115104",
-      "sedol": "2216850",
-      "isin": "US2091151041",
+      "cusip": "69351T106",
+      "sedol": "2680905",
+      "isin": "US69351T1060",
       "location": "United States",
-      "company": "cusip:209115104"
+      "company": "cusip:69351T106"
+    },
+    {
+      "name": "Exelon Corp.",
+      "ticker": "EXC",
+      "asset_type": "Equity",
+      "weight": 0.009,
+      "cusip": "30161N101",
+      "sedol": "2670519",
+      "isin": "US30161N1019",
+      "location": "United States",
+      "company": "cusip:30161N101"
     },
     {
       "name": "Jacobs Solutions Inc.",
@@ -1120,7 +1120,7 @@
       "name": "Cheniere Energy Inc.",
       "ticker": "LNG",
       "asset_type": "Equity",
-      "weight": 0.0088,
+      "weight": 0.0089,
       "cusip": "16411R208",
       "sedol": "2654364",
       "isin": "US16411R2085",
@@ -1153,7 +1153,7 @@
       "name": "Cash Equivalent",
       "ticker": "",
       "asset_type": "Cash Equivalent",
-      "weight": 0.0019,
+      "weight": 0.0011,
       "company": null
     }
   ]

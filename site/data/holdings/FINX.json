@@ -1,10 +1,97 @@
 {
   "ticker": "FINX",
   "as_of": "2026-12-23",
-  "fetched_at": "2026-12-24T21:56:00.680277+00:00",
+  "fetched_at": "2026-12-25T02:48:11.055521+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/finx_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "CHAINCE DIGITAL HOLDINGS INC",
+      "ticker": "CD",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BQMRYT7",
+      "company": "name:chaince digital holdings"
+    },
+    {
+      "name": "GREEN WORLD FIN TECH SERVICE",
+      "ticker": "6763 TT",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BK7KCS4",
+      "company": "name:green world fin tech service"
+    },
+    {
+      "name": "BLEND LABS INC-A",
+      "ticker": "BLND",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BP8K987",
+      "company": "name:blend labs"
+    },
+    {
+      "name": "YEAHKA LTD",
+      "ticker": "9923 HK",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BL58D39",
+      "company": "name:yeahka"
+    },
+    {
+      "name": "PAYSAFE LTD",
+      "ticker": "PSFE",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BPCPXY2",
+      "company": "name:paysafe"
+    },
+    {
+      "name": "LIANLIAN DIGITECH CO LTD-H",
+      "ticker": "2598 HK",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BQB5TJ7",
+      "company": "name:lianlian digitech"
+    },
+    {
+      "name": "BAKKT INC",
+      "ticker": "BKKT",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BMDLW29",
+      "company": "cusip:05759B305"
+    },
+    {
+      "name": "AMERICAN BITCOIN CORP-A",
+      "ticker": "ABTC",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BTCL713",
+      "company": "name:american bitcoin"
+    },
+    {
+      "name": "GEMINI SPACE STATION INC-A",
+      "ticker": "GEMI",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BT6CC06",
+      "company": "cusip:36866J105"
+    },
+    {
+      "name": "EXODUS MOVEMENT INC - A",
+      "ticker": "EXOD",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BNZJKK2",
+      "company": "cusip:30209R106"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0004,
+      "company": null
+    },
     {
       "name": "IRESS LTD",
       "ticker": "IRE AU",
@@ -99,93 +186,6 @@
       "weight": 0.0006,
       "sedol": "BK5TLP3",
       "company": "name:repay holdings"
-    },
-    {
-      "name": "CHAINCE DIGITAL HOLDINGS INC",
-      "ticker": "CD",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BQMRYT7",
-      "company": "name:chaince digital holdings"
-    },
-    {
-      "name": "GREEN WORLD FIN TECH SERVICE",
-      "ticker": "6763 TT",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BK7KCS4",
-      "company": "name:green world fin tech service"
-    },
-    {
-      "name": "BLEND LABS INC-A",
-      "ticker": "BLND",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BP8K987",
-      "company": "name:blend labs"
-    },
-    {
-      "name": "YEAHKA LTD",
-      "ticker": "9923 HK",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BL58D39",
-      "company": "name:yeahka"
-    },
-    {
-      "name": "PAYSAFE LTD",
-      "ticker": "PSFE",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BPCPXY2",
-      "company": "name:paysafe"
-    },
-    {
-      "name": "LIANLIAN DIGITECH CO LTD-H",
-      "ticker": "2598 HK",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BQB5TJ7",
-      "company": "name:lianlian digitech"
-    },
-    {
-      "name": "BAKKT INC",
-      "ticker": "BKKT",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "sedol": "BMDLW29",
-      "company": "cusip:05759B305"
-    },
-    {
-      "name": "AMERICAN BITCOIN CORP-A",
-      "ticker": "ABTC",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "sedol": "BTCL713",
-      "company": "name:american bitcoin"
-    },
-    {
-      "name": "GEMINI SPACE STATION INC-A",
-      "ticker": "GEMI",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "sedol": "BT6CC06",
-      "company": "cusip:36866J105"
-    },
-    {
-      "name": "EXODUS MOVEMENT INC - A",
-      "ticker": "EXOD",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "sedol": "BNZJKK2",
-      "company": "cusip:30209R106"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0004,
-      "company": null
     },
     {
       "name": "PAYPAL HOLDINGS INC",

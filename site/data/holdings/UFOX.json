@@ -1,25 +1,25 @@
 {
   "ticker": "UFOX",
-  "as_of": "2026-12-23",
-  "fetched_at": "2026-12-24T21:56:35.822183+00:00",
+  "as_of": "2026-12-25",
+  "fetched_at": "2026-12-25T02:48:50.251821+00:00",
   "stale": false,
   "source": "https://www.defianceetfs.com/ufox-full-holdings/",
   "holdings": [
     {
-      "name": "Broadcom Inc",
-      "ticker": "AVGO",
-      "asset_type": "Equity",
-      "weight": 0.0574,
-      "cusip": "11135F101",
-      "company": "cusip:11135F101"
-    },
-    {
       "name": "Apple Inc",
       "ticker": "AAPL",
       "asset_type": "Equity",
-      "weight": 0.0568,
+      "weight": 0.0573,
       "cusip": "037833100",
       "company": "cusip:037833100"
+    },
+    {
+      "name": "Broadcom Inc",
+      "ticker": "AVGO",
+      "asset_type": "Equity",
+      "weight": 0.0572,
+      "cusip": "11135F101",
+      "company": "cusip:11135F101"
     },
     {
       "name": "Space Exploration Technologies Corp",
@@ -33,7 +33,7 @@
       "name": "Cisco Systems Inc",
       "ticker": "CSCO",
       "asset_type": "Equity",
-      "weight": 0.0441,
+      "weight": 0.0448,
       "cusip": "17275R102",
       "company": "cusip:17275R102"
     },
@@ -41,7 +41,7 @@
       "name": "Nvidia Corp",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.033,
+      "weight": 0.0332,
       "cusip": "67066G104",
       "company": "cusip:67066G104"
     },
@@ -49,7 +49,7 @@
       "name": "Arista Networks Inc",
       "ticker": "ANET",
       "asset_type": "Equity",
-      "weight": 0.0289,
+      "weight": 0.0293,
       "cusip": "040413205",
       "company": "cusip:040413205"
     },
@@ -57,7 +57,7 @@
       "name": "Rocket Lab Corp",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.0263,
+      "weight": 0.0258,
       "cusip": "773121108",
       "company": "cusip:773121108"
     },
@@ -65,9 +65,25 @@
       "name": "A10 Networks Inc",
       "ticker": "ATEN",
       "asset_type": "Equity",
-      "weight": 0.0226,
+      "weight": 0.0224,
       "cusip": "002121101",
       "company": "cusip:002121101"
+    },
+    {
+      "name": "Oracle Corp",
+      "ticker": "ORCL",
+      "asset_type": "Equity",
+      "weight": 0.0219,
+      "cusip": "68389X105",
+      "company": "cusip:68389X105"
+    },
+    {
+      "name": "Cloudflare Inc",
+      "ticker": "NET",
+      "asset_type": "Equity",
+      "weight": 0.0216,
+      "cusip": "18915M107",
+      "company": "cusip:18915M107"
     },
     {
       "name": "Skyworks Solutions Inc",
@@ -78,26 +94,10 @@
       "company": "cusip:83088M102"
     },
     {
-      "name": "Cloudflare Inc",
-      "ticker": "NET",
-      "asset_type": "Equity",
-      "weight": 0.0215,
-      "cusip": "18915M107",
-      "company": "cusip:18915M107"
-    },
-    {
-      "name": "Oracle Corp",
-      "ticker": "ORCL",
-      "asset_type": "Equity",
-      "weight": 0.0215,
-      "cusip": "68389X105",
-      "company": "cusip:68389X105"
-    },
-    {
       "name": "Radware Ltd",
       "ticker": "RDWR",
       "asset_type": "Equity",
-      "weight": 0.0204,
+      "weight": 0.0207,
       "cusip": "M81873107",
       "company": "cusip:M81873107"
     },
@@ -105,7 +105,7 @@
       "name": "Lattice Semiconductor Corp",
       "ticker": "LSCC",
       "asset_type": "Equity",
-      "weight": 0.0203,
+      "weight": 0.0204,
       "cusip": "518415104",
       "company": "cusip:518415104"
     },
@@ -113,7 +113,7 @@
       "name": "Qualcomm Inc",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0202,
+      "weight": 0.0203,
       "cusip": "747525103",
       "company": "cusip:747525103"
     },
@@ -121,7 +121,7 @@
       "name": "Extreme Networks Inc",
       "ticker": "EXTR",
       "asset_type": "Equity",
-      "weight": 0.0188,
+      "weight": 0.0186,
       "cusip": "30226D106",
       "company": "cusip:30226D106"
     },
@@ -129,15 +129,23 @@
       "name": "American Tower Corp",
       "ticker": "AMT",
       "asset_type": "Equity",
-      "weight": 0.018,
+      "weight": 0.0183,
       "cusip": "03027X100",
       "company": "cusip:03027X100"
+    },
+    {
+      "name": "N-able Inc/us",
+      "ticker": "NABL",
+      "asset_type": "Equity",
+      "weight": 0.0163,
+      "cusip": "62878D100",
+      "company": "cusip:62878D100"
     },
     {
       "name": "Verizon Communications Inc",
       "ticker": "VZ",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.0162,
       "cusip": "92343V104",
       "company": "cusip:92343V104"
     },
@@ -145,41 +153,49 @@
       "name": "Equinix Inc",
       "ticker": "EQIX",
       "asset_type": "Equity",
-      "weight": 0.016,
+      "weight": 0.0161,
       "cusip": "29444U700",
       "company": "cusip:29444U700"
-    },
-    {
-      "name": "Marvell Technology Inc",
-      "ticker": "MRVL",
-      "asset_type": "Equity",
-      "weight": 0.016,
-      "cusip": "573874104",
-      "company": "cusip:573874104"
-    },
-    {
-      "name": "N-able Inc/us",
-      "ticker": "NABL",
-      "asset_type": "Equity",
-      "weight": 0.016,
-      "cusip": "62878D100",
-      "company": "cusip:62878D100"
     },
     {
       "name": "Kyndryl Holdings Inc",
       "ticker": "KD",
       "asset_type": "Equity",
-      "weight": 0.0156,
+      "weight": 0.0159,
       "cusip": "50155Q100",
       "company": "cusip:50155Q100"
+    },
+    {
+      "name": "Marvell Technology Inc",
+      "ticker": "MRVL",
+      "asset_type": "Equity",
+      "weight": 0.0156,
+      "cusip": "573874104",
+      "company": "cusip:573874104"
     },
     {
       "name": "Netapp Inc",
       "ticker": "NTAP",
       "asset_type": "Equity",
-      "weight": 0.0152,
+      "weight": 0.0154,
       "cusip": "64110D104",
       "company": "cusip:64110D104"
+    },
+    {
+      "name": "T-mobile Us Inc",
+      "ticker": "TMUS",
+      "asset_type": "Equity",
+      "weight": 0.0153,
+      "cusip": "872590104",
+      "company": "cusip:872590104"
+    },
+    {
+      "name": "At&t Inc",
+      "ticker": "T",
+      "asset_type": "Equity",
+      "weight": 0.0152,
+      "cusip": "00206R102",
+      "company": "cusip:00206R102"
     },
     {
       "name": "Echostar Corp",
@@ -190,14 +206,6 @@
       "company": "cusip:278768106"
     },
     {
-      "name": "At&t Inc",
-      "ticker": "T",
-      "asset_type": "Equity",
-      "weight": 0.0151,
-      "cusip": "00206R102",
-      "company": "cusip:00206R102"
-    },
-    {
       "name": "Telefonaktiebolaget Lm Ericsson",
       "ticker": "ERIC",
       "asset_type": "Equity",
@@ -206,18 +214,10 @@
       "company": "cusip:294821608"
     },
     {
-      "name": "T-mobile Us Inc",
-      "ticker": "TMUS",
-      "asset_type": "Equity",
-      "weight": 0.015,
-      "cusip": "872590104",
-      "company": "cusip:872590104"
-    },
-    {
       "name": "F5 Inc",
       "ticker": "FFIV",
       "asset_type": "Equity",
-      "weight": 0.0144,
+      "weight": 0.0145,
       "cusip": "315616102",
       "company": "cusip:315616102"
     },
@@ -225,31 +225,31 @@
       "name": "Datadog Inc",
       "ticker": "DDOG",
       "asset_type": "Equity",
-      "weight": 0.0141,
+      "weight": 0.0142,
       "cusip": "23804L103",
       "company": "cusip:23804L103"
-    },
-    {
-      "name": "Keysight Technologies Inc",
-      "ticker": "KEYS",
-      "asset_type": "Equity",
-      "weight": 0.0138,
-      "cusip": "49338L103",
-      "company": "cusip:49338L103"
     },
     {
       "name": "Akamai Technologies Inc",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0137,
+      "weight": 0.0138,
       "cusip": "00971T101",
       "company": "cusip:00971T101"
+    },
+    {
+      "name": "Keysight Technologies Inc",
+      "ticker": "KEYS",
+      "asset_type": "Equity",
+      "weight": 0.0136,
+      "cusip": "49338L103",
+      "company": "cusip:49338L103"
     },
     {
       "name": "Digital Realty Trust Inc",
       "ticker": "DLR",
       "asset_type": "Equity",
-      "weight": 0.0134,
+      "weight": 0.0135,
       "cusip": "253868103",
       "company": "cusip:253868103"
     },
@@ -257,7 +257,7 @@
       "name": "Dynatrace Inc",
       "ticker": "DT",
       "asset_type": "Equity",
-      "weight": 0.0132,
+      "weight": 0.0133,
       "cusip": "268150109",
       "company": "cusip:268150109"
     },
@@ -265,7 +265,7 @@
       "name": "Calix Inc",
       "ticker": "CALX",
       "asset_type": "Equity",
-      "weight": 0.0131,
+      "weight": 0.0132,
       "cusip": "13100M509",
       "company": "cusip:13100M509"
     },
@@ -273,7 +273,7 @@
       "name": "Coherent Corp",
       "ticker": "COHR",
       "asset_type": "Equity",
-      "weight": 0.0129,
+      "weight": 0.0127,
       "cusip": "19247G107",
       "company": "cusip:19247G107"
     },
@@ -281,7 +281,7 @@
       "name": "Netscout Systems Inc",
       "ticker": "NTCT",
       "asset_type": "Equity",
-      "weight": 0.0128,
+      "weight": 0.0127,
       "cusip": "64115T104",
       "company": "cusip:64115T104"
     },
@@ -289,7 +289,7 @@
       "name": "Mda Space Ltd",
       "ticker": "MDA",
       "asset_type": "Equity",
-      "weight": 0.0125,
+      "weight": 0.0123,
       "cusip": "55293N109",
       "company": "cusip:55293N109"
     },
@@ -310,18 +310,10 @@
       "company": "cusip:378973507"
     },
     {
-      "name": "Ceva Inc",
-      "ticker": "CEVA",
-      "asset_type": "Equity",
-      "weight": 0.0113,
-      "cusip": "157210105",
-      "company": "cusip:157210105"
-    },
-    {
       "name": "Ciena Corp",
       "ticker": "CIEN",
       "asset_type": "Equity",
-      "weight": 0.0113,
+      "weight": 0.011,
       "cusip": "171779309",
       "company": "cusip:171779309"
     },
@@ -329,15 +321,23 @@
       "name": "Macom Technology Solutions Holdings Inc",
       "ticker": "MTSI",
       "asset_type": "Equity",
-      "weight": 0.0112,
+      "weight": 0.011,
       "cusip": "55405Y100",
       "company": "cusip:55405Y100"
+    },
+    {
+      "name": "Ceva Inc",
+      "ticker": "CEVA",
+      "asset_type": "Equity",
+      "weight": 0.0108,
+      "cusip": "157210105",
+      "company": "cusip:157210105"
     },
     {
       "name": "Lumentum Holdings Inc",
       "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.011,
+      "weight": 0.0108,
       "cusip": "55024U109",
       "company": "cusip:55024U109"
     },
@@ -345,25 +345,25 @@
       "name": "Viavi Solutions Inc",
       "ticker": "VIAV",
       "asset_type": "Equity",
-      "weight": 0.0108,
+      "weight": 0.0106,
       "cusip": "925550105",
       "company": "cusip:925550105"
-    },
-    {
-      "name": "Viasat Inc",
-      "ticker": "VSAT",
-      "asset_type": "Equity",
-      "weight": 0.0107,
-      "cusip": "92552V100",
-      "company": "cusip:92552V100"
     },
     {
       "name": "Arm Holdings Plc",
       "ticker": "ARM",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0103,
       "cusip": "042068205",
       "company": "cusip:042068205"
+    },
+    {
+      "name": "Viasat Inc",
+      "ticker": "VSAT",
+      "asset_type": "Equity",
+      "weight": 0.0102,
+      "cusip": "92552V100",
+      "company": "cusip:92552V100"
     },
     {
       "name": "Celestica Inc",
@@ -374,26 +374,26 @@
       "company": "cusip:15101Q207"
     },
     {
-      "name": "Interdigital Inc",
-      "ticker": "IDCC",
-      "asset_type": "Equity",
-      "weight": 0.0097,
-      "cusip": "45867G101",
-      "company": "cusip:45867G101"
-    },
-    {
       "name": "Amdocs Ltd",
       "ticker": "DOX",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0097,
       "cusip": "G02602103",
       "company": "cusip:G02602103"
+    },
+    {
+      "name": "Interdigital Inc",
+      "ticker": "IDCC",
+      "asset_type": "Equity",
+      "weight": 0.0096,
+      "cusip": "45867G101",
+      "company": "cusip:45867G101"
     },
     {
       "name": "Firefly Aerospace Inc",
       "ticker": "FLY",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.0091,
       "cusip": "31816X106",
       "company": "cusip:31816X106"
     },
@@ -406,14 +406,6 @@
       "company": "cusip:20337X109"
     },
     {
-      "name": "Maxlinear Inc",
-      "ticker": "MXL",
-      "asset_type": "Equity",
-      "weight": 0.0085,
-      "cusip": "57776J100",
-      "company": "cusip:57776J100"
-    },
-    {
       "name": "Kingsoft Cloud Holdings Ltd",
       "ticker": "KC",
       "asset_type": "Equity",
@@ -422,20 +414,20 @@
       "company": "cusip:49639K101"
     },
     {
+      "name": "Maxlinear Inc",
+      "ticker": "MXL",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "cusip": "57776J100",
+      "company": "cusip:57776J100"
+    },
+    {
       "name": "Planet Labs Pbc",
       "ticker": "PL",
       "asset_type": "Equity",
-      "weight": 0.0081,
+      "weight": 0.008,
       "cusip": "72703X106",
       "company": "cusip:72703X106"
-    },
-    {
-      "name": "Credo Technology Group Holding Ltd",
-      "ticker": "CRDO",
-      "asset_type": "Equity",
-      "weight": 0.008,
-      "cusip": "G25457105",
-      "company": "cusip:G25457105"
     },
     {
       "name": "Digitalocean Holdings Inc",
@@ -446,10 +438,18 @@
       "company": "cusip:25402D102"
     },
     {
+      "name": "Credo Technology Group Holding Ltd",
+      "ticker": "CRDO",
+      "asset_type": "Equity",
+      "weight": 0.0077,
+      "cusip": "G25457105",
+      "company": "cusip:G25457105"
+    },
+    {
       "name": "Ast Spacemobile Inc",
       "ticker": "ASTS",
       "asset_type": "Equity",
-      "weight": 0.0075,
+      "weight": 0.0073,
       "cusip": "00217D100",
       "company": "cusip:00217D100"
     },
@@ -465,17 +465,9 @@
       "name": "Voyager Technologies Inc",
       "ticker": "VOYG",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0066,
       "cusip": "92892B103",
       "company": "cusip:92892B103"
-    },
-    {
-      "name": "First American Government Obligations Fund 12/01/2031",
-      "ticker": "FGXXX",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "cusip": "31846V336",
-      "company": "cusip:31846V336"
     },
     {
       "name": "Redwire Corp",
@@ -494,10 +486,18 @@
       "company": "cusip:M51474118"
     },
     {
+      "name": "First American Government Obligations Fund 12/01/2031",
+      "ticker": "FGXXX",
+      "asset_type": "Equity",
+      "weight": 0.0047,
+      "cusip": "31846V336",
+      "company": "cusip:31846V336"
+    },
+    {
       "name": "Cash & Other",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.0012,
+      "weight": 0.0001,
       "company": null
     }
   ]
