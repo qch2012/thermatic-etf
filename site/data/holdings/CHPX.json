@@ -1,65 +1,10 @@
 {
   "ticker": "CHPX",
   "as_of": "2026-12-24",
-  "fetched_at": "2026-12-26T02:38:20.945152+00:00",
+  "fetched_at": "2026-12-29T00:57:01.782235+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/chpx_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "MAASE INC-A",
-      "ticker": "MAAS",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BPSMJL6",
-      "company": "name:maase"
-    },
-    {
-      "name": "RIGETTI COMPUTING INC",
-      "ticker": "RGTI",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "BN45WL6",
-      "company": "cusip:76655K103"
-    },
-    {
-      "name": "D-WAVE QUANTUM INC",
-      "ticker": "QBTS",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "sedol": "BMCCXH5",
-      "company": "cusip:26740W109"
-    },
-    {
-      "name": "MITAC HOLDINGS CORP",
-      "ticker": "3706 TT",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BDRZRW9",
-      "company": "name:mitac holdings"
-    },
-    {
-      "name": "QUANTINUUM INC-A",
-      "ticker": "QNT",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BW9NLS8",
-      "company": "cusip:74768A104"
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0007,
-      "company": null
-    },
-    {
-      "name": "IQM QUANTUM COMPUTERS OY-ADR",
-      "ticker": "IQMX",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BTCLFZ3",
-      "company": "cusip:462921107"
-    },
     {
       "name": "BROADCOM INC",
       "ticker": "AVGO",
@@ -221,67 +166,6 @@
       "company": "cusip:64110D104"
     },
     {
-      "name": "AMBARELLA INC",
-      "ticker": "AMBA",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "B7KH3G6",
-      "company": "cusip:G037AX101"
-    },
-    {
-      "name": "QUANTUM COMPUTING INC",
-      "ticker": "QUBT",
-      "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BFYDQ34",
-      "company": "cusip:74766W108"
-    },
-    {
-      "name": "FADU INC",
-      "ticker": "440110 KS",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BR1YGR8",
-      "company": "name:fadu"
-    },
-    {
-      "name": "POET TECHNOLOGIES INC",
-      "ticker": "POET",
-      "asset_type": "Equity",
-      "weight": 0.0002,
-      "sedol": "BM8XD38",
-      "company": "cusip:73044W302"
-    },
-    {
-      "name": "ASROCK RACK INC",
-      "ticker": "7711 TT",
-      "asset_type": "Equity",
-      "weight": 0.0001,
-      "sedol": "BLB19D4",
-      "company": "name:asrock rack"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "company": null
-    },
-    {
-      "name": "ACCTON TECHNOLOGY CORP- RTS",
-      "ticker": "2697649D TT",
-      "asset_type": "Other",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "MITAC HOLDINGS CORP-RIGHTS",
-      "ticker": "2693777D TT",
-      "asset_type": "Other",
-      "weight": 0.0,
-      "company": null
-    },
-    {
       "name": "ASTERA LABS INC",
       "ticker": "ALAB",
       "asset_type": "Equity",
@@ -384,6 +268,122 @@
       "weight": 0.0024,
       "sedol": "2721967",
       "company": "cusip:750917106"
+    },
+    {
+      "name": "MAASE INC-A",
+      "ticker": "MAAS",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BPSMJL6",
+      "company": "name:maase"
+    },
+    {
+      "name": "RIGETTI COMPUTING INC",
+      "ticker": "RGTI",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BN45WL6",
+      "company": "cusip:76655K103"
+    },
+    {
+      "name": "D-WAVE QUANTUM INC",
+      "ticker": "QBTS",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "sedol": "BMCCXH5",
+      "company": "cusip:26740W109"
+    },
+    {
+      "name": "MITAC HOLDINGS CORP",
+      "ticker": "3706 TT",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BDRZRW9",
+      "company": "name:mitac holdings"
+    },
+    {
+      "name": "QUANTINUUM INC-A",
+      "ticker": "QNT",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BW9NLS8",
+      "company": "cusip:74768A104"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0007,
+      "company": null
+    },
+    {
+      "name": "IQM QUANTUM COMPUTERS OY-ADR",
+      "ticker": "IQMX",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BTCLFZ3",
+      "company": "cusip:462921107"
+    },
+    {
+      "name": "AMBARELLA INC",
+      "ticker": "AMBA",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "B7KH3G6",
+      "company": "cusip:G037AX101"
+    },
+    {
+      "name": "QUANTUM COMPUTING INC",
+      "ticker": "QUBT",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BFYDQ34",
+      "company": "cusip:74766W108"
+    },
+    {
+      "name": "FADU INC",
+      "ticker": "440110 KS",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "sedol": "BR1YGR8",
+      "company": "name:fadu"
+    },
+    {
+      "name": "POET TECHNOLOGIES INC",
+      "ticker": "POET",
+      "asset_type": "Equity",
+      "weight": 0.0002,
+      "sedol": "BM8XD38",
+      "company": "cusip:73044W302"
+    },
+    {
+      "name": "ASROCK RACK INC",
+      "ticker": "7711 TT",
+      "asset_type": "Equity",
+      "weight": 0.0001,
+      "sedol": "BLB19D4",
+      "company": "name:asrock rack"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0001,
+      "company": null
+    },
+    {
+      "name": "ACCTON TECHNOLOGY CORP- RTS",
+      "ticker": "2697649D TT",
+      "asset_type": "Other",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "MITAC HOLDINGS CORP-RIGHTS",
+      "ticker": "2693777D TT",
+      "asset_type": "Other",
+      "weight": 0.0,
+      "company": null
     }
   ]
 }

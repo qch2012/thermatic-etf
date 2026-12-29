@@ -1,7 +1,7 @@
 {
   "ticker": "IBOT",
-  "as_of": "2026-12-23",
-  "fetched_at": "2026-12-26T02:38:34.301015+00:00",
+  "as_of": "2026-12-24",
+  "fetched_at": "2026-12-29T00:57:26.213344+00:00",
   "stale": false,
   "source": "https://www.vaneck.com/us/en/etf/equity/ibot/holdings/download/xlsx/",
   "holdings": [
@@ -9,35 +9,35 @@
       "name": "Nvidia Corp",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0517,
+      "weight": 0.0518,
       "company": "cusip:67066G104"
     },
     {
       "name": "Asml Holding Nv",
       "ticker": "ASML",
       "asset_type": "Equity",
-      "weight": 0.0509,
+      "weight": 0.0499,
       "company": "cusip:N07059202"
-    },
-    {
-      "name": "Emerson Electric Co",
-      "ticker": "EMR",
-      "asset_type": "Equity",
-      "weight": 0.0497,
-      "company": "cusip:291011104"
     },
     {
       "name": "Keyence Corp",
       "ticker": "6861 JP",
       "asset_type": "Equity",
-      "weight": 0.0493,
+      "weight": 0.0497,
       "company": "cusip:J32491102"
+    },
+    {
+      "name": "Emerson Electric Co",
+      "ticker": "EMR",
+      "asset_type": "Equity",
+      "weight": 0.0494,
+      "company": "cusip:291011104"
     },
     {
       "name": "Abb Ltd",
       "ticker": "ABBN SW",
       "asset_type": "Equity",
-      "weight": 0.049,
+      "weight": 0.0488,
       "company": "cusip:000375204"
     },
     {
@@ -51,14 +51,14 @@
       "name": "Fanuc Corp",
       "ticker": "6954 JP",
       "asset_type": "Equity",
-      "weight": 0.0331,
+      "weight": 0.0335,
       "company": "cusip:J13440102"
     },
     {
       "name": "Autodesk Inc",
       "ticker": "ADSK",
       "asset_type": "Equity",
-      "weight": 0.0319,
+      "weight": 0.0322,
       "company": "cusip:052769106"
     },
     {
@@ -72,22 +72,29 @@
       "name": "Teledyne Technologies Inc",
       "ticker": "TDY",
       "asset_type": "Equity",
-      "weight": 0.0219,
+      "weight": 0.0217,
       "company": "cusip:879360105"
     },
     {
       "name": "Lincoln Electric Holdings Inc",
       "ticker": "LECO",
       "asset_type": "Equity",
-      "weight": 0.02,
+      "weight": 0.0201,
       "company": "cusip:533900106"
     },
     {
       "name": "Daifuku Co Ltd",
       "ticker": "6383 JP",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.019,
       "company": "cusip:J08988107"
+    },
+    {
+      "name": "Yaskawa Electric Corp",
+      "ticker": "6506 JP",
+      "asset_type": "Equity",
+      "weight": 0.0185,
+      "company": "cusip:J9690T102"
     },
     {
       "name": "Dassault Systemes Se",
@@ -95,13 +102,6 @@
       "asset_type": "Equity",
       "weight": 0.0185,
       "company": "cusip:F24571451"
-    },
-    {
-      "name": "Yaskawa Electric Corp",
-      "ticker": "6506 JP",
-      "asset_type": "Equity",
-      "weight": 0.0182,
-      "company": "cusip:J9690T102"
     },
     {
       "name": "Imi Plc",
@@ -114,56 +114,56 @@
       "name": "Hexagon Ab",
       "ticker": "HEXAB SS",
       "asset_type": "Equity",
-      "weight": 0.0174,
+      "weight": 0.0175,
       "company": "cusip:W4R431112"
     },
     {
       "name": "Konecranes Oyj",
       "ticker": "KCR FH",
       "asset_type": "Equity",
-      "weight": 0.0173,
+      "weight": 0.0174,
       "company": "name:konecranes"
+    },
+    {
+      "name": "Ubtech Robotics Corp Ltd",
+      "ticker": "9880 HK",
+      "asset_type": "Equity",
+      "weight": 0.0173,
+      "company": "cusip:Y901ER107"
     },
     {
       "name": "Yokogawa Electric Corp",
       "ticker": "6841 JP",
       "asset_type": "Equity",
-      "weight": 0.0164,
+      "weight": 0.0163,
       "company": "cusip:J97272124"
     },
     {
       "name": "Andritz Ag",
       "ticker": "ANDR AV",
       "asset_type": "Equity",
-      "weight": 0.0162,
+      "weight": 0.0163,
       "company": "name:andritz"
-    },
-    {
-      "name": "Ubtech Robotics Corp Ltd",
-      "ticker": "9880 HK",
-      "asset_type": "Equity",
-      "weight": 0.0162,
-      "company": "cusip:Y901ER107"
     },
     {
       "name": "Novanta Inc",
       "ticker": "NOVT",
       "asset_type": "Equity",
-      "weight": 0.016,
+      "weight": 0.0161,
       "company": "cusip:67000B104"
     },
     {
       "name": "Amada Co Ltd",
       "ticker": "6113 JP",
       "asset_type": "Equity",
-      "weight": 0.0157,
+      "weight": 0.0155,
       "company": "name:amada"
     },
     {
       "name": "Omron Corp",
       "ticker": "6645 JP",
       "asset_type": "Equity",
-      "weight": 0.0154,
+      "weight": 0.0155,
       "company": "cusip:J61374120"
     },
     {
@@ -174,6 +174,13 @@
       "company": "name:renishaw"
     },
     {
+      "name": "Azbil Corp",
+      "ticker": "6845 JP",
+      "asset_type": "Equity",
+      "weight": 0.0149,
+      "company": "cusip:J0370G106"
+    },
+    {
       "name": "Texas Instruments Inc",
       "ticker": "TXN",
       "asset_type": "Equity",
@@ -181,17 +188,10 @@
       "company": "cusip:882508104"
     },
     {
-      "name": "Azbil Corp",
-      "ticker": "6845 JP",
-      "asset_type": "Equity",
-      "weight": 0.0148,
-      "company": "cusip:J0370G106"
-    },
-    {
       "name": "Autostore Holdings Ltd",
       "ticker": "AUTO NO",
       "asset_type": "Equity",
-      "weight": 0.0145,
+      "weight": 0.0147,
       "company": "cusip:G0670A109"
     },
     {
@@ -209,25 +209,18 @@
       "company": "name:dmg mori"
     },
     {
+      "name": "Makino Milling Machine Co Ltd",
+      "ticker": "6135 JP",
+      "asset_type": "Equity",
+      "weight": 0.0133,
+      "company": "name:makino milling machine"
+    },
+    {
       "name": "Ats Corp",
       "ticker": "ATS",
       "asset_type": "Equity",
       "weight": 0.0133,
       "company": "cusip:00217Y104"
-    },
-    {
-      "name": "Applied Materials Inc",
-      "ticker": "AMAT",
-      "asset_type": "Equity",
-      "weight": 0.0133,
-      "company": "cusip:038222105"
-    },
-    {
-      "name": "Makino Milling Machine Co Ltd",
-      "ticker": "6135 JP",
-      "asset_type": "Equity",
-      "weight": 0.0132,
-      "company": "name:makino milling machine"
     },
     {
       "name": "Ptc Inc",
@@ -237,10 +230,17 @@
       "company": "cusip:69370C100"
     },
     {
+      "name": "Applied Materials Inc",
+      "ticker": "AMAT",
+      "asset_type": "Equity",
+      "weight": 0.013,
+      "company": "cusip:038222105"
+    },
+    {
       "name": "Krones Ag",
       "ticker": "KRN GR",
       "asset_type": "Equity",
-      "weight": 0.0129,
+      "weight": 0.013,
       "company": "name:krones"
     },
     {
@@ -251,11 +251,18 @@
       "company": "name:kardex holding"
     },
     {
-      "name": "Lam Research Corp",
-      "ticker": "LRCX",
+      "name": "Duerr Ag",
+      "ticker": "DUE GR",
+      "asset_type": "Equity",
+      "weight": 0.0127,
+      "company": "name:duerr"
+    },
+    {
+      "name": "Symbotic Inc",
+      "ticker": "SYM",
       "asset_type": "Equity",
       "weight": 0.0126,
-      "company": "cusip:512807306"
+      "company": "cusip:87151X101"
     },
     {
       "name": "Kadant Inc",
@@ -265,39 +272,25 @@
       "company": "cusip:48282T104"
     },
     {
-      "name": "Duerr Ag",
-      "ticker": "DUE GR",
-      "asset_type": "Equity",
-      "weight": 0.0126,
-      "company": "name:duerr"
-    },
-    {
-      "name": "Symbotic Inc",
-      "ticker": "SYM",
-      "asset_type": "Equity",
-      "weight": 0.0125,
-      "company": "cusip:87151X101"
-    },
-    {
       "name": "Interroll Holding Ag",
       "ticker": "INRN SW",
       "asset_type": "Equity",
-      "weight": 0.0124,
+      "weight": 0.0125,
       "company": "name:interroll holding"
+    },
+    {
+      "name": "Lam Research Corp",
+      "ticker": "LRCX",
+      "asset_type": "Equity",
+      "weight": 0.0124,
+      "company": "cusip:512807306"
     },
     {
       "name": "Analog Devices Inc",
       "ticker": "ADI",
       "asset_type": "Equity",
-      "weight": 0.0112,
+      "weight": 0.011,
       "company": "cusip:032654105"
-    },
-    {
-      "name": "Kla Corp",
-      "ticker": "KLAC",
-      "asset_type": "Equity",
-      "weight": 0.0106,
-      "company": "cusip:482480100"
     },
     {
       "name": "Intuitive Surgical Inc",
@@ -307,10 +300,17 @@
       "company": "cusip:46120E602"
     },
     {
+      "name": "Kla Corp",
+      "ticker": "KLAC",
+      "asset_type": "Equity",
+      "weight": 0.0104,
+      "company": "cusip:482480100"
+    },
+    {
       "name": "Tokyo Electron Ltd",
       "ticker": "8035 JP",
       "asset_type": "Equity",
-      "weight": 0.009,
+      "weight": 0.0088,
       "company": "name:tokyo electron@japan"
     },
     {
@@ -324,7 +324,7 @@
       "name": "Advantest Corp",
       "ticker": "6857 JP",
       "asset_type": "Equity",
-      "weight": 0.008,
+      "weight": 0.0078,
       "company": "name:advantest@japan"
     },
     {
@@ -342,13 +342,6 @@
       "company": "cusip:518415104"
     },
     {
-      "name": "Stmicroelectronics Nv",
-      "ticker": "STM",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "company": "cusip:861012102"
-    },
-    {
       "name": "Microchip Technology Inc",
       "ticker": "MCHP",
       "asset_type": "Equity",
@@ -356,59 +349,66 @@
       "company": "cusip:595017104"
     },
     {
-      "name": "Disco Corp",
-      "ticker": "6146 JP",
+      "name": "Stmicroelectronics Nv",
+      "ticker": "STM",
       "asset_type": "Equity",
-      "weight": 0.0055,
-      "company": "name:disco"
+      "weight": 0.0059,
+      "company": "cusip:861012102"
     },
     {
       "name": "Asm International Nv",
       "ticker": "ASM NA",
       "asset_type": "Equity",
-      "weight": 0.0055,
+      "weight": 0.0054,
       "company": "cusip:N07045201"
     },
     {
-      "name": "Teradyne Inc",
-      "ticker": "TER",
+      "name": "Disco Corp",
+      "ticker": "6146 JP",
       "asset_type": "Equity",
-      "weight": 0.0055,
-      "company": "cusip:880770102"
+      "weight": 0.0054,
+      "company": "name:disco"
     },
     {
       "name": "On Semiconductor Corp",
       "ticker": "ON",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0053,
       "company": "cusip:682189105"
+    },
+    {
+      "name": "Teradyne Inc",
+      "ticker": "TER",
+      "asset_type": "Equity",
+      "weight": 0.0053,
+      "company": "cusip:880770102"
     },
     {
       "name": "Lasertec Corp",
       "ticker": "6920 JP",
       "asset_type": "Equity",
-      "weight": 0.0051,
+      "weight": 0.005,
       "company": "name:lasertec@japan"
     },
     {
       "name": "Renesas Electronics Corp",
       "ticker": "6723 JP",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0049,
       "company": "cusip:J4881V107"
     },
     {
       "name": "Onto Innovation Inc",
       "ticker": "ONTO",
       "asset_type": "Equity",
-      "weight": 0.0043,
+      "weight": 0.0042,
       "company": "cusip:683344105"
     },
     {
       "name": "Nova Ltd",
       "ticker": "NVMI",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.0041,
       "company": "cusip:M7516K103"
     },
     {
@@ -429,7 +429,7 @@
       "name": "Ambarella Inc",
       "ticker": "AMBA",
       "asset_type": "Equity",
-      "weight": 0.0036,
+      "weight": 0.0035,
       "company": "cusip:G037AX101"
     },
     {
@@ -450,21 +450,21 @@
       "name": "Basler Ag",
       "ticker": "BSL GR",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0029,
       "company": "name:basler"
     },
     {
       "name": "Shandong Extreme Vision Technology Co L",
       "ticker": "6636 HK",
       "asset_type": "Equity",
-      "weight": 0.0026,
+      "weight": 0.0024,
       "company": "name:shandong extreme vision technology"
     },
     {
       "name": "USD CASH",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.0027,
+      "weight": 0.0026,
       "company": null
     },
     {
