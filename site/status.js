@@ -49,21 +49,6 @@ function fearGreed(data) {
   };
 }
 
-// Crisis context (SPEC 6.11, pipeline/gauge.py): are stocks, Treasuries and gold all down over 3 months, and did the trend fund DBMF
-// rise? Amber when all three are down, else grey; never green or red, as it is not a signal. Null when the run has none.
-function crisisHedge(data) {
-  const h = data.crisis_hedge;
-  if (!h) return null;
-  const percent = v => { const n = Math.round(v * 100); return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}%`; };
-  const { SPY, IEF, GLD, DBMF } = h.returns, down = [SPY, IEF, GLD].filter(v => v < 0).length;
-  return {
-    text: `Stocks, bonds, gold: ${h.all_down ? 'all' : `${down} of 3`} down · DBMF ${percent(DBMF)}`,
-    title: `3 months: stocks (SPY) ${percent(SPY)}, Treasuries (IEF) ${percent(IEF)}, gold (GLD) ${percent(GLD)}, trend fund (DBMF) ${percent(DBMF)}. `
-      + `DBMF can gain when all three fall. It did in the slow fall of 2022, but lost in fast shocks like April 2025. Context, not a signal. As of ${h.as_of}.`,
-    className: `fear-greed ${h.all_down ? 'hedge-all-down' : 'fg-quiet'}`,
-  };
-}
-
 function mount(parent, tag, text, role) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -90,8 +75,6 @@ async function showStatus() {
         bar.style.setProperty('--fill', `${(gauge.fill * 100).toFixed(1)}%`);
       }
     }
-    const hedge = crisisHedge(data);
-    if (hedge) Object.assign(document.querySelector('#crisis-hedge'), { textContent: hedge.text, className: hedge.className }).dataset.tip = hedge.title;
     if (banner) mount(root, 'p', banner, 'alert').className = 'banner';
     top.textContent = line;
     top.dataset.tip = title;
@@ -100,5 +83,5 @@ async function showStatus() {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { describe, tradingDaysSince, fearGreed, crisisHedge };
+if (typeof module !== 'undefined') module.exports = { describe, tradingDaysSince, fearGreed };
 else showStatus();

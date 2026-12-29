@@ -257,8 +257,6 @@ class PipelineTests(unittest.TestCase):
             # SPEC 6.10: the gauge is published with the run, as of the last common price date.
             self.assertEqual((result["fear_greed"]["as_of"], set(result["fear_greed"]["parts"])),
                              ("2026-01-02", {"Momentum", "Volatility", "Safe haven", "Junk bonds"}))  # too few stub funds for Breadth, Strength
-            # SPEC 6.11: stub prices only rise, so nothing is down.
-            self.assertEqual((result["crisis_hedge"]["as_of"], result["crisis_hedge"]["all_down"]), ("2026-01-02", False))
             self.assertEqual(set(json.loads((path / "versus.json").read_text())["gaps"]["Semiconductors"]), {"1m", "3m", "6m", "ytd", "1y"})
             prices = json.loads((path / "prices/AAA.json").read_text())
             self.assertEqual(set(prices), {"ticker", "dates", "adjusted_close"})
@@ -274,19 +272,6 @@ class PipelineTests(unittest.TestCase):
                 if f["status"] == "Eligible":
                     q = f["percentiles"]
                     self.assertEqual(f["score"], 100 * (w["size"] * q["size"] + w["cost"] * q["cost"] + w["performance"] * q["performance"]))
-
-    def test_a_failed_crisis_fund_never_blocks_publishing(self):
-        original = Stub.history
-
-        def history(source, ticker):
-            if ticker == "DBMF":
-                raise RuntimeError("offline")
-            return original(source, ticker)
-
-        with tempfile.TemporaryDirectory() as tmp, patch.object(Stub, "history", history):
-            result = run({"data_source": "stub"}, Path(tmp) / "screen.json", Path(tmp) / "cache", DIRECTORY)
-        self.assertIsNone(result["crisis_hedge"])
-        self.assertIsNotNone(result["fear_greed"])
 
     def test_last_good_data_at_ninety_percent(self):
         directory = "Symbol|Security Name|ETF|Test Issue\n" + "".join(
