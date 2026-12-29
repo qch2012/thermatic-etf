@@ -16,6 +16,8 @@ import yaml
 from .__main__ import ROOT, trend, write_json
 from .holdings import normalize
 from .sources import create
+from .sources.directory import URL, parse
+from .sources.http import Session
 
 FUNDS_PER_THEME, POOL, SHOWN = 5, 50, 10
 CHART_POOL = 30  # charted per eligible fund outside the top 5 (those: POOL, priced anyway); shared top 10s rarely go deeper
@@ -25,6 +27,10 @@ MIN_PRICED = 0.5  # fewer stocks priced than this means Yahoo is failing: keep y
 BREAK = 5  # a price 5x higher or lower the next day is a data error (unadjusted share consolidation, pence/pounds switch), not a return
 GENERIC_WORDS = {"group", "holding", "holdings", "technologies", "technology", "international", "intl", "energy", "systems",
                  "industries", "global", "china", "american", "resources", "and", "of"}
+MIN_CHART_VOLUME = 20e6  # USD a day: an ETF outside the screen gets a chart from here up
+# Leveraged and inverse funds reset daily, so a long-term chart misleads. "Ultra Short" and "Short Term" bond funds are neither.
+LEVERAGED = re.compile(r"\b\d+(\.\d+)?x\b|\bultra(?![- ]short\b|short (fixed|bond|income|duration))|leverag|inverse|\bbull\b|\bbear\b"
+                       r"|(?<!ultra[- ])\bshort\b(?![- ]*(term|duration|maturity|dur|treasury|bond|income|muni|tax|govern|corporate|high|inter))", re.I)
 MAX_STALE_DAYS = 10  # a stock with no close this recent is suspended or delisted
 
 # Exchange code at the end of an issuer's ticker -> Yahoo suffixes to try. Issuers mix Bloomberg codes ("SS" = Stockholm) with
@@ -252,6 +258,13 @@ def price_etfs(names, prices):
             logging.warning("%s: %s", ticker, error)
 
 
+def liquid_etfs(listed, volumes, keep):
+    """SPEC 6.9: the US-listed ETFs that get a chart without being screened, ticker -> name. `listed`: the Nasdaq directory;
+    `volumes`: ticker -> USD a day; `keep`: charted whatever they trade."""
+    return {f["ticker"]: f["name"] for f in listed
+            if f["ticker"] in keep or volumes.get(f["ticker"], 0) >= MIN_CHART_VOLUME and not LEVERAGED.search(f["name"])}
+
+
 def build(funds, rows_of, source, overrides, prices=None):
     """funds: screen.json funds. rows_of: ticker -> holdings rows. Returns beating.json without its timestamp, plus `charts` (chart_files)
     and `companies` (those looked up)."""
@@ -324,7 +337,8 @@ def main():
         path = args.data / "holdings" / f"{f['ticker']}.json"
         rows_of[f["ticker"]] = f.get("partial_holdings") or (json.loads(path.read_text())["holdings"] if path.exists() else [])
     overrides = yaml.safe_load((ROOT / "config/stock_symbols.yaml").read_text())["symbols"] or []
-    source = create(yaml.safe_load((ROOT / "config/settings.yaml").read_text())["data_source"])
+    settings = yaml.safe_load((ROOT / "config/settings.yaml").read_text())
+    source = create(settings["data_source"])
     output = args.output or args.data / "beating.json"
     names = {o["name"]: o["yahoo"] for o in overrides}
     prices = Prices(source, names, output.parent / "candles")
@@ -348,6 +362,11 @@ def main():
     etfs["SPY"] = "S&P 500 (SPY)"  # the Charts tab's Momentum Score compares with it
     if screen.get("benchmark"):
         etfs[screen["benchmark"]] = screen["benchmark"]
+    try:
+        listed = parse(Session().get(URL))
+        etfs = {**liquid_etfs(listed, source.dollar_volumes([f["ticker"] for f in listed]), settings.get("chart_etfs") or []), **etfs}
+    except Exception as error:  # the site's own ETFs still get their charts
+        logging.warning("liquid ETFs skipped: %s", error)
     price_etfs({t: n for t, n in etfs.items() if not args.funds or t in args.funds}, prices)
     write_json(prices.folder / "index.json", {"generated_at": datetime.now(timezone.utc).isoformat(), "stocks": prices.charts}, compact=True)
     kept = {c["symbol"] for c in prices.charts} | {"index"}

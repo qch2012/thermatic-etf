@@ -103,6 +103,16 @@ class Yahoo:
                 "prices": [{"date": d, "adjusted_close": c} for t, d, c in zip(stamps, days, closes)
                            if t >= recent and isinstance(c, (int, float)) and math.isfinite(c) and c > 0]}
 
+    def dollar_volumes(self, symbols):
+        """Average USD traded a day over 3 months (shares x latest price), by symbol. For US listings; 200 per request."""
+        self.sign_in()
+        out = {}
+        for i in range(0, len(symbols), 200):
+            query = urlencode({"symbols": ",".join(symbols[i:i + 200]), "fields": "averageDailyVolume3Month,regularMarketPrice", "crumb": self.crumb})
+            for q in json.loads(self.session.get(f"https://query1.finance.yahoo.com/v7/finance/quote?{query}"))["quoteResponse"]["result"]:
+                out[q["symbol"]] = (q.get("averageDailyVolume3Month") or 0) * (q.get("regularMarketPrice") or 0)
+        return out
+
     def sign_in(self):
         if self.crumb is None:
             try:

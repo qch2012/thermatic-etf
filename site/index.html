@@ -128,7 +128,7 @@
         </form>
       </dialog>
     </section>
-    <script src="stocks.js?v=2026-12-24e" defer></script>
+    <script src="stocks.js?v=2026-12-29a" defer></script>
     <script src="pine.js?v=2026-12-24e" defer></script>
     <script src="indicators.js?v=2026-12-24b" defer></script>
     <script src="vendor/volume-divergence.js?v=2026-12-24b" defer></script>
@@ -175,6 +175,7 @@
           <dt>Company box</dt><dd>In the EPS (profit per share) bars, the dark line is what analysts expected, because a stock often moves on beating or missing that rather than on the profit itself. The dashed bar is the estimate for the next report. An estimated date is marked, because companies often confirm it late.</dd>
           <dt>TradingView scripts</dt><dd>Paste one through the Indicators menu. It runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>
           <dt>ETFs holding it</dt><dd>The 3 eligible funds with the largest weight in the stock, so you can see at a glance which theme funds own the most of it. Show all adds the rest, with each fund's own direction as bar colour.</dd>
+          <dt>Other ETFs</dt><dd>Besides the screened funds, the search finds US-listed ETFs that trade at least $20M a day, because those are the widely used ones. Leveraged and inverse ETFs are left out: they reset every day, so a long-term chart misleads. KMLM and CTA trade less but are included, to compare trend-following funds with DBMF. None of these are screened or scored.</dd>
           <dt>No chart</dt><dd>Yahoo's company name must match the fund's, because a ticker alone can belong to another company. Without a match there is no chart rather than a wrong one. After a 5x jump in a day, only later candles are shown, because such a jump is usually a data error.</dd>
       </dl>
       <p class="note">For reading only: none of this changes scores or ranks. Charts drawn with <a href="vendor/lightweight-charts-LICENSE.txt">TradingView Lightweight Charts™</a>, scripts run with <a href="vendor/resin-LICENSE.txt">Resin</a>. Three indicators are adapted from published scripts, credited in <a href="vendor/volume-divergence.js">Volume Divergence</a> (cyatophilum), <a href="vendor/support-resistance.js">Support / resistance zones</a> (BigBeluga) and <a href="vendor/market-memory-average.js">Market Memory Average</a> (Zeiierman); the last two are for non-commercial use only. Not affiliated with TradingView.</p>

@@ -213,12 +213,12 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 
 ## Candle files (SPEC 6.9)
 
-Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, plus SPY for the Momentum Score, written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
+Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, plus SPY for the Momentum Score and the most liquid other US-listed ETFs (SPEC 6.9), written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
 
 `{"symbol": string, "name": string, "currency": string, "candles": [[date, open, high, low, close, volume], ...]}`
 
 - Oldest first, up to 5 years, each date once, 6 significant digits, in `currency` (Yahoo's code; `GBp` is pence), adjusted for splits and dividends. `name` is the issuer's.
-- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "currency", "date", "last", "change", "etf"}]}`. `last`: the close on `date`; `change`: from the close before, as a fraction, `null` with one candle. `etf`: `true` for the site's own ETFs, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
+- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "currency", "date", "last", "change", "etf"}]}`. `last`: the close on `date`; `change`: from the close before, as a fraction, `null` with one candle. `etf`: `true` for ETFs, the site's own and the others, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
 
 Path: `site/data/info/<Yahoo symbol>.json`, written by `python -m pipeline.info` (last step of `stocks.yml`), kept in the same release as `info.tar.gz`. May be missing. Display only.
 
