@@ -1,6 +1,6 @@
 // Top-bar links act as tabs: one section at a time, Momentum by default. The URL hash keeps the tab on reload and Back.
 // "#charts/NVDA" is the Charts tab showing NVDA (charts.js).
-const TABS = ['trend', 'charts', 'help'];
+const TABS = ['trend', 'charts', 'perf', 'help'];
 
 function showTab() {
   const name = location.hash.slice(1).split('/')[0], current = TABS.includes(name) ? name : 'trend';

@@ -49,24 +49,24 @@ function barSpans(values) {
   return values.map(v => v == null ? null : { bottom: (Math.min(0, v) - low) / size * 100, height: Math.abs(v) / size * 100 });
 }
 
+// Each loads once; a failure can be retried.
+const once = load => { let saved = null; return () => saved ??= load().catch(error => { saved = null; throw error; }); };
+const getJson = async url => {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+};
+const loadLibrary = once(() => new Promise((resolve, reject) => {  // 200 KB, so only when a chart is opened
+  document.head.append(Object.assign(document.createElement('script'), { src: CHART_LIBRARY, onload: resolve, onerror: () => reject(new Error('chart library failed to load')) }));
+}));
+
 if (typeof module !== 'undefined') module.exports = { weekly, heikinAshi, resolveStock, sortWatch, barSpans };
 
 if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const $ = id => document.getElementById(`charts-${id}`);
   const RANGES = [...CHART_PERIODS.map(([key, label]) => [key, label]), ['5y', '5Y']];
   const state = { range: '1y', key: null, file: null, chart: null, layer: null, dates: [], at: null, quotes: new Map(), folded: matchMedia('(max-width: 40rem)').matches };  // layer: the drawings; at: the candle under the cursor
-
-  // Each loads once; a failure can be retried.
-  const once = load => { let saved = null; return () => saved ??= load().catch(error => { saved = null; throw error; }); };
-  const getJson = async url => {
-    const response = await fetch(url, { cache: 'no-cache' });
-    if (response.status === 404) return null;
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  };
-  const loadLibrary = once(() => new Promise((resolve, reject) => {  // 200 KB, so only when a chart is opened
-    document.head.append(Object.assign(document.createElement('script'), { src: CHART_LIBRARY, onload: resolve, onerror: () => reject(new Error('chart library failed to load')) }));
-  }));
 
   // Kept in this browser only. Private windows may refuse storage; then changes last until the page closes.
   const saved = (key, valid, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return valid(value) ? value : fallback; } catch { return fallback; } };
