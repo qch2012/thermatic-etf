@@ -47,3 +47,12 @@ test('ETF search: by ticker or name, screened funds, sector funds and the benchm
   assert.deepEqual(['smh', 'utilities', 'qqq'].map(q => searchStocks(index, q)[0].company), ['SMH', 'XLU', 'QQQ']);
   assert.ok(searchStocks(index, 'smh')[0].etf);
 });
+
+test('ETF search: other charted ETFs come after the site\'s own, once each; charted stocks are not ETFs', () => {
+  const screen = { funds: [{ ticker: 'SMH', name: 'VanEck Semiconductor ETF' }], reference: [], benchmark: 'QQQ' };
+  const charts = [{ symbol: 'DBMF', name: 'iMGP DBi Managed Futures Strategy ETF', company: null, etf: true }, { symbol: 'SMH', name: 'SMH', company: null, etf: true }, { symbol: 'NVDA', name: 'Nvidia', company: 'nvidia' }];
+  const index = etfIndex(screen, charts);
+  assert.deepEqual(index.map(e => e.company), ['SMH', 'QQQ', 'DBMF']);
+  assert.equal(searchStocks(index, 'managed futures')[0].ticker, 'DBMF');
+  assert.equal(etfIndex(screen).length, 2);  // no charts yet
+});

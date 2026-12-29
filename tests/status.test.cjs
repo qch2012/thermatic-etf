@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { describe, tradingDaysSince, fearGreed } = require('../site/status.js');
+const { describe, tradingDaysSince, fearGreed, crisisHedge } = require('../site/status.js');
 
 const data = (over = {}) => ({
   data_as_of: '2026-10-16', generated_at: '2026-10-16T22:48:31+00:00', funds: new Array(364).fill({}),
@@ -90,4 +90,18 @@ test('Fear & Greed chip: depth in σ on a 1.5σ–6σ bar, and ●● when VIX i
   assert.match(both.title, /●● = VIX also above VIX3M/);
   assert.equal(fearGreed(data({ fear_greed: { ...g, sigma: -9 } })).fill, 1);    // past 6σ: a full bar
   assert.equal(fearGreed(data({ fear_greed: { ...g, sigma: -1.2 } })).fill, 0);  // the cap can leave it under 1.5σ
+});
+
+test('Crisis context chip: amber only when stocks, bonds and gold are all down; null for older files', () => {
+  const h = { as_of: '2026-12-29', returns: { SPY: -0.035, IEF: 0.026, GLD: -0.152, DBMF: -0.009 }, all_down: false };
+  const some = crisisHedge(data({ crisis_hedge: h }));
+  assert.equal(some.text, 'Stocks, bonds, gold: 2 of 3 down · DBMF −1%');
+  assert.equal(some.className, 'fear-greed fg-quiet');
+  assert.match(some.title, /gold \(GLD\) −15%.*Context, not a signal\. As of 2026-12-29/);
+  const all = crisisHedge(data({ crisis_hedge: { ...h, returns: { SPY: -0.1, IEF: -0.02, GLD: -0.001, DBMF: 0.051 }, all_down: true } }));
+  assert.equal(all.text, 'Stocks, bonds, gold: all down · DBMF +5%');
+  assert.equal(all.className, 'fear-greed hedge-all-down');
+  assert.match(all.title, /gold \(GLD\) 0%/);  // no "−0%"
+  assert.equal(crisisHedge(data()), null);
+  assert.equal(crisisHedge(data({ crisis_hedge: null })), null);
 });

@@ -20,6 +20,7 @@ Fractions are fractions (0.0035 = 0.35%), money is USD.
 | `missing_issuer_links` | array of string | Tickers with no entry in `config/issuer_links.json`. |
 | `benchmark` | string or `null` | Ticker from `config/settings.yaml` `benchmark` (QQQ) whose price file `prices/<TICKER>.json` was written this run, for the momentum chart (SPEC 6.8). `null` if unset or its fetch failed. Never classified, gated or scored. Optional: older files lack it. |
 | `fear_greed` | object or `null` | Our own Fear & Greed gauge (SPEC 6.10, `pipeline/gauge.py`): `{as_of, score, label, week_ago, parts: {Momentum, Volatility, "Safe haven", "Junk bonds", Breadth, Strength}}`, each 0–100; Breadth and Strength are left out when too few funds have the history. `label` is one of Extreme fear, Fear, Neutral, Greed, Extreme greed. `sigma`: the signals' average standard deviations from their two-year average, without the 0–100 cap (negative = fearful). `backwardation`: VIX closed above VIX3M that day (`null` without a VIX3M close). Both optional: older files lack them. `null` when its prices fail. Optional: older files lack it. Display only. |
+| `crisis_hedge` | object or `null` | Crisis context (SPEC 6.11, `pipeline/gauge.py`): `{as_of, returns: {SPY, IEF, GLD, DBMF}, all_down}`. `returns`: 3-month (91-day) price returns as fractions, on the last date all four have; `all_down`: SPY, IEF and GLD all under 0. `null` when a price fetch fails. Optional: older files lack it. Display only. |
 | `benchmark_trend` | `{1m, 3m, 6m, 1y}` or `null` | The benchmark's `trend` (as on Fund), for the defensive-sectors comparison (SPEC 6.8). `null` when `benchmark` is. Optional: older files lack it. |
 | `reference` | array of `{ticker, label, trend}` | Defensive sector funds from `config/settings.yaml` `reference`, for the momentum board only (SPEC 6.8). `trend` as on Fund. Each also gets a price file `prices/<TICKER>.json` (last 3 years) for the comparison chart. Never classified, gated or scored; a fund whose fetch fails is left out. Each also gets `holdings/<TICKER>.json` (matched apart from the funds'), an entry in `beating.json`, and, under its ticker instead of a theme name, `track.json` `now` and `stock-prices/<TICKER>.json`; never in `stocks.json` or `track.json` `months`. Optional: older files lack it. |
 
@@ -213,12 +214,12 @@ From the live Yahoo run on 2026-10-17 (abridged top level):
 
 ## Candle files (SPEC 6.9)
 
-Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, plus SPY for the Momentum Score, written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
+Path: `site/data/candles/<Yahoo symbol>.json`, compact, one per stock an eligible or defensive sector fund holds and per ETF on the site, plus SPY for the Momentum Score and the most liquid other US-listed ETFs (SPEC 6.9), written by `python -m pipeline.beating` (`stocks.yml`). Not in git: kept in the `candles` release and added by `pages.yml`. Display only.
 
 `{"symbol": string, "name": string, "currency": string, "candles": [[date, open, high, low, close, volume], ...]}`
 
 - Oldest first, up to 5 years, each date once, 6 significant digits, in `currency` (Yahoo's code; `GBp` is pence), adjusted for splits and dividends. `name` is the issuer's.
-- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "currency", "date", "last", "change", "etf"}]}`. `last`: the close on `date`; `change`: from the close before, as a fraction, `null` with one candle. `etf`: `true` for the site's own ETFs, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
+- `index.json`: `{"generated_at": string, "stocks": [{"company", "symbol", "name", "currency", "date", "last", "change", "etf"}]}`. `last`: the close on `date`; `change`: from the close before, as a fraction, `null` with one candle. `etf`: `true` for ETFs, the site's own and the others, whose `company` is `null`; left out for stocks. `company` is the holdings files' company key; two companies can share a symbol. Stocks without a price are left out.
 
 Path: `site/data/info/<Yahoo symbol>.json`, written by `python -m pipeline.info` (last step of `stocks.yml`), kept in the same release as `info.tar.gz`. May be missing. Display only.
 

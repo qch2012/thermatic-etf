@@ -31,6 +31,10 @@
       "label": {"enum": ["Extreme fear", "Fear", "Neutral", "Greed", "Extreme greed"]},
       "sigma": {"type": "number"}, "backwardation": {"type": ["boolean", "null"]},
       "parts": {"type": "object", "required": ["Momentum", "Volatility", "Safe haven", "Junk bonds"]}}},
+    "crisis_hedge": {"type": ["object", "null"], "required": ["as_of", "returns", "all_down"], "properties": {
+      "as_of": {"$ref": "#/$defs/date"}, "all_down": {"type": "boolean"},
+      "returns": {"type": "object", "required": ["SPY", "IEF", "GLD", "DBMF"], "properties": {
+        "SPY": {"type": "number"}, "IEF": {"type": "number"}, "GLD": {"type": "number"}, "DBMF": {"type": "number"}}}}},
     "reference": {"type": "array", "items": {"type": "object", "required": ["ticker", "label", "trend"],
       "properties": {"ticker": {"type": "string"}, "label": {"type": "string"},
         "trend": {"type": "object", "required": ["1m", "3m", "6m", "1y"],

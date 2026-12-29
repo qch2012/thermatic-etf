@@ -70,11 +70,13 @@ const loadChartIndex = fresh => chartIndex = (!fresh && chartIndex) || fetch('da
   return r.ok ? r.json() : null;
 }).catch(error => { chartIndex = null; throw error; });
 
-// The site's own ETFs as search entries, like stockIndex()'s, with the ticker as key.
-function etfIndex(screen) {
+// ETFs as search entries, like stockIndex()'s, with the ticker as key: the site's own first, then the other charted ones.
+function etfIndex(screen, charts = []) {
   const entry = (ticker, name) => ({ company: ticker, names: [name], tickers: [ticker], funds: [], etf: true });
-  return [...screen.funds.map(f => entry(f.ticker, f.name)), ...(screen.reference ?? []).map(r => entry(r.ticker, `${r.label} sector fund`)),
+  const own = [...screen.funds.map(f => entry(f.ticker, f.name)), ...(screen.reference ?? []).map(r => entry(r.ticker, `${r.label} sector fund`)),
     ...(screen.benchmark ? [entry(screen.benchmark, `${screen.benchmark}, the benchmark`)] : [])];
+  const known = new Set(own.map(e => e.company));
+  return [...own, ...charts.filter(c => c.etf && !known.has(c.symbol)).map(c => entry(c.symbol, c.name))];
 }
 
 // {stocks: stockIndex() with Yahoo's symbols added, etfs: etfIndex(), funds: ticker -> any screened fund, missing}. Loaded once; again after a failed file.
@@ -104,7 +106,7 @@ function loadHoldingsIndex() {
     for (const c of charts?.stocks ?? []) {
       if (c.company && !known.has(c.symbol)) { known.add(c.symbol); stocks.push({ company: c.company, names: [c.name], tickers: [c.symbol], funds: [] }); }
     }
-    return { stocks, etfs: etfIndex(screen), funds: new Map(screen.funds.map(f => [f.ticker, f])), missing: eligible.length - full.length - partial.length };
+    return { stocks, etfs: etfIndex(screen, charts?.stocks), funds: new Map(screen.funds.map(f => [f.ticker, f])), missing: eligible.length - full.length - partial.length };
   })().catch(error => { holdingsIndex = null; throw error; });
 }
 

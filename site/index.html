@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-24o">
+  <link rel="stylesheet" href="style.css?v=2026-12-29a">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-24b" defer></script>
-  <script src="status.js?v=2026-12-24b" defer></script>
+  <script src="status.js?v=2026-12-29a" defer></script>
   <script src="tabs.js?v=2026-12-24b" defer></script>
 </head>
 <body>
@@ -17,6 +17,7 @@
       <a class="brand" href="#top">Thematic ETF screen</a>
       <span id="data-line" class="data-line"></span>
       <span id="fear-greed"></span>
+      <span id="crisis-hedge"></span>
       <nav aria-label="Page sections">
         <a href="#trend">Momentum</a>
         <a href="#charts">Charts</a>
@@ -124,7 +125,7 @@
         </form>
       </dialog>
     </section>
-    <script src="stocks.js?v=2026-12-24e" defer></script>
+    <script src="stocks.js?v=2026-12-29a" defer></script>
     <script src="pine.js?v=2026-12-24e" defer></script>
     <script src="indicators.js?v=2026-12-24b" defer></script>
     <script src="vendor/volume-divergence.js?v=2026-12-24b" defer></script>
@@ -158,6 +159,7 @@
           <dt>Only all time frames</dt><dd>A tick box that filters Leading 10 to the steadiest stocks: ahead of their fund in all five periods, then in four. The chart opens with only the all-five ones, so you can compare just those. With a fund clicked, or a defensive sector, they are measured against that fund; otherwise against the theme's top 5 funds, each against the one named in its row. Dots count before the gap, so one huge month can't outrank a steady lead. The period buttons then only change the chart. Untick it for the normal Leading 10.</dd>
           <dt>Track record</dt><dd>On the first run of each month we save the 6-month Leading 10 (the only one we tested) and the top 10 by weight of the same 5 funds, and never edit them, so hindsight can't flatter the result. Returns are for equal amounts of each stock, in USD with dividends, before trading costs. They start at the next trading day's close, because the picks use that day's close and nobody could still buy at it. Typical fund = median of the 5. A few good months prove little: give it about a year.</dd>
           <dt>Fear &amp; Greed</dt><dd>Our own gauge, not CNN's, 0 to 100 in the top bar. It is grey ("No signal") until Extreme fear, then red, because that was the one reading followed by better returns. There it shows depth in σ instead of a score: how many typical moves from normal, because the score stops at 0 while a crash keeps going; past lows came near the 4σ tick on the bar. ●● = VIX is also above the 3-month VIX, a sign of deeper panic, which was followed by larger gains.</dd>
+          <dt>Stocks, bonds, gold</dt><dd>In the top bar: how many of SPY (stocks), IEF (Treasuries) and GLD (gold) fell over 3 months, because these three usually protect each other and there is little left to hide in when all fall. It then turns amber. DBMF is next to them because it copies trend-following hedge funds, which can also bet on falling prices: from 2022 to 2026 it was up on nearly all days when the three were down, but that was only 5 separate spells. It needs time to turn, so it lost in fast shocks like April 2025. Context, not a signal to buy or sell.</dd>
           <dt>Defensive sectors</dt><dd>For comparison: if they rise while themes fall, investors may be playing it safe. Click one for its stocks, so you can see whether the whole sector moves or just a few names.</dd>
         </dl>
       <h3>Charts</h3>
@@ -171,6 +173,7 @@
           <dt>Company box</dt><dd>In the EPS (profit per share) bars, the dark line is what analysts expected, because a stock often moves on beating or missing that rather than on the profit itself. The dashed bar is the estimate for the next report. An estimated date is marked, because companies often confirm it late.</dd>
           <dt>TradingView scripts</dt><dd>Paste one through the Indicators menu. It runs TradingView (Pine v5 or v6) scripts with Resin, an independent open-source engine, because TradingView's own can't be used outside its site. So check a new script against TradingView before relying on it. Tables and a script's own candles are not drawn. Scripts run and stay in this browser, and one that takes over 10 seconds is stopped so it can't freeze the page.</dd>
           <dt>ETFs holding it</dt><dd>The 3 eligible funds with the largest weight in the stock, so you can see at a glance which theme funds own the most of it. Show all adds the rest, with each fund's own direction as bar colour.</dd>
+          <dt>Other ETFs</dt><dd>Besides the screened funds, the search finds US-listed ETFs that trade at least $20M a day, because those are the widely used ones. Leveraged and inverse ETFs are left out: they reset every day, so a long-term chart misleads. KMLM and CTA trade less but are included, to compare trend-following funds with DBMF. None of these are screened or scored.</dd>
           <dt>No chart</dt><dd>Yahoo's company name must match the fund's, because a ticker alone can belong to another company. Without a match there is no chart rather than a wrong one. After a 5x jump in a day, only later candles are shown, because such a jump is usually a data error.</dd>
       </dl>
       <p class="note">For reading only: none of this changes scores or ranks. Charts drawn with <a href="vendor/lightweight-charts-LICENSE.txt">TradingView Lightweight Charts™</a>, scripts run with <a href="vendor/resin-LICENSE.txt">Resin</a>. Three indicators are adapted from published scripts, credited in <a href="vendor/volume-divergence.js">Volume Divergence</a> (cyatophilum), <a href="vendor/support-resistance.js">Support / resistance zones</a> (BigBeluga) and <a href="vendor/market-memory-average.js">Market Memory Average</a> (Zeiierman); the last two are for non-commercial use only. Not affiliated with TradingView.</p>

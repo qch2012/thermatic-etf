@@ -9,7 +9,9 @@ of CNN's index with the parts we can build; it is not CNN's number.
 Two extras for the top bar's Extreme fear chip, display only: `sigma`, the signals' average σ without the 0–100 cap, so a
 crash keeps reading deeper than the cap allows; and `backwardation`, VIX above VIX3M (the 3-month VIX), a second sign of panic.
 """
+from bisect import bisect_right
 from collections import deque
+from datetime import date, timedelta
 from statistics import fmean, pstdev
 
 MARKET = ("SPY", "^VIX", "TLT", "HYG", "LQD")
@@ -18,6 +20,7 @@ YEAR = 252  # trading days in the 52-week window for highs and lows
 WINDOW = 504  # two years: the history each signal is compared with
 SPREAD = 3  # σ from the average that reads as 0 or 100
 MIN_FUNDS = 20  # a breadth or strength day needs this many funds with enough history
+HEDGE = ("SPY", "IEF", "GLD", "DBMF")  # SPEC 6.11: stocks, Treasuries, gold, and the trend fund shown beside them
 BANDS = [(25, "Extreme fear"), (45, "Fear"), (56, "Neutral"), (76, "Greed"), (101, "Extreme greed")]
 
 
@@ -100,3 +103,15 @@ def gauge(closes, funds):
             "parts": {name: round(_place(v, last)) for name, v in series.items()},
             "sigma": round(fmean(_sigma(v, last) for v in series.values()), 2),
             "backwardation": closes["^VIX"][day] > vix3m if vix3m else None}
+
+
+def crisis_hedge(closes):
+    """SPEC 6.11, context only: {as_of, returns: {ticker: 3-month return}, all_down} on the last date all of HEDGE have; None when
+    they share under 3 months. `all_down`: stocks, Treasuries and gold all fell. `closes`: {ticker: {date: adjusted close}}."""
+    dates = sorted(set.intersection(*(set(closes[t]) for t in HEDGE)))
+    # 91 days earlier, or the last close before it: the site's 3M return
+    start = bisect_right(dates, (date.fromisoformat(dates[-1]) - timedelta(days=91)).isoformat()) - 1 if dates else -1
+    if start < 0:
+        return None
+    returns = {t: round(closes[t][dates[-1]] / closes[t][dates[start]] - 1, 6) for t in HEDGE}
+    return {"as_of": dates[-1], "returns": returns, "all_down": all(returns[t] < 0 for t in HEDGE[:3])}

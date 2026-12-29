@@ -4,7 +4,7 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from pipeline.beating import CHART_POOL, POOL, Prices, build, pool, price_etfs, price_rest, reference_funds, same_company, steady, yahoo_symbols
+from pipeline.beating import CHART_POOL, POOL, Prices, build, liquid_etfs, pool, price_etfs, price_rest, reference_funds, same_company, steady, yahoo_symbols
 
 DAYS = [(date(2025, 6, 1) + timedelta(days=i)).isoformat() for i in range(500)]
 
@@ -37,6 +37,17 @@ def row(name, ticker, weight=0.1):
 
 
 class BeatingTest(unittest.TestCase):
+    def test_liquid_etfs_skip_thin_leveraged_and_inverse_funds(self):
+        names = {"GLD": "SPDR Gold Shares", "THIN": "Thin ETF", "KMLM": "Mount Lucas ETF", "NEW": "No volume yet ETF",
+                 "TQQQ": "ProShares UltraPro QQQ", "TBT": "ProShares UltraShort 20+ Year Treasury", "SH": "ProShares Short S&P500", "SPXS": "Direxion Daily S&P 500 Bear 3X ETF",
+                 "AAPD": "Direxion Daily AAPL Bear 1X ETF", "SVXY": "ProShares Short VIX Short Term Futures ETF",
+                 "PULS": "PGIM Ultra Short Bond ETF", "JPST": "JPMorgan Ultra-Short Income ETF", "DUSB": "Dimensional Ultrashort Fixed Income ETF",
+                 "VGSH": "Vanguard Short-Term Treasury ETF", "SUB": "iShares Short-Term National Muni Bond ETF"}
+        volumes = {t: 20e6 for t in names} | {"THIN": 19.9e6, "KMLM": 11e6}
+        del volumes["NEW"]
+        listed = [{"ticker": t, "name": n} for t, n in names.items()]
+        self.assertEqual(set(liquid_etfs(listed, volumes, ["KMLM"])), {"GLD", "KMLM", "PULS", "JPST", "DUSB", "VGSH", "SUB"})
+
     def test_issuer_tickers_become_yahoo_symbols(self):
         for ticker, expected in {"AVGO": ["AVGO"], "GRMN UN": ["GRMN"], "MOG/A": ["MOG-A"], "MOG.A": ["MOG-A"], "700 HK": ["0700.HK"],
                                  "4704 JP": ["4704.T"], "285A": ["285A.T"], "BA/ LN": ["BA.L"], "603986 C1": ["603986.SS"], "-": [], "": []}.items():

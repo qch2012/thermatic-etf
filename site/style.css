@@ -82,6 +82,8 @@ input[type=checkbox] { accent-color: var(--color-accent); }
 .fg-quiet { color: var(--color-ink-2); box-shadow: inset 0 0 0 1px currentColor; font-weight: 550; }
 .fg-quiet .fg-bar { background: oklch(25% 0.02 255 / 0.12); }
 .fg-backwardation { background: oklch(40% 0.15 27); }  /* ●●: Extreme fear and VIX backwardation, a darker red */
+/* Crisis context chip: amber when stocks, Treasuries and gold are all down; grey (fg-quiet) otherwise. */
+.hedge-all-down { background: var(--color-warn); color: var(--color-ink); }
 /* Depth bar, 1.5σ to 6σ: white fill; ticks at 4σ (past lows came near here) and 5.8σ (COVID). */
 .fg-bar { display: inline-block; vertical-align: middle; width: 3.5rem; height: 0.45rem; margin-left: var(--space-2xs); border-radius: 2px;
   background: linear-gradient(90deg, #fff var(--fill), rgb(255 255 255 / 0.3) var(--fill)); position: relative; }

@@ -2,7 +2,7 @@ import math
 import unittest
 from datetime import date, timedelta
 
-from pipeline.gauge import gauge, _funds, _label
+from pipeline.gauge import crisis_hedge, gauge, _funds, _label
 
 DAYS = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(900)]
 
@@ -17,6 +17,30 @@ def market(spy, vix, tlt, hyg, lqd, vix3m=None):
 def etfs(f, n=25):
     """n screened funds that follow f, each scaled and wiggled a little differently."""
     return {f"F{k}": {d: f(i) * (1 + k / 100) + (i * k % 3) * 0.05 for i, d in enumerate(DAYS)} for k in range(n)}
+
+
+class CrisisHedgeTest(unittest.TestCase):
+    def closes(self, **slopes):
+        return {t: {d: 1000 + i * slopes.get(t, -1) for i, d in enumerate(DAYS[:200])} for t in ("SPY", "IEF", "GLD", "DBMF")}
+
+    def test_all_down_needs_stocks_treasuries_and_gold_but_not_dbmf(self):
+        result = crisis_hedge(self.closes(DBMF=1))
+        self.assertTrue(result["all_down"])
+        self.assertEqual(result["as_of"], DAYS[199])
+        self.assertAlmostEqual(result["returns"]["DBMF"], 1199 / 1108 - 1, places=6)  # 91 days earlier
+        self.assertAlmostEqual(result["returns"]["SPY"], 801 / 892 - 1, places=6)
+        self.assertFalse(crisis_hedge(self.closes(GLD=1))["all_down"])
+        self.assertFalse(crisis_hedge(self.closes(IEF=0))["all_down"])  # flat is not down
+
+    def test_uses_dates_all_four_share_and_none_when_too_short(self):
+        closes = self.closes()
+        del closes["GLD"][DAYS[199]]   # gold's last close is missing: everything ends a day earlier
+        del closes["IEF"][DAYS[107]]   # and starts from the last shared close before the 3 months
+        result = crisis_hedge(closes)
+        self.assertEqual(result["as_of"], DAYS[198])
+        self.assertAlmostEqual(result["returns"]["SPY"], 802 / 894 - 1, places=6)
+        self.assertIsNone(crisis_hedge({t: dict(list(c.items())[:91]) for t, c in self.closes().items()}))
+        self.assertIsNone(crisis_hedge({**self.closes(), "DBMF": {}}))
 
 
 class GaugeTest(unittest.TestCase):
