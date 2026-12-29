@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-29a">
+  <link rel="stylesheet" href="style.css?v=2026-12-29i">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
   <script src="app.js?v=2026-12-24b" defer></script>
   <script src="status.js?v=2026-12-29a" defer></script>
-  <script src="tabs.js?v=2026-12-24b" defer></script>
+  <script src="tabs.js?v=2026-12-29b" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -21,6 +21,7 @@
       <nav aria-label="Page sections">
         <a href="#trend">Momentum</a>
         <a href="#charts">Charts</a>
+        <a href="#perf">PerfChart</a>
         <a href="#help">Help</a>
       </nav>
     </div>
@@ -132,7 +133,69 @@
     <script src="vendor/support-resistance.js?v=2026-12-24b" defer></script>
     <script src="vendor/market-memory-average.js?v=2026-12-24a" defer></script>
     <script src="drawings.js?v=2026-12-24c" defer></script>
-    <script src="charts.js?v=2026-12-24r" defer></script>
+    <script src="charts.js?v=2026-12-29b" defer></script>
+
+    <!-- Performance (SPEC 6.10) -->
+    <section id="perf" class="panel" aria-label="PerfChart" hidden>
+      <div class="perf-bar-top">
+        <div class="perf-watchlist">
+          <label for="perf-group">Watchlist</label>
+          <select id="perf-group"></select>
+          <button id="perf-group-new" type="button" class="chart-link">New</button>
+          <button id="perf-group-edit" type="button" class="chart-link">Edit</button>
+          <button id="perf-group-delete" type="button" class="chart-link">Delete</button>
+        </div>
+        <form id="perf-form" class="controls">
+          <label for="perf-symbols">Symbols</label>
+          <input id="perf-symbols" type="text" placeholder="AAPL, MSFT, QQQ" autocomplete="off" spellcheck="false">
+          <button type="submit">Show</button>
+          <span id="perf-note" class="note" role="status"></span>
+        </form>
+        <span id="perf-since" class="note"></span>
+      </div>
+      <form id="perf-group-editor" class="perf-group-editor" hidden>
+        <label for="perf-group-name">Name</label>
+        <input id="perf-group-name" type="text" placeholder="e.g. AI & Chips" autocomplete="off" required>
+        <label for="perf-group-symbols">Symbols</label>
+        <input id="perf-group-symbols" type="text" placeholder="SMH, SOXX, NVDA" autocomplete="off" spellcheck="false" required>
+        <button type="submit">Save</button>
+        <button id="perf-group-cancel" type="button">Cancel</button>
+      </form>
+      <div id="perf-stage" hidden>
+        <ul id="perf-legend" class="legend"></ul>
+        <div class="perf-box">
+          <div id="perf-plot" role="img"></div>
+          <div id="perf-columns" hidden></div>
+        </div>
+        <div id="perf-controls">
+          <div class="perf-modes" role="group" aria-label="Chart display">
+            <button id="perf-price" type="button" aria-pressed="true" aria-label="Show price" title="Show price (line chart)">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><polyline points="1,11 4,7 7,9 10,4 14,8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="perf-histogram" type="button" aria-pressed="false" aria-label="Show histogram" title="Show histogram">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="9" width="2.5" height="5" fill="currentColor"/><rect x="5.5" y="4" width="2.5" height="10" fill="currentColor"/><rect x="9.5" y="11" width="2.5" height="3" fill="currentColor"/><rect x="13" y="6" width="2.5" height="8" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div id="perf-slider">
+            <div id="perf-bar" title="Drag to adjust timeframe · Right-click for presets · Double-click for custom days">
+              <div id="perf-window">
+                <button type="button" data-grip="start" aria-label="Start of the window (arrow keys move it)"></button>
+                <button type="button" data-grip="move" aria-label="Slide the window (arrow keys move it, right-click for timeframes, double-click for custom days)"></button>
+                <button type="button" data-grip="end" aria-label="End of the window (arrow keys move it)"></button>
+              </div>
+              <span id="perf-days" title="Double-click to set exact days"></span>
+            </div>
+            <div id="perf-dates" aria-hidden="true">
+              <span id="perf-date-min"></span>
+              <span id="perf-date-range"></span>
+              <span id="perf-date-max"></span>
+            </div>
+          </div>
+        </div>
+        <div id="perf-menu" class="perf-menu" role="menu" aria-label="Timeframe presets" hidden></div>
+      </div>
+    </section>
+    <script src="perf.js?v=2026-12-29j" defer></script>
 
     <script src="overlap.js?v=2026-12-21b" defer></script>
 
@@ -177,6 +240,12 @@
           <dt>No chart</dt><dd>Yahoo's company name must match the fund's, because a ticker alone can belong to another company. Without a match there is no chart rather than a wrong one. After a 5x jump in a day, only later candles are shown, because such a jump is usually a data error.</dd>
       </dl>
       <p class="note">For reading only: none of this changes scores or ranks. Charts drawn with <a href="vendor/lightweight-charts-LICENSE.txt">TradingView Lightweight Charts™</a>, scripts run with <a href="vendor/resin-LICENSE.txt">Resin</a>. Three indicators are adapted from published scripts, credited in <a href="vendor/volume-divergence.js">Volume Divergence</a> (cyatophilum), <a href="vendor/support-resistance.js">Support / resistance zones</a> (BigBeluga) and <a href="vendor/market-memory-average.js">Market Memory Average</a> (Zeiierman); the last two are for non-commercial use only. Not affiliated with TradingView.</p>
+      <h3>Performance</h3>
+      <dl class="steps">
+          <dt>Drag bar</dt><dd>Under the chart. Drag its ends to change the window, or its middle to slide it, so you can see how the ranking changes over different stretches. Histogram shows each symbol's change over the same window as a bar, because bars are easier to rank than crossing lines.</dd>
+          <dt>Symbols</dt><dd>Type up to 10, separated by commas. The address keeps the list, so you can bookmark a comparison.</dd>
+          <dt>Lines</dt><dd>Percent change since the left edge of the chart, so different prices can be compared. All start on the same day, the youngest symbol's first if needed, so none gets a longer stretch. Foreign stocks stay in their own currency, so the exchange rate isn't counted.</dd>
+      </dl>
       <h3>Method</h3>
       <dl class="steps">
         <dt>1. Collect</dt><dd>Every US-listed ETF whose name matches a theme. Leveraged, bond and crypto funds are out, as they don't compare.</dd>
