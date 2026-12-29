@@ -1,14 +1,14 @@
 {
   "ticker": "MSOS",
-  "as_of": "2026-12-24",
-  "fetched_at": "2026-12-29T00:57:43.253857+00:00",
+  "as_of": "2026-12-28",
+  "fetched_at": "2026-12-29T04:27:25.291134+00:00",
   "stale": false,
   "source": "https://advisorshares.com/wp-content/uploads/csv/holdings/AdvisorShares_MSOS_Holdings_File.csv",
   "holdings": [
     {
       "name": "TRULIEVE CANNABIS CORP",
       "ticker": "TRLV",
-      "weight": 0.4747,
+      "weight": 0.4712,
       "asset_type": "Equity",
       "cusip": "89790E106",
       "company": "cusip:89790E106"
@@ -16,7 +16,7 @@
     {
       "name": "CURALEAF HOLDINGS INC",
       "ticker": "CURA",
-      "weight": 0.2334,
+      "weight": 0.2236,
       "asset_type": "Equity",
       "cusip": "23126M300",
       "company": "cusip:23126M300"
@@ -24,21 +24,21 @@
     {
       "name": "GREEN THUMB INDUSTRIES SWAP",
       "ticker": "GTBIF",
-      "weight": 0.1692,
+      "weight": 0.1665,
       "asset_type": "Swap",
       "company": null
     },
     {
       "name": "VERANO HOLDINGS CORP SWAP",
       "ticker": "VRNO",
-      "weight": 0.0369,
+      "weight": 0.0367,
       "asset_type": "Swap",
       "company": null
     },
     {
       "name": "TERRASCEND CORP",
       "ticker": "TSNDF",
-      "weight": 0.0304,
+      "weight": 0.033,
       "asset_type": "Equity",
       "cusip": "88105E108",
       "company": "cusip:88105E108"
@@ -46,29 +46,29 @@
     {
       "name": "CRESCO LABS INC SWAP",
       "ticker": "CRLBF",
-      "weight": 0.0304,
+      "weight": 0.0312,
       "asset_type": "Swap",
       "company": null
     },
     {
       "name": "GLASS HOUSE BRANDS INC",
       "ticker": "GLAS",
-      "weight": 0.0217,
+      "weight": 0.0228,
       "asset_type": "Equity",
       "cusip": "377130406",
       "company": "cusip:377130406"
     },
     {
-      "name": "VIREO GROWTH INC COM SWAP",
-      "ticker": "VREOF",
-      "weight": 0.018,
+      "name": "JUSHI HOLDINGS INC SWAP",
+      "ticker": "JUSH",
+      "weight": 0.0185,
       "asset_type": "Swap",
       "company": null
     },
     {
-      "name": "JUSHI HOLDINGS INC SWAP",
-      "ticker": "JUSH",
-      "weight": 0.0178,
+      "name": "VIREO GROWTH INC COM SWAP",
+      "ticker": "VREOF",
+      "weight": 0.0184,
       "asset_type": "Swap",
       "company": null
     },
@@ -83,14 +83,14 @@
     {
       "name": "GROWN ROGUE INTERNATIONAL SWAP",
       "ticker": "GRUSF",
-      "weight": 0.0036,
+      "weight": 0.0034,
       "asset_type": "Swap",
       "company": null
     },
     {
       "name": "ASCEND WELLNESS HOLDINGS SWAP REC",
       "ticker": "AAWH",
-      "weight": 0.0025,
+      "weight": 0.0029,
       "asset_type": "Swap",
       "company": null
     },
@@ -104,14 +104,14 @@
     {
       "name": "MARIMED INC SWAP",
       "ticker": "MRMD",
-      "weight": 0.0006,
+      "weight": 0.0007,
       "asset_type": "Swap",
       "company": null
     },
     {
       "name": "LEEF BRANDS INC COM NEW",
       "ticker": "LEEEF",
-      "weight": 0.0003,
+      "weight": 0.0004,
       "asset_type": "Swap",
       "company": null
     },
@@ -131,16 +131,23 @@
       "company": null
     },
     {
+      "name": "BLACKROCK TREASURY TRUST INSTL 62",
+      "ticker": null,
+      "weight": 0.0018,
+      "asset_type": "Money Market",
+      "company": null
+    },
+    {
       "name": "Derivatives Collateral",
       "ticker": null,
-      "weight": 0.9322,
+      "weight": 0.9476,
       "asset_type": "Money Market",
       "company": null
     },
     {
       "name": "CASH",
       "ticker": null,
-      "weight": -0.9789,
+      "weight": -0.9854,
       "asset_type": "Cash",
       "company": null
     }
