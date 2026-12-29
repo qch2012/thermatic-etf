@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { weekly, heikinAshi, resolveStock, sortWatch, barSpans } = require('../site/charts.js');
 const { sma, ema, rsi, macd, atr, logChannel, momentumScore, INDICATORS } = require('../site/indicators.js');
-const { isDrawing, candleOf, dateOf, distance } = require('../site/drawings.js');
+const { isDrawing, candleOf, dateOf, distance, measureText, rangeText } = require('../site/drawings.js');
 
 test('weekly candles: Monday to Sunday, first open, last close, extremes, summed volume; a holiday week starts later', () => {
   assert.deepEqual(weekly([
@@ -108,6 +108,7 @@ test('drawings: dates and candle numbers convert both ways, past the last candle
   assert.equal(distance(5, 3, 0, 0, 10, 0), 3);
   assert.equal(distance(13, 4, 0, 0, 10, 0), 5);
   assert.ok(isDrawing({ kind: 'level', price: 5 }) && isDrawing({ kind: 'fib', t1: days[0], p1: 1, t2: days[1], p2: 2 }));
+  assert.ok(isDrawing({ kind: 'text', t1: days[0], p1: 1, text: 'a' }) && !isDrawing({ kind: 'text', t1: days[0], p1: 1 }));
   assert.ok(![null, { kind: 'level' }, { kind: 'trend', t1: 'x', p1: 1, t2: days[1], p2: 2 }, { kind: 'other' }].some(isDrawing));
 });
 
@@ -123,4 +124,16 @@ test('watchlist: biggest gain first, either way round, a stock without a price l
 test('earnings bars share a zero line, below it for a loss', () => {
   assert.deepEqual(barSpans([3, -1, null]), [{ bottom: 25, height: 75 }, { bottom: 0, height: 25 }, null]);
   assert.deepEqual(barSpans([0]), [{ bottom: 0, height: 0 }]);
+});
+
+test('a measurement reads from the first point to the second', () => {
+  const dates = ['2026-01-05', '2026-01-06', '2026-01-07'], format = p => p.toFixed(2);
+  assert.equal(measureText({ t1: dates[0], p1: 100, t2: dates[2], p2: 125 }, dates, false, format), '+25.00%  +25.00  2 candles');
+  assert.equal(measureText({ t1: dates[2], p1: 125, t2: dates[0], p2: 100 }, dates, false, format), '-20.00%  -25.00  2 candles');
+});
+
+test('a date and price range gives the move, the candles and the days', () => {
+  const dates = ['2026-01-02', '2026-01-05'];
+  assert.deepEqual(rangeText({ t1: dates[0], p1: 100, t2: dates[1], p2: 90 }, dates, false, p => p.toFixed(2)),
+    ['-10.00 (-10.00%)', '1 candles, 3 days: 2026-01-02 to 2026-01-05']);
 });

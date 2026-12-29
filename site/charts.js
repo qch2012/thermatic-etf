@@ -427,6 +427,9 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   const renderTools = () => {
     for (const b of $('tools').querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
     $('erase').disabled = !state.layer?.selected;
+    const note = state.layer?.selected?.kind === 'text' ? state.layer.selected : null;
+    $('color').disabled = !note;
+    if (note) $('color').value = note.color ?? DRAWING_COLOR;
     $('plot').classList.toggle('drawing', Boolean(tool));
     $('plot').classList.toggle('editing', Boolean(tool || state.layer?.selected));
     state.layer?.refresh?.();
@@ -442,6 +445,13 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
   };
   for (const b of $('tools').querySelectorAll('[data-tool]')) b.addEventListener('click', () => setTool(tool === b.dataset.tool ? null : b.dataset.tool));
   $('erase').addEventListener('click', erase);
+  $('color').addEventListener('input', () => {
+    const note = state.layer?.selected;
+    if (note?.kind !== 'text') return;
+    note.color = $('color').value;
+    saveDrawings();
+    state.layer.refresh();
+  });
   document.addEventListener('keydown', event => {
     if (!state.chart || $('main').hidden || $('main').closest('[hidden]') || event.target.closest?.('input, textarea, select, dialog')) return;
     if (event.key === 'Escape' && (tool || state.layer.selected)) setTool(null);
@@ -456,12 +466,47 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     layer.selected = item;
     renderTools();
   };
+  // A box to type a note in, where it will show. Enter or clicking elsewhere keeps it, Escape doesn't; emptied, the note is deleted.
+  const typeText = (item, x, y) => {
+    const { layer } = state, { items } = layer, input = Object.assign(document.createElement('input'), { value: item.text, maxLength: 200 });
+    input.setAttribute('aria-label', 'Note on the chart');
+    Object.assign(input.style, { position: 'absolute', left: `${x}px`, top: `${y - 12}px`, zIndex: 5, font: TEXT_FONT });
+    let cancelled = false;
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== 'Escape') return;
+      cancelled = event.key === 'Escape';
+      event.stopPropagation();
+      input.blur();
+    });
+    input.addEventListener('blur', () => {
+      input.remove();
+      if (cancelled) return;
+      const at = items.indexOf(item);
+      item.text = input.value.trim();
+      if (item.text && at < 0) items.push(item);
+      if (item.text) layer.selected = item;  // ready for a colour
+      if (!item.text && at >= 0) { items.splice(at, 1); layer.selected = null; }
+      saveDrawings();
+      renderTools();
+    });
+    $('plot').parentElement.append(input);
+    input.focus();
+  };
+  $('plot').addEventListener('dblclick', event => {
+    const [x, y] = place(event), item = state.layer?.hit(x, y)?.item;
+    if (item?.kind === 'text') typeText(item, state.layer.x(item.t1), state.layer.y(item.p1));
+  });
   $('plot').addEventListener('pointerdown', event => {
     if (event.button || !event.isPrimary || !state.chart) return;
     const { layer, chart } = state, [x, y] = place(event);
     if (x > chart.timeScale().width() || y > chart.panes()[0].getHeight()) return;  // the axes and the lower panels
     if (tool) {
       const { t, p } = layer.spot(x, y);
+      if (tool === 'text') {
+        event.preventDefault();  // or the click takes the focus from the box
+        setTool(null);
+        return typeText({ kind: 'text', t1: t, p1: p, text: '' }, x, y);
+      }
       if (layer.draft) Object.assign(layer.draft, { t2: t, p2: p });  // the second click
       else { layer.draft = tool === 'level' ? { kind: tool, price: p } : { kind: tool, t1: t, p1: p, t2: t, p2: p }; grip = { x, y }; }
     } else {
@@ -480,7 +525,10 @@ if (typeof document !== 'undefined' && document.getElementById('charts')) {
     if (layer.draft) Object.assign(layer.draft, tool === 'level' ? { price: p } : { t2: t, p2: p });
     else if (grip.item.kind === 'level') grip.item.price = p;
     else if (grip.part) Object.assign(grip.item, { [`t${grip.part}`]: t, [`p${grip.part}`]: p });
-    else {
+    else if (grip.item.kind === 'text') {
+      const moved = layer.spot(layer.x(grip.before.t1) + x - grip.x, layer.y(grip.before.p1) + y - grip.y);
+      Object.assign(grip.item, { t1: moved.t, p1: moved.p });
+    } else {
       const [x1, y1, x2, y2] = layer.ends(grip.before), a = layer.spot(x1 + x - grip.x, y1 + y - grip.y), b = layer.spot(x2 + x - grip.x, y2 + y - grip.y);
       Object.assign(grip.item, { t1: a.t, p1: a.p, t2: b.t, p2: b.p });
     }
