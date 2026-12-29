@@ -1,7 +1,7 @@
 {
   "ticker": "LIT",
   "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T04:27:23.385251+00:00",
+  "fetched_at": "2026-12-29T22:40:43.856114+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/lit_full-holdings_{date}.csv",
   "holdings": [
@@ -47,70 +47,6 @@
       "asset_type": "Cash",
       "weight": -0.0001,
       "company": null
-    },
-    {
-      "name": "AMG CRITICAL MATERIALS N.V.",
-      "ticker": "AMG NA",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "B1Z95S1",
-      "company": "name:amg critical materials"
-    },
-    {
-      "name": "LIONTOWN LTD",
-      "ticker": "LTR AU",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "B1J89V5",
-      "company": "name:liontown@australia"
-    },
-    {
-      "name": "CORE LITHIUM LTD",
-      "ticker": "CXO AU",
-      "asset_type": "Equity",
-      "weight": 0.0028,
-      "sedol": "B4XFS83",
-      "company": "name:core lithium"
-    },
-    {
-      "name": "LITHIUM ARGENTINA AG",
-      "ticker": "LAR CN",
-      "asset_type": "Equity",
-      "weight": 0.0025,
-      "sedol": "BS891B2",
-      "company": "cusip:H5012F103"
-    },
-    {
-      "name": "LITHIUM AMERICAS CORP",
-      "ticker": "LAC CN",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "BRBS357",
-      "company": "cusip:53681J103"
-    },
-    {
-      "name": "ELEVRA LITHIUM LTD",
-      "ticker": "ELV AU",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "BVBM1M0",
-      "company": "cusip:805700101"
-    },
-    {
-      "name": "ERAMET",
-      "ticker": "ERA FP",
-      "asset_type": "Equity",
-      "weight": 0.002,
-      "sedol": "4017017",
-      "company": "name:eramet"
-    },
-    {
-      "name": "VULCAN ENERGY RESOURCES LTD",
-      "ticker": "VUL AU",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "sedol": "BKYBH63",
-      "company": "name:vulcan energy resources"
     },
     {
       "name": "PMET RESOURCES INC",
@@ -359,6 +295,70 @@
       "weight": 0.0082,
       "sedol": "6578608",
       "company": "name:l"
+    },
+    {
+      "name": "AMG CRITICAL MATERIALS N.V.",
+      "ticker": "AMG NA",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "sedol": "B1Z95S1",
+      "company": "name:amg critical materials"
+    },
+    {
+      "name": "LIONTOWN LTD",
+      "ticker": "LTR AU",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "sedol": "B1J89V5",
+      "company": "name:liontown@australia"
+    },
+    {
+      "name": "CORE LITHIUM LTD",
+      "ticker": "CXO AU",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "B4XFS83",
+      "company": "name:core lithium"
+    },
+    {
+      "name": "LITHIUM ARGENTINA AG",
+      "ticker": "LAR CN",
+      "asset_type": "Equity",
+      "weight": 0.0025,
+      "sedol": "BS891B2",
+      "company": "cusip:H5012F103"
+    },
+    {
+      "name": "LITHIUM AMERICAS CORP",
+      "ticker": "LAC CN",
+      "asset_type": "Equity",
+      "weight": 0.0023,
+      "sedol": "BRBS357",
+      "company": "cusip:53681J103"
+    },
+    {
+      "name": "ELEVRA LITHIUM LTD",
+      "ticker": "ELV AU",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "BVBM1M0",
+      "company": "cusip:805700101"
+    },
+    {
+      "name": "ERAMET",
+      "ticker": "ERA FP",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "sedol": "4017017",
+      "company": "name:eramet"
+    },
+    {
+      "name": "VULCAN ENERGY RESOURCES LTD",
+      "ticker": "VUL AU",
+      "asset_type": "Equity",
+      "weight": 0.0019,
+      "sedol": "BKYBH63",
+      "company": "name:vulcan energy resources"
     }
   ]
 }

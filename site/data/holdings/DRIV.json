@@ -1,7 +1,7 @@
 {
   "ticker": "DRIV",
   "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T04:27:03.443825+00:00",
+  "fetched_at": "2026-12-29T22:40:23.508630+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/driv_full-holdings_{date}.csv",
   "holdings": [
@@ -18,22 +18,6 @@
       "asset_type": "Cash",
       "weight": -0.0,
       "company": null
-    },
-    {
-      "name": "SERES GROUP CO LTD-H",
-      "ticker": "9927 HK",
-      "asset_type": "Equity",
-      "weight": 0.0078,
-      "sedol": "BRDWN24",
-      "company": "name:seres group@china"
-    },
-    {
-      "name": "STELLANTIS NV",
-      "ticker": "STLAM IM",
-      "asset_type": "Equity",
-      "weight": 0.0078,
-      "sedol": "BMD8KX7",
-      "company": "cusip:N82405106"
     },
     {
       "name": "HYSTER-YALE INC",
@@ -617,6 +601,22 @@
       "weight": 0.0079,
       "sedol": "BNDWG50",
       "company": "cusip:Y72553103"
+    },
+    {
+      "name": "SERES GROUP CO LTD-H",
+      "ticker": "9927 HK",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "sedol": "BRDWN24",
+      "company": "name:seres group@china"
+    },
+    {
+      "name": "STELLANTIS NV",
+      "ticker": "STLAM IM",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "sedol": "BMD8KX7",
+      "company": "cusip:N82405106"
     }
   ]
 }

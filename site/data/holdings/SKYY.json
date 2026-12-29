@@ -1,7 +1,7 @@
 {
   "ticker": "SKYY",
-  "as_of": "2026-12-24",
-  "fetched_at": "2026-12-29T04:27:39.422438+00:00",
+  "as_of": "2026-12-28",
+  "fetched_at": "2026-12-29T22:40:59.111068+00:00",
   "stale": false,
   "source": "https://www.ftportfolios.com/retail/etf/EtfHoldings.aspx?Ticker=SKYY",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "Everpure, Inc. (Class A)",
       "ticker": "P",
       "asset_type": "Equity",
-      "weight": 0.0427,
+      "weight": 0.0421,
       "cusip": "74624M102",
       "company": "cusip:74624M102"
     },
@@ -17,7 +17,7 @@
       "name": "Arista Networks, Inc.",
       "ticker": "ANET",
       "asset_type": "Equity",
-      "weight": 0.0415,
+      "weight": 0.0418,
       "cusip": "040413205",
       "company": "cusip:040413205"
     },
@@ -25,15 +25,23 @@
       "name": "International Business Machines Corporation",
       "ticker": "IBM",
       "asset_type": "Equity",
-      "weight": 0.0374,
+      "weight": 0.0373,
       "cusip": "459200101",
       "company": "cusip:459200101"
+    },
+    {
+      "name": "Nutanix, Inc. (Class A)",
+      "ticker": "NTNX",
+      "asset_type": "Equity",
+      "weight": 0.0348,
+      "cusip": "67059N108",
+      "company": "cusip:67059N108"
     },
     {
       "name": "Oracle Corporation",
       "ticker": "ORCL",
       "asset_type": "Equity",
-      "weight": 0.035,
+      "weight": 0.0346,
       "cusip": "68389X105",
       "company": "cusip:68389X105"
     },
@@ -41,47 +49,39 @@
       "name": "DigitalOcean Holdings, Inc.",
       "ticker": "DOCN",
       "asset_type": "Equity",
-      "weight": 0.0347,
+      "weight": 0.0345,
       "cusip": "25402D102",
       "company": "cusip:25402D102"
-    },
-    {
-      "name": "Nutanix, Inc. (Class A)",
-      "ticker": "NTNX",
-      "asset_type": "Equity",
-      "weight": 0.0346,
-      "cusip": "67059N108",
-      "company": "cusip:67059N108"
     },
     {
       "name": "Amazon.com, Inc.",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0341,
+      "weight": 0.0344,
       "cusip": "023135106",
       "company": "cusip:023135106"
-    },
-    {
-      "name": "Alphabet Inc. (Class A)",
-      "ticker": "GOOGL",
-      "asset_type": "Equity",
-      "weight": 0.032,
-      "cusip": "02079K305",
-      "company": "cusip:02079K107"
     },
     {
       "name": "CoreWeave, Inc. (Class A)",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0319,
+      "weight": 0.0326,
       "cusip": "21873S108",
       "company": "cusip:21873S108"
+    },
+    {
+      "name": "Alphabet Inc. (Class A)",
+      "ticker": "GOOGL",
+      "asset_type": "Equity",
+      "weight": 0.0319,
+      "cusip": "02079K305",
+      "company": "cusip:02079K107"
     },
     {
       "name": "Microsoft Corporation",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.0308,
+      "weight": 0.0309,
       "cusip": "594918104",
       "company": "cusip:594918104"
     },
@@ -97,7 +97,7 @@
       "name": "Akamai Technologies, Inc.",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0271,
+      "weight": 0.027,
       "cusip": "00971T101",
       "company": "cusip:00971T101"
     },
@@ -105,7 +105,7 @@
       "name": "Lumen Technologies, Inc.",
       "ticker": "LUMN",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0261,
       "cusip": "550241103",
       "company": "cusip:550241103"
     },
@@ -121,7 +121,7 @@
       "name": "MongoDB, Inc.",
       "ticker": "MDB",
       "asset_type": "Equity",
-      "weight": 0.0231,
+      "weight": 0.0233,
       "cusip": "60937P106",
       "company": "cusip:60937P106"
     },
@@ -129,7 +129,7 @@
       "name": "Netskope, Inc. (Class A)",
       "ticker": "NTSK",
       "asset_type": "Equity",
-      "weight": 0.0225,
+      "weight": 0.0229,
       "cusip": "64119N608",
       "company": "cusip:64119N608"
     },
@@ -137,7 +137,7 @@
       "name": "SentinelOne, Inc. (Class A)",
       "ticker": "S",
       "asset_type": "Equity",
-      "weight": 0.0215,
+      "weight": 0.0218,
       "cusip": "81730H109",
       "company": "cusip:81730H109"
     },
@@ -145,31 +145,31 @@
       "name": "Shopify Inc. (Class A)",
       "ticker": "SHOP",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.0208,
       "cusip": "82509L107",
       "company": "cusip:82509L107"
-    },
-    {
-      "name": "Applovin Corp. (Class A)",
-      "ticker": "APP",
-      "asset_type": "Equity",
-      "weight": 0.0199,
-      "cusip": "03831W108",
-      "company": "cusip:03831W108"
     },
     {
       "name": "Rubrik, Inc. (Class A)",
       "ticker": "RBRK",
       "asset_type": "Equity",
-      "weight": 0.0197,
+      "weight": 0.02,
       "cusip": "781154109",
       "company": "cusip:781154109"
+    },
+    {
+      "name": "Applovin Corp. (Class A)",
+      "ticker": "APP",
+      "asset_type": "Equity",
+      "weight": 0.0198,
+      "cusip": "03831W108",
+      "company": "cusip:03831W108"
     },
     {
       "name": "NetApp, Inc.",
       "ticker": "NTAP",
       "asset_type": "Equity",
-      "weight": 0.0196,
+      "weight": 0.0193,
       "cusip": "64110D104",
       "company": "cusip:64110D104"
     },
@@ -177,7 +177,7 @@
       "name": "GitLab Inc. (Class A)",
       "ticker": "GTLB",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0186,
       "cusip": "37637K108",
       "company": "cusip:37637K108"
     },
@@ -185,7 +185,7 @@
       "name": "Hewlett Packard Enterprise Company",
       "ticker": "HPE",
       "asset_type": "Equity",
-      "weight": 0.0184,
+      "weight": 0.0181,
       "cusip": "42824C109",
       "company": "cusip:42824C109"
     },
@@ -193,7 +193,7 @@
       "name": "Dell Technologies Inc. (Class C)",
       "ticker": "DELL",
       "asset_type": "Equity",
-      "weight": 0.0181,
+      "weight": 0.0177,
       "cusip": "24703L202",
       "company": "cusip:24703L202"
     },
@@ -201,7 +201,7 @@
       "name": "RingCentral, Inc. (Class A)",
       "ticker": "RNG",
       "asset_type": "Equity",
-      "weight": 0.0165,
+      "weight": 0.0164,
       "cusip": "76680R206",
       "company": "cusip:76680R206"
     },
@@ -209,7 +209,7 @@
       "name": "Fastly, Inc. (Class A)",
       "ticker": "FSLY",
       "asset_type": "Equity",
-      "weight": 0.0159,
+      "weight": 0.016,
       "cusip": "31188V100",
       "company": "cusip:31188V100"
     },
@@ -217,7 +217,7 @@
       "name": "ServiceTitan, Inc. (Class A)",
       "ticker": "TTAN",
       "asset_type": "Equity",
-      "weight": 0.0153,
+      "weight": 0.0152,
       "cusip": "81764X103",
       "company": "cusip:81764X103"
     },
@@ -241,7 +241,7 @@
       "name": "Workiva Inc.",
       "ticker": "WK",
       "asset_type": "Equity",
-      "weight": 0.0146,
+      "weight": 0.0147,
       "cusip": "98139A105",
       "company": "cusip:98139A105"
     },
@@ -262,6 +262,14 @@
       "company": "cusip:81762P102"
     },
     {
+      "name": "Salesforce, Inc.",
+      "ticker": "CRM",
+      "asset_type": "Equity",
+      "weight": 0.0131,
+      "cusip": "79466L302",
+      "company": "cusip:79466L302"
+    },
+    {
       "name": "HubSpot, Inc.",
       "ticker": "HUBS",
       "asset_type": "Equity",
@@ -270,42 +278,34 @@
       "company": "cusip:443573100"
     },
     {
-      "name": "Salesforce, Inc.",
-      "ticker": "CRM",
-      "asset_type": "Equity",
-      "weight": 0.013,
-      "cusip": "79466L302",
-      "company": "cusip:79466L302"
-    },
-    {
       "name": "Appian Corporation",
       "ticker": "APPN",
       "asset_type": "Equity",
-      "weight": 0.0111,
+      "weight": 0.0112,
       "cusip": "03782L101",
       "company": "cusip:03782L101"
-    },
-    {
-      "name": "Five9, Inc.",
-      "ticker": "FIVN",
-      "asset_type": "Equity",
-      "weight": 0.0108,
-      "cusip": "338307101",
-      "company": "cusip:338307101"
     },
     {
       "name": "SAP SE (ADR)",
       "ticker": "SAP",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0107,
       "cusip": "803054204",
       "company": "cusip:803054204"
+    },
+    {
+      "name": "Five9, Inc.",
+      "ticker": "FIVN",
+      "asset_type": "Equity",
+      "weight": 0.0106,
+      "cusip": "338307101",
+      "company": "cusip:338307101"
     },
     {
       "name": "Wix.com Ltd.",
       "ticker": "WIX",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0095,
       "cusip": "M98068105",
       "company": "cusip:M98068105"
     },
@@ -329,9 +329,17 @@
       "name": "Qualys, Inc.",
       "ticker": "QLYS",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0062,
       "cusip": "74758T303",
       "company": "cusip:74758T303"
+    },
+    {
+      "name": "CrowdStrike Holdings, Inc. (Class A)",
+      "ticker": "CRWD",
+      "asset_type": "Equity",
+      "weight": 0.006,
+      "cusip": "22788C105",
+      "company": "cusip:22788C105"
     },
     {
       "name": "Zscaler, Inc.",
@@ -342,20 +350,12 @@
       "company": "cusip:98980G102"
     },
     {
-      "name": "CrowdStrike Holdings, Inc. (Class A)",
-      "ticker": "CRWD",
+      "name": "Veeva Systems Inc. (Class A)",
+      "ticker": "VEEV",
       "asset_type": "Equity",
-      "weight": 0.0059,
-      "cusip": "22788C105",
-      "company": "cusip:22788C105"
-    },
-    {
-      "name": "Box, Inc. (Class A)",
-      "ticker": "BOX",
-      "asset_type": "Equity",
-      "weight": 0.0056,
-      "cusip": "10316T104",
-      "company": "cusip:10316T104"
+      "weight": 0.0057,
+      "cusip": "922475108",
+      "company": "cusip:922475108"
     },
     {
       "name": "DocuSign, Inc.",
@@ -374,6 +374,22 @@
       "company": "cusip:461202103"
     },
     {
+      "name": "Paycom Software, Inc.",
+      "ticker": "PAYC",
+      "asset_type": "Equity",
+      "weight": 0.0056,
+      "cusip": "70432V102",
+      "company": "cusip:70432V102"
+    },
+    {
+      "name": "Snowflake Inc. (Class A)",
+      "ticker": "SNOW",
+      "asset_type": "Equity",
+      "weight": 0.0056,
+      "cusip": "833445109",
+      "company": "cusip:833445109"
+    },
+    {
       "name": "The Trade Desk, Inc. (Class A)",
       "ticker": "TTD",
       "asset_type": "Equity",
@@ -382,28 +398,28 @@
       "company": "cusip:88339J105"
     },
     {
-      "name": "Veeva Systems Inc. (Class A)",
-      "ticker": "VEEV",
-      "asset_type": "Equity",
-      "weight": 0.0056,
-      "cusip": "922475108",
-      "company": "cusip:922475108"
-    },
-    {
-      "name": "Paycom Software, Inc.",
-      "ticker": "PAYC",
+      "name": "Box, Inc. (Class A)",
+      "ticker": "BOX",
       "asset_type": "Equity",
       "weight": 0.0055,
-      "cusip": "70432V102",
-      "company": "cusip:70432V102"
+      "cusip": "10316T104",
+      "company": "cusip:10316T104"
     },
     {
-      "name": "Snowflake Inc. (Class A)",
-      "ticker": "SNOW",
+      "name": "Paylocity Holding Corporation",
+      "ticker": "PCTY",
       "asset_type": "Equity",
       "weight": 0.0055,
-      "cusip": "833445109",
-      "company": "cusip:833445109"
+      "cusip": "70438V106",
+      "company": "cusip:70438V106"
+    },
+    {
+      "name": "AppFolio, Inc. (Class A)",
+      "ticker": "APPF",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "cusip": "03783C100",
+      "company": "cusip:03783C100"
     },
     {
       "name": "Dropbox, Inc. (Class A)",
@@ -412,14 +428,6 @@
       "weight": 0.0054,
       "cusip": "26210C104",
       "company": "cusip:26210C104"
-    },
-    {
-      "name": "Paylocity Holding Corporation",
-      "ticker": "PCTY",
-      "asset_type": "Equity",
-      "weight": 0.0054,
-      "cusip": "70438V106",
-      "company": "cusip:70438V106"
     },
     {
       "name": "Toast, Inc. (Class A)",
@@ -438,18 +446,10 @@
       "company": "cusip:98980L101"
     },
     {
-      "name": "AppFolio, Inc. (Class A)",
-      "ticker": "APPF",
-      "asset_type": "Equity",
-      "weight": 0.0053,
-      "cusip": "03783C100",
-      "company": "cusip:03783C100"
-    },
-    {
       "name": "BlackLine, Inc.",
       "ticker": "BL",
       "asset_type": "Equity",
-      "weight": 0.0052,
+      "weight": 0.0051,
       "cusip": "09239B109",
       "company": "cusip:09239B109"
     },
@@ -457,7 +457,7 @@
       "name": "Workday, Inc. (Class A)",
       "ticker": "WDAY",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0051,
       "cusip": "98138H101",
       "company": "cusip:98138H101"
     },
@@ -465,7 +465,7 @@
       "name": "Elastic N.V.",
       "ticker": "ESTC",
       "asset_type": "Equity",
-      "weight": 0.0049,
+      "weight": 0.005,
       "cusip": "N14506104",
       "company": "cusip:N14506104"
     },
@@ -473,7 +473,7 @@
       "name": "Blackbaud, Inc.",
       "ticker": "BLKB",
       "asset_type": "Equity",
-      "weight": 0.0048,
+      "weight": 0.0049,
       "cusip": "09227Q100",
       "company": "cusip:09227Q100"
     },
@@ -497,7 +497,7 @@
       "name": "Figma, Inc. (Class A)",
       "ticker": "FIG",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0045,
       "cusip": "316841105",
       "company": "cusip:316841105"
     },

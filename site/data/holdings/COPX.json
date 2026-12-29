@@ -1,7 +1,7 @@
 {
   "ticker": "COPX",
   "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T04:27:01.086225+00:00",
+  "fetched_at": "2026-12-29T22:40:21.029042+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/copx_full-holdings_{date}.csv",
   "holdings": [
@@ -39,6 +39,22 @@
       "asset_type": "Cash",
       "weight": -0.0003,
       "company": null
+    },
+    {
+      "name": "NORTHERN DYNASTY MINERALS",
+      "ticker": "NDM CN",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "2637848",
+      "company": "name:northern dynasty minerals@canada"
+    },
+    {
+      "name": "VALIENTE RESOURCES INC",
+      "ticker": "VALX CN",
+      "asset_type": "Equity",
+      "weight": 0.0005,
+      "sedol": "BXM4CG0",
+      "company": "name:valiente resources"
     },
     {
       "name": "AL MASANE AL KOBRA MINING CO",
@@ -351,22 +367,6 @@
       "weight": 0.0089,
       "sedol": "BYZTVM8",
       "company": "name:atalaya mining copper@united kingdom"
-    },
-    {
-      "name": "NORTHERN DYNASTY MINERALS",
-      "ticker": "NDM CN",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "2637848",
-      "company": "name:northern dynasty minerals@canada"
-    },
-    {
-      "name": "VALIENTE RESOURCES INC",
-      "ticker": "VALX CN",
-      "asset_type": "Equity",
-      "weight": 0.0005,
-      "sedol": "BXM4CG0",
-      "company": "name:valiente resources"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "ticker": "ICOP",
-  "as_of": "2026-12-24",
-  "fetched_at": "2026-12-29T04:27:14.430242+00:00",
+  "as_of": "2026-12-28",
+  "fetched_at": "2026-12-29T22:40:34.595069+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/332280/ishares-copper-and-metals-mining-etf/latest-holdings.csv",
   "holdings": [
@@ -9,25 +9,25 @@
       "name": "GRUPO MEXICO B",
       "ticker": "GMEXICOB",
       "asset_type": "Equity",
-      "weight": 0.0848,
+      "weight": 0.0856,
       "location": "Mexico",
       "company": "name:grupo mexico@mexico"
-    },
-    {
-      "name": "BHP GROUP LTD",
-      "ticker": "BHP",
-      "asset_type": "Equity",
-      "weight": 0.0806,
-      "location": "Australia",
-      "company": "name:bhp group@australia"
     },
     {
       "name": "FREEPORT MCMORAN INC",
       "ticker": "FCX",
       "asset_type": "Equity",
-      "weight": 0.0803,
+      "weight": 0.0809,
       "location": "United States",
       "company": "cusip:35671D857"
+    },
+    {
+      "name": "BHP GROUP LTD",
+      "ticker": "BHP",
+      "asset_type": "Equity",
+      "weight": 0.0805,
+      "location": "Australia",
+      "company": "name:bhp group@australia"
     },
     {
       "name": "ANGLO AMERICAN PLC",
@@ -49,7 +49,7 @@
       "name": "NEWMONT",
       "ticker": "NEM",
       "asset_type": "Equity",
-      "weight": 0.0516,
+      "weight": 0.0513,
       "location": "United States",
       "company": "name:newmont@united states"
     },
@@ -81,7 +81,7 @@
       "name": "SOUTHERN COPPER CORP",
       "ticker": "SCCO",
       "asset_type": "Equity",
-      "weight": 0.0448,
+      "weight": 0.0449,
       "location": "Peru",
       "company": "name:southern copper@peru"
     },
@@ -105,17 +105,9 @@
       "name": "KGHM POLSKA MIEDZ SA",
       "ticker": "KGH",
       "asset_type": "Equity",
-      "weight": 0.032,
+      "weight": 0.0322,
       "location": "Poland",
       "company": "name:kghm polska miedz@poland"
-    },
-    {
-      "name": "RIO TINTO ADR REPTG ONE",
-      "ticker": "RIO",
-      "asset_type": "Equity",
-      "weight": 0.0302,
-      "location": "United Kingdom",
-      "company": "name:rio tinto"
     },
     {
       "name": "GLENCORE PLC",
@@ -124,6 +116,14 @@
       "weight": 0.0302,
       "location": "United Kingdom",
       "company": "name:glencore@united kingdom"
+    },
+    {
+      "name": "RIO TINTO ADR REPTG ONE",
+      "ticker": "RIO",
+      "asset_type": "Equity",
+      "weight": 0.0302,
+      "location": "United Kingdom",
+      "company": "name:rio tinto"
     },
     {
       "name": "SANDFIRE RESOURCES",
@@ -161,7 +161,7 @@
       "name": "MMG LTD",
       "ticker": "1208",
       "asset_type": "Equity",
-      "weight": 0.0135,
+      "weight": 0.013,
       "location": "China",
       "company": "name:mmg@china"
     },
@@ -169,7 +169,7 @@
       "name": "AURA MINERALS INC",
       "ticker": "AUGO",
       "asset_type": "Equity",
-      "weight": 0.0117,
+      "weight": 0.0116,
       "location": "Brazil",
       "company": "name:aura minerals@brazil"
     },
@@ -225,7 +225,7 @@
       "name": "CHINA NONFERROUS MINING CORPORATIO",
       "ticker": "1258",
       "asset_type": "Equity",
-      "weight": 0.0068,
+      "weight": 0.0067,
       "location": "China",
       "company": "name:china nonferrous mining corporatio@china"
     },
@@ -249,7 +249,7 @@
       "name": "NITTETSU MINING LTD",
       "ticker": "1515",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0039,
       "location": "Japan",
       "company": "name:nittetsu mining@japan"
     },
@@ -278,20 +278,20 @@
       "company": "name:amerigo resources@canada"
     },
     {
-      "name": "AL MASANE AL KOBRA MINING",
-      "ticker": "1322",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "location": "Saudi Arabia",
-      "company": "name:al masane al kobra mining@saudi arabia"
-    },
-    {
       "name": "AVINO SILVER AND GOLD MINES LTD",
       "ticker": "ASM",
       "asset_type": "Equity",
       "weight": 0.0027,
       "location": "Canada",
       "company": "name:avino silver and gold mines@canada"
+    },
+    {
+      "name": "AL MASANE AL KOBRA MINING",
+      "ticker": "1322",
+      "asset_type": "Equity",
+      "weight": 0.0027,
+      "location": "Saudi Arabia",
+      "company": "name:al masane al kobra mining@saudi arabia"
     },
     {
       "name": "ZIJIN MINING GROUP LTD A",
@@ -310,20 +310,20 @@
       "company": "name:western mining@china"
     },
     {
-      "name": "JIANGXI COPPER LTD A",
-      "ticker": "600362",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "location": "China",
-      "company": "name:jiangxi copper@china"
-    },
-    {
       "name": "OSISKO METALS INC",
       "ticker": "OM",
       "asset_type": "Equity",
       "weight": 0.0021,
       "location": "Canada",
       "company": "name:osisko metals@canada"
+    },
+    {
+      "name": "JIANGXI COPPER LTD A",
+      "ticker": "600362",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "location": "China",
+      "company": "name:jiangxi copper@china"
     },
     {
       "name": "SOLARIS RESOURCES",
@@ -345,7 +345,7 @@
       "name": "GRUVAKTIEBOLAGET VISCARIA CLASS B",
       "ticker": "VISC",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0015,
       "location": "Sweden",
       "company": "name:gruvaktiebolaget viscaria@sweden"
     },
@@ -382,6 +382,14 @@
       "company": "name:aic mines@australia"
     },
     {
+      "name": "ATLAS CONSOLIDATED MINING AND DEVE",
+      "ticker": "AT",
+      "asset_type": "Equity",
+      "weight": 0.0012,
+      "location": "Philippines",
+      "company": "name:atlas consolidated mining and deve@philippines"
+    },
+    {
       "name": "ATEX RESOURCES",
       "ticker": "ATX",
       "asset_type": "Equity",
@@ -390,28 +398,12 @@
       "company": "name:atex resources@canada"
     },
     {
-      "name": "BAIYIN NONFERROUS GROUP LTD A",
-      "ticker": "601212",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "location": "China",
-      "company": "name:baiyin nonferrous group@china"
-    },
-    {
       "name": "IMPERIAL METALS",
       "ticker": "III",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.0012,
       "location": "Canada",
       "company": "name:imperial metals@canada"
-    },
-    {
-      "name": "CHINA MOLYBDENUM A",
-      "ticker": "603993",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "location": "China",
-      "company": "name:china molybdenum@china"
     },
     {
       "name": "AERIS RESOURCES LTD",
@@ -422,12 +414,20 @@
       "company": "name:aeris resources@australia"
     },
     {
-      "name": "ATLAS CONSOLIDATED MINING AND DEVE",
-      "ticker": "AT",
+      "name": "CHINA MOLYBDENUM A",
+      "ticker": "603993",
       "asset_type": "Equity",
       "weight": 0.0011,
-      "location": "Philippines",
-      "company": "name:atlas consolidated mining and deve@philippines"
+      "location": "China",
+      "company": "name:china molybdenum@china"
+    },
+    {
+      "name": "BAIYIN NONFERROUS GROUP LTD A",
+      "ticker": "601212",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "location": "China",
+      "company": "name:baiyin nonferrous group@china"
     },
     {
       "name": "YUNNAN COPPER LTD A",
@@ -449,7 +449,7 @@
       "name": "JCHX MINING MANAGEMENT LTD A",
       "ticker": "603979",
       "asset_type": "Equity",
-      "weight": 0.0011,
+      "weight": 0.001,
       "location": "China",
       "company": "name:jchx mining management@china"
     },
@@ -465,7 +465,7 @@
       "name": "CHENGTUN MINING GROUP LTD A",
       "ticker": "600711",
       "asset_type": "Equity",
-      "weight": 0.0009,
+      "weight": 0.0008,
       "location": "China",
       "company": "name:chengtun mining group@china"
     },
@@ -627,14 +627,6 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Japan",
-      "company": null
-    },
-    {
-      "name": "ETD USD BALANCE WITH R93533",
-      "ticker": "ETD_USD",
-      "asset_type": "Cash",
-      "weight": 0.0,
-      "location": "United States",
       "company": null
     },
     {

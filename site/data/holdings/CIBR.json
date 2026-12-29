@@ -1,7 +1,7 @@
 {
   "ticker": "CIBR",
-  "as_of": "2026-12-24",
-  "fetched_at": "2026-12-29T04:26:58.914396+00:00",
+  "as_of": "2026-12-28",
+  "fetched_at": "2026-12-29T22:40:19.086586+00:00",
   "stale": false,
   "source": "https://www.ftportfolios.com/retail/etf/EtfHoldings.aspx?Ticker=CIBR",
   "holdings": [
@@ -9,9 +9,17 @@
       "name": "Cisco Systems, Inc.",
       "ticker": "CSCO",
       "asset_type": "Equity",
-      "weight": 0.0919,
+      "weight": 0.0912,
       "cusip": "17275R102",
       "company": "cusip:17275R102"
+    },
+    {
+      "name": "Broadcom Inc.",
+      "ticker": "AVGO",
+      "asset_type": "Equity",
+      "weight": 0.0844,
+      "cusip": "11135F101",
+      "company": "cusip:11135F101"
     },
     {
       "name": "Palo Alto Networks, Inc.",
@@ -22,18 +30,10 @@
       "company": "cusip:697435105"
     },
     {
-      "name": "Broadcom Inc.",
-      "ticker": "AVGO",
-      "asset_type": "Equity",
-      "weight": 0.0831,
-      "cusip": "11135F101",
-      "company": "cusip:11135F101"
-    },
-    {
       "name": "Cloudflare, Inc. (Class A)",
       "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.081,
+      "weight": 0.0804,
       "cusip": "18915M107",
       "company": "cusip:18915M107"
     },
@@ -49,7 +49,7 @@
       "name": "Fortinet, Inc.",
       "ticker": "FTNT",
       "asset_type": "Equity",
-      "weight": 0.0474,
+      "weight": 0.0476,
       "cusip": "34959E109",
       "company": "cusip:34959E109"
     },
@@ -65,7 +65,7 @@
       "name": "Okta, Inc.",
       "ticker": "OKTA",
       "asset_type": "Equity",
-      "weight": 0.0358,
+      "weight": 0.0359,
       "cusip": "679295105",
       "company": "cusip:679295105"
     },
@@ -81,7 +81,7 @@
       "name": "Rubrik, Inc. (Class A)",
       "ticker": "RBRK",
       "asset_type": "Equity",
-      "weight": 0.0291,
+      "weight": 0.0294,
       "cusip": "781154109",
       "company": "cusip:781154109"
     },
@@ -97,7 +97,7 @@
       "name": "NetApp, Inc.",
       "ticker": "NTAP",
       "asset_type": "Equity",
-      "weight": 0.0206,
+      "weight": 0.0201,
       "cusip": "64110D104",
       "company": "cusip:64110D104"
     },
@@ -105,7 +105,7 @@
       "name": "Thales S.A.",
       "ticker": "HO.FP",
       "asset_type": "Equity",
-      "weight": 0.0198,
+      "weight": 0.02,
       "cusip": "F9156M108",
       "company": "cusip:883219206"
     },
@@ -113,7 +113,7 @@
       "name": "Check Point Software Technologies Ltd.",
       "ticker": "CHKP",
       "asset_type": "Equity",
-      "weight": 0.0197,
+      "weight": 0.0198,
       "cusip": "M22465104",
       "company": "cusip:M22465104"
     },
@@ -121,7 +121,7 @@
       "name": "International Business Machines Corporation",
       "ticker": "IBM",
       "asset_type": "Equity",
-      "weight": 0.0196,
+      "weight": 0.0195,
       "cusip": "459200101",
       "company": "cusip:459200101"
     },
@@ -129,7 +129,7 @@
       "name": "Datadog, Inc. (Class A)",
       "ticker": "DDOG",
       "asset_type": "Equity",
-      "weight": 0.0195,
+      "weight": 0.0193,
       "cusip": "23804L103",
       "company": "cusip:23804L103"
     },
@@ -137,7 +137,7 @@
       "name": "Gen Digital Inc.",
       "ticker": "GEN",
       "asset_type": "Equity",
-      "weight": 0.0194,
+      "weight": 0.0193,
       "cusip": "668771108",
       "company": "cusip:668771108"
     },
@@ -145,7 +145,7 @@
       "name": "Akamai Technologies, Inc.",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0183,
       "cusip": "00971T101",
       "company": "cusip:00971T101"
     },
@@ -153,7 +153,7 @@
       "name": "Leidos Holdings, Inc.",
       "ticker": "LDOS",
       "asset_type": "Equity",
-      "weight": 0.0181,
+      "weight": 0.0179,
       "cusip": "525327102",
       "company": "cusip:525327102"
     },
@@ -161,7 +161,7 @@
       "name": "Dynatrace, Inc.",
       "ticker": "DT",
       "asset_type": "Equity",
-      "weight": 0.0176,
+      "weight": 0.0177,
       "cusip": "268150109",
       "company": "cusip:268150109"
     },
@@ -169,7 +169,7 @@
       "name": "JFrog Ltd.",
       "ticker": "FROG",
       "asset_type": "Equity",
-      "weight": 0.017,
+      "weight": 0.0168,
       "cusip": "M6191J100",
       "company": "cusip:M6191J100"
     },
@@ -177,31 +177,31 @@
       "name": "Alphabet Inc. (Class A)",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.0168,
+      "weight": 0.0166,
       "cusip": "02079K305",
       "company": "cusip:02079K107"
-    },
-    {
-      "name": "Microsoft Corporation",
-      "ticker": "MSFT",
-      "asset_type": "Equity",
-      "weight": 0.0162,
-      "cusip": "594918104",
-      "company": "cusip:594918104"
     },
     {
       "name": "Accenture plc",
       "ticker": "ACN",
       "asset_type": "Equity",
-      "weight": 0.016,
+      "weight": 0.0162,
       "cusip": "G1151C101",
       "company": "cusip:G1151C101"
+    },
+    {
+      "name": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "asset_type": "Equity",
+      "weight": 0.0161,
+      "cusip": "594918104",
+      "company": "cusip:594918104"
     },
     {
       "name": "Infosys Limited (ADR)",
       "ticker": "INFY",
       "asset_type": "Equity",
-      "weight": 0.0156,
+      "weight": 0.0155,
       "cusip": "456788108",
       "company": "cusip:456788108"
     },
@@ -209,7 +209,7 @@
       "name": "SentinelOne, Inc. (Class A)",
       "ticker": "S",
       "asset_type": "Equity",
-      "weight": 0.0144,
+      "weight": 0.0145,
       "cusip": "81730H109",
       "company": "cusip:81730H109"
     },
@@ -217,7 +217,7 @@
       "name": "Booz Allen Hamilton Holding Corporation",
       "ticker": "BAH",
       "asset_type": "Equity",
-      "weight": 0.0135,
+      "weight": 0.0136,
       "cusip": "099502106",
       "company": "cusip:099502106"
     },
@@ -225,7 +225,7 @@
       "name": "Netskope, Inc. (Class A)",
       "ticker": "NTSK",
       "asset_type": "Equity",
-      "weight": 0.0115,
+      "weight": 0.0116,
       "cusip": "64119N608",
       "company": "cusip:64119N608"
     },
@@ -249,7 +249,7 @@
       "name": "Qualys, Inc.",
       "ticker": "QLYS",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.0093,
       "cusip": "74758T303",
       "company": "cusip:74758T303"
     },
@@ -265,7 +265,7 @@
       "name": "Commvault Systems, Inc.",
       "ticker": "CVLT",
       "asset_type": "Equity",
-      "weight": 0.0082,
+      "weight": 0.0083,
       "cusip": "204166102",
       "company": "cusip:204166102"
     },
@@ -273,7 +273,7 @@
       "name": "Science Applications International Corporation",
       "ticker": "SAIC",
       "asset_type": "Equity",
-      "weight": 0.0072,
+      "weight": 0.0073,
       "cusip": "808625107",
       "company": "cusip:808625107"
     },
@@ -289,7 +289,7 @@
       "name": "Tenable Holdings, Inc.",
       "ticker": "TENB",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0055,
       "cusip": "88025T102",
       "company": "cusip:88025T102"
     },
@@ -305,7 +305,7 @@
       "name": "A10 Networks, Inc.",
       "ticker": "ATEN",
       "asset_type": "Equity",
-      "weight": 0.0035,
+      "weight": 0.0036,
       "cusip": "002121101",
       "company": "cusip:002121101"
     },
@@ -341,20 +341,20 @@
       "company": "cusip:M81873107"
     },
     {
-      "name": "Ziff Davis, Inc.",
-      "ticker": "ZD",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "cusip": "48123V102",
-      "company": "cusip:48123V102"
-    },
-    {
       "name": "Rapid7, Inc.",
       "ticker": "RPD",
       "asset_type": "Equity",
       "weight": 0.0016,
       "cusip": "753422104",
       "company": "cusip:753422104"
+    },
+    {
+      "name": "Ziff Davis, Inc.",
+      "ticker": "ZD",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "cusip": "48123V102",
+      "company": "cusip:48123V102"
     },
     {
       "name": "OneSpan Inc.",

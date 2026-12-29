@@ -1,10 +1,17 @@
 {
   "ticker": "GNOM",
   "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T04:27:12.632909+00:00",
+  "fetched_at": "2026-12-29T22:40:32.979351+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/gnom_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0007,
+      "company": null
+    },
     {
       "name": "STANDARD BIOTOOLS INC-CVR",
       "ticker": "2699021D US",
@@ -138,13 +145,6 @@
       "weight": 0.002,
       "sedol": "BZ8FPH3",
       "company": "name:editas medicine"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0007,
-      "company": null
     },
     {
       "name": "PRAXIS PRECISION MEDICINES I",
