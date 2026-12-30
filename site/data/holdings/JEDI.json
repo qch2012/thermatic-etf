@@ -1,15 +1,15 @@
 {
   "ticker": "JEDI",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:40.420878+00:00",
-  "stale": true,
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T22:07:50.588381+00:00",
+  "stale": false,
   "source": "https://www.defianceetfs.com/jedi-full-holdings/",
   "holdings": [
     {
       "name": "Ondas Inc",
       "ticker": "ONDS",
       "asset_type": "Equity",
-      "weight": 0.0854,
+      "weight": 0.0862,
       "cusip": "68236H204",
       "company": "cusip:68236H204"
     },
@@ -17,7 +17,7 @@
       "name": "Shield Ai Ii -ic Llc",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0837,
+      "weight": 0.0838,
       "company": null
     },
     {
@@ -29,42 +29,42 @@
       "company": "cusip:75776W103"
     },
     {
-      "name": "Intuitive Machines Inc",
-      "ticker": "LUNR",
-      "asset_type": "Equity",
-      "weight": 0.0526,
-      "cusip": "46125A100",
-      "company": "cusip:46125A100"
-    },
-    {
       "name": "Rocket Lab Corp",
       "ticker": "RKLB",
       "asset_type": "Equity",
-      "weight": 0.0526,
+      "weight": 0.0522,
       "cusip": "773121108",
       "company": "cusip:773121108"
     },
     {
-      "name": "Unusual Machines Inc /us",
-      "ticker": "UMAC",
+      "name": "Intuitive Machines Inc",
+      "ticker": "LUNR",
       "asset_type": "Equity",
-      "weight": 0.049,
-      "cusip": "91532F102",
-      "company": "cusip:91532F102"
+      "weight": 0.0516,
+      "cusip": "46125A100",
+      "company": "cusip:46125A100"
     },
     {
       "name": "Frequency Electronics Inc",
       "ticker": "FEIM",
       "asset_type": "Equity",
-      "weight": 0.0464,
+      "weight": 0.049,
       "cusip": "358010106",
       "company": "cusip:358010106"
+    },
+    {
+      "name": "Unusual Machines Inc /us",
+      "ticker": "UMAC",
+      "asset_type": "Equity",
+      "weight": 0.0472,
+      "cusip": "91532F102",
+      "company": "cusip:91532F102"
     },
     {
       "name": "Blacksky Technology Inc",
       "ticker": "BKSY",
       "asset_type": "Equity",
-      "weight": 0.0392,
+      "weight": 0.0396,
       "cusip": "09263B207",
       "company": "cusip:09263B207"
     },
@@ -72,7 +72,7 @@
       "name": "Aerovironment Inc",
       "ticker": "AVAV",
       "asset_type": "Equity",
-      "weight": 0.0337,
+      "weight": 0.0332,
       "cusip": "008073108",
       "company": "cusip:008073108"
     },
@@ -80,7 +80,7 @@
       "name": "Planet Labs Pbc",
       "ticker": "PL",
       "asset_type": "Equity",
-      "weight": 0.0309,
+      "weight": 0.0304,
       "cusip": "72703X106",
       "company": "cusip:72703X106"
     },
@@ -96,7 +96,7 @@
       "name": "Vertical Aerospace Ltd",
       "ticker": "EVTL",
       "asset_type": "Equity",
-      "weight": 0.0266,
+      "weight": 0.0255,
       "cusip": "G9471C206",
       "company": "cusip:G9471C206"
     },
@@ -104,7 +104,7 @@
       "name": "Joby Aviation Inc",
       "ticker": "JOBY",
       "asset_type": "Equity",
-      "weight": 0.0264,
+      "weight": 0.0255,
       "cusip": "G65163100",
       "company": "cusip:G65163100"
     },
@@ -112,7 +112,7 @@
       "name": "Archer Aviation Inc",
       "ticker": "ACHR",
       "asset_type": "Equity",
-      "weight": 0.0242,
+      "weight": 0.0244,
       "cusip": "03945R102",
       "company": "cusip:03945R102"
     },
@@ -120,31 +120,39 @@
       "name": "Spire Global Inc",
       "ticker": "SPIR",
       "asset_type": "Equity",
-      "weight": 0.0223,
+      "weight": 0.0227,
       "cusip": "848560306",
       "company": "cusip:848560306"
-    },
-    {
-      "name": "Red Cat Holdings Inc",
-      "ticker": "RCAT",
-      "asset_type": "Equity",
-      "weight": 0.0222,
-      "cusip": "75644T100",
-      "company": "cusip:75644T100"
     },
     {
       "name": "Telos Corp",
       "ticker": "TLS",
       "asset_type": "Equity",
-      "weight": 0.021,
+      "weight": 0.0218,
       "cusip": "87969B101",
       "company": "cusip:87969B101"
+    },
+    {
+      "name": "Red Cat Holdings Inc",
+      "ticker": "RCAT",
+      "asset_type": "Equity",
+      "weight": 0.0215,
+      "cusip": "75644T100",
+      "company": "cusip:75644T100"
+    },
+    {
+      "name": "Palladyne Ai Corp",
+      "ticker": "PDYN",
+      "asset_type": "Equity",
+      "weight": 0.0187,
+      "cusip": "80359A205",
+      "company": "cusip:80359A205"
     },
     {
       "name": "Palantir Technologies Inc",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0185,
+      "weight": 0.0187,
       "cusip": "69608A108",
       "company": "cusip:69608A108"
     },
@@ -152,17 +160,9 @@
       "name": "Kratos Defense & Security Solutions Inc",
       "ticker": "KTOS",
       "asset_type": "Equity",
-      "weight": 0.0183,
+      "weight": 0.018,
       "cusip": "50077B207",
       "company": "cusip:50077B207"
-    },
-    {
-      "name": "Palladyne Ai Corp",
-      "ticker": "PDYN",
-      "asset_type": "Equity",
-      "weight": 0.0182,
-      "cusip": "80359A205",
-      "company": "cusip:80359A205"
     },
     {
       "name": "Mercury Systems Inc",
@@ -173,20 +173,20 @@
       "company": "cusip:589378108"
     },
     {
-      "name": "Parsons Corp",
-      "ticker": "PSN",
-      "asset_type": "Equity",
-      "weight": 0.0165,
-      "cusip": "70202L102",
-      "company": "cusip:70202L102"
-    },
-    {
       "name": "C3.ai Inc",
       "ticker": "AI",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.0164,
       "cusip": "12468P104",
       "company": "cusip:12468P104"
+    },
+    {
+      "name": "Parsons Corp",
+      "ticker": "PSN",
+      "asset_type": "Equity",
+      "weight": 0.0163,
+      "cusip": "70202L102",
+      "company": "cusip:70202L102"
     },
     {
       "name": "Space Exploration Technologies Corp",
@@ -200,7 +200,7 @@
       "name": "Science Applications International Corp",
       "ticker": "SAIC",
       "asset_type": "Equity",
-      "weight": 0.0142,
+      "weight": 0.0143,
       "cusip": "808625107",
       "company": "cusip:808625107"
     },
@@ -208,7 +208,7 @@
       "name": "Caci International Inc",
       "ticker": "CACI",
       "asset_type": "Equity",
-      "weight": 0.0135,
+      "weight": 0.0137,
       "cusip": "127190304",
       "company": "cusip:127190304"
     },
@@ -216,7 +216,7 @@
       "name": "Droneshield Ltd",
       "ticker": "DRO AU",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0133,
       "sedol": "BYV1JW4",
       "company": "name:droneshield@australia"
     },
@@ -224,7 +224,7 @@
       "name": "Leidos Holdings Inc",
       "ticker": "LDOS",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0128,
       "cusip": "525327102",
       "company": "cusip:525327102"
     },
@@ -232,7 +232,7 @@
       "name": "L3harris Technologies Inc",
       "ticker": "LHX",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0106,
       "cusip": "502431109",
       "company": "cusip:502431109"
     },
@@ -240,17 +240,9 @@
       "name": "Electro Optic Systems Holdings Ltd",
       "ticker": "EOS AU",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.0097,
       "sedol": "6293990",
       "company": "name:electro optic systems holdin"
-    },
-    {
-      "name": "Airo Group Holdings Inc",
-      "ticker": "AIRO",
-      "asset_type": "Equity",
-      "weight": 0.0084,
-      "cusip": "009422106",
-      "company": "cusip:009422106"
     },
     {
       "name": "Elbit Systems Ltd",
@@ -264,17 +256,33 @@
       "name": "Saab Ab",
       "ticker": "SAABB SS",
       "asset_type": "Equity",
-      "weight": 0.008,
+      "weight": 0.0081,
       "sedol": "BPXZH27",
       "company": "cusip:W72838175"
+    },
+    {
+      "name": "Airo Group Holdings Inc",
+      "ticker": "AIRO",
+      "asset_type": "Equity",
+      "weight": 0.0078,
+      "cusip": "009422106",
+      "company": "cusip:009422106"
     },
     {
       "name": "Hensoldt Ag",
       "ticker": "HAG GR",
       "asset_type": "Equity",
-      "weight": 0.0076,
+      "weight": 0.0077,
       "sedol": "BN0SDX8",
       "company": "cusip:42701C107"
+    },
+    {
+      "name": "Chemring Group Plc",
+      "ticker": "CHG LN",
+      "asset_type": "Equity",
+      "weight": 0.0076,
+      "sedol": "B45C9X4",
+      "company": "cusip:163867104"
     },
     {
       "name": "Thales Sa",
@@ -285,12 +293,12 @@
       "company": "cusip:883219206"
     },
     {
-      "name": "Chemring Group Plc",
-      "ticker": "CHG LN",
+      "name": "Qinetiq Group Plc",
+      "ticker": "QQ/ LN",
       "asset_type": "Equity",
-      "weight": 0.0074,
-      "sedol": "B45C9X4",
-      "company": "cusip:163867104"
+      "weight": 0.0073,
+      "sedol": "B0WMWD0",
+      "company": "cusip:G7303P106"
     },
     {
       "name": "General Dynamics Corp",
@@ -301,14 +309,6 @@
       "company": "cusip:369550108"
     },
     {
-      "name": "Qinetiq Group Plc",
-      "ticker": "QQ/ LN",
-      "asset_type": "Equity",
-      "weight": 0.0072,
-      "sedol": "B0WMWD0",
-      "company": "cusip:G7303P106"
-    },
-    {
       "name": "Rtx Corp",
       "ticker": "RTX",
       "asset_type": "Equity",
@@ -317,20 +317,20 @@
       "company": "cusip:75513E101"
     },
     {
-      "name": "Swarmer Inc",
-      "ticker": "SWMR",
-      "asset_type": "Equity",
-      "weight": 0.0068,
-      "cusip": "86989Y109",
-      "company": "cusip:86989Y109"
-    },
-    {
       "name": "Cohort Plc",
       "ticker": "CHRT LN",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0066,
       "sedol": "B0YD2B9",
-      "company": "name:cohort@united kingdom"
+      "company": "name:cohort"
+    },
+    {
+      "name": "Swarmer Inc",
+      "ticker": "SWMR",
+      "asset_type": "Equity",
+      "weight": 0.0066,
+      "cusip": "86989Y109",
+      "company": "cusip:86989Y109"
     },
     {
       "name": "Exail Technologies Sa",
@@ -344,7 +344,7 @@
       "name": "Kraken Robotics Inc",
       "ticker": "PNG CN",
       "asset_type": "Equity",
-      "weight": 0.0044,
+      "weight": 0.0043,
       "sedol": "BD6NK36",
       "company": "name:kraken robotics@canada"
     },

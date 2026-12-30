@@ -1,10 +1,18 @@
 {
   "ticker": "ORBX",
   "as_of": "2026-12-29",
-  "fetched_at": "2026-12-30T03:01:16.425689+00:00",
+  "fetched_at": "2026-12-30T22:07:59.865732+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/orbx_full-holdings_{date}.csv",
   "holdings": [
+    {
+      "name": "TELESAT CORP",
+      "ticker": "TSAT",
+      "asset_type": "Equity",
+      "weight": 0.0081,
+      "sedol": "BLD1BD6",
+      "company": "cusip:879512309"
+    },
     {
       "name": "GILAT SATELLITE NETWORKS LTD",
       "ticker": "GILT",
@@ -244,14 +252,6 @@
       "weight": 0.0085,
       "sedol": "BLR7GY6",
       "company": "name:creotech instruments@poland"
-    },
-    {
-      "name": "TELESAT CORP",
-      "ticker": "TSAT",
-      "asset_type": "Equity",
-      "weight": 0.0081,
-      "sedol": "BLD1BD6",
-      "company": "cusip:879512309"
     },
     {
       "name": "OTHER PAYABLE & RECEIVABLES",

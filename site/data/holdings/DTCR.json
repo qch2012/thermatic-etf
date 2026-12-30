@@ -1,26 +1,10 @@
 {
   "ticker": "DTCR",
   "as_of": "2026-12-29",
-  "fetched_at": "2026-12-30T03:00:52.562131+00:00",
+  "fetched_at": "2026-12-30T22:07:34.909776+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "SUNEVISION HOLDINGS",
-      "ticker": "1686 HK",
-      "asset_type": "Equity",
-      "weight": 0.0058,
-      "sedol": "6222217",
-      "company": "name:sunevision holdings"
-    },
-    {
-      "name": "WHITEFIBER INC",
-      "ticker": "WYFI",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BQTYCT7",
-      "company": "cusip:G96115103"
-    },
     {
       "name": "AMERICAN TOWER CORP",
       "ticker": "AMT",
@@ -232,6 +216,22 @@
       "asset_type": "Cash",
       "weight": -0.068,
       "company": null
+    },
+    {
+      "name": "SUNEVISION HOLDINGS",
+      "ticker": "1686 HK",
+      "asset_type": "Equity",
+      "weight": 0.0058,
+      "sedol": "6222217",
+      "company": "name:sunevision holdings"
+    },
+    {
+      "name": "WHITEFIBER INC",
+      "ticker": "WYFI",
+      "asset_type": "Equity",
+      "weight": 0.0012,
+      "sedol": "BQTYCT7",
+      "company": "cusip:G96115103"
     }
   ]
 }

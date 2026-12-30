@@ -1,7 +1,7 @@
 {
   "ticker": "VEGI",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-30T03:01:33.051478+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T22:08:17.386770+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/239652/ishares-msci-agriculture-producers-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "DEERE",
       "ticker": "DE",
       "asset_type": "Equity",
-      "weight": 0.3124,
+      "weight": 0.3114,
       "location": "United States",
       "company": "cusip:244199105"
     },
@@ -17,7 +17,7 @@
       "name": "VYLOR",
       "ticker": "VYLR",
       "asset_type": "Equity",
-      "weight": 0.0908,
+      "weight": 0.0903,
       "location": "United States",
       "company": "cusip:92892R108"
     },
@@ -25,7 +25,7 @@
       "name": "NUTRIEN",
       "ticker": "NTR",
       "asset_type": "Equity",
-      "weight": 0.0644,
+      "weight": 0.065,
       "location": "Canada",
       "company": "cusip:67077M108"
     },
@@ -33,7 +33,7 @@
       "name": "ARCHER DANIELS MIDLAND",
       "ticker": "ADM",
       "asset_type": "Equity",
-      "weight": 0.0609,
+      "weight": 0.0608,
       "location": "United States",
       "company": "cusip:039483102"
     },
@@ -41,7 +41,7 @@
       "name": "CF INDUSTRIES HOLDINGS INC",
       "ticker": "CF",
       "asset_type": "Equity",
-      "weight": 0.034,
+      "weight": 0.0344,
       "location": "United States",
       "company": "name:cf industries holdings@united states"
     },
@@ -49,7 +49,7 @@
       "name": "KUBOTA",
       "ticker": "6326",
       "asset_type": "Equity",
-      "weight": 0.0289,
+      "weight": 0.0291,
       "location": "Japan",
       "company": "name:kubota@japan"
     },
@@ -57,7 +57,7 @@
       "name": "BUNGE GLOBAL SA",
       "ticker": "BG",
       "asset_type": "Equity",
-      "weight": 0.0224,
+      "weight": 0.0222,
       "location": "United States",
       "company": "name:bunge global@united states"
     },
@@ -65,7 +65,7 @@
       "name": "CNH INDUSTRIAL N.V.",
       "ticker": "CNH",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.021,
       "location": "United States",
       "company": "cusip:N20944109"
     },
@@ -73,7 +73,7 @@
       "name": "MOWI",
       "ticker": "MOWI",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0198,
       "location": "Norway",
       "company": "name:mowi@norway"
     },
@@ -89,7 +89,7 @@
       "name": "DARLING INGREDIENTS",
       "ticker": "DAR",
       "asset_type": "Equity",
-      "weight": 0.0155,
+      "weight": 0.0154,
       "location": "United States",
       "company": "cusip:237266101"
     },
@@ -97,7 +97,7 @@
       "name": "MOSAIC",
       "ticker": "MOS",
       "asset_type": "Equity",
-      "weight": 0.0143,
+      "weight": 0.0141,
       "location": "United States",
       "company": "cusip:61945C103"
     },
@@ -105,7 +105,7 @@
       "name": "WH GROUP",
       "ticker": "288",
       "asset_type": "Equity",
-      "weight": 0.0137,
+      "weight": 0.0139,
       "location": "Hong Kong",
       "company": "name:wh group@hong kong"
     },
@@ -113,25 +113,25 @@
       "name": "SABIC AGRI-NUTRIENTS",
       "ticker": "2020",
       "asset_type": "Equity",
-      "weight": 0.0136,
+      "weight": 0.0135,
       "location": "Saudi Arabia",
       "company": "name:sabic agri nutrients@saudi arabia"
-    },
-    {
-      "name": "TATA CONSUMER PRODUCTS LTD",
-      "ticker": "TATACONSUM",
-      "asset_type": "Equity",
-      "weight": 0.0132,
-      "location": "India",
-      "company": "name:tata consumer products@india"
     },
     {
       "name": "YARA INTERNATIONAL",
       "ticker": "YAR",
       "asset_type": "Equity",
-      "weight": 0.013,
+      "weight": 0.0131,
       "location": "Norway",
       "company": "name:yara international@norway"
+    },
+    {
+      "name": "TATA CONSUMER PRODUCTS LTD",
+      "ticker": "TATACONSUM",
+      "asset_type": "Equity",
+      "weight": 0.0129,
+      "location": "India",
+      "company": "name:tata consumer products@india"
     },
     {
       "name": "LAMB WESTON HOLDINGS",
@@ -185,9 +185,17 @@
       "name": "WILMAR INTERNATIONAL",
       "ticker": "F34",
       "asset_type": "Equity",
-      "weight": 0.0071,
+      "weight": 0.0072,
       "location": "Singapore",
       "company": "name:wilmar international@singapore"
+    },
+    {
+      "name": "SD GUTHRIE",
+      "ticker": "SDG",
+      "asset_type": "Equity",
+      "weight": 0.0069,
+      "location": "Malaysia",
+      "company": "name:sd guthrie@malaysia"
     },
     {
       "name": "CRANSWICK PLC",
@@ -198,18 +206,10 @@
       "company": "name:cranswick@united kingdom"
     },
     {
-      "name": "SD GUTHRIE",
-      "ticker": "SDG",
-      "asset_type": "Equity",
-      "weight": 0.0068,
-      "location": "Malaysia",
-      "company": "name:sd guthrie@malaysia"
-    },
-    {
       "name": "ICL GROUP",
       "ticker": "ICL",
       "asset_type": "Equity",
-      "weight": 0.0065,
+      "weight": 0.0067,
       "location": "Israel",
       "company": "cusip:M53213100"
     },
@@ -217,23 +217,15 @@
       "name": "NH FOODS",
       "ticker": "2282",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0062,
       "location": "Japan",
       "company": "name:nh foods@japan"
-    },
-    {
-      "name": "UPL",
-      "ticker": "UPL",
-      "asset_type": "Equity",
-      "weight": 0.0053,
-      "location": "India",
-      "company": "name:upl@india"
     },
     {
       "name": "CAL MAINE FOODS",
       "ticker": "CALM",
       "asset_type": "Equity",
-      "weight": 0.0053,
+      "weight": 0.0054,
       "location": "United States",
       "company": "name:cal maine foods@united states"
     },
@@ -244,6 +236,14 @@
       "weight": 0.0053,
       "location": "India",
       "company": "name:coromandel international@india"
+    },
+    {
+      "name": "UPL",
+      "ticker": "UPL",
+      "asset_type": "Equity",
+      "weight": 0.0052,
+      "location": "India",
+      "company": "name:upl@india"
     },
     {
       "name": "IOI CORPORATION",
@@ -273,7 +273,7 @@
       "name": "K+S N AG",
       "ticker": "SDF",
       "asset_type": "Equity",
-      "weight": 0.0045,
+      "weight": 0.0046,
       "location": "Germany",
       "company": "name:k@germany"
     },
@@ -289,7 +289,7 @@
       "name": "MUYUAN FOODS GROUP LTD A",
       "ticker": "002714",
       "asset_type": "Equity",
-      "weight": 0.004,
+      "weight": 0.0041,
       "location": "China",
       "company": "name:muyuan foods group@china"
     },
@@ -321,7 +321,7 @@
       "name": "ALAMO GROUP",
       "ticker": "ALG",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0029,
       "location": "United States",
       "company": "name:alamo group@united states"
     },
@@ -369,7 +369,7 @@
       "name": "DOLE PLC",
       "ticker": "DOLE",
       "asset_type": "Equity",
-      "weight": 0.0021,
+      "weight": 0.0022,
       "location": "United States",
       "company": "name:dole@united states"
     },
@@ -398,20 +398,20 @@
       "company": "name:wens foodstuff group@china"
     },
     {
-      "name": "P.I. INDUSTRIES",
-      "ticker": "PIIND",
-      "asset_type": "Equity",
-      "weight": 0.0019,
-      "location": "India",
-      "company": "name:pi industries@india"
-    },
-    {
       "name": "LINDSAY",
       "ticker": "LNN",
       "asset_type": "Equity",
       "weight": 0.0019,
       "location": "United States",
       "company": "cusip:535555106"
+    },
+    {
+      "name": "P.I. INDUSTRIES",
+      "ticker": "PIIND",
+      "asset_type": "Equity",
+      "weight": 0.0019,
+      "location": "India",
+      "company": "name:pi industries@india"
     },
     {
       "name": "ISRAEL CORPORATION LTD",
@@ -422,6 +422,14 @@
       "company": "name:israel@israel"
     },
     {
+      "name": "M. P. EVANS GROUP PLC",
+      "ticker": "MPE",
+      "asset_type": "Equity",
+      "weight": 0.0019,
+      "location": "United Kingdom",
+      "company": "name:m p evans group@united kingdom"
+    },
+    {
       "name": "UMIOS CORP",
       "ticker": "1333",
       "asset_type": "Equity",
@@ -430,12 +438,12 @@
       "company": "name:umios@japan"
     },
     {
-      "name": "M. P. EVANS GROUP PLC",
-      "ticker": "MPE",
+      "name": "ELDERS",
+      "ticker": "ELD",
       "asset_type": "Equity",
       "weight": 0.0018,
-      "location": "United Kingdom",
-      "company": "name:m p evans group@united kingdom"
+      "location": "Australia",
+      "company": "name:elders@australia"
     },
     {
       "name": "DEEPAK FERTILISERS AND PETROCHEMIC",
@@ -454,14 +462,6 @@
       "company": "name:zangge mining@china"
     },
     {
-      "name": "ELDERS",
-      "ticker": "ELD",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "location": "Australia",
-      "company": "name:elders@australia"
-    },
-    {
       "name": "GRAINCORP CLASS A",
       "ticker": "GNC",
       "asset_type": "Equity",
@@ -473,7 +473,7 @@
       "name": "FIRST RESOURCES LTD",
       "ticker": "EB5",
       "asset_type": "Equity",
-      "weight": 0.0016,
+      "weight": 0.0017,
       "location": "Singapore",
       "company": "name:first resources@singapore"
     },
@@ -534,20 +534,20 @@
       "company": "name:cobram estate olives@australia"
     },
     {
-      "name": "YAMABIKO CORP",
-      "ticker": "6250",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "location": "Japan",
-      "company": "name:yamabiko@japan"
-    },
-    {
       "name": "CHINA XLX FERTILISER LTD",
       "ticker": "1866",
       "asset_type": "Equity",
       "weight": 0.0013,
       "location": "China",
       "company": "name:china xlx fertiliser@china"
+    },
+    {
+      "name": "YAMABIKO CORP",
+      "ticker": "6250",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "location": "Japan",
+      "company": "name:yamabiko@japan"
     },
     {
       "name": "NUFARM",
@@ -569,7 +569,7 @@
       "name": "TAIWAN FERTILIZER",
       "ticker": "1722",
       "asset_type": "Equity",
-      "weight": 0.0013,
+      "weight": 0.0012,
       "location": "Taiwan",
       "company": "name:taiwan fertilizer@taiwan"
     },
@@ -630,20 +630,20 @@
       "company": "name:chambal fertilisers and chemicals@india"
     },
     {
-      "name": "ROGERS SUGAR INC",
-      "ticker": "RSI",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "location": "Canada",
-      "company": "name:rogers sugar@canada"
-    },
-    {
       "name": "SINOFERT HOLDINGS",
       "ticker": "297",
       "asset_type": "Equity",
       "weight": 0.001,
       "location": "China",
       "company": "name:sinofert holdings@china"
+    },
+    {
+      "name": "ROGERS SUGAR INC",
+      "ticker": "RSI",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "location": "Canada",
+      "company": "name:rogers sugar@canada"
     },
     {
       "name": "CHINA MODERN DAIRY HOLDINGS LTD",
@@ -654,14 +654,6 @@
       "company": "name:china modern dairy holdings@china"
     },
     {
-      "name": "NATIONAL AGRICULTURE DEVELOPMENT",
-      "ticker": "6010",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "location": "Saudi Arabia",
-      "company": "name:national agriculture development@saudi arabia"
-    },
-    {
       "name": "YUNNAN YUNTIANHUA LTD A",
       "ticker": "600096",
       "asset_type": "Equity",
@@ -670,20 +662,12 @@
       "company": "name:yunnan yuntianhua@china"
     },
     {
-      "name": "SUMITOMO CHEMICAL INDIA LTD",
-      "ticker": "SUMICHEM",
+      "name": "NATIONAL AGRICULTURE DEVELOPMENT",
+      "ticker": "6010",
       "asset_type": "Equity",
-      "weight": 0.0008,
-      "location": "India",
-      "company": "name:sumitomo chemical india@india"
-    },
-    {
-      "name": "BAYER CROPSCIENCE",
-      "ticker": "BAYERCROP",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "location": "India",
-      "company": "name:bayer cropscience@india"
+      "weight": 0.0009,
+      "location": "Saudi Arabia",
+      "company": "name:national agriculture development@saudi arabia"
     },
     {
       "name": "SAO MARTINHO SA",
@@ -694,12 +678,20 @@
       "company": "name:sao martinho@brazil"
     },
     {
-      "name": "FMC CORP",
-      "ticker": "FMC",
+      "name": "BAYER CROPSCIENCE",
+      "ticker": "BAYERCROP",
       "asset_type": "Equity",
       "weight": 0.0008,
-      "location": "United States",
-      "company": "cusip:302491303"
+      "location": "India",
+      "company": "name:bayer cropscience@india"
+    },
+    {
+      "name": "SUMITOMO CHEMICAL INDIA LTD",
+      "ticker": "SUMICHEM",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "India",
+      "company": "name:sumitomo chemical india@india"
     },
     {
       "name": "FIRST TRACTOR LTD H",
@@ -708,14 +700,6 @@
       "weight": 0.0008,
       "location": "China",
       "company": "name:first tractor@china"
-    },
-    {
-      "name": "CHINA BLUECHEMICAL LTD H",
-      "ticker": "3983",
-      "asset_type": "Equity",
-      "weight": 0.0008,
-      "location": "China",
-      "company": "name:china bluechemical@china"
     },
     {
       "name": "THAI FOODS GROUP NON-VOTING DR",
@@ -734,6 +718,22 @@
       "company": "name:johor plantations group@malaysia"
     },
     {
+      "name": "FMC CORP",
+      "ticker": "FMC",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "United States",
+      "company": "cusip:302491303"
+    },
+    {
+      "name": "CHINA BLUECHEMICAL LTD H",
+      "ticker": "3983",
+      "asset_type": "Equity",
+      "weight": 0.0008,
+      "location": "China",
+      "company": "name:china bluechemical@china"
+    },
+    {
       "name": "HARIM HOLDINGS LTD",
       "ticker": "003380",
       "asset_type": "Equity",
@@ -748,6 +748,22 @@
       "weight": 0.0007,
       "location": "Thailand",
       "company": "name:betagro non voting dr@thailand"
+    },
+    {
+      "name": "GUBRE FABRIKALARI A",
+      "ticker": "GUBRF.E",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "location": "Turkey",
+      "company": "name:gubre fabrikalari@turkey"
+    },
+    {
+      "name": "SCANDI STANDARD",
+      "ticker": "SCST",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "location": "Sweden",
+      "company": "name:scandi standard@sweden"
     },
     {
       "name": "BALADNA COMPANY",
@@ -766,22 +782,6 @@
       "company": "name:aep plantations@united kingdom"
     },
     {
-      "name": "SCANDI STANDARD",
-      "ticker": "SCST",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "location": "Sweden",
-      "company": "name:scandi standard@sweden"
-    },
-    {
-      "name": "GUBRE FABRIKALARI A",
-      "ticker": "GUBRF.E",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "location": "Turkey",
-      "company": "name:gubre fabrikalari@turkey"
-    },
-    {
       "name": "ABU QIR FERTILIZERS AND CHEMICAL I",
       "ticker": "ABUK",
       "asset_type": "Equity",
@@ -790,20 +790,20 @@
       "company": "name:abu qir fertilizers and chemical@egypt"
     },
     {
-      "name": "PRIMA MEAT PACKERS LTD",
-      "ticker": "2281",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "location": "Japan",
-      "company": "name:prima meat packers@japan"
-    },
-    {
       "name": "GODREJ AGROVET LTD",
       "ticker": "GODREJAGRO",
       "asset_type": "Equity",
       "weight": 0.0007,
       "location": "India",
       "company": "name:godrej agrovet@india"
+    },
+    {
+      "name": "PRIMA MEAT PACKERS LTD",
+      "ticker": "2281",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "location": "Japan",
+      "company": "name:prima meat packers@japan"
     },
     {
       "name": "GUJARAT STATE FERTILIZERS AND CHEM",
@@ -822,20 +822,20 @@
       "company": "name:mitsui dm sugar@japan"
     },
     {
-      "name": "DEKON FOOD AND AGRICULTURE GROUP H",
-      "ticker": "2419",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "location": "China",
-      "company": "name:dekon food and agriculture group@china"
-    },
-    {
       "name": "GENTING PLANTATIONS",
       "ticker": "GENP",
       "asset_type": "Equity",
       "weight": 0.0006,
       "location": "Malaysia",
       "company": "name:genting plantations@malaysia"
+    },
+    {
+      "name": "DEKON FOOD AND AGRICULTURE GROUP H",
+      "ticker": "2419",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "location": "China",
+      "company": "name:dekon food and agriculture group@china"
     },
     {
       "name": "CHAROEN POKPHAND INDONESIA",
@@ -881,7 +881,7 @@
       "name": "BUMITAMA AGRI",
       "ticker": "P8Z",
       "asset_type": "Equity",
-      "weight": 0.0005,
+      "weight": 0.0006,
       "location": "Singapore",
       "company": "name:bumitama agri@singapore"
     },
@@ -913,9 +913,17 @@
       "name": "TRES TENTOS AGROINDUSTRIAL SA",
       "ticker": "TTEN3",
       "asset_type": "Equity",
-      "weight": 0.0004,
+      "weight": 0.0005,
       "location": "Brazil",
       "company": "name:tres tentos agroindustrial@brazil"
+    },
+    {
+      "name": "JPY CASH",
+      "ticker": "JPY",
+      "asset_type": "Cash",
+      "weight": 0.0003,
+      "location": "Japan",
+      "company": null
     },
     {
       "name": "EUR CASH",
@@ -1011,14 +1019,6 @@
       "asset_type": "Cash",
       "weight": 0.0001,
       "location": "Hong Kong",
-      "company": null
-    },
-    {
-      "name": "JPY CASH",
-      "ticker": "JPY",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Japan",
       "company": null
     },
     {

@@ -1,7 +1,7 @@
 {
   "ticker": "AIRR",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-30T03:00:37.701363+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T22:07:18.548755+00:00",
   "stale": false,
   "source": "https://www.ftportfolios.com/retail/etf/EtfHoldings.aspx?Ticker=AIRR",
   "holdings": [
@@ -14,10 +14,18 @@
       "company": "cusip:12541W209"
     },
     {
+      "name": "Huntington Ingalls Industries, Inc.",
+      "ticker": "HII",
+      "asset_type": "Equity",
+      "weight": 0.0374,
+      "cusip": "446413106",
+      "company": "cusip:446413106"
+    },
+    {
       "name": "Owens Corning",
       "ticker": "OC",
       "asset_type": "Equity",
-      "weight": 0.0371,
+      "weight": 0.0369,
       "cusip": "690742101",
       "company": "cusip:690742101"
     },
@@ -25,23 +33,15 @@
       "name": "RBC Bearings Incorporated",
       "ticker": "RBC",
       "asset_type": "Equity",
-      "weight": 0.0368,
+      "weight": 0.0366,
       "cusip": "75524B104",
       "company": "cusip:75524B104"
-    },
-    {
-      "name": "Huntington Ingalls Industries, Inc.",
-      "ticker": "HII",
-      "asset_type": "Equity",
-      "weight": 0.0367,
-      "cusip": "446413106",
-      "company": "cusip:446413106"
     },
     {
       "name": "BWX Technologies, Inc.",
       "ticker": "BWXT",
       "asset_type": "Equity",
-      "weight": 0.036,
+      "weight": 0.0359,
       "cusip": "05605H100",
       "company": "cusip:05605H100"
     },
@@ -57,7 +57,7 @@
       "name": "Herc Holdings, Inc.",
       "ticker": "HRI",
       "asset_type": "Equity",
-      "weight": 0.0331,
+      "weight": 0.033,
       "cusip": "42704L104",
       "company": "cusip:42704L104"
     },
@@ -65,7 +65,7 @@
       "name": "Argan, Inc.",
       "ticker": "AGX",
       "asset_type": "Equity",
-      "weight": 0.0325,
+      "weight": 0.0328,
       "cusip": "04010E109",
       "company": "cusip:04010E109"
     },
@@ -73,7 +73,7 @@
       "name": "Nextpower Inc. (Class A)",
       "ticker": "NXT",
       "asset_type": "Equity",
-      "weight": 0.0312,
+      "weight": 0.0316,
       "cusip": "65290E101",
       "company": "cusip:65290E101"
     },
@@ -81,7 +81,7 @@
       "name": "Kratos Defense & Security Solutions, Inc.",
       "ticker": "KTOS",
       "asset_type": "Equity",
-      "weight": 0.0284,
+      "weight": 0.028,
       "cusip": "50077B207",
       "company": "cusip:50077B207"
     },
@@ -97,17 +97,9 @@
       "name": "Saia, Inc.",
       "ticker": "SAIA",
       "asset_type": "Equity",
-      "weight": 0.0254,
+      "weight": 0.0253,
       "cusip": "78709Y105",
       "company": "cusip:78709Y105"
-    },
-    {
-      "name": "Forgent Power Solutions, Inc. (Class A)",
-      "ticker": "FPS",
-      "asset_type": "Equity",
-      "weight": 0.0253,
-      "cusip": "34631F102",
-      "company": "cusip:34631F102"
     },
     {
       "name": "Clean Harbors, Inc.",
@@ -121,15 +113,23 @@
       "name": "Dycom Industries, Inc.",
       "ticker": "DY",
       "asset_type": "Equity",
-      "weight": 0.0248,
+      "weight": 0.0249,
       "cusip": "267475101",
       "company": "cusip:267475101"
+    },
+    {
+      "name": "Forgent Power Solutions, Inc. (Class A)",
+      "ticker": "FPS",
+      "asset_type": "Equity",
+      "weight": 0.0245,
+      "cusip": "34631F102",
+      "company": "cusip:34631F102"
     },
     {
       "name": "Sterling Infrastructure, Inc.",
       "ticker": "STRL",
       "asset_type": "Equity",
-      "weight": 0.0226,
+      "weight": 0.0222,
       "cusip": "859241101",
       "company": "cusip:859241101"
     },
@@ -137,7 +137,7 @@
       "name": "Oshkosh Corporation",
       "ticker": "OSK",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0221,
       "cusip": "688239201",
       "company": "cusip:688239201"
     },
@@ -145,7 +145,7 @@
       "name": "AAON, Inc.",
       "ticker": "AAON",
       "asset_type": "Equity",
-      "weight": 0.022,
+      "weight": 0.0218,
       "cusip": "000360206",
       "company": "cusip:000360206"
     },
@@ -153,7 +153,7 @@
       "name": "Mueller Industries, Inc.",
       "ticker": "MLI",
       "asset_type": "Equity",
-      "weight": 0.0218,
+      "weight": 0.0217,
       "cusip": "624756102",
       "company": "cusip:624756102"
     },
@@ -161,7 +161,7 @@
       "name": "Old National Bancorp",
       "ticker": "ONB",
       "asset_type": "Equity",
-      "weight": 0.0215,
+      "weight": 0.0217,
       "cusip": "680033107",
       "company": "cusip:680033107"
     },
@@ -169,7 +169,7 @@
       "name": "SPX Technologies",
       "ticker": "SPXC",
       "asset_type": "Equity",
-      "weight": 0.0215,
+      "weight": 0.0212,
       "cusip": "78473E103",
       "company": "cusip:78473E103"
     },
@@ -177,7 +177,7 @@
       "name": "Advanced Drainage Systems, Inc.",
       "ticker": "WMS",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.0211,
       "cusip": "00790R104",
       "company": "cusip:00790R104"
     },
@@ -185,7 +185,7 @@
       "name": "Primoris Services Corporation",
       "ticker": "PRIM",
       "asset_type": "Equity",
-      "weight": 0.0202,
+      "weight": 0.0204,
       "cusip": "74164F103",
       "company": "cusip:74164F103"
     },
@@ -193,7 +193,7 @@
       "name": "Xometry, Inc. (Class A)",
       "ticker": "XMTR",
       "asset_type": "Equity",
-      "weight": 0.0201,
+      "weight": 0.0202,
       "cusip": "98423F109",
       "company": "cusip:98423F109"
     },
@@ -201,7 +201,7 @@
       "name": "Powell Industries, Inc.",
       "ticker": "POWL",
       "asset_type": "Equity",
-      "weight": 0.0196,
+      "weight": 0.0193,
       "cusip": "739128106",
       "company": "cusip:739128106"
     },
@@ -209,9 +209,17 @@
       "name": "Applied Industrial Technologies, Inc.",
       "ticker": "AIT",
       "asset_type": "Equity",
-      "weight": 0.0184,
+      "weight": 0.0186,
       "cusip": "03820C105",
       "company": "cusip:03820C105"
+    },
+    {
+      "name": "MSC Industrial Direct Co., Inc. (Class A)",
+      "ticker": "MSM",
+      "asset_type": "Equity",
+      "weight": 0.0181,
+      "cusip": "553530106",
+      "company": "cusip:553530106"
     },
     {
       "name": "Granite Construction Incorporated",
@@ -222,18 +230,10 @@
       "company": "cusip:387328107"
     },
     {
-      "name": "MSC Industrial Direct Co., Inc. (Class A)",
-      "ticker": "MSM",
-      "asset_type": "Equity",
-      "weight": 0.0178,
-      "cusip": "553530106",
-      "company": "cusip:553530106"
-    },
-    {
       "name": "F.N.B. Corporation",
       "ticker": "FNB",
       "asset_type": "Equity",
-      "weight": 0.0159,
+      "weight": 0.016,
       "cusip": "302520101",
       "company": "cusip:302520101"
     },
@@ -241,7 +241,7 @@
       "name": "Ryder System, Inc.",
       "ticker": "R",
       "asset_type": "Equity",
-      "weight": 0.0158,
+      "weight": 0.016,
       "cusip": "783549108",
       "company": "cusip:783549108"
     },
@@ -249,7 +249,7 @@
       "name": "Mercury Systems, Inc.",
       "ticker": "MRCY",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0149,
       "cusip": "589378108",
       "company": "cusip:589378108"
     },
@@ -257,7 +257,7 @@
       "name": "Associated Banc-Corp",
       "ticker": "ASB",
       "asset_type": "Equity",
-      "weight": 0.0133,
+      "weight": 0.0134,
       "cusip": "045487105",
       "company": "cusip:045487105"
     },
@@ -265,7 +265,7 @@
       "name": "Wintrust Financial Corporation",
       "ticker": "WTFC",
       "asset_type": "Equity",
-      "weight": 0.0133,
+      "weight": 0.0134,
       "cusip": "97650W108",
       "company": "cusip:97650W108"
     },
@@ -273,7 +273,7 @@
       "name": "Kirby Corporation",
       "ticker": "KEX",
       "asset_type": "Equity",
-      "weight": 0.0126,
+      "weight": 0.0128,
       "cusip": "497266106",
       "company": "cusip:497266106"
     },
@@ -281,7 +281,7 @@
       "name": "Federal Signal Corporation",
       "ticker": "FSS",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.012,
       "cusip": "313855108",
       "company": "cusip:313855108"
     },
@@ -289,7 +289,7 @@
       "name": "IES Holdings, Inc.",
       "ticker": "IESC",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.0117,
       "cusip": "44951W106",
       "company": "cusip:44951W106"
     },
@@ -297,7 +297,7 @@
       "name": "Landstar System, Inc.",
       "ticker": "LSTR",
       "asset_type": "Equity",
-      "weight": 0.0116,
+      "weight": 0.0117,
       "cusip": "515098101",
       "company": "cusip:515098101"
     },
@@ -305,7 +305,7 @@
       "name": "Construction Partners, Inc. (Class A)",
       "ticker": "ROAD",
       "asset_type": "Equity",
-      "weight": 0.0105,
+      "weight": 0.0104,
       "cusip": "21044C107",
       "company": "cusip:21044C107"
     },
@@ -313,9 +313,17 @@
       "name": "Tutor Perini Corporation",
       "ticker": "TPC",
       "asset_type": "Equity",
-      "weight": 0.0102,
+      "weight": 0.0103,
       "cusip": "901109108",
       "company": "cusip:901109108"
+    },
+    {
+      "name": "SOLV Energy, Inc. (Class A)",
+      "ticker": "MWH",
+      "asset_type": "Equity",
+      "weight": 0.0091,
+      "cusip": "78475V103",
+      "company": "cusip:78475V103"
     },
     {
       "name": "Zurn Elkay Water Solutions Corp.",
@@ -326,18 +334,18 @@
       "company": "cusip:98983L108"
     },
     {
-      "name": "SOLV Energy, Inc. (Class A)",
-      "ticker": "MWH",
+      "name": "Leonardo DRS, Inc.",
+      "ticker": "DRS",
       "asset_type": "Equity",
-      "weight": 0.009,
-      "cusip": "78475V103",
-      "company": "cusip:78475V103"
+      "weight": 0.0087,
+      "cusip": "52661A108",
+      "company": "cusip:52661A108"
     },
     {
       "name": "Legence Corp. (Class A)",
       "ticker": "LGN",
       "asset_type": "Equity",
-      "weight": 0.0088,
+      "weight": 0.0086,
       "cusip": "52476L109",
       "company": "cusip:52476L109"
     },
@@ -345,17 +353,9 @@
       "name": "CSW Industrials, Inc.",
       "ticker": "CSW",
       "asset_type": "Equity",
-      "weight": 0.0086,
+      "weight": 0.0084,
       "cusip": "126402106",
       "company": "cusip:126402106"
-    },
-    {
-      "name": "Leonardo DRS, Inc.",
-      "ticker": "DRS",
-      "asset_type": "Equity",
-      "weight": 0.0085,
-      "cusip": "52661A108",
-      "company": "cusip:52661A108"
     },
     {
       "name": "Fulton Financial Corporation",
@@ -393,25 +393,25 @@
       "name": "DNOW Inc.",
       "ticker": "DNOW",
       "asset_type": "Equity",
-      "weight": 0.007,
+      "weight": 0.0071,
       "cusip": "67011P100",
       "company": "cusip:67011P100"
-    },
-    {
-      "name": "First Financial Bancorp.",
-      "ticker": "FFBC",
-      "asset_type": "Equity",
-      "weight": 0.0058,
-      "cusip": "320209109",
-      "company": "cusip:320209109"
     },
     {
       "name": "Shoals Technologies Group, Inc. (Class A)",
       "ticker": "SHLS",
       "asset_type": "Equity",
-      "weight": 0.0058,
+      "weight": 0.006,
       "cusip": "82489W107",
       "company": "cusip:82489W107"
+    },
+    {
+      "name": "First Financial Bancorp.",
+      "ticker": "FFBC",
+      "asset_type": "Equity",
+      "weight": 0.0059,
+      "cusip": "320209109",
+      "company": "cusip:320209109"
     },
     {
       "name": "Werner Enterprises, Inc.",

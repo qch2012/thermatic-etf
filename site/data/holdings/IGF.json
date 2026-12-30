@@ -1,7 +1,7 @@
 {
   "ticker": "IGF",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-30T03:01:03.994023+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T22:07:47.176525+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/239746/ishares-global-infrastructure-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "TRANSURBAN GROUP STAPLED UNITS",
       "ticker": "TCL",
       "asset_type": "Equity",
-      "weight": 0.0497,
+      "weight": 0.05,
       "location": "Australia",
       "company": "cusip:620088906"
     },
@@ -17,7 +17,7 @@
       "name": "AENA SME SA",
       "ticker": "AENA",
       "asset_type": "Equity",
-      "weight": 0.0487,
+      "weight": 0.0482,
       "location": "Spain",
       "company": "cusip:ACI2XYWJ4"
     },
@@ -33,7 +33,7 @@
       "name": "IBERDROLA",
       "ticker": "IBE",
       "asset_type": "Equity",
-      "weight": 0.0419,
+      "weight": 0.0416,
       "location": "Spain",
       "company": "cusip:B288C9908"
     },
@@ -41,9 +41,17 @@
       "name": "GRUPO AEROPORTUARIO DEL PACIFICO A",
       "ticker": "PAC",
       "asset_type": "Equity",
-      "weight": 0.0387,
+      "weight": 0.0385,
       "location": "Mexico",
       "company": "cusip:400506101"
+    },
+    {
+      "name": "ENBRIDGE",
+      "ticker": "ENB",
+      "asset_type": "Equity",
+      "weight": 0.036,
+      "location": "Canada",
+      "company": "cusip:29250N105"
     },
     {
       "name": "AUCKLAND INTERNATIONAL AIRPORT",
@@ -54,34 +62,26 @@
       "company": "cusip:BKX3XG902"
     },
     {
-      "name": "ENBRIDGE",
-      "ticker": "ENB",
+      "name": "WILLIAMS",
+      "ticker": "WMB",
       "asset_type": "Equity",
-      "weight": 0.0356,
-      "location": "Canada",
-      "company": "cusip:29250N105"
+      "weight": 0.0297,
+      "location": "United States",
+      "company": "cusip:969457100"
     },
     {
       "name": "SOUTHERN",
       "ticker": "SO",
       "asset_type": "Equity",
-      "weight": 0.0296,
+      "weight": 0.0295,
       "location": "United States",
       "company": "cusip:842587107"
-    },
-    {
-      "name": "WILLIAMS",
-      "ticker": "WMB",
-      "asset_type": "Equity",
-      "weight": 0.0296,
-      "location": "United States",
-      "company": "cusip:969457100"
     },
     {
       "name": "GETLINK",
       "ticker": "GET",
       "asset_type": "Equity",
-      "weight": 0.0289,
+      "weight": 0.0286,
       "location": "France",
       "company": "cusip:B292JQ905"
     },
@@ -89,7 +89,7 @@
       "name": "DUKE ENERGY CORP",
       "ticker": "DUK",
       "asset_type": "Equity",
-      "weight": 0.0275,
+      "weight": 0.0274,
       "location": "United States",
       "company": "cusip:26441C204"
     },
@@ -97,7 +97,7 @@
       "name": "CONSTELLATION ENERGY CORP",
       "ticker": "CEG",
       "asset_type": "Equity",
-      "weight": 0.0247,
+      "weight": 0.0251,
       "location": "United States",
       "company": "cusip:21037T109"
     },
@@ -105,15 +105,23 @@
       "name": "TC ENERGY",
       "ticker": "TRP",
       "asset_type": "Equity",
-      "weight": 0.0233,
+      "weight": 0.0235,
       "location": "Canada",
       "company": "cusip:87807B107"
+    },
+    {
+      "name": "TARGA RESOURCES",
+      "ticker": "TRGP",
+      "asset_type": "Equity",
+      "weight": 0.0224,
+      "location": "United States",
+      "company": "cusip:87612G101"
     },
     {
       "name": "NATIONAL GRID PLC",
       "ticker": "NG.",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0221,
       "location": "United Kingdom",
       "company": "cusip:636274409"
     },
@@ -121,39 +129,31 @@
       "name": "ENEL",
       "ticker": "ENEL",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.022,
       "location": "Italy",
       "company": "cusip:714456902"
-    },
-    {
-      "name": "TARGA RESOURCES",
-      "ticker": "TRGP",
-      "asset_type": "Equity",
-      "weight": 0.0221,
-      "location": "United States",
-      "company": "cusip:87612G101"
-    },
-    {
-      "name": "AEROPORTS DE PARIS SA",
-      "ticker": "ADP",
-      "asset_type": "Equity",
-      "weight": 0.0218,
-      "location": "France",
-      "company": "name:aeroports de paris@france"
     },
     {
       "name": "KINDER MORGAN",
       "ticker": "KMI",
       "asset_type": "Equity",
-      "weight": 0.0216,
+      "weight": 0.0218,
       "location": "United States",
       "company": "cusip:49456B101"
+    },
+    {
+      "name": "AEROPORTS DE PARIS SA",
+      "ticker": "ADP",
+      "asset_type": "Equity",
+      "weight": 0.0217,
+      "location": "France",
+      "company": "name:aeroports de paris@france"
     },
     {
       "name": "CHENIERE ENERGY",
       "ticker": "LNG",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.0214,
       "location": "United States",
       "company": "cusip:16411R208"
     },
@@ -161,31 +161,31 @@
       "name": "ONEOK",
       "ticker": "OKE",
       "asset_type": "Equity",
-      "weight": 0.0195,
+      "weight": 0.0196,
       "location": "United States",
       "company": "cusip:30609A109"
-    },
-    {
-      "name": "FLUGHAFEN ZUERICH AG",
-      "ticker": "FHZN",
-      "asset_type": "Equity",
-      "weight": 0.019,
-      "location": "Switzerland",
-      "company": "cusip:976ULC906"
     },
     {
       "name": "AMERICAN ELECTRIC POWER INC",
       "ticker": "AEP",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.0188,
       "location": "United States",
       "company": "cusip:025537101"
+    },
+    {
+      "name": "FLUGHAFEN ZUERICH AG",
+      "ticker": "FHZN",
+      "asset_type": "Equity",
+      "weight": 0.0187,
+      "location": "Switzerland",
+      "company": "cusip:976ULC906"
     },
     {
       "name": "GRUPO AEROPORTUARIO ADR REPRESENTI",
       "ticker": "ASR",
       "asset_type": "Equity",
-      "weight": 0.0183,
+      "weight": 0.0181,
       "location": "Mexico",
       "company": "cusip:40051E202"
     },
@@ -198,26 +198,26 @@
       "company": "cusip:25746U109"
     },
     {
-      "name": "GRUPO AEROPORTUARIO DEL CENTRO NOR",
-      "ticker": "OMAB",
-      "asset_type": "Equity",
-      "weight": 0.0149,
-      "location": "Mexico",
-      "company": "cusip:400501102"
-    },
-    {
       "name": "JAPAN AIRPORT TERMINAL",
       "ticker": "9706",
       "asset_type": "Equity",
-      "weight": 0.0149,
+      "weight": 0.0148,
       "location": "Japan",
       "company": "cusip:647217009"
+    },
+    {
+      "name": "GRUPO AEROPORTUARIO DEL CENTRO NOR",
+      "ticker": "OMAB",
+      "asset_type": "Equity",
+      "weight": 0.0148,
+      "location": "Mexico",
+      "company": "cusip:400501102"
     },
     {
       "name": "ENGIE SA",
       "ticker": "ENGI",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0145,
       "location": "France",
       "company": "cusip:B0C2CQ902"
     },
@@ -230,14 +230,6 @@
       "company": "cusip:816851109"
     },
     {
-      "name": "XCEL ENERGY",
-      "ticker": "XEL",
-      "asset_type": "Equity",
-      "weight": 0.0136,
-      "location": "United States",
-      "company": "cusip:98389B100"
-    },
-    {
       "name": "ENTERGY",
       "ticker": "ETR",
       "asset_type": "Equity",
@@ -246,12 +238,12 @@
       "company": "cusip:29364G103"
     },
     {
-      "name": "VISTRA",
-      "ticker": "VST",
+      "name": "XCEL ENERGY",
+      "ticker": "XEL",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0136,
       "location": "United States",
-      "company": "cusip:92840M102"
+      "company": "cusip:98389B100"
     },
     {
       "name": "CHINA MERCHANTS PORT HOLDINGS LTD",
@@ -260,6 +252,14 @@
       "weight": 0.0127,
       "location": "China",
       "company": "cusip:641613005"
+    },
+    {
+      "name": "VISTRA",
+      "ticker": "VST",
+      "asset_type": "Equity",
+      "weight": 0.0126,
+      "location": "United States",
+      "company": "cusip:92840M102"
     },
     {
       "name": "E.ON N",
@@ -281,7 +281,7 @@
       "name": "RWE AG",
       "ticker": "RWE",
       "asset_type": "Equity",
-      "weight": 0.0122,
+      "weight": 0.0121,
       "location": "Germany",
       "company": "cusip:476896907"
     },
@@ -305,7 +305,7 @@
       "name": "SATS LTD",
       "ticker": "S58",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0107,
       "location": "Singapore",
       "company": "cusip:624358909"
     },
@@ -321,7 +321,7 @@
       "name": "PEMBINA PIPELINE",
       "ticker": "PPL",
       "asset_type": "Equity",
-      "weight": 0.0099,
+      "weight": 0.0101,
       "location": "Canada",
       "company": "cusip:706327103"
     },
@@ -353,7 +353,7 @@
       "name": "ENAV SPA",
       "ticker": "ENAV",
       "asset_type": "Equity",
-      "weight": 0.0067,
+      "weight": 0.0068,
       "location": "Italy",
       "company": "cusip:ACI0NKS62"
     },
@@ -361,7 +361,7 @@
       "name": "ZHEJIANG EXPRESSWAY LTD H",
       "ticker": "576",
       "asset_type": "Equity",
-      "weight": 0.0059,
+      "weight": 0.006,
       "location": "China",
       "company": "cusip:699076907"
     },
@@ -369,7 +369,7 @@
       "name": "ATLAS ARTERIA STAPLED UNITS",
       "ticker": "ALX",
       "asset_type": "Equity",
-      "weight": 0.0052,
+      "weight": 0.0053,
       "location": "Australia",
       "company": "cusip:ACI1308Z4"
     },
@@ -377,7 +377,7 @@
       "name": "ATHENS INTERNATIONAL AIRPORT",
       "ticker": "AIA",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0046,
       "location": "Greece",
       "company": "cusip:ACI2MMYM3"
     },
@@ -388,14 +388,6 @@
       "weight": 0.0046,
       "location": "China",
       "company": "cusip:635425903"
-    },
-    {
-      "name": "HUTCHISON PORT HOLDINGS UNITS TRUS",
-      "ticker": "NS8U",
-      "asset_type": "Equity",
-      "weight": 0.0044,
-      "location": "Singapore",
-      "company": "name:hutchison port holdings units trus@singapore"
     },
     {
       "name": "WESTSHORE TERMINALS INVESTMENT",
@@ -409,9 +401,17 @@
       "name": "DT MIDSTREAM",
       "ticker": "DTM",
       "asset_type": "Equity",
-      "weight": 0.0042,
+      "weight": 0.0043,
       "location": "United States",
       "company": "cusip:23345M107"
+    },
+    {
+      "name": "HUTCHISON PORT HOLDINGS UNITS TRUS",
+      "ticker": "NS8U",
+      "asset_type": "Equity",
+      "weight": 0.0042,
+      "location": "Singapore",
+      "company": "name:hutchison port holdings units trus@singapore"
     },
     {
       "name": "KEYERA",
@@ -473,7 +473,7 @@
       "name": "FRONTLINE PLC",
       "ticker": "FRO",
       "asset_type": "Equity",
-      "weight": 0.0024,
+      "weight": 0.0025,
       "location": "Norway",
       "company": "cusip:BMHDM5900"
     },
@@ -494,6 +494,14 @@
       "company": "cusip:624359907"
     },
     {
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "ticker": "XTSLA",
+      "asset_type": "Money Market",
+      "weight": 0.0019,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "SICHUAN EXPRESS H",
       "ticker": "107",
       "asset_type": "Equity",
@@ -508,14 +516,6 @@
       "weight": 0.0017,
       "location": "China",
       "company": "cusip:684874902"
-    },
-    {
-      "name": "BLK CSH FND TREASURY SL AGENCY",
-      "ticker": "XTSLA",
-      "asset_type": "Money Market",
-      "weight": 0.0017,
-      "location": "United States",
-      "company": null
     },
     {
       "name": "CHINA RESOURCES POWER LTD",
@@ -622,19 +622,19 @@
       "company": null
     },
     {
-      "name": "CASH COLLATERAL USD SGAFT",
-      "ticker": "SGAFT",
-      "asset_type": "Cash Collateral and Margins",
-      "weight": 0.0003,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "EUR CASH",
       "ticker": "EUR",
       "asset_type": "Cash",
       "weight": 0.0003,
       "location": "European Union",
+      "company": null
+    },
+    {
+      "name": "CASH COLLATERAL USD SGAFT",
+      "ticker": "SGAFT",
+      "asset_type": "Cash Collateral and Margins",
+      "weight": 0.0002,
+      "location": "United States",
       "company": null
     },
     {
@@ -657,24 +657,16 @@
       "name": "AUD CASH",
       "ticker": "AUD",
       "asset_type": "Cash",
-      "weight": 0.0001,
+      "weight": 0.0002,
       "location": "Australia",
       "company": null
     },
     {
-      "name": "NOK CASH",
-      "ticker": "NOK",
+      "name": "HKD CASH",
+      "ticker": "HKD",
       "asset_type": "Cash",
       "weight": 0.0001,
-      "location": "Norway",
-      "company": null
-    },
-    {
-      "name": "USD CASH",
-      "ticker": "USD",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "United States",
+      "location": "Hong Kong",
       "company": null
     },
     {
@@ -694,11 +686,11 @@
       "company": null
     },
     {
-      "name": "SGD CASH",
-      "ticker": "SGD",
+      "name": "NOK CASH",
+      "ticker": "NOK",
       "asset_type": "Cash",
       "weight": 0.0,
-      "location": "Singapore",
+      "location": "Norway",
       "company": null
     },
     {
@@ -707,6 +699,14 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Korea (South)",
+      "company": null
+    },
+    {
+      "name": "SGD CASH",
+      "ticker": "SGD",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "Singapore",
       "company": null
     },
     {
@@ -731,30 +731,6 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Australia",
-      "company": null
-    },
-    {
-      "name": "HKD/USD",
-      "ticker": "HKD",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "NOK/USD",
-      "ticker": "NOK",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CHF/USD",
-      "ticker": "CHF",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
       "company": null
     },
     {
@@ -787,6 +763,14 @@
       "company": null
     },
     {
+      "name": "CHF/USD",
+      "ticker": "CHF",
+      "asset_type": "FX",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "JPY CASH",
       "ticker": "JPY",
       "asset_type": "Cash",
@@ -795,11 +779,11 @@
       "company": null
     },
     {
-      "name": "HKD CASH",
-      "ticker": "HKD",
+      "name": "USD CASH",
+      "ticker": "USD",
       "asset_type": "Cash",
-      "weight": 0.0,
-      "location": "Hong Kong",
+      "weight": -0.0001,
+      "location": "United States",
       "company": null
     }
   ]
