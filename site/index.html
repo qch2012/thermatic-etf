@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Thematic ETF screen</title>
-  <link rel="stylesheet" href="style.css?v=2026-12-29i">
+  <link rel="stylesheet" href="style.css?v=2026-12-29v">
   <!-- ?v=: change it when a script or the stylesheet changes, so browsers never mix a new file with an old saved copy of another. -->
-  <script src="app.js?v=2026-12-24b" defer></script>
+  <script src="app.js?v=2026-12-29b" defer></script>
   <script src="status.js?v=2026-12-29a" defer></script>
   <script src="tabs.js?v=2026-12-29b" defer></script>
 </head>
@@ -23,27 +23,24 @@
         <a href="#perf">PerfChart</a>
         <a href="#help">Help</a>
       </nav>
+      <form class="stock-search">
+        <label><span class="sr-only">Find a stock or ETF</span><input id="stock-search" type="search" placeholder="Find a stock or ETF" autocomplete="off"></label>
+        <ul hidden></ul>
+        <span class="note" role="status"></span>
+      </form>
     </div>
   </header>
   <main id="top">
     <div id="data-status" class="status-line"></div>
 
     <!-- Momentum board (SPEC 6.8) -->
-    <section id="trend" class="panel" aria-labelledby="trend-title">
-      <div class="section-head">
-        <h2 id="trend-title">Momentum</h2>
-        <form class="stock-search">
-          <label>Find a stock or ETF <input id="stock-search" type="search" placeholder="Symbol or name" autocomplete="off"></label>
-          <ul hidden></ul>
-          <span class="note" role="status"></span>
-        </form>
-      </div>
+    <section id="trend" class="panel" aria-label="Momentum">
       <div class="trend-layout">
         <div id="trend-body"><p>Loading…</p></div>
-        <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details"><p class="note">Click a theme to see its funds here.</p></aside>
+        <aside id="trend-detail" class="trend-side" aria-live="polite" aria-label="Fund details" hidden></aside>
       </div>
     </section>
-    <script src="trend.js?v=2026-12-24c" defer></script>
+    <script src="trend.js?v=2026-12-29m" defer></script>
 
     <!-- Charts (SPEC 6.9) -->
     <section id="charts" class="panel" aria-labelledby="charts-title" hidden>
@@ -208,12 +205,13 @@
       <h3>Momentum</h3>
       <dl class="steps">
           <dt>Number, colour</dt><dd>The theme's return: the median of its funds, so one wild fund can't skew it.</dd>
+          <dt>Risk-adj (σ)</dt><dd>In the Sort switch: divides each theme's return by its matched realized volatility (3-month floor for 1M/3M, 6-month for 6M, 1-year for 1Y), because high-volatility themes can jump 10% on noise while steadier themes move less for a cleaner trend.</dd>
           <dt>▲ ▼</dt><dd>Better or worse than a week ago. Hover for the last 7 days, as an old bad week dropping out also gives a ▲.</dd>
-          <dt>Direction grid</dt><dd>Themes counted by last month against the last 3 months, because 3 months shows whether last month's gain has made up for an earlier fall: if so the theme is Rising, if not Recovering. <b>Flat</b> = moved less than 2% last month, because in our test the direction of so small a move was close to a coin flip. Click a cell to list only those themes, again to list all.</dd>
+          <dt>Direction grid</dt><dd>Themes counted by last month against the last 3 months, because 3 months shows whether last month's gain has made up for an earlier fall: if so the theme is Rising, if not Recovering. <b>Flat</b> = moved less than 0.25σ last month (under a quarter of a typical month for its 3-month volatility; 2% fallback), because a fixed 2% flagged calm themes flat three times as often as wild ones and 0.25σ cuts direct up/down whipsaws. Click a cell to list only those themes, again to list all.</dd>
           <dt>vs QQQ</dt><dd>Compared every day, as one good week can flatter the end. Ahead = by over 1 point, since tracking isn't beating.</dd>
           <dt>Results</dt><dd><b>Beating</b>: ahead most days and at the end. <b>Late jump</b>: only at the end. <b>Faded</b>: only most days. <b>Lagging</b>: neither. The page opens on Beating, because those themes are the ones to look at first; click All for every theme.</dd>
           <dt>◐ 1/2</dt><dd>The funds disagree: 1 of 2 ended ahead of QQQ. Which fund you pick matters more than the theme.</dd>
-          <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose.</dd>
+          <dt>Charts</dt><dd>Dashed = QQQ, thick = theme, thin = funds. A falling line means QQQ is doing better, even if prices rose. On the Leaders chart, switch to <b>Risk / Return</b> to plot each theme's return against its volatility (1σ) with diagonal σ rays and QQQ's dashed line, because top-left dots show strong gains without wild swings.</dd>
           <dt>Missing funds</dt><dd>Too new for the period, so they can't be compared over the same days.</dd>
           <dt>Tick boxes</dt><dd>Pick up to 5 funds; the chart, Compare, Overlap and Common holdings follow them. The top 3 by score start ticked, as those are the theme's best candidates. 5 at most, so every line keeps a colour you can tell apart.</dd>
           <dt>Compare</dt><dd>Launch date, net assets, cost and daily $ volume side by side, because these decide whether a fund lasts and is cheap to hold and trade. Holdings = companies held, because fewer means each one moves the fund more; cash and swaps aren't counted. Bold = best in the row.</dd>

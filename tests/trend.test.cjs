@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { stockLines, trackRecord, allTimeRows, shortStock, bestOf, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
+const { stockLines, trackRecord, allTimeRows, shortStock, bestOf, trendShade, themeTrend, matchedVol, sigma, riskReturnPoints, placeScatterLabels, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart } = require('../site/trend.js');
 
 test('trend shade: green for gains, red for losses, depth capped, blank when unknown', () => {
   assert.equal(trendShade(0.05, 0.1), 'rgba(26, 140, 60, 0.30)');
@@ -9,21 +9,63 @@ test('trend shade: green for gains, red for losses, depth capped, blank when unk
 });
 
 test('theme trend is the median of funds per period, skipping missing values', () => {
-  const t = themeTrend([{ trend: { '1m': 0.1, '3m': null } }, { trend: { '1m': 0.3, '3m': 0.2 } }, { trend: { '1m': -0.5, '3m': 0.4 } }]);
+  const t = themeTrend([{ trend: { '1m': 0.1, '3m': null, rv63: 0.2 } }, { trend: { '1m': 0.3, '3m': 0.2, rv63: 0.4 } }, { trend: { '1m': -0.5, '3m': 0.4, rv63: 0.6 } }]);
   assert.equal(t['1m'], 0.1);
   assert.ok(Math.abs(t['3m'] - 0.3) < 1e-12);
   assert.equal(t['1y'], null);
+  assert.equal(t.rv63, 0.4);
 });
 
-test('bucket by 1M vs 3M sign; flat under 2%; null when too new', () => {
+test('matchedVol and sigma: matched realized-vol window per period, scaled by sqrt(T)', () => {
+  const tr = { '1m': 0.1, '3m': 0.15, '6m': 0.2, '1y': 0.3, ytd: 0.2, rv63: 0.2, rv126: 0.3, rv252: 0.4 };
+  assert.equal(matchedVol(tr, '1m').vol, 0.2);
+  assert.equal(matchedVol(tr, '3m').vol, 0.2);
+  assert.equal(matchedVol(tr, '6m').vol, 0.3);
+  assert.equal(matchedVol(tr, '1y').vol, 0.4);
+  assert.equal(matchedVol(tr, 'ytd', '2026-03-01').vol, 0.2);
+  assert.equal(matchedVol(tr, 'ytd', '2026-07-01').vol, 0.3);
+  assert.equal(matchedVol(tr, 'ytd', '2026-12-01').vol, 0.4);
+  assert.ok(Math.abs(sigma(tr, '1y') - (0.3 / (0.4 * Math.sqrt(365 / 365.25)))) < 1e-12);
+  assert.equal(sigma({ '1m': 0.1, rv63: 0 }, '1m'), null);
+  assert.equal(sigma({ '1m': null, rv63: 0.2 }, '1m'), null);
+});
+
+test('riskReturnPoints: maps shown themes to period 1σ vol (x), return (y), and z = y/x, skipping missing vol', () => {
+  const rows = [
+    { theme: 'Aero', trend: { '1m': 0.082, rv63: 0.283 } },
+    { theme: 'New', trend: { '1m': 0.1, rv63: null } },
+  ];
+  const pts = riskReturnPoints(rows, '1m');
+  assert.equal(pts.length, 1);
+  assert.equal(pts[0].theme, 'Aero');
+  assert.ok(Math.abs(pts[0].y - 8.2) < 1e-9);
+  assert.ok(Math.abs(pts[0].x - 28.3 * Math.sqrt(30 / 365.25)) < 1e-9);
+  assert.ok(Math.abs(pts[0].z - pts[0].y / pts[0].x) < 1e-9);
+});
+
+test('placeScatterLabels: separates overlapping labels vertically while keeping non-overlapping ones in place', () => {
+  const placed = placeScatterLabels([
+    { id: 'a', y: 100, x0: 50, x1: 120 },
+    { id: 'b', y: 102, x0: 60, x1: 130 },
+    { id: 'c', y: 102, x0: 250, x1: 310 },
+  ], 20, 260, 13);
+  const byId = Object.fromEntries(placed.map(p => [p.id, p]));
+  assert.ok(byId.b.ly - byId.a.ly >= 13);
+  assert.equal(byId.c.ly, 102);  // far enough in X, untouched
+});
+
+test('bucket by 1M vs 3M sign; flat under 0.25σ (or 2% fallback); null when too new', () => {
   assert.equal(bucket({ '1m': 0.02, '3m': 0.1 }), 'Rising');
   assert.equal(bucket({ '1m': 0.02, '3m': -0.1 }), 'Recovering');
   assert.equal(bucket({ '1m': -0.02, '3m': 0 }), 'Fading');
   assert.equal(bucket({ '1m': -0.02, '3m': -0.1 }), 'Falling');
   assert.equal(bucket({ '1m': 0.02, '3m': null }), null);
   assert.equal(bucket({ '1m': 0.25, '3m': 0.22 }), 'Rising');  // last month more than made up an earlier dip
-  assert.equal(bucket({ '1m': 0.019, '3m': -0.3 }), 'Flat');
+  assert.equal(bucket({ '1m': 0.019, '3m': -0.3 }), 'Flat');  // fallback when rv63 is absent
   assert.equal(bucket({ '1m': -0.019, '3m': 0.3 }), 'Flat');
+  // With rv63: 100%-vol theme's 1M 1σ is ~28.7%, so +5% (+0.17σ) is Flat; 15%-vol theme's 1M 1σ is ~4.3%, so +1.5% (+0.35σ) is Rising.
+  assert.equal(bucket({ '1m': 0.05, '3m': 0.2, rv63: 1.0 }), 'Flat');
+  assert.equal(bucket({ '1m': 0.015, '3m': 0.05, rv63: 0.15 }), 'Rising');
 });
 
 test('rebaseYear: starts at the last close on or before one year back, null when younger', () => {

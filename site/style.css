@@ -60,6 +60,7 @@ h3 { font-size: var(--text-base); font-weight: 650; margin: var(--space-sm) 0 va
 p { margin: var(--space-2xs) 0; }
 .note { font-size: var(--text-sm); color: var(--color-ink-2); }
 .muted { color: var(--color-ink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 input, select, button { font: inherit; font-size: var(--text-sm); color: var(--color-ink); }
 select, input[type=search] {
@@ -149,9 +150,16 @@ svg.chart .grid { stroke: var(--color-grid); stroke-width: 1; }
 svg.chart .base { stroke: var(--color-baseline); stroke-dasharray: 4 3; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-3xs) var(--space-sm); list-style: none; margin: var(--space-3xs) 0; padding: 0; font-size: var(--text-sm); }
 .legend i { display: inline-block; width: 1.5rem; height: 3px; margin-right: var(--space-2xs); vertical-align: middle; }
+.legend i.swatch-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; }
 
 /* ---- Momentum board -------------------------------------------------------------------------- */
 .trend-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max(40rem, 38vw)); gap: var(--space-sm); align-items: start; margin-top: var(--space-sm); }
+#trend .trend-layout { margin-top: 0; }
+#trend .trend-layout:has(> .trend-side[hidden]) { grid-template-columns: minmax(0, 1fr); }
+#trend .trend-layout:has(> .trend-side[hidden]) .trend-chart svg.chart { max-width: none; max-height: none; }
+.trend-side[hidden] { display: none; }
+.trend-side-close { float: right; margin-left: var(--space-2xs); padding: 0 var(--space-2xs); border: 1px solid var(--color-rule); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink-2); font: inherit; line-height: 1.4; cursor: pointer; }
+.trend-side-close:hover { color: var(--color-ink); border-color: var(--color-ink-2); }
 .trend-side {
   position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto;
   border: 1px solid var(--color-rule); border-radius: var(--radius-md); padding: var(--space-2xs) var(--space-sm); background: var(--color-surface);
@@ -202,6 +210,15 @@ svg.chart text.bold { font-weight: 700; }
 .leaders-chart svg.chart polyline.hot { stroke-width: 4; stroke-opacity: 1; }
 .leaders-chart svg.chart polyline.hit { stroke: transparent; stroke-width: 10; pointer-events: stroke; cursor: pointer; }
 .leaders-chart svg.chart text[fill] { font-weight: 650; }
+.leaders-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs); margin-top: var(--space-xs); }
+.leaders-chart-head .periods { margin: 0; }
+.leaders-chart svg.chart circle.dot { cursor: pointer; stroke: #fff; stroke-width: 1.5; }
+.leaders-chart svg.hot circle.dot:not(.hot) { fill-opacity: .2; stroke-opacity: .2; }
+.leaders-chart svg.chart circle.dot.hot { stroke: var(--color-ink); stroke-width: 2; }
+.leaders-chart svg.chart .iso { stroke: var(--color-grid); stroke-dasharray: 3 3; stroke-width: 1; }
+.leaders-chart svg.chart text.iso-label { font-size: 8.5px; fill: var(--color-ink-2); font-weight: 500; }
+.leaders-chart svg.chart text.axis-label { font-size: 9px; fill: var(--color-ink-2); }
+.leaders-chart svg.chart text.dot-label { paint-order: stroke; stroke: var(--color-surface); stroke-width: 3.5px; stroke-linejoin: round; }
 .bucket .leaders-chart h3::before { content: none; }
 .tile.hot { border-color: var(--color-ink-2); box-shadow: 0 0 0 1px var(--color-ink-2); }
 .trend-chart .legend b { font-variant-numeric: tabular-nums; }
@@ -274,6 +291,9 @@ table.heatmap tr.top td:nth-child(-n+2) { background: var(--color-highlight); fo
 /* ---- Charts tab and stock search --------------------------------------------------------------- */
 .stock-search { position: relative; margin-left: auto; font-size: var(--text-sm); color: var(--color-ink-2); }
 .stock-search [role=status] { display: block; text-align: right; }  /* below, so it never moves the box */
+.topbar .stock-search [role=status]:empty { display: none; }
+.topbar .stock-search [role=status] { position: absolute; right: 0; top: 100%; background: var(--color-surface); padding: 0 var(--space-3xs); white-space: nowrap; z-index: 20; }
+.topbar .stock-search input[type=search] { width: 13rem; }
 .stock-search ul { position: absolute; right: 0; top: 100%; z-index: 20; width: min(24rem, 80vw); margin: var(--space-3xs) 0 0; padding: 0; list-style: none; background: var(--color-surface); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-md); overflow: hidden; }
 .stock-search li a { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-2xs) var(--space-xs); text-decoration: none; }
 .stock-search li a:hover, .stock-search li a:focus-visible { background: var(--color-hover); outline-offset: -2px; }
