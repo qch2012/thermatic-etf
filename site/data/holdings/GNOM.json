@@ -1,31 +1,10 @@
 {
   "ticker": "GNOM",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:32.979351+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T03:01:00.765868+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/gnom_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0007,
-      "company": null
-    },
-    {
-      "name": "STANDARD BIOTOOLS INC-CVR",
-      "ticker": "2699021D US",
-      "asset_type": "Other",
-      "weight": 0.0,
-      "company": null
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0002,
-      "company": null
-    },
     {
       "name": "AGILENT TECHNOLOGIES INC",
       "ticker": "A",
@@ -35,20 +14,28 @@
       "company": "cusip:00846U101"
     },
     {
+      "name": "MYRIAD GENETICS INC",
+      "ticker": "MYGN",
+      "asset_type": "Equity",
+      "weight": 0.0046,
+      "sedol": "2614153",
+      "company": "name:myriad genetics"
+    },
+    {
       "name": "PACIFIC BIOSCIENCES OF CALIF",
       "ticker": "PACB",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0043,
       "sedol": "B4N8MH9",
       "company": "cusip:69404D108"
     },
     {
-      "name": "MYRIAD GENETICS INC",
-      "ticker": "MYGN",
+      "name": "FULGENT GENETICS INC",
+      "ticker": "FLGT",
       "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "2614153",
-      "company": "name:myriad genetics"
+      "weight": 0.0041,
+      "sedol": "BYQBFQ5",
+      "company": "name:fulgent genetics@united states"
     },
     {
       "name": "MESA LABORATORIES INC",
@@ -59,12 +46,12 @@
       "company": "name:mesa laboratories"
     },
     {
-      "name": "FULGENT GENETICS INC",
-      "ticker": "FLGT",
+      "name": "WAVE LIFE SCIENCES INC",
+      "ticker": "WVE",
       "asset_type": "Equity",
-      "weight": 0.0041,
-      "sedol": "BYQBFQ5",
-      "company": "name:fulgent genetics@united states"
+      "weight": 0.004,
+      "sedol": "C08GM13",
+      "company": "cusip:94352A104"
     },
     {
       "name": "TREELINE BIOSCIENCES INC",
@@ -83,28 +70,20 @@
       "company": "cusip:74834L100"
     },
     {
-      "name": "WAVE LIFE SCIENCES INC",
-      "ticker": "WVE",
+      "name": "PRIME MEDICINE INC",
+      "ticker": "PRME",
       "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "C08GM13",
-      "company": "cusip:94352A104"
+      "weight": 0.0037,
+      "sedol": "BPBJFM7",
+      "company": "cusip:74168J101"
     },
     {
       "name": "REGENXBIO INC",
       "ticker": "RGNX",
       "asset_type": "Equity",
-      "weight": 0.0038,
+      "weight": 0.0037,
       "sedol": "BZ0G875",
       "company": "cusip:75901B107"
-    },
-    {
-      "name": "PRIME MEDICINE INC",
-      "ticker": "PRME",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "BPBJFM7",
-      "company": "cusip:74168J101"
     },
     {
       "name": "BRUKER CORP",
@@ -126,7 +105,7 @@
       "name": "BENITEC BIOPHARMA INC",
       "ticker": "BNTC",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0028,
       "sedol": "BS2K7D5",
       "company": "name:benitec biopharma"
     },
@@ -142,39 +121,46 @@
       "name": "EDITAS MEDICINE INC",
       "ticker": "EDIT",
       "asset_type": "Equity",
-      "weight": 0.002,
+      "weight": 0.0021,
       "sedol": "BZ8FPH3",
       "company": "name:editas medicine"
     },
     {
-      "name": "PRAXIS PRECISION MEDICINES I",
-      "ticker": "PRAX",
-      "asset_type": "Equity",
-      "weight": 0.0549,
-      "sedol": "BQ721R4",
-      "company": "name:praxis precision medicines"
-    },
-    {
-      "name": "BIOMARIN PHARMACEUTICAL INC",
-      "ticker": "BMRN",
-      "asset_type": "Equity",
-      "weight": 0.0539,
-      "sedol": "2437071",
-      "company": "cusip:09061G101"
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0006,
+      "company": null
     },
     {
       "name": "MODERNA INC",
       "ticker": "MRNA",
       "asset_type": "Equity",
-      "weight": 0.052,
+      "weight": 0.0552,
       "sedol": "BGSXTS3",
       "company": "cusip:60770K107"
+    },
+    {
+      "name": "BIOMARIN PHARMACEUTICAL INC",
+      "ticker": "BMRN",
+      "asset_type": "Equity",
+      "weight": 0.054,
+      "sedol": "2437071",
+      "company": "cusip:09061G101"
+    },
+    {
+      "name": "PRAXIS PRECISION MEDICINES I",
+      "ticker": "PRAX",
+      "asset_type": "Equity",
+      "weight": 0.0536,
+      "sedol": "BQ721R4",
+      "company": "name:praxis precision medicines"
     },
     {
       "name": "VERTEX PHARMACEUTICALS INC",
       "ticker": "VRTX",
       "asset_type": "Equity",
-      "weight": 0.0468,
+      "weight": 0.0465,
       "sedol": "2931034",
       "company": "cusip:92532F100"
     },
@@ -182,7 +168,7 @@
       "name": "QIAGEN N.V.",
       "ticker": "QGEN",
       "asset_type": "Equity",
-      "weight": 0.0457,
+      "weight": 0.0455,
       "sedol": "BVPJWL3",
       "company": "cusip:N72482156"
     },
@@ -190,7 +176,7 @@
       "name": "GUARDANT HEALTH INC",
       "ticker": "GH",
       "asset_type": "Equity",
-      "weight": 0.0455,
+      "weight": 0.0448,
       "sedol": "BFXC911",
       "company": "cusip:40131M109"
     },
@@ -206,55 +192,55 @@
       "name": "10X GENOMICS INC-CLASS A",
       "ticker": "TXG",
       "asset_type": "Equity",
-      "weight": 0.0402,
+      "weight": 0.041,
       "sedol": "BKS3RS7",
       "company": "cusip:88025U109"
-    },
-    {
-      "name": "ILLUMINA INC",
-      "ticker": "ILMN",
-      "asset_type": "Equity",
-      "weight": 0.0385,
-      "sedol": "2613990",
-      "company": "cusip:452327109"
     },
     {
       "name": "GENSCRIPT BIOTECH CORP",
       "ticker": "1548 HK",
       "asset_type": "Equity",
-      "weight": 0.0381,
+      "weight": 0.0397,
       "sedol": "BD9Q2J2",
       "company": "name:genscript biotech"
+    },
+    {
+      "name": "ILLUMINA INC",
+      "ticker": "ILMN",
+      "asset_type": "Equity",
+      "weight": 0.0383,
+      "sedol": "2613990",
+      "company": "cusip:452327109"
     },
     {
       "name": "CAREDX INC",
       "ticker": "CDNA",
       "asset_type": "Equity",
-      "weight": 0.0348,
+      "weight": 0.0353,
       "sedol": "BP3YM74",
       "company": "cusip:14167L103"
-    },
-    {
-      "name": "ARROWHEAD PHARMACEUTICALS IN",
-      "ticker": "ARWR",
-      "asset_type": "Equity",
-      "weight": 0.0348,
-      "sedol": "BYQBFJ8",
-      "company": "cusip:04280A100"
     },
     {
       "name": "NATERA INC",
       "ticker": "NTRA",
       "asset_type": "Equity",
-      "weight": 0.0344,
+      "weight": 0.0342,
       "sedol": "BYQRG48",
       "company": "cusip:632307104"
+    },
+    {
+      "name": "ARROWHEAD PHARMACEUTICALS IN",
+      "ticker": "ARWR",
+      "asset_type": "Equity",
+      "weight": 0.0342,
+      "sedol": "BYQBFJ8",
+      "company": "cusip:04280A100"
     },
     {
       "name": "TWIST BIOSCIENCE CORP",
       "ticker": "TWST",
       "asset_type": "Equity",
-      "weight": 0.0332,
+      "weight": 0.0334,
       "sedol": "BGKG6G7",
       "company": "cusip:90184D100"
     },
@@ -270,31 +256,31 @@
       "name": "LEGEND BIOTECH CORP-ADR",
       "ticker": "LEGN",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.0265,
       "sedol": "BMX9K07",
       "company": "cusip:52490G102"
-    },
-    {
-      "name": "ASTRAZENECA PLC",
-      "ticker": "AZN LN",
-      "asset_type": "Equity",
-      "weight": 0.0248,
-      "sedol": "0989529",
-      "company": "cusip:G0593M107"
     },
     {
       "name": "ELI LILLY & CO",
       "ticker": "LLY",
       "asset_type": "Equity",
-      "weight": 0.0247,
+      "weight": 0.0246,
       "sedol": "2516152",
       "company": "cusip:532457108"
+    },
+    {
+      "name": "ASTRAZENECA PLC",
+      "ticker": "AZN LN",
+      "asset_type": "Equity",
+      "weight": 0.0246,
+      "sedol": "0989529",
+      "company": "cusip:G0593M107"
     },
     {
       "name": "GILEAD SCIENCES INC",
       "ticker": "GILD",
       "asset_type": "Equity",
-      "weight": 0.0247,
+      "weight": 0.0246,
       "sedol": "2369174",
       "company": "cusip:375558103"
     },
@@ -302,7 +288,7 @@
       "name": "VERACYTE INC",
       "ticker": "VCYT",
       "asset_type": "Equity",
-      "weight": 0.0243,
+      "weight": 0.0239,
       "sedol": "BFTWZY0",
       "company": "cusip:92337F107"
     },
@@ -310,7 +296,7 @@
       "name": "BEAM THERAPEUTICS INC",
       "ticker": "BEAM",
       "asset_type": "Equity",
-      "weight": 0.0226,
+      "weight": 0.0232,
       "sedol": "BK6L288",
       "company": "cusip:07373V105"
     },
@@ -318,7 +304,7 @@
       "name": "BILLIONTOONE INC CL A",
       "ticker": "BLLN",
       "asset_type": "Equity",
-      "weight": 0.0206,
+      "weight": 0.0198,
       "sedol": "BMDJC90",
       "company": "name:billiontoone"
     },
@@ -326,7 +312,7 @@
       "name": "CARIS LIFE SCIENCES INC",
       "ticker": "CAI",
       "asset_type": "Equity",
-      "weight": 0.0195,
+      "weight": 0.019,
       "sedol": "BT18HP9",
       "company": "isin:US1421521071"
     },
@@ -334,7 +320,7 @@
       "name": "STOKE THERAPEUTICS INC",
       "ticker": "STOK",
       "asset_type": "Equity",
-      "weight": 0.0162,
+      "weight": 0.0158,
       "sedol": "BJQ05Z6",
       "company": "name:stoke therapeutics"
     },
@@ -350,7 +336,7 @@
       "name": "ULTRAGENYX PHARMACEUTICAL IN",
       "ticker": "RARE",
       "asset_type": "Equity",
-      "weight": 0.0153,
+      "weight": 0.0154,
       "sedol": "BJ62Z18",
       "company": "cusip:90400D108"
     },
@@ -358,7 +344,7 @@
       "name": "GENEDX HOLDINGS CORP",
       "ticker": "WGS",
       "asset_type": "Equity",
-      "weight": 0.0138,
+      "weight": 0.0133,
       "sedol": "BR841G5",
       "company": "cusip:81663L200"
     },
@@ -366,31 +352,31 @@
       "name": "SAREPTA THERAPEUTICS INC",
       "ticker": "SRPT",
       "asset_type": "Equity",
-      "weight": 0.0128,
+      "weight": 0.0126,
       "sedol": "B8DPDT7",
       "company": "cusip:803607100"
-    },
-    {
-      "name": "BRISTOL-MYERS SQUIBB CO",
-      "ticker": "BMY",
-      "asset_type": "Equity",
-      "weight": 0.0119,
-      "sedol": "2126335",
-      "company": "cusip:110122108"
     },
     {
       "name": "INTELLIA THERAPEUTICS INC",
       "ticker": "NTLA",
       "asset_type": "Equity",
-      "weight": 0.0113,
+      "weight": 0.0117,
       "sedol": "BYZM6C2",
       "company": "cusip:45826J105"
+    },
+    {
+      "name": "BRISTOL-MYERS SQUIBB CO",
+      "ticker": "BMY",
+      "asset_type": "Equity",
+      "weight": 0.0117,
+      "sedol": "2126335",
+      "company": "cusip:110122108"
     },
     {
       "name": "UNIQURE NV",
       "ticker": "QURE",
       "asset_type": "Equity",
-      "weight": 0.0111,
+      "weight": 0.0109,
       "sedol": "BJFSR88",
       "company": "cusip:N90064101"
     },
@@ -398,7 +384,7 @@
       "name": "VIR BIOTECHNOLOGY INC",
       "ticker": "VIR",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0105,
       "sedol": "BK4PZ38",
       "company": "cusip:92764N102"
     },
@@ -406,9 +392,23 @@
       "name": "MARAVAI LIFESCIENCES HLDGS-A",
       "ticker": "MRVI",
       "asset_type": "Equity",
-      "weight": 0.0081,
+      "weight": 0.0084,
       "sedol": "BMCWKZ2",
       "company": "cusip:56600D107"
+    },
+    {
+      "name": "STANDARD BIOTOOLS INC-CVR",
+      "ticker": "2699021D US",
+      "asset_type": "Other",
+      "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0002,
+      "company": null
     }
   ]
 }

@@ -1,77 +1,142 @@
 {
   "ticker": "CLOU",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:19.668509+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T03:00:47.936239+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/clou_full-holdings_{date}.csv",
   "holdings": [
     {
+      "name": "PUBMATIC INC-CLASS A",
+      "ticker": "PUBM",
+      "asset_type": "Equity",
+      "weight": 0.0057,
+      "sedol": "BNHP503",
+      "company": "name:pubmatic"
+    },
+    {
+      "name": "C3.AI INC-A",
+      "ticker": "AI",
+      "asset_type": "Equity",
+      "weight": 0.0048,
+      "sedol": "BMGNBJ2",
+      "company": "cusip:12468P104"
+    },
+    {
+      "name": "YEXT INC",
+      "ticker": "YEXT",
+      "asset_type": "Equity",
+      "weight": 0.0045,
+      "sedol": "BD8ZJW2",
+      "company": "name:yext"
+    },
+    {
+      "name": "ORACLE CORP",
+      "ticker": "ORCL",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "2661568",
+      "company": "cusip:68389X105"
+    },
+    {
+      "name": "VNET GROUP INCORPORATION",
+      "ticker": "VNET",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "B3Q0VS9",
+      "company": "cusip:90138A103"
+    },
+    {
+      "name": "INTL BUSINESS MACHINES CORP",
+      "ticker": "IBM",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "2005973",
+      "company": "cusip:459200101"
+    },
+    {
+      "name": "ORACLE CORP JAPAN",
+      "ticker": "4716 JP",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "sedol": "6141680",
+      "company": "name:oracle corp japan"
+    },
+    {
+      "name": "KINGSOFT CLOUD HOLDINGS-ADR",
+      "ticker": "KC",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "BM8R675",
+      "company": "cusip:49639K101"
+    },
+    {
+      "name": "ALIBABA GROUP HOLDING-SP ADR",
+      "ticker": "BABA",
+      "asset_type": "Equity",
+      "weight": 0.0021,
+      "sedol": "BP41ZD1",
+      "company": "cusip:01609W102"
+    },
+    {
       "name": "CASH",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": 0.001,
-      "company": null
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0002,
+      "weight": 0.0009,
       "company": null
     },
     {
       "name": "CLOUDFLARE INC - CLASS A",
       "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.0592,
+      "weight": 0.0595,
       "sedol": "BJXC5M2",
       "company": "cusip:18915M107"
-    },
-    {
-      "name": "ANTHROPIC PBC-CL A",
-      "ticker": "ANT",
-      "asset_type": "Equity",
-      "weight": 0.0557,
-      "sedol": "C0G51M6",
-      "company": "cusip:03703U107"
     },
     {
       "name": "AKAMAI TECHNOLOGIES INC",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0554,
+      "weight": 0.0573,
       "sedol": "2507457",
       "company": "cusip:00971T101"
+    },
+    {
+      "name": "ANTHROPIC PBC-CL A",
+      "ticker": "ANT",
+      "asset_type": "Equity",
+      "weight": 0.0541,
+      "sedol": "C0G51M6",
+      "company": "cusip:03703U107"
     },
     {
       "name": "ZSCALER INC",
       "ticker": "ZS",
       "asset_type": "Equity",
-      "weight": 0.0522,
+      "weight": 0.0527,
       "sedol": "BZ00V34",
       "company": "cusip:98980G102"
-    },
-    {
-      "name": "SHOPIFY INC - CLASS A",
-      "ticker": "SHOP",
-      "asset_type": "Equity",
-      "weight": 0.0447,
-      "sedol": "BXDZ9Z0",
-      "company": "cusip:82509L107"
     },
     {
       "name": "QUALYS INC",
       "ticker": "QLYS",
       "asset_type": "Equity",
-      "weight": 0.0447,
+      "weight": 0.0453,
       "sedol": "B7XJTN8",
       "company": "cusip:74758T303"
+    },
+    {
+      "name": "SHOPIFY INC - CLASS A",
+      "ticker": "SHOP",
+      "asset_type": "Equity",
+      "weight": 0.0451,
+      "sedol": "BXDZ9Z0",
+      "company": "cusip:82509L107"
     },
     {
       "name": "DIGITALOCEAN HOLDINGS INC",
       "ticker": "DOCN",
       "asset_type": "Equity",
-      "weight": 0.0424,
+      "weight": 0.0417,
       "sedol": "BNC23Q1",
       "company": "cusip:25402D102"
     },
@@ -95,23 +160,15 @@
       "name": "BOX INC - CLASS A",
       "ticker": "BOX",
       "asset_type": "Equity",
-      "weight": 0.038,
+      "weight": 0.0383,
       "sedol": "BVB3BV2",
       "company": "cusip:10316T104"
-    },
-    {
-      "name": "DIGITAL REALTY TRUST INC",
-      "ticker": "DLR",
-      "asset_type": "Equity",
-      "weight": 0.0369,
-      "sedol": "B03GQS4",
-      "company": "cusip:253868103"
     },
     {
       "name": "PAYCOM SOFTWARE INC",
       "ticker": "PAYC",
       "asset_type": "Equity",
-      "weight": 0.0365,
+      "weight": 0.0367,
       "sedol": "BL95MY0",
       "company": "cusip:70432V102"
     },
@@ -119,7 +176,7 @@
       "name": "PROCORE TECHNOLOGIES INC",
       "ticker": "PCOR",
       "asset_type": "Equity",
-      "weight": 0.0365,
+      "weight": 0.0366,
       "sedol": "BLH11J8",
       "company": "cusip:74275K108"
     },
@@ -127,17 +184,17 @@
       "name": "ZOOM COMMUNICATIONS INC",
       "ticker": "ZM",
       "asset_type": "Equity",
-      "weight": 0.0365,
+      "weight": 0.0363,
       "sedol": "BGSP7M9",
       "company": "cusip:98980L101"
     },
     {
-      "name": "DROPBOX INC-CLASS A",
-      "ticker": "DBX",
+      "name": "DIGITAL REALTY TRUST INC",
+      "ticker": "DLR",
       "asset_type": "Equity",
-      "weight": 0.032,
-      "sedol": "BG0T321",
-      "company": "cusip:26210C104"
+      "weight": 0.0359,
+      "sedol": "B03GQS4",
+      "company": "cusip:253868103"
     },
     {
       "name": "TWILIO INC - A",
@@ -148,34 +205,42 @@
       "company": "cusip:90138F102"
     },
     {
+      "name": "DROPBOX INC-CLASS A",
+      "ticker": "DBX",
+      "asset_type": "Equity",
+      "weight": 0.0319,
+      "sedol": "BG0T321",
+      "company": "cusip:26210C104"
+    },
+    {
       "name": "WORKDAY INC-CLASS A",
       "ticker": "WDAY",
       "asset_type": "Equity",
-      "weight": 0.0305,
+      "weight": 0.0306,
       "sedol": "B8K6ZD1",
       "company": "cusip:98138H101"
-    },
-    {
-      "name": "HUBSPOT INC",
-      "ticker": "HUBS",
-      "asset_type": "Equity",
-      "weight": 0.0287,
-      "sedol": "BR4T3B3",
-      "company": "cusip:443573100"
     },
     {
       "name": "SERVICENOW INC",
       "ticker": "NOW",
       "asset_type": "Equity",
-      "weight": 0.0286,
+      "weight": 0.0287,
       "sedol": "B80NXX8",
       "company": "cusip:81762P102"
+    },
+    {
+      "name": "HUBSPOT INC",
+      "ticker": "HUBS",
+      "asset_type": "Equity",
+      "weight": 0.0284,
+      "sedol": "BR4T3B3",
+      "company": "cusip:443573100"
     },
     {
       "name": "SALESFORCE INC",
       "ticker": "CRM",
       "asset_type": "Equity",
-      "weight": 0.0258,
+      "weight": 0.0257,
       "sedol": "2310525",
       "company": "cusip:79466L302"
     },
@@ -183,7 +248,7 @@
       "name": "FASTLY INC - CLASS A",
       "ticker": "FSLY",
       "asset_type": "Equity",
-      "weight": 0.0204,
+      "weight": 0.0203,
       "sedol": "BJN4MY9",
       "company": "cusip:31188V100"
     },
@@ -191,7 +256,7 @@
       "name": "WORKIVA INC",
       "ticker": "WK",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0202,
       "sedol": "BSS6HY8",
       "company": "cusip:98139A105"
     },
@@ -215,7 +280,7 @@
       "name": "ALPHABET INC-CL A",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.0173,
+      "weight": 0.017,
       "sedol": "BYVY8G0",
       "company": "cusip:02079K107"
     },
@@ -231,7 +296,7 @@
       "name": "FRESHWORKS INC-CL A",
       "ticker": "FRSH",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.016,
       "sedol": "BPF0BB7",
       "company": "name:freshworks"
     },
@@ -239,7 +304,7 @@
       "name": "MICROSOFT CORP",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.0159,
+      "weight": 0.0158,
       "sedol": "2588173",
       "company": "cusip:594918104"
     },
@@ -247,7 +312,7 @@
       "name": "FIVE9 INC",
       "ticker": "FIVN",
       "asset_type": "Equity",
-      "weight": 0.0127,
+      "weight": 0.0128,
       "sedol": "BKY7X18",
       "company": "cusip:338307101"
     },
@@ -255,81 +320,16 @@
       "name": "WIX.COM LTD",
       "ticker": "WIX",
       "asset_type": "Equity",
-      "weight": 0.0123,
+      "weight": 0.0121,
       "sedol": "BFZCHN7",
       "company": "cusip:M98068105"
     },
     {
-      "name": "PUBMATIC INC-CLASS A",
-      "ticker": "PUBM",
-      "asset_type": "Equity",
-      "weight": 0.0058,
-      "sedol": "BNHP503",
-      "company": "name:pubmatic"
-    },
-    {
-      "name": "C3.AI INC-A",
-      "ticker": "AI",
-      "asset_type": "Equity",
-      "weight": 0.0047,
-      "sedol": "BMGNBJ2",
-      "company": "cusip:12468P104"
-    },
-    {
-      "name": "YEXT INC",
-      "ticker": "YEXT",
-      "asset_type": "Equity",
-      "weight": 0.0044,
-      "sedol": "BD8ZJW2",
-      "company": "name:yext"
-    },
-    {
-      "name": "VNET GROUP INCORPORATION",
-      "ticker": "VNET",
-      "asset_type": "Equity",
-      "weight": 0.0037,
-      "sedol": "B3Q0VS9",
-      "company": "cusip:90138A103"
-    },
-    {
-      "name": "ORACLE CORP",
-      "ticker": "ORCL",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "2661568",
-      "company": "cusip:68389X105"
-    },
-    {
-      "name": "INTL BUSINESS MACHINES CORP",
-      "ticker": "IBM",
-      "asset_type": "Equity",
-      "weight": 0.0032,
-      "sedol": "2005973",
-      "company": "cusip:459200101"
-    },
-    {
-      "name": "ORACLE CORP JAPAN",
-      "ticker": "4716 JP",
-      "asset_type": "Equity",
-      "weight": 0.003,
-      "sedol": "6141680",
-      "company": "name:oracle corp japan"
-    },
-    {
-      "name": "KINGSOFT CLOUD HOLDINGS-ADR",
-      "ticker": "KC",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "BM8R675",
-      "company": "cusip:49639K101"
-    },
-    {
-      "name": "ALIBABA GROUP HOLDING-SP ADR",
-      "ticker": "BABA",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "BP41ZD1",
-      "company": "cusip:01609W102"
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0002,
+      "company": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "ticker": "KOID",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:41.108431+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T03:01:08.060369+00:00",
   "stale": false,
   "source": "https://kraneshares.com/csv/{m_d_y}_koid_holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "ZHEJIANG SHUANGHUAN DRIVEL-A",
       "ticker": "002472",
       "asset_type": "Equity",
-      "weight": 0.0292,
+      "weight": 0.0295,
       "isin": "CNE100000TF4",
       "company": "isin:CNE100000TF4"
     },
@@ -17,7 +17,7 @@
       "name": "UNITREE ROBOTICS (YUSHU TECHNOLOGY CO LTD-A)",
       "ticker": "688836",
       "asset_type": "Equity",
-      "weight": 0.0289,
+      "weight": 0.0283,
       "isin": "CNE100007WT4",
       "company": "isin:CNE100007WT4"
     },
@@ -25,9 +25,17 @@
       "name": "SHUANGLIN CO LTD-A",
       "ticker": "300100",
       "asset_type": "Equity",
-      "weight": 0.0262,
+      "weight": 0.0259,
       "isin": "CNE100000S90",
       "company": "isin:CNE100000S90"
+    },
+    {
+      "name": "JIANGSU HENGLI HYDRAULIC C-A",
+      "ticker": "601100",
+      "asset_type": "Equity",
+      "weight": 0.0258,
+      "isin": "CNE1000019R4",
+      "company": "isin:CNE1000019R4"
     },
     {
       "name": "RAINBOW ROBOTICS",
@@ -46,26 +54,34 @@
       "company": "isin:CNE100003M02"
     },
     {
-      "name": "JIANGSU HENGLI HYDRAULIC C-A",
-      "ticker": "601100",
-      "asset_type": "Equity",
-      "weight": 0.0254,
-      "isin": "CNE1000019R4",
-      "company": "isin:CNE1000019R4"
-    },
-    {
       "name": "NXP SEMICONDUCTORS NV",
       "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0239,
+      "weight": 0.0236,
       "isin": "NL0009538784",
       "company": "cusip:N6596X109"
+    },
+    {
+      "name": "HIWIN TECHNOLOGIES CORP",
+      "ticker": "2049",
+      "asset_type": "Equity",
+      "weight": 0.0234,
+      "isin": "TW0002049004",
+      "company": "cusip:Y3226A102"
+    },
+    {
+      "name": "CHINA LEADSHINE TECHNOLOGY-A",
+      "ticker": "002979",
+      "asset_type": "Equity",
+      "weight": 0.0231,
+      "isin": "CNE100003SM6",
+      "company": "isin:CNE100003SM6"
     },
     {
       "name": "REGAL REXNORD CORP",
       "ticker": "RRX",
       "asset_type": "Equity",
-      "weight": 0.0235,
+      "weight": 0.023,
       "isin": "US7587501039",
       "company": "cusip:758750103"
     },
@@ -78,34 +94,26 @@
       "company": "isin:CNE100000V46"
     },
     {
-      "name": "HIWIN TECHNOLOGIES CORP",
-      "ticker": "2049",
-      "asset_type": "Equity",
-      "weight": 0.0227,
-      "isin": "TW0002049004",
-      "company": "cusip:Y3226A102"
-    },
-    {
       "name": "LEADER HARMONIOUS DRIVE SY-A",
       "ticker": "688017",
       "asset_type": "Equity",
-      "weight": 0.0226,
+      "weight": 0.0229,
       "isin": "CNE1000043F9",
       "company": "isin:CNE1000043F9"
     },
     {
-      "name": "CHINA LEADSHINE TECHNOLOGY-A",
-      "ticker": "002979",
+      "name": "TELEDYNE TECHNOLOGIES INC",
+      "ticker": "TDY",
       "asset_type": "Equity",
-      "weight": 0.0226,
-      "isin": "CNE100003SM6",
-      "company": "isin:CNE100003SM6"
+      "weight": 0.0221,
+      "isin": "US8793601050",
+      "company": "cusip:879360105"
     },
     {
       "name": "TEXAS INSTRUMENTS INC",
       "ticker": "TXN",
       "asset_type": "Equity",
-      "weight": 0.0224,
+      "weight": 0.0221,
       "isin": "US8825081040",
       "company": "cusip:882508104"
     },
@@ -113,81 +121,73 @@
       "name": "RBC BEARINGS INC",
       "ticker": "RBC",
       "asset_type": "Equity",
-      "weight": 0.0223,
+      "weight": 0.022,
       "isin": "US75524B1044",
       "company": "cusip:75524B104"
-    },
-    {
-      "name": "TELEDYNE TECHNOLOGIES INC",
-      "ticker": "TDY",
-      "asset_type": "Equity",
-      "weight": 0.0222,
-      "isin": "US8793601050",
-      "company": "cusip:879360105"
-    },
-    {
-      "name": "MONOLITHIC POWER SYSTEMS INC",
-      "ticker": "MPWR",
-      "asset_type": "Equity",
-      "weight": 0.022,
-      "isin": "US6098391054",
-      "company": "cusip:609839105"
-    },
-    {
-      "name": "NINGBO TUOPU GROUP CO LTD-A",
-      "ticker": "601689",
-      "asset_type": "Equity",
-      "weight": 0.0216,
-      "isin": "CNE1000023J3",
-      "company": "isin:CNE1000023J3"
-    },
-    {
-      "name": "TE CONNECTIVITY PLC",
-      "ticker": "TEL",
-      "asset_type": "Equity",
-      "weight": 0.0213,
-      "isin": "IE000IVNQZ81",
-      "company": "cusip:G87052109"
-    },
-    {
-      "name": "HEXAGON AB-B SHS",
-      "ticker": "HEXAB",
-      "asset_type": "Equity",
-      "weight": 0.0213,
-      "isin": "SE0015961909",
-      "company": "cusip:W4R431112"
-    },
-    {
-      "name": "TESLA INC",
-      "ticker": "TSLA",
-      "asset_type": "Equity",
-      "weight": 0.021,
-      "isin": "US88160R1014",
-      "company": "cusip:88160R101"
     },
     {
       "name": "HARMONIC DRIVE SYSTEMS INC",
       "ticker": "6324",
       "asset_type": "Equity",
-      "weight": 0.0209,
+      "weight": 0.0219,
       "isin": "JP3765150002",
       "company": "cusip:J1886F103"
     },
     {
-      "name": "NOVANTA INC",
-      "ticker": "NOVT",
+      "name": "NINGBO TUOPU GROUP CO LTD-A",
+      "ticker": "601689",
       "asset_type": "Equity",
-      "weight": 0.0208,
-      "isin": "CA67000B1040",
-      "company": "cusip:67000B104"
+      "weight": 0.0219,
+      "isin": "CNE1000023J3",
+      "company": "isin:CNE1000023J3"
+    },
+    {
+      "name": "MONOLITHIC POWER SYSTEMS INC",
+      "ticker": "MPWR",
+      "asset_type": "Equity",
+      "weight": 0.0217,
+      "isin": "US6098391054",
+      "company": "cusip:609839105"
     },
     {
       "name": "Lynas Rare Earths Limited",
       "ticker": "LYC",
       "asset_type": "Equity",
-      "weight": 0.0207,
+      "weight": 0.0214,
       "isin": "AU000000LYC6",
       "company": "isin:AU000000LYC6"
+    },
+    {
+      "name": "HEXAGON AB-B SHS",
+      "ticker": "HEXAB",
+      "asset_type": "Equity",
+      "weight": 0.0212,
+      "isin": "SE0015961909",
+      "company": "cusip:W4R431112"
+    },
+    {
+      "name": "TE CONNECTIVITY PLC",
+      "ticker": "TEL",
+      "asset_type": "Equity",
+      "weight": 0.0211,
+      "isin": "IE000IVNQZ81",
+      "company": "cusip:G87052109"
+    },
+    {
+      "name": "TESLA INC",
+      "ticker": "TSLA",
+      "asset_type": "Equity",
+      "weight": 0.0208,
+      "isin": "US88160R1014",
+      "company": "cusip:88160R101"
+    },
+    {
+      "name": "NOVANTA INC",
+      "ticker": "NOVT",
+      "asset_type": "Equity",
+      "weight": 0.0205,
+      "isin": "CA67000B1040",
+      "company": "cusip:67000B104"
     },
     {
       "name": "KEYENCE CORP",
@@ -201,15 +201,23 @@
       "name": "JABIL INC",
       "ticker": "JBL",
       "asset_type": "Equity",
-      "weight": 0.02,
+      "weight": 0.0198,
       "isin": "US4663131039",
       "company": "isin:US4663131039"
+    },
+    {
+      "name": "ROBOTIS CO LTD",
+      "ticker": "108490",
+      "asset_type": "Equity",
+      "weight": 0.0197,
+      "isin": "KR7108490004",
+      "company": "isin:KR7108490004"
     },
     {
       "name": "AMPHENOL CORP-CL A",
       "ticker": "APH",
       "asset_type": "Equity",
-      "weight": 0.0199,
+      "weight": 0.0197,
       "isin": "US0320951017",
       "company": "cusip:032095101"
     },
@@ -217,25 +225,9 @@
       "name": "CHINA NORTHERN RARE EARTH -A",
       "ticker": "600111",
       "asset_type": "Equity",
-      "weight": 0.0198,
+      "weight": 0.0194,
       "isin": "CNE000000T18",
       "company": "isin:CNE000000T18"
-    },
-    {
-      "name": "ROBOTIS CO LTD",
-      "ticker": "108490",
-      "asset_type": "Equity",
-      "weight": 0.0196,
-      "isin": "KR7108490004",
-      "company": "isin:KR7108490004"
-    },
-    {
-      "name": "ANALOG DEVICES INC",
-      "ticker": "ADI",
-      "asset_type": "Equity",
-      "weight": 0.0194,
-      "isin": "US0326541051",
-      "company": "cusip:032654105"
     },
     {
       "name": "ZHEJIANG SANHUA INTELLIGEN-A",
@@ -246,10 +238,26 @@
       "company": "isin:CNE000001M22"
     },
     {
+      "name": "ANALOG DEVICES INC",
+      "ticker": "ADI",
+      "asset_type": "Equity",
+      "weight": 0.0192,
+      "isin": "US0326541051",
+      "company": "cusip:032654105"
+    },
+    {
+      "name": "NABTESCO CORP",
+      "ticker": "6268",
+      "asset_type": "Equity",
+      "weight": 0.019,
+      "isin": "JP3651210001",
+      "company": "isin:JP3651210001"
+    },
+    {
       "name": "UBTECH ROBOTICS CORP LTD-H",
       "ticker": "9880",
       "asset_type": "Equity",
-      "weight": 0.0191,
+      "weight": 0.0188,
       "isin": "CNE100006CQ4",
       "company": "cusip:Y901ER107"
     },
@@ -257,7 +265,7 @@
       "name": "SENSATA TECHNOLOGIES HOLDPLC",
       "ticker": "ST",
       "asset_type": "Equity",
-      "weight": 0.0189,
+      "weight": 0.0187,
       "isin": "GB00BFMBMT84",
       "company": "cusip:G8060N102"
     },
@@ -265,23 +273,15 @@
       "name": "MOOG INC-CLASS A",
       "ticker": "MOG/A",
       "asset_type": "Equity",
-      "weight": 0.0187,
+      "weight": 0.0185,
       "isin": "US6153942023",
       "company": "cusip:615394202"
-    },
-    {
-      "name": "NABTESCO CORP",
-      "ticker": "6268",
-      "asset_type": "Equity",
-      "weight": 0.0186,
-      "isin": "JP3651210001",
-      "company": "isin:JP3651210001"
     },
     {
       "name": "MP MATERIALS CORP",
       "ticker": "MP",
       "asset_type": "Equity",
-      "weight": 0.0178,
+      "weight": 0.018,
       "isin": "US5533681012",
       "company": "cusip:553368101"
     },
@@ -297,15 +297,23 @@
       "name": "COGNEX CORP",
       "ticker": "CGNX",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.0173,
       "isin": "US1924221039",
       "company": "cusip:192422103"
+    },
+    {
+      "name": "THK CO LTD",
+      "ticker": "6481",
+      "asset_type": "Equity",
+      "weight": 0.0171,
+      "isin": "JP3539250005",
+      "company": "isin:JP3539250005"
     },
     {
       "name": "APTIV PLC",
       "ticker": "APTV",
       "asset_type": "Equity",
-      "weight": 0.0172,
+      "weight": 0.017,
       "isin": "JE00BTDN8H13",
       "company": "cusip:G3265R107"
     },
@@ -313,23 +321,15 @@
       "name": "HORIZON ROBOTICS INC",
       "ticker": "9660",
       "asset_type": "Equity",
-      "weight": 0.0169,
+      "weight": 0.017,
       "isin": "KYG4602S1057",
       "company": "cusip:G4602S105"
-    },
-    {
-      "name": "THK CO LTD",
-      "ticker": "6481",
-      "asset_type": "Equity",
-      "weight": 0.0168,
-      "isin": "JP3539250005",
-      "company": "isin:JP3539250005"
     },
     {
       "name": "RENESAS ELECTRONICS CORP",
       "ticker": "6723",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.0168,
       "isin": "JP3164720009",
       "company": "cusip:J4881V107"
     },
@@ -337,7 +337,7 @@
       "name": "INFINEON TECHNOLOGIES AG",
       "ticker": "IFX",
       "asset_type": "Equity",
-      "weight": 0.0162,
+      "weight": 0.0161,
       "isin": "DE0006231004",
       "company": "cusip:D35415104"
     },
@@ -350,34 +350,34 @@
       "company": "isin:BE0165385973"
     },
     {
-      "name": "SYMBOTIC INC",
-      "ticker": "SYM",
+      "name": "NIDEC CORP",
+      "ticker": "6594",
       "asset_type": "Equity",
-      "weight": 0.0157,
-      "isin": "US87151X1019",
-      "company": "cusip:87151X101"
+      "weight": 0.0155,
+      "isin": "JP3734800000",
+      "company": "cusip:J52968104"
     },
     {
       "name": "SCHAEFFLER AG",
       "ticker": "SHA",
       "asset_type": "Equity",
-      "weight": 0.0153,
+      "weight": 0.0155,
       "isin": "DE000SHA0100",
       "company": "isin:DE000SHA0100"
     },
     {
-      "name": "NIDEC CORP",
-      "ticker": "6594",
+      "name": "SYMBOTIC INC",
+      "ticker": "SYM",
       "asset_type": "Equity",
-      "weight": 0.0152,
-      "isin": "JP3734800000",
-      "company": "cusip:J52968104"
+      "weight": 0.0154,
+      "isin": "US87151X1019",
+      "company": "cusip:87151X101"
     },
     {
       "name": "ALLIENT INC",
       "ticker": "ALNT",
       "asset_type": "Equity",
-      "weight": 0.0148,
+      "weight": 0.0146,
       "isin": "US0193301092",
       "company": "cusip:019330109"
     },
@@ -385,7 +385,7 @@
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.013,
+      "weight": 0.0128,
       "isin": "US67066G1040",
       "company": "cusip:67066G104"
     },
@@ -393,7 +393,7 @@
       "name": "TERADYNE INC",
       "ticker": "TER",
       "asset_type": "Equity",
-      "weight": 0.0121,
+      "weight": 0.0117,
       "isin": "US8807701029",
       "company": "cusip:880770102"
     },
@@ -401,7 +401,7 @@
       "name": "DOOSAN CO LTD",
       "ticker": "000150",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.0097,
       "isin": "KR7000150003",
       "company": "isin:KR7000150003"
     },
@@ -409,14 +409,14 @@
       "name": "CHINESE YUAN RENMINBI",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0026,
+      "weight": 0.0033,
       "company": null
     },
     {
       "name": "Cash",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0021,
+      "weight": 0.0002,
       "company": null
     },
     {
@@ -455,24 +455,17 @@
       "company": null
     },
     {
-      "name": "SWEDISH KRONE",
+      "name": "TAIWAN DOLLAR",
       "ticker": null,
       "asset_type": "Other",
       "weight": 0.0,
       "company": null
     },
     {
-      "name": "TAIWAN DOLLAR",
+      "name": "SWEDISH KRONE",
       "ticker": null,
       "asset_type": "Other",
-      "weight": -0.0004,
-      "company": null
-    },
-    {
-      "name": "KOREAN WON",
-      "ticker": null,
-      "asset_type": "Other",
-      "weight": -0.0008,
+      "weight": 0.0,
       "company": null
     }
   ]

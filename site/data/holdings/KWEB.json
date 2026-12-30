@@ -1,7 +1,7 @@
 {
   "ticker": "KWEB",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:42.673911+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T03:01:09.494351+00:00",
   "stale": false,
   "source": "https://kraneshares.com/csv/{m_d_y}_kweb_holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "TENCENT HOLDINGS LTD",
       "ticker": "700",
       "asset_type": "Equity",
-      "weight": 0.1014,
+      "weight": 0.1006,
       "isin": "KYG875721634",
       "company": "cusip:G87572163"
     },
@@ -17,7 +17,7 @@
       "name": "ALIBABA GROUP HOLDING LTD",
       "ticker": "9988",
       "asset_type": "Equity",
-      "weight": 0.0854,
+      "weight": 0.0853,
       "isin": "KYG017191142",
       "company": "cusip:01609W102"
     },
@@ -25,7 +25,7 @@
       "name": "PDD HOLDINGS INC",
       "ticker": "PDD",
       "asset_type": "Equity",
-      "weight": 0.0826,
+      "weight": 0.0816,
       "isin": "US7223041028",
       "company": "cusip:722304102"
     },
@@ -33,7 +33,7 @@
       "name": "MEITUAN-CLASS B",
       "ticker": "3690",
       "asset_type": "Equity",
-      "weight": 0.0721,
+      "weight": 0.0712,
       "isin": "KYG596691041",
       "company": "cusip:G59669104"
     },
@@ -41,15 +41,23 @@
       "name": "NETEASE INC",
       "ticker": "9999",
       "asset_type": "Equity",
-      "weight": 0.0625,
+      "weight": 0.0629,
       "isin": "KYG6427A1022",
       "company": "cusip:64110W102"
+    },
+    {
+      "name": "LENOVO GROUP LTD",
+      "ticker": "992",
+      "asset_type": "Equity",
+      "weight": 0.0437,
+      "isin": "HK0992009065",
+      "company": "cusip:Y5257Y107"
     },
     {
       "name": "KUAISHOU TECHNOLOGY",
       "ticker": "1024",
       "asset_type": "Equity",
-      "weight": 0.0413,
+      "weight": 0.0414,
       "isin": "KYG532631028",
       "company": "cusip:G53263102"
     },
@@ -57,23 +65,15 @@
       "name": "JD.COM INC-CLASS A",
       "ticker": "9618",
       "asset_type": "Equity",
-      "weight": 0.041,
+      "weight": 0.0408,
       "isin": "KYG8208B1014",
       "company": "cusip:47215P106"
-    },
-    {
-      "name": "LENOVO GROUP LTD",
-      "ticker": "992",
-      "asset_type": "Equity",
-      "weight": 0.0406,
-      "isin": "HK0992009065",
-      "company": "cusip:Y5257Y107"
     },
     {
       "name": "KE HOLDINGS INC-CL A",
       "ticker": "2423",
       "asset_type": "Equity",
-      "weight": 0.0396,
+      "weight": 0.04,
       "isin": "KYG5223Y1089",
       "company": "cusip:482497104"
     },
@@ -81,7 +81,7 @@
       "name": "TRIP.COM GROUP LTD",
       "ticker": "9961",
       "asset_type": "Equity",
-      "weight": 0.0383,
+      "weight": 0.0381,
       "isin": "KYG9066F1019",
       "company": "cusip:89677Q107"
     },
@@ -97,7 +97,7 @@
       "name": "FULL TRUCK ALLIANCE -SPN ADR",
       "ticker": "YMM",
       "asset_type": "Equity",
-      "weight": 0.0328,
+      "weight": 0.0325,
       "isin": "US35969L1089",
       "company": "isin:US35969L1089"
     },
@@ -105,31 +105,31 @@
       "name": "TENCENT MUSIC ENTERTAINM-ADR",
       "ticker": "TME",
       "asset_type": "Equity",
-      "weight": 0.032,
+      "weight": 0.0316,
       "isin": "US88034P1093",
       "company": "cusip:88034P109"
-    },
-    {
-      "name": "KANZHUN LTD - ADR",
-      "ticker": "BZ",
-      "asset_type": "Equity",
-      "weight": 0.0284,
-      "isin": "US48553T1060",
-      "company": "isin:US48553T1060"
     },
     {
       "name": "JD HEALTH INTERNATIONAL INC",
       "ticker": "6618",
       "asset_type": "Equity",
-      "weight": 0.0283,
+      "weight": 0.0285,
       "isin": "KYG5074A1004",
       "company": "isin:KYG5074A1004"
+    },
+    {
+      "name": "KANZHUN LTD - ADR",
+      "ticker": "BZ",
+      "asset_type": "Equity",
+      "weight": 0.0278,
+      "isin": "US48553T1060",
+      "company": "isin:US48553T1060"
     },
     {
       "name": "SENSETIME GROUP INC-CLASS B",
       "ticker": "20",
       "asset_type": "Equity",
-      "weight": 0.0245,
+      "weight": 0.0249,
       "isin": "KYG8062L1041",
       "company": "cusip:G8062L104"
     },
@@ -137,7 +137,7 @@
       "name": "TAL EDUCATION GROUP- ADR",
       "ticker": "TAL",
       "asset_type": "Equity",
-      "weight": 0.0206,
+      "weight": 0.0207,
       "isin": "US8740801043",
       "company": "isin:US8740801043"
     },
@@ -153,7 +153,7 @@
       "name": "BILIBILI INC-CLASS Z",
       "ticker": "9626",
       "asset_type": "Equity",
-      "weight": 0.0175,
+      "weight": 0.017,
       "isin": "KYG1098A1013",
       "company": "cusip:090040106"
     },
@@ -166,36 +166,28 @@
       "company": "cusip:92763W103"
     },
     {
-      "name": "JOYY INC-ADR",
-      "ticker": "YY",
-      "asset_type": "Equity",
-      "weight": 0.012,
-      "isin": "US46591M1099",
-      "company": "cusip:46591M109"
-    },
-    {
       "name": "KINGSOFT CORP LTD",
       "ticker": "3888",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.0119,
       "isin": "KYG5264Y1089",
       "company": "cusip:G5264Y108"
+    },
+    {
+      "name": "JOYY INC-ADR",
+      "ticker": "YY",
+      "asset_type": "Equity",
+      "weight": 0.0118,
+      "isin": "US46591M1099",
+      "company": "cusip:46591M109"
     },
     {
       "name": "ALIBABA HEALTH INFORMATION T",
       "ticker": "241",
       "asset_type": "Equity",
-      "weight": 0.0109,
+      "weight": 0.0108,
       "isin": "BMG0171K2008",
       "company": "isin:BMG0171K2008"
-    },
-    {
-      "name": "EAST BUY HOLDING",
-      "ticker": "1797",
-      "asset_type": "Equity",
-      "weight": 0.0084,
-      "isin": "KYG5313A1013",
-      "company": "isin:KYG5313A1013"
     },
     {
       "name": "CHINA RUYI HOLDINGS LTD",
@@ -206,12 +198,20 @@
       "company": "isin:BMG4404N1149"
     },
     {
-      "name": "XD INC",
-      "ticker": "2400",
+      "name": "EAST BUY HOLDING",
+      "ticker": "1797",
       "asset_type": "Equity",
-      "weight": 0.008,
-      "isin": "KYG9830N1097",
-      "company": "isin:KYG9830N1097"
+      "weight": 0.0084,
+      "isin": "KYG5313A1013",
+      "company": "isin:KYG5313A1013"
+    },
+    {
+      "name": "GDS HOLDINGS LTD-CL A",
+      "ticker": "9698",
+      "asset_type": "Equity",
+      "weight": 0.0082,
+      "isin": "KYG3902L1095",
+      "company": "cusip:36165L108"
     },
     {
       "name": "MEITU INC",
@@ -222,18 +222,18 @@
       "company": "cusip:G5966D105"
     },
     {
-      "name": "GDS HOLDINGS LTD-CL A",
-      "ticker": "9698",
+      "name": "XD INC",
+      "ticker": "2400",
       "asset_type": "Equity",
-      "weight": 0.0079,
-      "isin": "KYG3902L1095",
-      "company": "cusip:36165L108"
+      "weight": 0.0078,
+      "isin": "KYG9830N1097",
+      "company": "isin:KYG9830N1097"
     },
     {
       "name": "TONGCHENG TRAVEL HOLDINGS LTD",
       "ticker": "780",
       "asset_type": "Equity",
-      "weight": 0.0073,
+      "weight": 0.0072,
       "isin": "KYG8918W1069",
       "company": "isin:KYG8918W1069"
     },
@@ -246,6 +246,14 @@
       "company": "isin:CNE100006QG5"
     },
     {
+      "name": "ZHONGAN ONLINE P&C INSURAN-H",
+      "ticker": "6060",
+      "asset_type": "Equity",
+      "weight": 0.0067,
+      "isin": "CNE100002QY7",
+      "company": "isin:CNE100002QY7"
+    },
+    {
       "name": "AUTOHOME INC-ADR",
       "ticker": "ATHM",
       "asset_type": "Equity",
@@ -254,18 +262,10 @@
       "company": "cusip:05278C107"
     },
     {
-      "name": "ZHONGAN ONLINE P&C INSURAN-H",
-      "ticker": "6060",
-      "asset_type": "Equity",
-      "weight": 0.0066,
-      "isin": "CNE100002QY7",
-      "company": "isin:CNE100002QY7"
-    },
-    {
       "name": "CHINA LITERATURE LTD",
       "ticker": "772",
       "asset_type": "Equity",
-      "weight": 0.0062,
+      "weight": 0.0064,
       "isin": "KYG2121R1039",
       "company": "cusip:G2121R103"
     },
@@ -281,7 +281,7 @@
       "name": "NETEASE CLOUD MUSIC INC",
       "ticker": "9899",
       "asset_type": "Equity",
-      "weight": 0.0049,
+      "weight": 0.0048,
       "isin": "KYG2215N1097",
       "company": "isin:KYG2215N1097"
     },
@@ -289,14 +289,14 @@
       "name": "Cash",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0039,
+      "weight": 0.0041,
       "company": null
     },
     {
       "name": "Z AI CO LTD",
       "ticker": "2513",
       "asset_type": "Equity",
-      "weight": 0.0037,
+      "weight": 0.0038,
       "isin": "CNE100007DH9",
       "company": "cusip:Y615F6108"
     },
@@ -320,7 +320,7 @@
       "name": "WEIBO CORP-SPON ADR",
       "ticker": "WB",
       "asset_type": "Equity",
-      "weight": 0.0025,
+      "weight": 0.0024,
       "isin": "US9485961018",
       "company": "cusip:948596101"
     },
@@ -336,17 +336,9 @@
       "name": "VNET Group Incorporation",
       "ticker": "VNET",
       "asset_type": "Equity",
-      "weight": 0.0013,
+      "weight": 0.0012,
       "isin": "US90138A1034",
       "company": "cusip:90138A103"
-    },
-    {
-      "name": "SHANGHAI BIREN TECHNOLOGY -H",
-      "ticker": "6082",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "isin": "CNE100007DD8",
-      "company": "cusip:Y768WN109"
     },
     {
       "name": "SHANGHAI ILUVATAR COREX SE-H",
@@ -355,6 +347,14 @@
       "weight": 0.0011,
       "isin": "CNE100007DV0",
       "company": "isin:CNE100007DV0"
+    },
+    {
+      "name": "SHANGHAI BIREN TECHNOLOGY -H",
+      "ticker": "6082",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "isin": "CNE100007DD8",
+      "company": "cusip:Y768WN109"
     }
   ]
 }

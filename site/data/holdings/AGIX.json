@@ -1,7 +1,7 @@
 {
   "ticker": "AGIX",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:05.618890+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T03:00:35.447282+00:00",
   "stale": false,
   "source": "https://kraneshares.com/csv/{m_d_y}_agix_holdings.csv",
   "holdings": [
@@ -9,14 +9,14 @@
       "name": "ANTHROPIC PBC PRE-IPO SHARES",
       "ticker": "1892140D",
       "asset_type": "Other",
-      "weight": 0.0704,
+      "weight": 0.069,
       "company": null
     },
     {
       "name": "META PLATFORMS INC",
       "ticker": "META",
       "asset_type": "Equity",
-      "weight": 0.0495,
+      "weight": 0.0493,
       "isin": "US30303M1027",
       "company": "cusip:30303M102"
     },
@@ -24,14 +24,14 @@
       "name": "SPACEX CLASS A COMMON - RULE 144 RESTRICTED SHARES",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0395,
+      "weight": 0.0397,
       "company": null
     },
     {
       "name": "ALPHABET INC-CL A",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.0327,
+      "weight": 0.0323,
       "isin": "US02079K3059",
       "company": "cusip:02079K107"
     },
@@ -39,7 +39,7 @@
       "name": "MICROSOFT CORP",
       "ticker": "MSFT",
       "asset_type": "Equity",
-      "weight": 0.0298,
+      "weight": 0.0299,
       "isin": "US5949181045",
       "company": "cusip:594918104"
     },
@@ -47,22 +47,30 @@
       "name": "GENERAL INTUITION US INC",
       "ticker": "2601638D",
       "asset_type": "Other",
-      "weight": 0.0272,
+      "weight": 0.0274,
       "company": null
     },
     {
       "name": "AMAZON.COM INC",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.027,
+      "weight": 0.0272,
       "isin": "US0231351067",
       "company": "cusip:023135106"
+    },
+    {
+      "name": "PALANTIR TECHNOLOGIES INC-A",
+      "ticker": "PLTR",
+      "asset_type": "Equity",
+      "weight": 0.0226,
+      "isin": "US69608A1088",
+      "company": "cusip:69608A108"
     },
     {
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0228,
+      "weight": 0.0226,
       "isin": "US11135F1012",
       "company": "cusip:11135F101"
     },
@@ -70,23 +78,15 @@
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0223,
+      "weight": 0.0222,
       "isin": "US67066G1040",
       "company": "cusip:67066G104"
-    },
-    {
-      "name": "PALANTIR TECHNOLOGIES INC-A",
-      "ticker": "PLTR",
-      "asset_type": "Equity",
-      "weight": 0.0223,
-      "isin": "US69608A1088",
-      "company": "cusip:69608A108"
     },
     {
       "name": "CLOUDFLARE INC - CLASS A",
       "ticker": "NET",
       "asset_type": "Equity",
-      "weight": 0.0212,
+      "weight": 0.0215,
       "isin": "US18915M1071",
       "company": "cusip:18915M107"
     },
@@ -94,7 +94,7 @@
       "name": "APPLE INC",
       "ticker": "AAPL",
       "asset_type": "Equity",
-      "weight": 0.0211,
+      "weight": 0.0212,
       "isin": "US0378331005",
       "company": "cusip:037833100"
     },
@@ -102,14 +102,14 @@
       "name": "APPTRONIK, INC.",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0209,
+      "weight": 0.021,
       "company": null
     },
     {
       "name": "SPACE EXPLORATION TECH CORP",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0205,
+      "weight": 0.0206,
       "isin": "US84615Q1031",
       "company": "cusip:84615Q103"
     },
@@ -117,14 +117,14 @@
       "name": "AYAR LABS INC",
       "ticker": "1679993D",
       "asset_type": "Other",
-      "weight": 0.0196,
+      "weight": 0.0197,
       "company": null
     },
     {
       "name": "SHOPIFY INC - CLASS A",
       "ticker": "SHOP",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.0181,
       "isin": "CA82509L1076",
       "company": "cusip:82509L107"
     },
@@ -140,7 +140,7 @@
       "name": "TAIWAN SEMICONDUCTOR MANUFAC",
       "ticker": "2330",
       "asset_type": "Equity",
-      "weight": 0.0164,
+      "weight": 0.0167,
       "isin": "TW0002330008",
       "company": "cusip:874039100"
     },
@@ -148,7 +148,7 @@
       "name": "COREWEAVE INC-CL A",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0163,
+      "weight": 0.016,
       "isin": "US21873S1087",
       "company": "cusip:21873S108"
     },
@@ -156,17 +156,9 @@
       "name": "ORACLE CORP",
       "ticker": "ORCL",
       "asset_type": "Equity",
-      "weight": 0.0156,
+      "weight": 0.0153,
       "isin": "US68389X1054",
       "company": "cusip:68389X105"
-    },
-    {
-      "name": "ADVANCED MICRO DEVICES",
-      "ticker": "AMD",
-      "asset_type": "Equity",
-      "weight": 0.0154,
-      "isin": "US0079031078",
-      "company": "cusip:007903107"
     },
     {
       "name": "TEXAS INSTRUMENTS INC",
@@ -177,26 +169,34 @@
       "company": "cusip:882508104"
     },
     {
-      "name": "SNOWFLAKE INC",
-      "ticker": "SNOW",
+      "name": "ADVANCED MICRO DEVICES",
+      "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0141,
-      "isin": "US8334451098",
-      "company": "cusip:833445109"
+      "weight": 0.0152,
+      "isin": "US0079031078",
+      "company": "cusip:007903107"
     },
     {
       "name": "AKAMAI TECHNOLOGIES INC",
       "ticker": "AKAM",
       "asset_type": "Equity",
-      "weight": 0.0139,
+      "weight": 0.0146,
       "isin": "US00971T1016",
       "company": "cusip:00971T101"
+    },
+    {
+      "name": "SNOWFLAKE INC",
+      "ticker": "SNOW",
+      "asset_type": "Equity",
+      "weight": 0.0142,
+      "isin": "US8334451098",
+      "company": "cusip:833445109"
     },
     {
       "name": "DATADOG INC - CLASS A",
       "ticker": "DDOG",
       "asset_type": "Equity",
-      "weight": 0.0137,
+      "weight": 0.0138,
       "isin": "US23804L1035",
       "company": "cusip:23804L103"
     },
@@ -204,38 +204,30 @@
       "name": "STANDARD BOTS CO.",
       "ticker": "2458842D",
       "asset_type": "Other",
-      "weight": 0.0136,
+      "weight": 0.0137,
       "company": null
-    },
-    {
-      "name": "MICRON TECHNOLOGY INC",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.0131,
-      "isin": "US5951121038",
-      "company": "cusip:595112103"
     },
     {
       "name": "SERVICENOW INC",
       "ticker": "NOW",
       "asset_type": "Equity",
-      "weight": 0.013,
+      "weight": 0.0132,
       "isin": "US81762P1021",
       "company": "cusip:81762P102"
     },
     {
-      "name": "COHERENT CORP",
-      "ticker": "COHR",
+      "name": "MICRON TECHNOLOGY INC",
+      "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0121,
-      "isin": "US19247G1076",
-      "company": "cusip:19247G107"
+      "weight": 0.0126,
+      "isin": "US5951121038",
+      "company": "cusip:595112103"
     },
     {
       "name": "TWILIO INC - A",
       "ticker": "TWLO",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.0121,
       "isin": "US90138F1021",
       "company": "cusip:90138F102"
     },
@@ -243,30 +235,38 @@
       "name": "PALO ALTO NETWORKS INC",
       "ticker": "PANW",
       "asset_type": "Equity",
-      "weight": 0.0118,
+      "weight": 0.0121,
       "isin": "US6974351057",
       "company": "cusip:697435105"
+    },
+    {
+      "name": "COHERENT CORP",
+      "ticker": "COHR",
+      "asset_type": "Equity",
+      "weight": 0.0119,
+      "isin": "US19247G1076",
+      "company": "cusip:19247G107"
     },
     {
       "name": "SPACEX SPV",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0112,
+      "weight": 0.0113,
       "company": null
     },
     {
-      "name": "TERAWULF INC",
-      "ticker": "WULF",
+      "name": "MEDIATEK INC",
+      "ticker": "2454",
       "asset_type": "Equity",
-      "weight": 0.0109,
-      "isin": "US88080T1043",
-      "company": "cusip:88080T104"
+      "weight": 0.0113,
+      "isin": "TW0002454006",
+      "company": "cusip:Y5945U103"
     },
     {
       "name": "NURO INC",
       "ticker": "1573857D",
       "asset_type": "Other",
-      "weight": 0.0109,
+      "weight": 0.011,
       "company": null
     },
     {
@@ -281,63 +281,63 @@
       "name": "ARISTA NETWORKS INC",
       "ticker": "2512042D US",
       "asset_type": "Equity",
-      "weight": 0.0109,
+      "weight": 0.0108,
       "isin": "US0404132054",
       "company": "cusip:040413205"
-    },
-    {
-      "name": "CORNING INC",
-      "ticker": "GLW",
-      "asset_type": "Equity",
-      "weight": 0.0108,
-      "isin": "US2193501051",
-      "company": "cusip:219350105"
     },
     {
       "name": "SAP SE",
       "ticker": "SAP",
       "asset_type": "Equity",
-      "weight": 0.0107,
+      "weight": 0.0108,
       "isin": "DE0007164600",
       "company": "cusip:803054204"
     },
     {
-      "name": "TERADYNE INC",
-      "ticker": "TER",
+      "name": "TERAWULF INC",
+      "ticker": "WULF",
       "asset_type": "Equity",
-      "weight": 0.0106,
-      "isin": "US8807701029",
-      "company": "cusip:880770102"
+      "weight": 0.0108,
+      "isin": "US88080T1043",
+      "company": "cusip:88080T104"
     },
     {
-      "name": "MEDIATEK INC",
-      "ticker": "2454",
+      "name": "CORNING INC",
+      "ticker": "GLW",
       "asset_type": "Equity",
-      "weight": 0.0106,
-      "isin": "TW0002454006",
-      "company": "cusip:Y5945U103"
-    },
-    {
-      "name": "CADENCE DESIGN SYS INC",
-      "ticker": "CDNS",
-      "asset_type": "Equity",
-      "weight": 0.0105,
-      "isin": "US1273871087",
-      "company": "cusip:127387108"
+      "weight": 0.0107,
+      "isin": "US2193501051",
+      "company": "cusip:219350105"
     },
     {
       "name": "SK HYNIX INC",
       "ticker": "000660",
       "asset_type": "Equity",
-      "weight": 0.0104,
+      "weight": 0.0107,
       "isin": "KR7000660001",
       "company": "cusip:78392B206"
+    },
+    {
+      "name": "CADENCE DESIGN SYS INC",
+      "ticker": "CDNS",
+      "asset_type": "Equity",
+      "weight": 0.0106,
+      "isin": "US1273871087",
+      "company": "cusip:127387108"
+    },
+    {
+      "name": "TERADYNE INC",
+      "ticker": "TER",
+      "asset_type": "Equity",
+      "weight": 0.0103,
+      "isin": "US8807701029",
+      "company": "cusip:880770102"
     },
     {
       "name": "SAMSARA INC-CL A",
       "ticker": "IOT",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0099,
       "isin": "US79589L1061",
       "company": "cusip:79589L106"
     },
@@ -345,7 +345,7 @@
       "name": "SALESFORCE INC",
       "ticker": "CRM",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0099,
       "isin": "US79466L3024",
       "company": "cusip:79466L302"
     },
@@ -353,7 +353,7 @@
       "name": "TEMPUS AI INC-CL A",
       "ticker": "TEM",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0097,
       "isin": "US88023B1035",
       "company": "cusip:88023B103"
     },
@@ -361,15 +361,23 @@
       "name": "LUMENTUM HOLDINGS INC",
       "ticker": "LITE",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0095,
       "isin": "US55024U1097",
       "company": "cusip:55024U109"
+    },
+    {
+      "name": "SAMSUNG ELECTRONICS CO LTD",
+      "ticker": "005930",
+      "asset_type": "Equity",
+      "weight": 0.0093,
+      "isin": "KR7005930003",
+      "company": "cusip:677172009"
     },
     {
       "name": "NEBIUS GROUP NV",
       "ticker": "NBIS",
       "asset_type": "Equity",
-      "weight": 0.0092,
+      "weight": 0.009,
       "isin": "NL0009805522",
       "company": "cusip:N97284108"
     },
@@ -377,41 +385,9 @@
       "name": "APPLIED DIGITAL CORP",
       "ticker": "APLD",
       "asset_type": "Equity",
-      "weight": 0.0091,
+      "weight": 0.009,
       "isin": "US0381692070",
       "company": "cusip:038169207"
-    },
-    {
-      "name": "ARM HOLDINGS PLC-ADR",
-      "ticker": "ARM",
-      "asset_type": "Equity",
-      "weight": 0.009,
-      "isin": "US0420682058",
-      "company": "cusip:042068205"
-    },
-    {
-      "name": "INTEL CORP",
-      "ticker": "INTC",
-      "asset_type": "Equity",
-      "weight": 0.0089,
-      "isin": "US4581401001",
-      "company": "cusip:458140100"
-    },
-    {
-      "name": "GLOBALFOUNDRIES INC",
-      "ticker": "GFS",
-      "asset_type": "Equity",
-      "weight": 0.0088,
-      "isin": "KYG393871085",
-      "company": "cusip:G39387108"
-    },
-    {
-      "name": "SAMSUNG ELECTRONICS CO LTD",
-      "ticker": "005930",
-      "asset_type": "Equity",
-      "weight": 0.0088,
-      "isin": "KR7005930003",
-      "company": "cusip:677172009"
     },
     {
       "name": "ASML HOLDING NV",
@@ -422,10 +398,42 @@
       "company": "cusip:N07059202"
     },
     {
+      "name": "INTEL CORP",
+      "ticker": "INTC",
+      "asset_type": "Equity",
+      "weight": 0.0088,
+      "isin": "US4581401001",
+      "company": "cusip:458140100"
+    },
+    {
+      "name": "ARM HOLDINGS PLC-ADR",
+      "ticker": "ARM",
+      "asset_type": "Equity",
+      "weight": 0.0087,
+      "isin": "US0420682058",
+      "company": "cusip:042068205"
+    },
+    {
+      "name": "GLOBALFOUNDRIES INC",
+      "ticker": "GFS",
+      "asset_type": "Equity",
+      "weight": 0.0086,
+      "isin": "KYG393871085",
+      "company": "cusip:G39387108"
+    },
+    {
+      "name": "RENESAS ELECTRONICS CORP",
+      "ticker": "6723",
+      "asset_type": "Equity",
+      "weight": 0.0083,
+      "isin": "JP3164720009",
+      "company": "cusip:J4881V107"
+    },
+    {
       "name": "ASTERA LABS INC",
       "ticker": "ALAB",
       "asset_type": "Equity",
-      "weight": 0.0087,
+      "weight": 0.0083,
       "isin": "US04626A1034",
       "company": "cusip:04626A103"
     },
@@ -433,23 +441,15 @@
       "name": "CIRCLE INTERNET GROUP INC",
       "ticker": "CRCL",
       "asset_type": "Equity",
-      "weight": 0.0082,
+      "weight": 0.0081,
       "isin": "US1725731079",
       "company": "cusip:172573107"
-    },
-    {
-      "name": "RENESAS ELECTRONICS CORP",
-      "ticker": "6723",
-      "asset_type": "Equity",
-      "weight": 0.008,
-      "isin": "JP3164720009",
-      "company": "cusip:J4881V107"
     },
     {
       "name": "MARVELL TECHNOLOGY INC",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0079,
+      "weight": 0.0078,
       "isin": "US5738741041",
       "company": "cusip:573874104"
     },
@@ -465,7 +465,7 @@
       "name": "NUTANIX INC - A",
       "ticker": "NTNX",
       "asset_type": "Equity",
-      "weight": 0.0074,
+      "weight": 0.0075,
       "isin": "US67059N1081",
       "company": "cusip:67059N108"
     },
@@ -478,20 +478,28 @@
       "company": "cusip:171779309"
     },
     {
-      "name": "APPLIED OPTOELECTRONICS INC",
-      "ticker": "AAOI",
-      "asset_type": "Equity",
-      "weight": 0.0064,
-      "isin": "US03823U1025",
-      "company": "cusip:03823U102"
-    },
-    {
       "name": "KIOXIA HOLDINGS CORP",
       "ticker": "285A",
       "asset_type": "Equity",
-      "weight": 0.0063,
+      "weight": 0.0064,
       "isin": "JP3236330001",
       "company": "cusip:J3343A107"
+    },
+    {
+      "name": "NITTO BOSEKI CO LTD",
+      "ticker": "3110",
+      "asset_type": "Equity",
+      "weight": 0.0063,
+      "isin": "JP3684400009",
+      "company": "isin:JP3684400009"
+    },
+    {
+      "name": "APPLIED OPTOELECTRONICS INC",
+      "ticker": "AAOI",
+      "asset_type": "Equity",
+      "weight": 0.0062,
+      "isin": "US03823U1025",
+      "company": "cusip:03823U102"
     },
     {
       "name": "TOWER SEMICONDUCTOR LTD",
@@ -510,33 +518,25 @@
       "company": "isin:US1421521071"
     },
     {
-      "name": "NITTO BOSEKI CO LTD",
-      "ticker": "3110",
-      "asset_type": "Equity",
-      "weight": 0.0057,
-      "isin": "JP3684400009",
-      "company": "isin:JP3684400009"
+      "name": "POLYMARKET PFD SERIES B",
+      "ticker": "2644081D",
+      "asset_type": "Other",
+      "weight": 0.0055,
+      "company": null
     },
     {
       "name": "VERTIV HOLDINGS CO-A",
       "ticker": "VRT",
       "asset_type": "Equity",
-      "weight": 0.0056,
+      "weight": 0.0055,
       "isin": "US92537N1081",
       "company": "cusip:92537N108"
-    },
-    {
-      "name": "POLYMARKET PFD SERIES B",
-      "ticker": "2644081D",
-      "asset_type": "Other",
-      "weight": 0.0054,
-      "company": null
     },
     {
       "name": "ANTHROPIC PBC-CL A",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.0045,
+      "weight": 0.0044,
       "isin": "US03703U1079",
       "company": "cusip:03703U107"
     },
@@ -544,7 +544,14 @@
       "name": "Cash",
       "ticker": null,
       "asset_type": "Other",
-      "weight": 0.0009,
+      "weight": 0.0007,
+      "company": null
+    },
+    {
+      "name": "KOREAN WON",
+      "ticker": null,
+      "asset_type": "Other",
+      "weight": 0.0002,
       "company": null
     },
     {

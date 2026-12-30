@@ -1,47 +1,39 @@
 {
   "ticker": "COPJ",
-  "as_of": "2026-12-28",
-  "fetched_at": "2026-12-29T22:40:20.213688+00:00",
+  "as_of": "2026-12-29",
+  "fetched_at": "2026-12-30T03:00:48.474119+00:00",
   "stale": false,
   "source": "https://sprottetfs.com/copj-sprott-junior-copper-miners-etf",
   "holdings": [
     {
-      "name": "FireFly Metals Ltd.",
-      "ticker": "FFM AU",
-      "asset_type": "Equity",
-      "weight": 0.0488,
-      "sedol": "BPDXXB2",
-      "company": "name:firefly metals@australia"
-    },
-    {
       "name": "ATALAYA MINING COPPER SA",
       "ticker": "ATYM LN",
       "asset_type": "Equity",
-      "weight": 0.0483,
+      "weight": 0.0,
       "sedol": "BYZTVM8",
       "company": "name:atalaya mining copper@united kingdom"
+    },
+    {
+      "name": "FireFly Metals Ltd.",
+      "ticker": "FFM AU",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BPDXXB2",
+      "company": "name:firefly metals@australia"
     },
     {
       "name": "Trekor Metals Ltd.",
       "ticker": "TGB",
       "asset_type": "Equity",
-      "weight": 0.0466,
+      "weight": 0.0,
       "sedol": "BRSCTS7",
       "company": "name:trekor metals@canada"
-    },
-    {
-      "name": "Amerigo Resources Ltd.",
-      "ticker": "ARG CN",
-      "asset_type": "Equity",
-      "weight": 0.045,
-      "sedol": "2855822",
-      "company": "name:amerigo resources@canada"
     },
     {
       "name": "Ivanhoe Electric Inc. / US",
       "ticker": "IE",
       "asset_type": "Equity",
-      "weight": 0.0449,
+      "weight": 0.0,
       "sedol": "BPF0KH6",
       "company": "name:ivanhoe electric inc us"
     },
@@ -49,39 +41,47 @@
       "name": "ERO Copper Corp.",
       "ticker": "ERO CN",
       "asset_type": "Equity",
-      "weight": 0.0446,
+      "weight": 0.0,
       "sedol": "BF02Z72",
       "company": "cusip:296006109"
+    },
+    {
+      "name": "Amerigo Resources Ltd.",
+      "ticker": "ARG CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "2855822",
+      "company": "name:amerigo resources@canada"
     },
     {
       "name": "Sociedad Punta del Cobre SA",
       "ticker": "PUCOBREC",
       "asset_type": "Equity",
-      "weight": 0.0404,
+      "weight": 0.0,
       "sedol": "BGPFS63",
       "company": "name:sociedad punta del cobre"
-    },
-    {
-      "name": "Osisko Metals Inc.",
-      "ticker": "OM CN",
-      "asset_type": "Equity",
-      "weight": 0.0343,
-      "sedol": "BYW9WY0",
-      "company": "name:osisko metals@canada"
     },
     {
       "name": "Solaris Resources Inc.",
       "ticker": "SLS CN",
       "asset_type": "Equity",
-      "weight": 0.0329,
+      "weight": 0.0,
       "sedol": "BMQ5701",
       "company": "name:solaris resources@canada"
+    },
+    {
+      "name": "Osisko Metals Inc.",
+      "ticker": "OM CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BYW9WY0",
+      "company": "name:osisko metals@canada"
     },
     {
       "name": "AIC Mines Ltd.",
       "ticker": "A1M AU",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0,
       "sedol": "BK9PVF7",
       "company": "name:aic mines@australia"
     },
@@ -89,7 +89,7 @@
       "name": "Gruvaktiebolaget Viscaria",
       "ticker": "VISC SS",
       "asset_type": "Equity",
-      "weight": 0.0243,
+      "weight": 0.0,
       "sedol": "BNDXB92",
       "company": "name:gruvaktiebolaget viscaria@sweden"
     },
@@ -97,55 +97,63 @@
       "name": "Central Asia Metals PLC",
       "ticker": "CAML LN",
       "asset_type": "Equity",
-      "weight": 0.0239,
+      "weight": 0.0,
       "sedol": "B67KBV2",
       "company": "name:central asia metals@united kingdom"
-    },
-    {
-      "name": "Marimaca Copper Corp.",
-      "ticker": "MARI CN",
-      "asset_type": "Equity",
-      "weight": 0.0224,
-      "sedol": "BKSCZX5",
-      "company": "name:marimaca copper@canada"
     },
     {
       "name": "Regulus Resources Inc.",
       "ticker": "REG CN",
       "asset_type": "Equity",
-      "weight": 0.0222,
+      "weight": 0.0,
       "sedol": "BRGW934",
       "company": "name:regulus resources"
+    },
+    {
+      "name": "Marimaca Copper Corp.",
+      "ticker": "MARI CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BKSCZX5",
+      "company": "name:marimaca copper@canada"
     },
     {
       "name": "Atex Resources Inc.",
       "ticker": "ATX CN",
       "asset_type": "Equity",
-      "weight": 0.021,
+      "weight": 0.0,
       "sedol": "BJLHNG9",
       "company": "name:atex resources@canada"
-    },
-    {
-      "name": "Faraday Copper Corp.",
-      "ticker": "FDY CN",
-      "asset_type": "Equity",
-      "weight": 0.021,
-      "sedol": "BLNNJN8",
-      "company": "name:faraday copper@canada"
     },
     {
       "name": "Philex Mining Corp.",
       "ticker": "PX PM",
       "asset_type": "Equity",
-      "weight": 0.0192,
+      "weight": 0.0,
       "sedol": "B1FHVG5",
       "company": "name:philex mining"
+    },
+    {
+      "name": "Faraday Copper Corp.",
+      "ticker": "FDY CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BLNNJN8",
+      "company": "name:faraday copper@canada"
+    },
+    {
+      "name": "Anglo Asian Mining PLC",
+      "ticker": "AAZ LN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "B0C1817",
+      "company": "name:anglo asian mining"
     },
     {
       "name": "Atlas Consolidated Mining & Development Corp.",
       "ticker": "AT PM",
       "asset_type": "Equity",
-      "weight": 0.019,
+      "weight": 0.0,
       "sedol": "BD0R0N4",
       "company": "name:atlas consolidated mining development"
     },
@@ -153,55 +161,55 @@
       "name": "Aldebaran Resources Inc.",
       "ticker": "ALDE CN",
       "asset_type": "Equity",
-      "weight": 0.0187,
+      "weight": 0.0,
       "sedol": "BVPW762",
       "company": "name:aldebaran resources"
-    },
-    {
-      "name": "Aeris Resources Ltd.",
-      "ticker": "AIS AU",
-      "asset_type": "Equity",
-      "weight": 0.0183,
-      "sedol": "BZ8W0K2",
-      "company": "name:aeris resources@australia"
     },
     {
       "name": "PECOY COPPER Corp.",
       "ticker": "PCU CN",
       "asset_type": "Equity",
-      "weight": 0.0176,
+      "weight": 0.0,
       "sedol": "BTWQNW1",
       "company": "name:pecoy copper"
     },
     {
-      "name": "Anglo Asian Mining PLC",
-      "ticker": "AAZ LN",
+      "name": "Aeris Resources Ltd.",
+      "ticker": "AIS AU",
       "asset_type": "Equity",
-      "weight": 0.0175,
-      "sedol": "B0C1817",
-      "company": "name:anglo asian mining"
-    },
-    {
-      "name": "Lumina Metals Corp",
-      "ticker": "LMCU CN",
-      "asset_type": "Equity",
-      "weight": 0.0169,
-      "sedol": "BVFC9T9",
-      "company": "name:lumina metals@canada"
+      "weight": 0.0,
+      "sedol": "BZ8W0K2",
+      "company": "name:aeris resources@australia"
     },
     {
       "name": "Koryx Copper SA",
       "ticker": "KRY CN",
       "asset_type": "Equity",
-      "weight": 0.0166,
+      "weight": 0.0,
       "sedol": "BV4K983",
       "company": "name:koryx copper"
+    },
+    {
+      "name": "Lumina Metals Corp",
+      "ticker": "LMCU CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BVFC9T9",
+      "company": "name:lumina metals@canada"
+    },
+    {
+      "name": "Element 29 Resources Inc.",
+      "ticker": "ECU CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BN93CY8",
+      "company": "name:element 29 resources"
     },
     {
       "name": "Jinchuan Group International Resources Co. Ltd.",
       "ticker": "2362 HK",
       "asset_type": "Equity",
-      "weight": 0.0154,
+      "weight": 0.0,
       "sedol": "6373988",
       "company": "name:jinchuan group international resources"
     },
@@ -209,79 +217,71 @@
       "name": "Imperial Metals Corp.",
       "ticker": "III CN",
       "asset_type": "Equity",
-      "weight": 0.0148,
+      "weight": 0.0,
       "sedol": "2878937",
       "company": "name:imperial metals@canada"
-    },
-    {
-      "name": "Element 29 Resources Inc.",
-      "ticker": "ECU CN",
-      "asset_type": "Equity",
-      "weight": 0.0147,
-      "sedol": "BN93CY8",
-      "company": "name:element 29 resources"
-    },
-    {
-      "name": "Hercules Metals Corp.",
-      "ticker": "BIG CN",
-      "asset_type": "Equity",
-      "weight": 0.0141,
-      "sedol": "BR2NNV7",
-      "company": "name:hercules metals"
     },
     {
       "name": "Trilogy Metals Inc.",
       "ticker": "TMQ",
       "asset_type": "Equity",
-      "weight": 0.0141,
+      "weight": 0.0,
       "sedol": "BD89HT7",
       "company": "name:trilogy metals"
-    },
-    {
-      "name": "Blue Moon Metals Inc.",
-      "ticker": "MOON CN",
-      "asset_type": "Equity",
-      "weight": 0.0124,
-      "sedol": "BPCQCN7",
-      "company": "name:blue moon metals"
     },
     {
       "name": "ACG Metals Ltd",
       "ticker": "ACG LN",
       "asset_type": "Equity",
-      "weight": 0.0121,
+      "weight": 0.0,
       "sedol": "BKZ72R6",
       "company": "name:acg metals"
+    },
+    {
+      "name": "Hercules Metals Corp.",
+      "ticker": "BIG CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BR2NNV7",
+      "company": "name:hercules metals"
+    },
+    {
+      "name": "Blue Moon Metals Inc.",
+      "ticker": "MOON CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BPCQCN7",
+      "company": "name:blue moon metals"
     },
     {
       "name": "Entree Resources Ltd.",
       "ticker": "ETG CN",
       "asset_type": "Equity",
-      "weight": 0.0115,
+      "weight": 0.0,
       "sedol": "BDT74S8",
       "company": "name:entree resources"
-    },
-    {
-      "name": "29Metals Ltd.",
-      "ticker": "29M AU",
-      "asset_type": "Equity",
-      "weight": 0.0101,
-      "sedol": "BNNVRL0",
-      "company": "name:29metals"
     },
     {
       "name": "Solstice Minerals Ltd",
       "ticker": "SLS AU",
       "asset_type": "Equity",
-      "weight": 0.0099,
+      "weight": 0.0,
       "sedol": "BLF99V2",
       "company": "name:solstice minerals"
+    },
+    {
+      "name": "29Metals Ltd.",
+      "ticker": "29M AU",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BNNVRL0",
+      "company": "name:29metals"
     },
     {
       "name": "Panoro Minerals Ltd.",
       "ticker": "PML CN",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0,
       "sedol": "2001551",
       "company": "name:panoro minerals"
     },
@@ -289,7 +289,7 @@
       "name": "Cobre Ltd.",
       "ticker": "CBE AU",
       "asset_type": "Equity",
-      "weight": 0.0096,
+      "weight": 0.0,
       "sedol": "BKX8Q80",
       "company": "name:cobre@australia"
     },
@@ -297,7 +297,7 @@
       "name": "Hot Chili Ltd.",
       "ticker": "HCH AU",
       "asset_type": "Equity",
-      "weight": 0.0086,
+      "weight": 0.0,
       "sedol": "BNRNW06",
       "company": "name:hot chili"
     },
@@ -305,7 +305,7 @@
       "name": "Andina Copper Corp.",
       "ticker": "ANDC CN",
       "asset_type": "Equity",
-      "weight": 0.0085,
+      "weight": 0.0,
       "sedol": "BTPN222",
       "company": "name:andina copper"
     },
@@ -313,7 +313,7 @@
       "name": "Kingfisher Metals Corp.",
       "ticker": "KFR CN",
       "asset_type": "Equity",
-      "weight": 0.0075,
+      "weight": 0.0,
       "sedol": "BQXNYZ0",
       "company": "name:kingfisher metals"
     },
@@ -321,7 +321,7 @@
       "name": "KGL Resources Ltd.",
       "ticker": "KGL AU",
       "asset_type": "Equity",
-      "weight": 0.0075,
+      "weight": 0.0,
       "sedol": "B066SP2",
       "company": "name:kgl resources"
     },
@@ -329,39 +329,47 @@
       "name": "King Copper Discovery Corp.",
       "ticker": "KCP CN",
       "asset_type": "Equity",
-      "weight": 0.0074,
+      "weight": 0.0,
       "sedol": "BTJTLW9",
       "company": "name:king copper discovery"
-    },
-    {
-      "name": "Gunnison Copper Corp.",
-      "ticker": "GCU CN",
-      "asset_type": "Equity",
-      "weight": 0.0069,
-      "sedol": "BT6MDV4",
-      "company": "name:gunnison copper"
     },
     {
       "name": "Kantra Copper Ltd.",
       "ticker": "KAN AU",
       "asset_type": "Equity",
-      "weight": 0.0069,
+      "weight": 0.0,
       "sedol": "BQZCG48",
       "company": "name:kantra copper"
+    },
+    {
+      "name": "Gunnison Copper Corp.",
+      "ticker": "GCU CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BT6MDV4",
+      "company": "name:gunnison copper"
     },
     {
       "name": "Amarc Resources Ltd.",
       "ticker": "AHR CN",
       "asset_type": "Equity",
-      "weight": 0.0064,
+      "weight": 0.0,
       "sedol": "2023094",
       "company": "name:amarc resources"
+    },
+    {
+      "name": "Prospect Resources Ltd.",
+      "ticker": "PSC AU",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "B7740P8",
+      "company": "name:prospect resources"
     },
     {
       "name": "Copper Giant Resources Corp.",
       "ticker": "CGNT CN",
       "asset_type": "Equity",
-      "weight": 0.0064,
+      "weight": 0.0,
       "sedol": "BPJJX70",
       "company": "name:copper giant resources"
     },
@@ -369,23 +377,15 @@
       "name": "Los Andes Copper Ltd.",
       "ticker": "LA CN",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0,
       "sedol": "BN4GHY7",
       "company": "name:los andes copper"
-    },
-    {
-      "name": "Prospect Resources Ltd.",
-      "ticker": "PSC AU",
-      "asset_type": "Equity",
-      "weight": 0.0061,
-      "sedol": "B7740P8",
-      "company": "name:prospect resources"
     },
     {
       "name": "Tintina Mines Ltd",
       "ticker": "TTS CN",
       "asset_type": "Equity",
-      "weight": 0.0061,
+      "weight": 0.0,
       "sedol": "BQ0N840",
       "company": "name:tintina mines"
     },
@@ -393,7 +393,7 @@
       "name": "Gladiator Metals Corp.",
       "ticker": "GLAD CN",
       "asset_type": "Equity",
-      "weight": 0.0057,
+      "weight": 0.0,
       "sedol": "BP6JW10",
       "company": "name:gladiator metals"
     },
@@ -401,7 +401,7 @@
       "name": "Austral Resources Australia Ltd.",
       "ticker": "AR1 AU",
       "asset_type": "Equity",
-      "weight": 0.0054,
+      "weight": 0.0,
       "sedol": "BK80SR4",
       "company": "name:austral resources australia"
     },
@@ -409,23 +409,15 @@
       "name": "Copper Fox Metals Inc.",
       "ticker": "CUU CN",
       "asset_type": "Equity",
-      "weight": 0.0053,
+      "weight": 0.0,
       "sedol": "B02SP06",
       "company": "name:copper fox metals"
-    },
-    {
-      "name": "Fitzroy Minerals Inc.",
-      "ticker": "FTZ CN",
-      "asset_type": "Equity",
-      "weight": 0.0049,
-      "sedol": "BPDZ1S1",
-      "company": "name:fitzroy minerals"
     },
     {
       "name": "Cyprium Metals Ltd.",
       "ticker": "CYM AU",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0,
       "sedol": "BJDX9R8",
       "company": "name:cyprium metals"
     },
@@ -433,95 +425,111 @@
       "name": "Copper 360 Ltd.",
       "ticker": "CPR SJ",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0,
       "sedol": "BQBBB22",
       "company": "name:copper 360"
+    },
+    {
+      "name": "Fitzroy Minerals Inc.",
+      "ticker": "FTZ CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BPDZ1S1",
+      "company": "name:fitzroy minerals"
     },
     {
       "name": "Selkirk Copper Mines Inc.",
       "ticker": "SCMI CN",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0,
       "sedol": "BQ3RBY0",
       "company": "name:selkirk copper mines"
-    },
-    {
-      "name": "Oroco Resource Corp.",
-      "ticker": "OCO CN",
-      "asset_type": "Equity",
-      "weight": 0.0041,
-      "sedol": "B2QFFL8",
-      "company": "name:oroco resource"
     },
     {
       "name": "Caravel Minerals Ltd.",
       "ticker": "CVV AU",
       "asset_type": "Equity",
-      "weight": 0.0038,
+      "weight": 0.0,
       "sedol": "B90KY77",
       "company": "name:caravel minerals"
     },
     {
-      "name": "China Daye Non-Ferrous Metals Mining Ltd.",
-      "ticker": "661 HK",
+      "name": "Oroco Resource Corp.",
+      "ticker": "OCO CN",
       "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "6571180",
-      "company": "name:china daye non ferrous metals mining"
+      "weight": 0.0,
+      "sedol": "B2QFFL8",
+      "company": "name:oroco resource"
     },
     {
       "name": "Edge Copper Corp.",
       "ticker": "EDCU CN",
       "asset_type": "Equity",
-      "weight": 0.0032,
+      "weight": 0.0,
       "sedol": "BSLN6J4",
       "company": "name:edge copper"
     },
     {
-      "name": "Kodiak Copper Corp.",
-      "ticker": "KDK CN",
+      "name": "China Daye Non-Ferrous Metals Mining Ltd.",
+      "ticker": "661 HK",
       "asset_type": "Equity",
-      "weight": 0.0032,
-      "sedol": "BLTZKP7",
-      "company": "name:kodiak copper"
+      "weight": 0.0,
+      "sedol": "6571180",
+      "company": "name:china daye non ferrous metals mining"
     },
     {
       "name": "East Star Resources PLC",
       "ticker": "EST LN",
       "asset_type": "Equity",
-      "weight": 0.0031,
+      "weight": 0.0,
       "sedol": "BN92HZ1",
       "company": "name:east star resources"
-    },
-    {
-      "name": "Midnight Sun Mining Corp.",
-      "ticker": "MMA CN",
-      "asset_type": "Equity",
-      "weight": 0.0031,
-      "sedol": "B2NWY60",
-      "company": "name:midnight sun mining"
     },
     {
       "name": "Vizsla Copper Corp.",
       "ticker": "VCU CN",
       "asset_type": "Equity",
-      "weight": 0.003,
+      "weight": 0.0,
       "sedol": "BVLJ6W6",
       "company": "name:vizsla copper"
+    },
+    {
+      "name": "Kodiak Copper Corp.",
+      "ticker": "KDK CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "BLTZKP7",
+      "company": "name:kodiak copper"
+    },
+    {
+      "name": "Midnight Sun Mining Corp.",
+      "ticker": "MMA CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "B2NWY60",
+      "company": "name:midnight sun mining"
     },
     {
       "name": "White Cliff Minerals Ltd",
       "ticker": "WCN AU",
       "asset_type": "Equity",
-      "weight": 0.0029,
+      "weight": 0.0,
       "sedol": "B293GL6",
       "company": "name:white cliff minerals"
+    },
+    {
+      "name": "Arizona Standard Copper Inc",
+      "ticker": "AZSC CN",
+      "asset_type": "Equity",
+      "weight": 0.0,
+      "sedol": "C0JWBG8",
+      "company": "name:arizona standard copper"
     },
     {
       "name": "Cascadia Minerals Ltd.",
       "ticker": "CAM CN",
       "asset_type": "Equity",
-      "weight": 0.0028,
+      "weight": 0.0,
       "sedol": "BR1W7W4",
       "company": "name:cascadia minerals"
     },
@@ -529,23 +537,15 @@
       "name": "Intrepid Metals Corp.",
       "ticker": "INTR CN",
       "asset_type": "Equity",
-      "weight": 0.0027,
+      "weight": 0.0,
       "sedol": "BQB5NK6",
       "company": "name:intrepid metals"
-    },
-    {
-      "name": "Arizona Standard Copper Inc",
-      "ticker": "AZSC CN",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "C0JWBG8",
-      "company": "name:arizona standard copper"
     },
     {
       "name": "Coppernico Metals Inc.",
       "ticker": "COPR CN",
       "asset_type": "Equity",
-      "weight": 0.0026,
+      "weight": 0.0,
       "sedol": "BQ0N873",
       "company": "name:coppernico metals"
     },
