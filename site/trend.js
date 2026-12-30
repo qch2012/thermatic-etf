@@ -8,9 +8,12 @@ const BUCKETS = [
   ['Recovering', 'Up last month, but not enough to make up the fall before it: still down over 3 months.'],
   ['Fading', 'Down last month, but still up over 3 months. Losing momentum.'],
   ['Falling', 'Down over 1 month and over 3 months.'],
-  ['Flat', 'Moved less than 2% last month, too little to call a direction.'],
+  ['Flat', 'Moved less than 0.25σ last month (under a quarter of a typical month for its volatility), too little to call a direction.'],
 ];
-const FLAT = 0.02;  // under this the 1M sign was close to a coin flip (SPEC 6.8)
+const FLAT = 0.02;  // fallback when rv63 is absent (older screen.json)
+const FLAT_SIGMA = 0.25;  // under 0.25σ the 1M sign is noise; balances high- and low-vol themes (SPEC 6.8)
+const RV_KEYS = ['rv63', 'rv126', 'rv252'];
+const SIGMA_CAP = 2;  // full tile shade at ±2σ when sorting by risk-adjusted return
 
 // Green for gains, red for losses; alpha grows with the move and stops at 0.6 so the text stays readable.
 function trendShade(value, cap) {
@@ -24,11 +27,66 @@ const median = values => {
   return !sorted.length ? null : sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 };
 
-// Theme return per period = median of its funds, so one wild fund can't drag the whole theme.
+// Theme return and realized volatility per period = median of its funds, so one wild fund can't drag the whole theme.
 function themeTrend(funds) {
   const out = {};
-  for (const key of [...TREND_PERIODS.flatMap(p => [p[0], `${p[0]}_prev`]), '1w']) {
+  for (const key of [...TREND_PERIODS.flatMap(p => [p[0], `${p[0]}_prev`]), '1w', ...RV_KEYS]) {
     out[key] = median(funds.map(f => f.trend?.[key]).filter(v => v != null));
+  }
+  return out;
+}
+
+// Annualized realized volatility matched to the period (63d floor for 1M/3M, 126d for 6M, 252d for 1Y) and calendar days in it.
+function matchedVol(trend, key = '1m', asOf = null) {
+  const days = key === 'ytd'
+    ? (asOf ? (Date.parse(asOf) - Date.parse(`${asOf.slice(0, 4) - 1}-12-31`)) / 864e5 : 182)
+    : CHART_PERIODS.find(p => p[0] === key)?.[2];
+  const vol = key === '1y' || (key === 'ytd' && days >= 270) ? (trend?.rv252 ?? trend?.rv126 ?? trend?.rv63)
+    : key === '6m' || (key === 'ytd' && days >= 135) ? (trend?.rv126 ?? trend?.rv63)
+    : trend?.rv63;
+  return { vol: vol ?? null, days: days ?? null };
+}
+
+// Period return in units of its matched volatility: R / (RV * sqrt(T_years)). null when return or vol is missing.
+function sigma(trend, key = '1m', asOf = null) {
+  const r = trend?.[key];
+  const { vol, days } = matchedVol(trend, key, asOf);
+  if (r == null || !(vol > 0) || !(days > 0)) return null;
+  return r / (vol * Math.sqrt(days / 365.25));
+}
+
+// Nudge scatter labels vertically when two labels sit too close horizontally and vertically.
+function placeScatterLabels(items, minY, maxY, minGap = 16) {
+  const placed = items.map(item => ({ ...item, ly: Math.max(minY, Math.min(maxY, item.y)) })).sort((a, b) => a.ly - b.ly);
+  const overlapsX = (a, b) => a.x1 > b.x0 && b.x1 > a.x0;
+  for (let pass = 0; pass < 4; pass++) {
+    for (let i = 1; i < placed.length; i++) {
+      for (let j = 0; j < i; j++) {
+        if (overlapsX(placed[i], placed[j]) && placed[i].ly - placed[j].ly < minGap) {
+          placed[i].ly = placed[j].ly + minGap;
+        }
+      }
+    }
+    for (let i = placed.length - 1; i >= 0; i--) {
+      if (placed[i].ly > maxY) placed[i].ly = maxY;
+      for (let j = i + 1; j < placed.length; j++) {
+        if (overlapsX(placed[i], placed[j]) && placed[j].ly - placed[i].ly < minGap) {
+          placed[i].ly = Math.max(minY, placed[j].ly - minGap);
+        }
+      }
+    }
+  }
+  return placed;
+}
+// Scatter points for the Risk / Return chart: x = period 1σ volatility (%), y = period return (%), z = y / x (σ).
+function riskReturnPoints(rows, key = '1m', asOf = null) {
+  const out = [];
+  for (const r of rows) {
+    const ret = r.trend?.[key];
+    const { vol, days } = matchedVol(r.trend, key, asOf);
+    if (ret == null || !(vol > 0) || !(days > 0)) continue;
+    const x = vol * Math.sqrt(days / 365.25) * 100, y = ret * 100;
+    out.push({ theme: r.theme, x, y, z: y / x, vol: vol * 100 });
   }
   return out;
 }
@@ -47,7 +105,8 @@ function arrowColor(change) {
 function bucket(trend) {
   const last = trend['1m'], long = trend['3m'];
   if (last == null || long == null) return null;
-  if (Math.abs(last) < FLAT) return 'Flat';
+  const z = sigma(trend, '1m');
+  if (z != null ? Math.abs(z) < FLAT_SIGMA : Math.abs(last) < FLAT) return 'Flat';
   return last > 0 ? (long >= 0 ? 'Rising' : 'Recovering') : (long >= 0 ? 'Fading' : 'Falling');
 }
 
@@ -177,7 +236,7 @@ function stockLines(file, stocks, period) {
   return { end, lines, left };
 }
 
-if (typeof module !== 'undefined') module.exports = { stockLines, trackRecord, allTimeRows, shortStock, bestOf, MAX_PICKED, trendShade, themeTrend, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
+if (typeof module !== 'undefined') module.exports = { stockLines, trackRecord, allTimeRows, shortStock, bestOf, MAX_PICKED, trendShade, themeTrend, matchedVol, sigma, riskReturnPoints, placeScatterLabels, bucket, improvement, arrowColor, versusGroup, fundSplit, leaders, rebaseYear, gapTo, chartStart, TREND_PERIODS };
 
 let showInMomentum = null;  // set once the board is drawn; used by stocks.js
 
@@ -189,6 +248,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return node;
   };
   const pct = v => v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
+  const sig = v => v == null ? '—' : `${v > 0 ? '+' : ''}${v.toFixed(1)}σ`;
 
   // Arrow for the week's change in a period's return, and the same in words; null until the pipeline has written <key>_prev.
   const changeArrow = (trend, key = '1m') => {
@@ -247,7 +307,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
   const THEME_COLOR = BENCHMARK_COLOR;  // thick and solid, against the benchmark's thin dashes
   const short = name => name.split(/,| & /)[0];  // "Genomics & gene editing" -> "Genomics", for the line ends
   const points = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
-  let benchmark = null, benchmarkTrend = null;  // screen.json `benchmark` (QQQ) and its `benchmark_trend`
+  let benchmark = null, benchmarkTrend = null, dataAsOf = null;  // screen.json `benchmark` (QQQ), its `benchmark_trend` and `data_as_of`
   let period = '1m';
   let redrawChart = null, redrawLeaders = null, redrawHoldings = null;  // the chart, Leaders list and holdings tab on the page, to follow a period change
   let versus = null;  // versus.json: each theme's daily gap to the benchmark; null when missing
@@ -334,7 +394,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', () => { period = key; renderChart(box, funds, benchmark, label, theme); redrawLeaders?.(); redrawHoldings?.(); });
       buttons.append(button);
     }
-    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, base ? null : 100, summary, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56)}`;
+    box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg(lines, base ? null : 100, summary, peerLines.length ? Math.max(56, 14 + short(theme.name).length * 7) : 56, track ? 720 : Math.max(640, Math.round((document.getElementById('trend-body')?.clientWidth || 720) - 36)))}`;
     box.prepend(buttons, ...(base ? [el('h3', `Performance vs ${benchmark}, in points`)] : []));
     if (refocus && document.activeElement === document.body) focusPeriod(buttons);  // unless the reader moved on while it loaded
     if (full) {
@@ -792,12 +852,35 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     return stocks;
   };
 
+  // Close the right detail pane so the Momentum board returns to full width.
+  const closeDetail = () => {
+    const detail = document.getElementById('trend-detail');
+    if (detail.hidden) return;
+    selected = null;
+    redrawChart = null;
+    redrawHoldings = null;
+    detail.hidden = true;
+    detail.replaceChildren();
+    document.querySelectorAll('#trend-body .tile[aria-pressed=true]').forEach(t => t.setAttribute('aria-pressed', 'false'));
+    redrawLeaders?.();
+  };
+  const closeDetailButton = () => {
+    const btn = Object.assign(el('button', '×', 'trend-side-close'), { type: 'button', title: 'Close details (Esc)' });
+    btn.setAttribute('aria-label', 'Close details');
+    btn.addEventListener('click', closeDetail);
+    return btn;
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
   // Breakdown for one theme: the eligible-fund median, then its eligible funds by rank (top 3 highlighted), each with a tick box.
   // The ticked funds (top 3 by score at first, at most MAX_PICKED) drive the chart, the compare and overlap tables and the holdings.
   // Clicking a ticker ticks it and shows its own top 10. `focus`: a fund to select on opening.
   const renderDetail = (theme, all, eligibleCount, trend, focus = null) => {
     all = all.filter(f => f.status === 'Eligible').sort((a, b) => a.rank - b.rank);
     const detail = document.getElementById('trend-detail');
+    const wasHidden = detail.hidden;
+    detail.hidden = false;
+    if (wasHidden) redrawLeaders?.();
     const ticked = new Set(all.slice(0, 3).map(f => f.ticker));
     let picked = null;
     const table = el('table', null, 'heatmap');
@@ -846,7 +929,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const compare = el('div', null, 'snapshot-box');
     const overlaps = el('div', null, 'snapshot-box');
     const holdings = el('div', null, 'snapshot-box');
-    detail.replaceChildren(table, limit, chart, compare, overlaps, holdings);
+    detail.replaceChildren(closeDetailButton(), table, limit, chart, compare, overlaps, holdings);
     const loading = loadHoldings(all);
     const refresh = (reveal = false) => {
       const funds = all.filter(f => ticked.has(f.ticker));
@@ -905,24 +988,33 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       body.append(row);
     }
     const chart = el('div', null, 'trend-chart');
-    document.getElementById('trend-detail').replaceChildren(table, chart, holdings);
+    const detail = document.getElementById('trend-detail');
+    const wasHidden = detail.hidden;
+    detail.hidden = false;
+    if (wasHidden) redrawLeaders?.();
+    detail.replaceChildren(closeDetailButton(), table, chart, holdings);
     renderChart(chart, reference.map(r => r.ticker), benchmark, 'Defensive sectors');
     pick(ticker);
   };
 
   // One clickable tile; `onClick` fills the detail table below the board.
   // `key` / `cap`: which return the number and colour show (the list's chosen period; 1M for the defensive sectors).
+  // `bySigma`: show volatility-adjusted σ as the primary value (and shade by σ) with raw % alongside.
   // The arrow sits on the name line with the week-ago numbers in its tooltip, to keep the tiles short.
-  const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1) => {
+  const tile = (name, trend, extra, onClick, key = '1m', cap = 0.1, bySigma = false) => {
     const button = el('button', null, 'tile');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.dataset.theme = name.replace(/^\d+\. /, '');  // Leaders tiles read "1. Water"
-    button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}. Click for details.`;
-    button.style.background = trendShade(trend[key], cap);
+    const z = sigma(trend, key, dataAsOf), { vol } = matchedVol(trend, key, dataAsOf);
+    const volNote = z != null && vol != null ? ` (${sig(z)}, ${Math.round(vol * 100)}% vol)` : '';
+    button.title = `1M ${pct(trend['1m'])} · 3M ${pct(trend['3m'])}${volNote}. Click for details.`;
+    const showSigma = bySigma && z != null;
+    button.style.background = showSigma ? trendShade(z, SIGMA_CAP) : trendShade(trend[key], cap);
     const line = el('span', null, 'line'), change = changeArrow(trend, key);
-    line.append(el('span', name, 'name'), el('span', pct(trend[key]), 'value'));
-    if (extra) line.append(el('span', extra, 'tag'));
+    line.append(el('span', name, 'name'), el('span', showSigma ? sig(z) : pct(trend[key]), 'value'));
+    const tag = showSigma ? [pct(trend[key]), extra].filter(Boolean).join(' · ') : extra;
+    if (tag) line.append(el('span', tag, 'tag'));
     button.append(line);
     if (change) button.title = `${change.text} ${button.title}`;
     if (change) {
@@ -930,6 +1022,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       line.append(change.arrow);
     }
     button.addEventListener('click', () => {
+      if (selected === button.dataset.theme && !document.getElementById('trend-detail').hidden) {
+        closeDetail();
+        return;
+      }
       selected = button.dataset.theme;
       document.querySelectorAll('#trend-body .tile[aria-pressed=true]').forEach(t => t.setAttribute('aria-pressed', 'false'));
       button.setAttribute('aria-pressed', 'true');
@@ -944,14 +1040,139 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
 
   // Leaders: every theme in one list, best return first, for the chosen period. The buttons re-sort it in place
   // and redraw the chart in the side panel over the same period.
-  // Chart under the Leaders tiles: each shown theme's daily gap to the benchmark (dashed, flat at zero). The first 5 are coloured and
-  // named in the legend (short names at the line ends), with the same colour on the tile's edge; the rest are grey. Hovering a tile or a line highlights both; a line opens its theme.
-  const leadersChart = tiles => {
+  // Chart under the Leaders tiles: toggle between "Lines" (daily gap to QQQ in points) and "Risk / Return" (period return vs
+  // period 1σ volatility, with QQQ dashed horizontal line and diagonal iso-σ rays). In both views the first 5 shown themes are
+  // coloured and named in the legend, with the same colour on the tile's edge; hovering highlights both, clicking opens the theme.
+  let chartView = 'Lines';
+  const leadersChart = (tiles, shownRows, redraw) => {
     const box = el('div', null, 'trend-chart leaders-chart');
+    const pts = riskReturnPoints(shownRows, period, dataAsOf);
+    const hasScatter = pts.length > 0;
+    const view = hasScatter ? chartView : 'Lines';
+    const colors = LINE_COLORS;
+    const tileByTheme = new Map(tiles.map(t => [t.dataset.theme, t]));
+    const [, periodLabel] = TREND_PERIODS.find(p => p[0] === period);
+
+    const makeHead = heading => {
+      const head = el('div', null, 'leaders-chart-head');
+      head.append(el('h3', heading));
+      if (hasScatter) {
+        const toggle = el('div', null, 'periods');
+        for (const name of ['Lines', 'Risk / Return']) {
+          const btn = Object.assign(el('button', name), { type: 'button' });
+          btn.setAttribute('aria-pressed', String(name === view));
+          btn.addEventListener('click', () => { chartView = name; redraw(); });
+          toggle.append(btn);
+        }
+        head.append(toggle);
+      }
+      return head;
+    };
+
+    if (view === 'Risk / Return') {
+      const named = pts.slice(0, colors.length), others = pts.length - named.length;
+      named.forEach((p, i) => {
+        const t = tileByTheme.get(p.theme);
+        if (t) t.style.borderLeft = `4px solid ${colors[i]}`;
+      });
+      const benchY = benchmarkTrend?.[period] != null ? benchmarkTrend[period] * 100 : null;
+      const benchM = benchmarkTrend ? matchedVol(benchmarkTrend, period, dataAsOf) : { vol: null, days: null };
+      const benchX = benchM.vol > 0 && benchM.days > 0 ? benchM.vol * Math.sqrt(benchM.days / 365.25) * 100 : null;
+      const W = Math.max(640, Math.round((document.getElementById('trend-body')?.clientWidth || 720) - 36)), H = 310, L = 48, R = 84, T = 20, B = 34;
+      const maxX = Math.max(...pts.map(p => p.x), benchX ?? 0, 1) * 1.12;
+      const ys = [...pts.map(p => p.y), 0, ...(benchY != null ? [benchY] : [])];
+      const minY = Math.min(...ys), maxY = Math.max(...ys), padY = Math.max((maxY - minY) * 0.14, 1);
+      const y0 = minY - padY, y1 = maxY + padY;
+      const px = x => L + (x / maxX) * (W - L - R);
+      const py = y => T + ((y1 - y) / (y1 - y0)) * (H - T - B);
+      const grid = [];
+      for (let i = 0; i <= 4; i++) {
+        const yv = y0 + (i / 4) * (y1 - y0), yy = py(yv).toFixed(1);
+        grid.push(`<line class="grid" x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/>`);
+        grid.push(`<text x="${L - 6}" y="${yy}" text-anchor="end" dominant-baseline="middle">${yv > 0 ? '+' : ''}${yv.toFixed(0)}%</text>`);
+      }
+      for (let i = 0; i <= 4; i++) {
+        const xv = (i / 4) * maxX, xx = px(xv).toFixed(1);
+        grid.push(`<line class="grid" x1="${xx}" x2="${xx}" y1="${T}" y2="${H - B}"/>`);
+        grid.push(`<text x="${xx}" y="${H - B + 14}" text-anchor="middle">${xv.toFixed(0)}%</text>`);
+      }
+      grid.push(`<line x1="${L}" x2="${W - R}" y1="${py(0).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="var(--color-rule-strong)" stroke-width="1"/>`);
+      const rays = [], isoLabels = [];
+      const benchPy = benchY == null ? null : py(benchY);
+      for (const k of [-1, -0.5, 0.5, 1, 1.5, 2]) {
+        const yLim = k > 0 ? y1 : y0;
+        const xEnd = Math.min(maxX, yLim / k);
+        if (!(xEnd > 0.05 * maxX)) continue;
+        const yEnd = k * xEnd;
+        if (yEnd < y0 || yEnd > y1) continue;
+        const x2 = px(xEnd).toFixed(1), y2 = py(yEnd).toFixed(1);
+        rays.push(`<line class="iso" x1="${px(0).toFixed(1)}" y1="${py(0).toFixed(1)}" x2="${x2}" y2="${y2}"/>`);
+        const lbl = `${k > 0 ? '+' : ''}${k}σ`;
+        const atRight = xEnd >= maxX * 0.98;
+        const lx = atRight ? px(xEnd) + 4 : px(xEnd);
+        const ly = atRight ? py(yEnd) : (k > 0 ? T - 6 : H - B - 4);
+        const tooClose = (atRight && benchPy != null && Math.abs(ly - benchPy) < 13)
+          || isoLabels.some(o => Math.abs(o.lx - lx) < 28 && Math.abs(o.ly - ly) < 13);
+        if (!tooClose) {
+          isoLabels.push({ lx, ly });
+          rays.push(`<text class="iso-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${atRight ? 'start' : 'middle'}" dominant-baseline="middle">${lbl}</text>`);
+        }
+      }
+      const benchSvg = benchY == null ? '' : `<line class="base" x1="${L}" x2="${W - R}" y1="${benchPy.toFixed(1)}" y2="${benchPy.toFixed(1)}" stroke="${BENCHMARK_COLOR}" stroke-width="1.5"/>`
+        + `<text x="${W - R + 4}" y="${benchPy.toFixed(1)}" dominant-baseline="middle" fill="${BENCHMARK_COLOR}">${esc(benchmark)} ${points(benchY)}%</text>`
+        + (benchX != null ? `<rect x="${(px(benchX) - 4).toFixed(1)}" y="${(benchPy - 4).toFixed(1)}" width="8" height="8" transform="rotate(45 ${px(benchX).toFixed(1)} ${benchPy.toFixed(1)})" fill="#fff" stroke="${BENCHMARK_COLOR}" stroke-width="1.5"><title>${esc(benchmark)}: ${points(benchY)}% (${points(benchY / benchX)}σ, ${Math.round(benchM.vol * 100)}% vol)</title></rect>` : '');
+      const dots = [
+        ...pts.slice(colors.length).map(p => ({ ...p, color: OTHER_COLOR, r: 4.5, named: false })),
+        ...named.map((p, i) => ({ ...p, color: colors[i], r: 6, named: true })).reverse(),
+      ];
+      const allCoords = pts.map(p => ({ x: px(p.x), y: py(p.y) }));
+      const labelSpecs = named.map((p, i) => {
+        const text = short(p.theme), x = px(p.x), y = py(p.y), w = text.length * 7 + 8;
+        const canLeft = x - 10 - w >= L + 2, canRight = x + 10 + w <= W - R - 2;
+        const hits = (x0, x1) => allCoords.filter(c => c.x >= x0 - 6 && c.x <= x1 + 6 && Math.abs(c.y - y) < 16).length;
+        const rightHits = hits(x + 10, x + 10 + w), leftHits = hits(x - 10 - w, x - 10);
+        const left = !canRight || (canLeft && leftHits < rightHits);
+        const lx = left ? x - 10 : x + 10;
+        return { theme: p.theme, text, color: colors[i], x, y, lx, anchor: left ? 'end' : 'start', x0: left ? lx - w : lx, x1: left ? lx : lx + w };
+      });
+      const placedLabels = placeScatterLabels(labelSpecs, T + 8, H - B - 8, 16);
+      const dotSvg = dots.map(p => {
+        const cx = px(p.x).toFixed(1), cy = py(p.y).toFixed(1);
+        const title = `${p.theme}: ${points(p.y)}% (${points(p.z)}σ) · ${periodLabel} 1σ ±${p.x.toFixed(1)}% (${Math.round(p.vol)}% ann. vol)`;
+        return `<circle class="dot" data-theme="${esc(p.theme)}" cx="${cx}" cy="${cy}" r="${p.r}" fill="${p.color}" fill-opacity="${p.named ? 0.95 : 0.7}"><title>${esc(title)}</title></circle>`;
+      }).join('');
+      const labelSvg = placedLabels.map(lbl => {
+        const leader = Math.abs(lbl.ly - lbl.y) > 4
+          ? `<line x1="${lbl.x.toFixed(1)}" y1="${lbl.y.toFixed(1)}" x2="${(lbl.lx + (lbl.anchor === 'end' ? 2 : -2)).toFixed(1)}" y2="${lbl.ly.toFixed(1)}" stroke="${lbl.color}" stroke-opacity="0.5" stroke-width="1"/>`
+          : '';
+        return `${leader}<text class="dot-label" x="${lbl.lx.toFixed(1)}" y="${lbl.ly.toFixed(1)}" text-anchor="${lbl.anchor}" dominant-baseline="middle" fill="${lbl.color}">${esc(lbl.text)}</text>`;
+      }).join('');
+      const summary = `${periodLabel} return (%) vs ${periodLabel} volatility (1σ, %) for ${pts.length} theme${pts.length === 1 ? '' : 's'}, with diagonal σ lines${benchY != null ? ` and ${benchmark} at ${points(benchY)}%` : ''}.`;
+      const legend = named.map((p, i) => `<li><i class="swatch-dot" style="background:${colors[i]}"></i>${esc(p.theme)}</li>`).join('')
+        + (benchY != null ? `<li><i style="border-top:2px dashed ${BENCHMARK_COLOR};height:0"></i>${esc(benchmark)}</li>` : '')
+        + (others ? `<li><i class="swatch-dot" style="background:${OTHER_COLOR}"></i>${others} other${others === 1 ? '' : 's'}</li>` : '');
+      box.innerHTML = `<ul class="legend">${legend}</ul><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}">${grid.join('')}${rays.join('')}${benchSvg}${dotSvg}${labelSvg}`
+        + `<text class="axis-label" x="${((L + W - R) / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">${esc(periodLabel)} volatility (1σ, %)</text></svg>`;
+      box.prepend(makeHead(`${periodLabel} return vs volatility`));
+      const svg = box.querySelector('svg');
+      svg.querySelectorAll('text[fill]').forEach(t => { t.style.fill = t.getAttribute('fill'); });
+      for (const p of pts) {
+        const t = tileByTheme.get(p.theme);
+        const dot = [...svg.querySelectorAll('circle.dot')].find(c => c.dataset.theme === p.theme);
+        if (!t || !dot) continue;
+        const hot = on => () => [svg, dot, t].forEach(n => n.classList.toggle('hot', on));
+        for (const node of [t, dot]) {
+          node.addEventListener('mouseenter', hot(true));
+          node.addEventListener('mouseleave', hot(false));
+        }
+        dot.addEventListener('click', () => t.click());
+      }
+      return box;
+    }
+
     const shown = tiles.filter(t => versus?.gaps[t.dataset.theme]?.[period]);
     if (!shown.length) return box;
     const dates = versus.dates[period];
-    const colors = LINE_COLORS;
     const series = shown.map((t, i) => ({ ticker: t.dataset.theme, short: short(t.dataset.theme), dates, values: versus.gaps[t.dataset.theme][period].map(g => g * 100), color: colors[i] ?? OTHER_COLOR }));
     const named = series.slice(0, colors.length), others = series.length - named.length;
     named.forEach((s, i) => { shown[i].style.borderLeft = `4px solid ${s.color}`; });
@@ -960,9 +1181,10 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     const legend = named.map(s => `<li><i style="background:${s.color}"></i>${esc(s.ticker)}</li>`).join('')
       + `<li><i style="border-top:2px dashed ${zero.color};height:0"></i>${esc(benchmark)}</li>`
       + (others ? `<li><i style="background:${OTHER_COLOR}"></i>${others} other${others === 1 ? '' : 's'}</li>` : '');
+    const W = Math.max(640, Math.round((document.getElementById('trend-body')?.clientWidth || 720) - 36));
     box.innerHTML = `<ul class="legend">${legend}</ul>${chartSvg([...series.slice(colors.length), zero, ...named.reverse()], null, summary,
-      Math.max(56, ...named.map(s => 14 + 7 * s.short.length)))}`;
-    box.prepend(el('h3', `Gap to ${benchmark}, in points`));
+      Math.max(56, ...named.map(s => 14 + 7 * s.short.length)), W)}`;
+    box.prepend(makeHead(`Gap to ${benchmark}, in points`));
     const svg = box.querySelector('svg');
     svg.querySelectorAll('text[fill]').forEach(t => { t.style.fill = t.getAttribute('fill'); });  // line-end names in the line's colour
     for (const t of shown) {
@@ -1021,12 +1243,21 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       button.addEventListener('click', () => { period = key; redraw(); redrawChart?.(); redrawHoldings?.(); });
       buttons.append(button);
     }
-    if (ranked.some(r => improvement(r.trend, period) != null)) {
-      buttons.append(tip(el('span', 'Sort', 'note'), 'Most improved: biggest gain in this return over the last week'));
-      for (const name of ['Best', 'Most improved']) {
+    const hasSigma = ranked.some(r => sigma(r.trend, period, dataAsOf) != null);
+    const hasImproved = ranked.some(r => improvement(r.trend, period) != null);
+    const sortModes = ['Best', ...(hasSigma ? ['Risk-adj (σ)'] : []), ...(hasImproved ? ['Most improved'] : [])];
+    if (!sortModes.includes(order)) order = 'Best';
+    if (sortModes.length > 1) {
+      buttons.append(tip(el('span', 'Sort', 'note'), 'Best: raw return. Risk-adj (σ): return divided by matched volatility, so wild themes don\'t crowd out steadier ones. Most improved: biggest gain in this return over the last week.'));
+      for (const name of sortModes) {
         const button = Object.assign(el('button', name), { type: 'button' });
         button.setAttribute('aria-pressed', String(name === order));
-        button.addEventListener('click', () => { order = name; redraw(); });
+        button.addEventListener('click', () => {
+          order = name;
+          if (name === 'Best') chartView = 'Lines';
+          else if (name === 'Risk-adj (σ)') chartView = 'Risk / Return';
+          redraw();
+        });
         buttons.append(button);
       }
     }
@@ -1036,13 +1267,16 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     // Each filter's counts are over the themes the other filter lets through, so a count matches what its click shows.
     const passVersus = r => !versusFilter || !hasGroups || groups.get(r)?.name === versusFilter;
     const passDirection = r => !directionFilter || r.bucket === directionFilter;
+    const bySigma = order === 'Risk-adj (σ)';
     const shown = order === 'Best' ? ranked
+      : bySigma ? [...ranked].sort((a, b) => (sigma(b.trend, period, dataAsOf) ?? -Infinity) - (sigma(a.trend, period, dataAsOf) ?? -Infinity))
       : [...ranked].sort((a, b) => (improvement(b.trend, period) ?? -Infinity) - (improvement(a.trend, period) ?? -Infinity));
-    for (const r of shown) {
+    const visible = shown.filter(r => passVersus(r) && passDirection(r));
+    for (const r of visible) {
       const group = groups.get(r);
-      if (!passVersus(r) || !passDirection(r)) continue;
       const split = fundSplit(r.members, benchmarkTrend, period);
-      const node = tile(`${ranked.indexOf(r) + 1}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap);
+      const rank = shown.indexOf(r) + 1;
+      const node = tile(`${rank}. ${r.theme}`, r.trend, split?.split ? `◐ ${split.ahead}/${split.total}` : null, () => renderDetail(r.theme, r.all, r.members.length, r.trend), period, cap, bySigma);
       if (split?.split) node.querySelector('.tag').title = splitText(split);
       if (group) node.title = `${group.name}: ${versusText(group)}. ${node.title}`;
       if (r.bucket) node.querySelector('.line').prepend(Object.assign(el('i', null, `dir bucket-${r.bucket.toLowerCase()}`), { title: r.bucket }));
@@ -1067,7 +1301,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     title.append(el('h3', `${up} of ${ranked.length} themes up over ${label}`),
       el('p', `Many up at once = a broad rise; few = only some lead. Grid: themes by direction, click to filter.${tooNew ? ` ${tooNew} too new.` : ''}`, 'why'));
     head.append(title, directionGrid(ranked.filter(passVersus), directionFilter, name => { directionFilter = name; redraw(); }));
-    box.replaceChildren(head, buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')]));
+    box.replaceChildren(head, buttons, filter, list, leadersChart([...list.querySelectorAll('.tile')], visible, redraw));
     if (reference.length) {
       const strip = el('section', null, 'bucket bucket-reference');
       const sectors = reference.map(r => ({ ...r, bucket: bucket(r.trend) }));
@@ -1104,6 +1338,11 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
       .sort((a, b) => b.trend['1m'] - a.trend['1m']);
 
     document.getElementById('trend-body').replaceChildren(renderLeaders(rows, reference));
+    let resizeTimer = null;
+    addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => redrawLeaders?.(), 120);
+    });
 
     // Called from the Charts tab: switch to this tab with the fund's theme open and the fund selected. Back returns to the chart.
     // Runs after tabs.js has shown the tab, since that scrolls to the top.
@@ -1125,6 +1364,7 @@ if (typeof document !== 'undefined' && document.getElementById('trend')) {
     versus = gaps;
     benchmark = data.benchmark ?? null;
     benchmarkTrend = data.benchmark_trend ?? null;
+    dataAsOf = data.data_as_of ?? null;
     render(data.funds, data.themes.map(t => t.theme), data.reference ?? []);
   }).catch(error => {
     document.getElementById('trend-body').textContent = `Cannot load trend: ${error.message}`;

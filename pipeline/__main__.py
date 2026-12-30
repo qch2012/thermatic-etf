@@ -3,8 +3,9 @@ from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
 import json
 import logging
+import math
 from pathlib import Path
-from statistics import median
+from statistics import median, stdev
 import sys
 import tempfile
 
@@ -33,22 +34,33 @@ def write_json(path, data, compact=False):
 
 # Trend heatmap (SPEC 6.8): display only, never scored.
 TREND_DAYS = {"1m": 30, "3m": 91, "6m": 182, "1y": 365}
+# Annualized realized-vol windows (trading days) matched to trend periods: 63d floor for 1M/3M, 126d for 6M, 252d for 1Y.
+TREND_RV_WINDOWS = {"rv63": (63, 20), "rv126": (126, 100), "rv252": (252, 200)}
 
 
 def trend(prices):
     """Return over each period: last close / last close on or before (last date - days) - 1. None if too young.
-    Plus `ytd` (since the previous year's last close, on or before Dec 31), `1w` (last 7 days) and `<period>_prev` for each
+    Plus `ytd` (since the previous year's last close, on or before Dec 31), `1w` (last 7 days), `<period>_prev` for each
     period (what it was 7 days earlier, to show whether a move is getting better or worse; `ytd_prev` keeps the same Dec 31
-    start, so it is None in the year's first week)."""
+    start, so it is None in the year's first week), and annualized realized volatility (`rv63`, `rv126`, `rv252`) over
+    trailing daily log returns for volatility-adjusted ranking and the ±0.25σ Flat threshold."""
     last = date.fromisoformat(prices[-1]["date"])
 
     def change(days, ago=0):
         end, base = ([p["adjusted_close"] for p in prices if p["date"] <= (last - timedelta(days=d)).isoformat()][-1:] for d in (ago, ago + days))
         return end[0] / base[0] - 1 if base else None
 
+    def realized_vol(window, minimum):
+        closes = [p["adjusted_close"] for p in prices[-(window + 1):] if p["adjusted_close"] is not None and p["adjusted_close"] > 0]
+        if len(closes) <= minimum:
+            return None
+        returns = [math.log(b / a) for a, b in zip(closes, closes[1:])]
+        return stdev(returns) * math.sqrt(252)
+
     ytd = (last - date(last.year - 1, 12, 31)).days
     return {**{key: change(days) for key, days in TREND_DAYS.items()}, "ytd": change(ytd), "1w": change(7),
-            **{f"{key}_prev": change(days, ago=7) for key, days in TREND_DAYS.items()}, "ytd_prev": change(ytd - 7, ago=7) if ytd > 7 else None}
+            **{f"{key}_prev": change(days, ago=7) for key, days in TREND_DAYS.items()}, "ytd_prev": change(ytd - 7, ago=7) if ytd > 7 else None,
+            **{key: realized_vol(window, minimum) for key, (window, minimum) in TREND_RV_WINDOWS.items()}}
 
 
 def versus(members, price_files, benchmark):

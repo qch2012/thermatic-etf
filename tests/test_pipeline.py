@@ -1,5 +1,5 @@
 import csv
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import io
 import json
 import math
@@ -178,11 +178,31 @@ class PipelineTests(unittest.TestCase):
                   [("2025-01-01", 50), ("2025-12-01", 80), ("2026-03-01", 90), ("2026-03-02", 99), ("2026-04-01", 100)]]
         # 1w: last close on or before 2026-03-25 is 99. 1m_prev: that 99 over the close on or before 2026-02-23 (80).
         # 1m: last close on or before 2026-03-02 is 99; 3m (2026-01-01): 80; 6m (2025-10-01) and 1y: 50; ytd (2025-12-31): 80.
-        self.assertEqual({k: round(v, 4) for k, v in trend(prices).items()},
+        got = trend(prices)
+        self.assertEqual({k: None if v is None else round(v, 4) for k, v in got.items()},
                          {"1m": 0.0101, "3m": 0.25, "6m": 1.0, "1y": 1.0, "ytd": 0.25, "1w": 0.0101, "1m_prev": 0.2375,
-                          "3m_prev": 0.2375, "6m_prev": 0.98, "1y_prev": 0.98, "ytd_prev": 0.2375})
+                          "3m_prev": 0.2375, "6m_prev": 0.98, "1y_prev": 0.98, "ytd_prev": 0.2375,
+                          "rv63": None, "rv126": None, "rv252": None})
         self.assertEqual(trend(prices[-2:])["3m"], None)  # too young
         self.assertEqual(trend(prices[-2:])["1m_prev"], None)
+
+    def test_trend_realized_vol(self):
+        # Alternating +1% / -1% daily log moves: sample stdev over 63/126/252 days is ~0.01 * sqrt(252).
+        start = date(2025, 1, 1)
+        prices = []
+        price = 100.0
+        for i in range(260):
+            if i > 0:
+                price *= math.exp(0.01 if i % 2 else -0.01)
+            prices.append({"date": (start + timedelta(days=i)).isoformat(), "adjusted_close": price})
+        got = trend(prices)
+        for key in ("rv63", "rv126", "rv252"):
+            self.assertIsNotNone(got[key])
+            self.assertAlmostEqual(got[key], 0.01 * math.sqrt(252), places=2)
+        short = trend(prices[-40:])  # enough for rv63 (>20), too short for rv126 and rv252
+        self.assertIsNotNone(short["rv63"])
+        self.assertIsNone(short["rv126"])
+        self.assertIsNone(short["rv252"])
 
 
     def test_versus_benchmark(self):
@@ -249,9 +269,10 @@ class PipelineTests(unittest.TestCase):
             path = Path(tmp)
             result = run({"data_source": "stub", "reference": {"XLU": "Utilities"}, "benchmark": "QQQ"}, path / "screen.json", path / "cache", DIRECTORY)
             self.assertEqual(result["benchmark"], "QQQ")
-            self.assertEqual(set(result["benchmark_trend"]), {"1m", "3m", "6m", "1y", "ytd", "1w", "1m_prev", "3m_prev", "6m_prev", "1y_prev", "ytd_prev"})
+            expected_trend_keys = {"1m", "3m", "6m", "1y", "ytd", "1w", "1m_prev", "3m_prev", "6m_prev", "1y_prev", "ytd_prev", "rv63", "rv126", "rv252"}
+            self.assertEqual(set(result["benchmark_trend"]), expected_trend_keys)
             self.assertEqual([(r["ticker"], r["label"], set(r["trend"])) for r in result["reference"]],
-                             [("XLU", "Utilities", {"1m", "3m", "6m", "1y", "ytd", "1w", "1m_prev", "3m_prev", "6m_prev", "1y_prev", "ytd_prev"})])
+                             [("XLU", "Utilities", expected_trend_keys)])
             # Stub prices run 2022-01-03 to Fri 2026-01-02; last 3 calendar years = 785 weekdays from 2023-01-02.
             self.assertEqual(result["data_as_of"], "2026-01-02")
             # SPEC 6.10: the gauge is published with the run, as of the last common price date.

@@ -46,8 +46,8 @@ function niceTicks(lo, hi, count = 4) {
 const DAY = 864e5;
 
 // `right`: room for the line labels. A series with `area` is filled down to 0, green above and red below.
-function chartSvg(series, baseline, label, right = 56) {
-  const W = 720, H = 300, left = 48, top = 12, bottom = 26;
+function chartSvg(series, baseline, label, right = 56, W = 720) {
+  const H = 300, left = 48, top = 12, bottom = 26;
   const days = series.flatMap(s => s.dates.map(d => Date.parse(d) / DAY));
   const all = series.flatMap(s => s.values).concat(baseline ?? []);
   const x0 = days.reduce((a, b) => Math.min(a, b)), x1 = days.reduce((a, b) => Math.max(a, b));
