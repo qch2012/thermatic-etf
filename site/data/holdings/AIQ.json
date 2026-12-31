@@ -1,23 +1,78 @@
 {
   "ticker": "AIQ",
-  "as_of": "2026-12-29",
-  "fetched_at": "2026-12-30T23:50:26.197043+00:00",
+  "as_of": "2026-12-30",
+  "fetched_at": "2026-12-31T03:02:12.642786+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/aiq_full-holdings_{date}.csv",
   "holdings": [
     {
+      "name": "BAIDU INC - SPON ADR",
+      "ticker": "BIDU",
+      "asset_type": "Equity",
+      "weight": 0.0016,
+      "sedol": "B0FXT17",
+      "company": "cusip:056752108"
+    },
+    {
+      "name": "HUT 8 CORP",
+      "ticker": "HUT",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BQQ8816",
+      "company": "cusip:44812J104"
+    },
+    {
+      "name": "AMBARELLA INC",
+      "ticker": "AMBA",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "B7KH3G6",
+      "company": "cusip:G037AX101"
+    },
+    {
+      "name": "SOUNDHOUND AI INC-A",
+      "ticker": "SOUN",
+      "asset_type": "Equity",
+      "weight": 0.0012,
+      "sedol": "BLDBS68",
+      "company": "name:soundhound ai"
+    },
+    {
+      "name": "PONY AI INC",
+      "ticker": "PONY",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "BRWKBD6",
+      "company": "cusip:732908108"
+    },
+    {
+      "name": "Z AI CO LTD",
+      "ticker": "2513 HK",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BT9QZ17",
+      "company": "cusip:Y615F6108"
+    },
+    {
       "name": "PALANTIR TECHNOLOGIES INC-A",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.0514,
+      "weight": 0.0502,
       "sedol": "BN78DQ4",
       "company": "cusip:69608A108"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0431,
+      "company": null
     },
     {
       "name": "ANTHROPIC PBC-CL A",
       "ticker": "ANT",
       "asset_type": "Equity",
-      "weight": 0.044,
+      "weight": 0.0429,
       "sedol": "C0G51M6",
       "company": "cusip:03703U107"
     },
@@ -25,39 +80,39 @@
       "name": "SPACE EXPLORATION TECH CORP",
       "ticker": "SPCX",
       "asset_type": "Equity",
-      "weight": 0.0398,
+      "weight": 0.0371,
       "sedol": "BXCVG25",
       "company": "cusip:84615Q103"
-    },
-    {
-      "name": "MICROSOFT CORP",
-      "ticker": "MSFT",
-      "asset_type": "Equity",
-      "weight": 0.0368,
-      "sedol": "2588173",
-      "company": "cusip:594918104"
-    },
-    {
-      "name": "TESLA INC",
-      "ticker": "TSLA",
-      "asset_type": "Equity",
-      "weight": 0.0366,
-      "sedol": "B616C79",
-      "company": "cusip:88160R101"
     },
     {
       "name": "CISCO SYSTEMS INC",
       "ticker": "CSCO",
       "asset_type": "Equity",
-      "weight": 0.0364,
+      "weight": 0.0354,
       "sedol": "2198163",
       "company": "cusip:17275R102"
+    },
+    {
+      "name": "TESLA INC",
+      "ticker": "TSLA",
+      "asset_type": "Equity",
+      "weight": 0.0353,
+      "sedol": "B616C79",
+      "company": "cusip:88160R101"
+    },
+    {
+      "name": "MICROSOFT CORP",
+      "ticker": "MSFT",
+      "asset_type": "Equity",
+      "weight": 0.0352,
+      "sedol": "2588173",
+      "company": "cusip:594918104"
     },
     {
       "name": "META PLATFORMS INC",
       "ticker": "META",
       "asset_type": "Equity",
-      "weight": 0.0362,
+      "weight": 0.0338,
       "sedol": "B7TL820",
       "company": "cusip:30303M102"
     },
@@ -65,7 +120,7 @@
       "name": "AMAZON.COM INC",
       "ticker": "AMZN",
       "asset_type": "Equity",
-      "weight": 0.0357,
+      "weight": 0.0338,
       "sedol": "2000019",
       "company": "cusip:023135106"
     },
@@ -73,7 +128,7 @@
       "name": "APPLE INC",
       "ticker": "AAPL",
       "asset_type": "Equity",
-      "weight": 0.0325,
+      "weight": 0.0307,
       "sedol": "2046251",
       "company": "cusip:037833100"
     },
@@ -81,7 +136,7 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0308,
+      "weight": 0.0292,
       "sedol": "BDZ78H9",
       "company": "cusip:11135F101"
     },
@@ -89,7 +144,7 @@
       "name": "ORACLE CORP",
       "ticker": "ORCL",
       "asset_type": "Equity",
-      "weight": 0.0292,
+      "weight": 0.0275,
       "sedol": "2661568",
       "company": "cusip:68389X105"
     },
@@ -97,7 +152,7 @@
       "name": "NETFLIX INC",
       "ticker": "NFLX",
       "asset_type": "Equity",
-      "weight": 0.0278,
+      "weight": 0.0263,
       "sedol": "2857817",
       "company": "cusip:64110L106"
     },
@@ -105,7 +160,7 @@
       "name": "ALPHABET INC-CL A",
       "ticker": "GOOGL",
       "asset_type": "Equity",
-      "weight": 0.0273,
+      "weight": 0.0258,
       "sedol": "BYVY8G0",
       "company": "cusip:02079K107"
     },
@@ -113,7 +168,7 @@
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.0255,
       "sedol": "2007849",
       "company": "cusip:007903107"
     },
@@ -121,7 +176,7 @@
       "name": "TAIWAN SEMICONDUCTOR-SP ADR",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.0251,
+      "weight": 0.0239,
       "sedol": "2113382",
       "company": "cusip:874039100"
     },
@@ -129,7 +184,7 @@
       "name": "TENCENT HOLDINGS LTD",
       "ticker": "700 HK",
       "asset_type": "Equity",
-      "weight": 0.0238,
+      "weight": 0.0231,
       "sedol": "BMMV2K8",
       "company": "cusip:G87572163"
     },
@@ -137,31 +192,31 @@
       "name": "INTL BUSINESS MACHINES CORP",
       "ticker": "IBM",
       "asset_type": "Equity",
-      "weight": 0.0236,
+      "weight": 0.0227,
       "sedol": "2005973",
       "company": "cusip:459200101"
-    },
-    {
-      "name": "SAMSUNG ELECTRONICS CO LTD",
-      "ticker": "005930 KS",
-      "asset_type": "Equity",
-      "weight": 0.0225,
-      "sedol": "6771720",
-      "company": "cusip:677172009"
     },
     {
       "name": "SAP SE-SPONSORED ADR",
       "ticker": "SAP",
       "asset_type": "Equity",
-      "weight": 0.0224,
+      "weight": 0.0214,
       "sedol": "2775135",
       "company": "cusip:803054204"
+    },
+    {
+      "name": "SAMSUNG ELECTRONICS CO LTD",
+      "ticker": "005930 KS",
+      "asset_type": "Equity",
+      "weight": 0.0209,
+      "sedol": "6771720",
+      "company": "cusip:677172009"
     },
     {
       "name": "MICRON TECHNOLOGY INC",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0219,
+      "weight": 0.0205,
       "sedol": "2588184",
       "company": "cusip:595112103"
     },
@@ -169,7 +224,7 @@
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0204,
+      "weight": 0.019,
       "sedol": "2379504",
       "company": "cusip:67066G104"
     },
@@ -177,7 +232,7 @@
       "name": "SK HYNIX INC",
       "ticker": "000660 KS",
       "asset_type": "Equity",
-      "weight": 0.0202,
+      "weight": 0.0187,
       "sedol": "6450267",
       "company": "cusip:78392B206"
     },
@@ -185,7 +240,7 @@
       "name": "SIEMENS AG-REG",
       "ticker": "SIE GR",
       "asset_type": "Equity",
-      "weight": 0.0195,
+      "weight": 0.0187,
       "sedol": "5727973",
       "company": "name:siemens ag reg"
     },
@@ -193,31 +248,31 @@
       "name": "SHOPIFY INC - CLASS A",
       "ticker": "SHOP",
       "asset_type": "Equity",
-      "weight": 0.0191,
+      "weight": 0.0181,
       "sedol": "BXDZ9Z0",
       "company": "cusip:82509L107"
-    },
-    {
-      "name": "INTEL CORP",
-      "ticker": "INTC",
-      "asset_type": "Equity",
-      "weight": 0.0175,
-      "sedol": "2463247",
-      "company": "cusip:458140100"
     },
     {
       "name": "ALIBABA GROUP HOLDING-SP ADR",
       "ticker": "BABA",
       "asset_type": "Equity",
-      "weight": 0.0173,
+      "weight": 0.0165,
       "sedol": "BP41ZD1",
       "company": "cusip:01609W102"
+    },
+    {
+      "name": "INTEL CORP",
+      "ticker": "INTC",
+      "asset_type": "Equity",
+      "weight": 0.0164,
+      "sedol": "2463247",
+      "company": "cusip:458140100"
     },
     {
       "name": "QUALCOMM INC",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0152,
+      "weight": 0.0143,
       "sedol": "2714923",
       "company": "cusip:747525103"
     },
@@ -225,7 +280,7 @@
       "name": "APPLOVIN CORP-CLASS A",
       "ticker": "APP",
       "asset_type": "Equity",
-      "weight": 0.0133,
+      "weight": 0.0128,
       "sedol": "BMV3LG4",
       "company": "cusip:03831W108"
     },
@@ -233,7 +288,7 @@
       "name": "ACCENTURE PLC-CL A",
       "ticker": "ACN",
       "asset_type": "Equity",
-      "weight": 0.0125,
+      "weight": 0.012,
       "sedol": "B4BNMY3",
       "company": "cusip:G1151C101"
     },
@@ -241,7 +296,7 @@
       "name": "MARVELL TECHNOLOGY INC",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0123,
+      "weight": 0.0117,
       "sedol": "BNKJSM5",
       "company": "cusip:573874104"
     },
@@ -249,7 +304,7 @@
       "name": "SEAGATE TECHNOLOGY HOLDINGS",
       "ticker": "STX",
       "asset_type": "Equity",
-      "weight": 0.0119,
+      "weight": 0.0115,
       "sedol": "BKVD2N4",
       "company": "cusip:G7997R103"
     },
@@ -257,7 +312,7 @@
       "name": "SALESFORCE INC",
       "ticker": "CRM",
       "asset_type": "Equity",
-      "weight": 0.0113,
+      "weight": 0.0106,
       "sedol": "2310525",
       "company": "cusip:79466L302"
     },
@@ -265,7 +320,7 @@
       "name": "UBER TECHNOLOGIES INC",
       "ticker": "UBER",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.01,
       "sedol": "BK6N347",
       "company": "cusip:90353T100"
     },
@@ -273,7 +328,7 @@
       "name": "SNOWFLAKE INC",
       "ticker": "SNOW",
       "asset_type": "Equity",
-      "weight": 0.0093,
+      "weight": 0.009,
       "sedol": "BN134B7",
       "company": "cusip:833445109"
     },
@@ -281,393 +336,31 @@
       "name": "HON HAI PRECISION INDUSTRY",
       "ticker": "2317 TT",
       "asset_type": "Equity",
-      "weight": 0.0086,
+      "weight": 0.0081,
       "sedol": "6438564",
       "company": "name:hon hai precision industry"
     },
     {
-      "name": "SERVICENOW INC",
-      "ticker": "NOW",
+      "name": "MININGLAMP TECHNOLOG-CLASS A",
+      "ticker": "2718 HK",
       "asset_type": "Equity",
-      "weight": 0.0073,
-      "sedol": "B80NXX8",
-      "company": "cusip:81762P102"
+      "weight": 0.0005,
+      "sedol": "BV9F2V7",
+      "company": "name:mininglamp technolog"
     },
     {
-      "name": "ADOBE INC",
-      "ticker": "ADBE",
-      "asset_type": "Equity",
-      "weight": 0.0072,
-      "sedol": "2008154",
-      "company": "cusip:00724F101"
+      "name": "KOREAN WON",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0003,
+      "company": null
     },
     {
-      "name": "SYNOPSYS INC",
-      "ticker": "SNPS",
-      "asset_type": "Equity",
-      "weight": 0.0071,
-      "sedol": "2867719",
-      "company": "cusip:871607107"
-    },
-    {
-      "name": "CADENCE DESIGN SYS INC",
-      "ticker": "CDNS",
-      "asset_type": "Equity",
-      "weight": 0.0068,
-      "sedol": "2302232",
-      "company": "cusip:127387108"
-    },
-    {
-      "name": "ZSCALER INC",
-      "ticker": "ZS",
-      "asset_type": "Equity",
-      "weight": 0.0064,
-      "sedol": "BZ00V34",
-      "company": "cusip:98980G102"
-    },
-    {
-      "name": "INFINEON TECHNOLOGIES AG",
-      "ticker": "IFX GR",
-      "asset_type": "Equity",
-      "weight": 0.0061,
-      "sedol": "5889505",
-      "company": "cusip:D35415104"
-    },
-    {
-      "name": "NXP SEMICONDUCTORS NV",
-      "ticker": "NXPI",
-      "asset_type": "Equity",
-      "weight": 0.006,
-      "sedol": "B505PN7",
-      "company": "cusip:N6596X109"
-    },
-    {
-      "name": "HEWLETT PACKARD ENTERPRISE",
-      "ticker": "HPE",
-      "asset_type": "Equity",
-      "weight": 0.0057,
-      "sedol": "BYVYWS0",
-      "company": "cusip:42824C109"
-    },
-    {
-      "name": "DATADOG INC - CLASS A",
-      "ticker": "DDOG",
-      "asset_type": "Equity",
-      "weight": 0.0057,
-      "sedol": "BKT9Y49",
-      "company": "cusip:23804L103"
-    },
-    {
-      "name": "OKTA INC",
-      "ticker": "OKTA",
-      "asset_type": "Equity",
-      "weight": 0.0054,
-      "sedol": "BDFZSP1",
-      "company": "cusip:679295105"
-    },
-    {
-      "name": "DXC TECHNOLOGY CO",
-      "ticker": "DXC",
-      "asset_type": "Equity",
-      "weight": 0.0048,
-      "sedol": "BYXD7B3",
-      "company": "name:dxc technology"
-    },
-    {
-      "name": "WOLTERS KLUWER",
-      "ticker": "WKL NA",
-      "asset_type": "Equity",
-      "weight": 0.0047,
-      "sedol": "5671519",
-      "company": "name:wolters kluwer"
-    },
-    {
-      "name": "GLOBAL UNICHIP CORP",
-      "ticker": "3443 TT",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "B056381",
-      "company": "cusip:Y2724H114"
-    },
-    {
-      "name": "NEC CORP",
-      "ticker": "6701 JP",
-      "asset_type": "Equity",
-      "weight": 0.0045,
-      "sedol": "6640400",
-      "company": "cusip:J48818207"
-    },
-    {
-      "name": "GENPACT LTD",
-      "ticker": "G",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "B23DBK6",
-      "company": "name:genpact"
-    },
-    {
-      "name": "MEITUAN-CLASS B",
-      "ticker": "3690 HK",
-      "asset_type": "Equity",
-      "weight": 0.0043,
-      "sedol": "BGJW376",
-      "company": "cusip:G59669104"
-    },
-    {
-      "name": "NOKIA CORP-SPON ADR",
-      "ticker": "NOK",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "2640891",
-      "company": "cusip:654902204"
-    },
-    {
-      "name": "ADVANTECH CO LTD",
-      "ticker": "2395 TT",
-      "asset_type": "Equity",
-      "weight": 0.0042,
-      "sedol": "6202673",
-      "company": "cusip:Y0017P108"
-    },
-    {
-      "name": "CCC INTELLIGENT SOLUTIONS HO",
-      "ticker": "CCC",
-      "asset_type": "Equity",
-      "weight": 0.0041,
-      "sedol": "BP4CXL8",
-      "company": "name:ccc intelligent solutions ho"
-    },
-    {
-      "name": "GLOBANT SA",
-      "ticker": "GLOB",
-      "asset_type": "Equity",
-      "weight": 0.0041,
-      "sedol": "BP40HF4",
-      "company": "name:globant"
-    },
-    {
-      "name": "WORKDAY INC-CLASS A",
-      "ticker": "WDAY",
-      "asset_type": "Equity",
-      "weight": 0.004,
-      "sedol": "B8K6ZD1",
-      "company": "cusip:98138H101"
-    },
-    {
-      "name": "DYNATRACE INC",
-      "ticker": "DT",
-      "asset_type": "Equity",
-      "weight": 0.004,
-      "sedol": "BJV2RD9",
-      "company": "cusip:268150109"
-    },
-    {
-      "name": "FUJITSU LIMITED",
-      "ticker": "6702 JP",
-      "asset_type": "Equity",
-      "weight": 0.004,
-      "sedol": "6356945",
-      "company": "cusip:J15708159"
-    },
-    {
-      "name": "THOMSON REUTERS CORP",
-      "ticker": "TRI",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BVWN8M1",
-      "company": "name:thomson reuters"
-    },
-    {
-      "name": "ZEBRA TECHNOLOGIES CORP-CL A",
-      "ticker": "ZBRA",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "2989356",
-      "company": "cusip:989207105"
-    },
-    {
-      "name": "GE HEALTHCARE TECHNOLOGY",
-      "ticker": "GEHC",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BL6JPG8",
-      "company": "cusip:36266G107"
-    },
-    {
-      "name": "SNAP INC - A",
-      "ticker": "SNAP",
-      "asset_type": "Equity",
-      "weight": 0.0039,
-      "sedol": "BD8DJ71",
-      "company": "cusip:83304A106"
-    },
-    {
-      "name": "TERADATA CORP",
-      "ticker": "TDC",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "B247H10",
-      "company": "cusip:88076W103"
-    },
-    {
-      "name": "WIX.COM LTD",
-      "ticker": "WIX",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "BFZCHN7",
-      "company": "cusip:M98068105"
-    },
-    {
-      "name": "EXPERIAN PLC",
-      "ticker": "EXPN LN",
-      "asset_type": "Equity",
-      "weight": 0.0036,
-      "sedol": "B19NLV4",
-      "company": "name:experian"
-    },
-    {
-      "name": "AMPLIFON SPA",
-      "ticker": "AMP IM",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "B14NJ71",
-      "company": "name:amplifon"
-    },
-    {
-      "name": "MINIMAX GROUP INC",
-      "ticker": "100 HK",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "BWJFCD6",
-      "company": "cusip:G6181S109"
-    },
-    {
-      "name": "ERICSSON (LM) TEL-SP ADR",
-      "ticker": "ERIC",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "2031730",
-      "company": "name:ericsson lm tel"
-    },
-    {
-      "name": "TEMENOS AG - REG",
-      "ticker": "TEMN SW",
-      "asset_type": "Equity",
-      "weight": 0.0035,
-      "sedol": "7147892",
-      "company": "name:temenos ag reg"
-    },
-    {
-      "name": "FANUC CORP",
-      "ticker": "6954 JP",
-      "asset_type": "Equity",
-      "weight": 0.0034,
-      "sedol": "6356934",
-      "company": "cusip:J13440102"
-    },
-    {
-      "name": "PEGASYSTEMS INC",
-      "ticker": "PEGA",
-      "asset_type": "Equity",
-      "weight": 0.0033,
-      "sedol": "2675860",
-      "company": "cusip:705573103"
-    },
-    {
-      "name": "EQUIFAX INC",
-      "ticker": "EFX",
-      "asset_type": "Equity",
-      "weight": 0.0032,
-      "sedol": "2319146",
-      "company": "name:equifax"
-    },
-    {
-      "name": "TIETO OYJ",
-      "ticker": "TIETO FH",
-      "asset_type": "Equity",
-      "weight": 0.0031,
-      "sedol": "5479702",
-      "company": "name:tieto"
-    },
-    {
-      "name": "TWILIO INC - A",
-      "ticker": "TWLO",
-      "asset_type": "Equity",
-      "weight": 0.0029,
-      "sedol": "BD6P5Q0",
-      "company": "cusip:90138F102"
-    },
-    {
-      "name": "UIPATH INC - CLASS A",
-      "ticker": "PATH",
-      "asset_type": "Equity",
-      "weight": 0.0027,
-      "sedol": "BMD02L5",
-      "company": "cusip:90364P105"
-    },
-    {
-      "name": "SUPER MICRO COMPUTER INC",
-      "ticker": "SMCI",
-      "asset_type": "Equity",
-      "weight": 0.0026,
-      "sedol": "BRC3N73",
-      "company": "cusip:86800U302"
-    },
-    {
-      "name": "FUJIKURA LTD",
-      "ticker": "5803 JP",
-      "asset_type": "Equity",
-      "weight": 0.0024,
-      "sedol": "6356707",
-      "company": "cusip:J14784128"
-    },
-    {
-      "name": "CELESTICA INC",
-      "ticker": "CLS",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "BMDLRD5",
-      "company": "cusip:15101Q207"
-    },
-    {
-      "name": "RAKUTEN GROUP INC",
-      "ticker": "4755 JP",
-      "asset_type": "Equity",
-      "weight": 0.0023,
-      "sedol": "6229597",
-      "company": "name:rakuten group"
-    },
-    {
-      "name": "COREWEAVE INC-CL A",
-      "ticker": "CRWV",
-      "asset_type": "Equity",
-      "weight": 0.0022,
-      "sedol": "BTTRKN7",
-      "company": "cusip:21873S108"
-    },
-    {
-      "name": "QUANTUM COMPUTING INC",
-      "ticker": "QUBT",
-      "asset_type": "Equity",
-      "weight": 0.0021,
-      "sedol": "BFYDQ34",
-      "company": "cusip:74766W108"
-    },
-    {
-      "name": "C3.AI INC-A",
-      "ticker": "AI",
-      "asset_type": "Equity",
-      "weight": 0.0018,
-      "sedol": "BMGNBJ2",
-      "company": "cusip:12468P104"
-    },
-    {
-      "name": "BAIDU INC - SPON ADR",
-      "ticker": "BIDU",
-      "asset_type": "Equity",
-      "weight": 0.0017,
-      "sedol": "B0FXT17",
-      "company": "cusip:056752108"
+      "name": "TAIWAN DOLLAR",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0002,
+      "company": null
     },
     {
       "name": "SWISS FRANC",
@@ -684,80 +377,387 @@
       "company": null
     },
     {
-      "name": "TAIWAN DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0002,
-      "company": null
-    },
-    {
-      "name": "KOREAN WON",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0005,
-      "company": null
-    },
-    {
       "name": "OTHER PAYABLE & RECEIVABLES",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.0523,
+      "weight": -0.0454,
       "company": null
     },
     {
-      "name": "HUT 8 CORP",
-      "ticker": "HUT",
+      "name": "SERVICENOW INC",
+      "ticker": "NOW",
       "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BQQ8816",
-      "company": "cusip:44812J104"
+      "weight": 0.007,
+      "sedol": "B80NXX8",
+      "company": "cusip:81762P102"
     },
     {
-      "name": "AMBARELLA INC",
-      "ticker": "AMBA",
+      "name": "ADOBE INC",
+      "ticker": "ADBE",
       "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "B7KH3G6",
-      "company": "cusip:G037AX101"
+      "weight": 0.0068,
+      "sedol": "2008154",
+      "company": "cusip:00724F101"
     },
     {
-      "name": "SOUNDHOUND AI INC-A",
-      "ticker": "SOUN",
+      "name": "SYNOPSYS INC",
+      "ticker": "SNPS",
       "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BLDBS68",
-      "company": "name:soundhound ai"
+      "weight": 0.0067,
+      "sedol": "2867719",
+      "company": "cusip:871607107"
     },
     {
-      "name": "PONY AI INC",
-      "ticker": "PONY",
+      "name": "ZSCALER INC",
+      "ticker": "ZS",
       "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BRWKBD6",
-      "company": "cusip:732908108"
+      "weight": 0.0063,
+      "sedol": "BZ00V34",
+      "company": "cusip:98980G102"
     },
     {
-      "name": "Z AI CO LTD",
-      "ticker": "2513 HK",
+      "name": "CADENCE DESIGN SYS INC",
+      "ticker": "CDNS",
       "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BT9QZ17",
-      "company": "cusip:Y615F6108"
+      "weight": 0.0063,
+      "sedol": "2302232",
+      "company": "cusip:127387108"
     },
     {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0008,
-      "company": null
+      "name": "INFINEON TECHNOLOGIES AG",
+      "ticker": "IFX GR",
+      "asset_type": "Equity",
+      "weight": 0.0058,
+      "sedol": "5889505",
+      "company": "cusip:D35415104"
     },
     {
-      "name": "MININGLAMP TECHNOLOG-CLASS A",
-      "ticker": "2718 HK",
+      "name": "NXP SEMICONDUCTORS NV",
+      "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BV9F2V7",
-      "company": "name:mininglamp technolog"
+      "weight": 0.0057,
+      "sedol": "B505PN7",
+      "company": "cusip:N6596X109"
+    },
+    {
+      "name": "DATADOG INC - CLASS A",
+      "ticker": "DDOG",
+      "asset_type": "Equity",
+      "weight": 0.0056,
+      "sedol": "BKT9Y49",
+      "company": "cusip:23804L103"
+    },
+    {
+      "name": "HEWLETT PACKARD ENTERPRISE",
+      "ticker": "HPE",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "sedol": "BYVYWS0",
+      "company": "cusip:42824C109"
+    },
+    {
+      "name": "OKTA INC",
+      "ticker": "OKTA",
+      "asset_type": "Equity",
+      "weight": 0.0054,
+      "sedol": "BDFZSP1",
+      "company": "cusip:679295105"
+    },
+    {
+      "name": "DXC TECHNOLOGY CO",
+      "ticker": "DXC",
+      "asset_type": "Equity",
+      "weight": 0.0046,
+      "sedol": "BYXD7B3",
+      "company": "name:dxc technology"
+    },
+    {
+      "name": "WOLTERS KLUWER",
+      "ticker": "WKL NA",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "5671519",
+      "company": "name:wolters kluwer"
+    },
+    {
+      "name": "GLOBAL UNICHIP CORP",
+      "ticker": "3443 TT",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "B056381",
+      "company": "cusip:Y2724H114"
+    },
+    {
+      "name": "NEC CORP",
+      "ticker": "6701 JP",
+      "asset_type": "Equity",
+      "weight": 0.0044,
+      "sedol": "6640400",
+      "company": "cusip:J48818207"
+    },
+    {
+      "name": "MEITUAN-CLASS B",
+      "ticker": "3690 HK",
+      "asset_type": "Equity",
+      "weight": 0.0042,
+      "sedol": "BGJW376",
+      "company": "cusip:G59669104"
+    },
+    {
+      "name": "GENPACT LTD",
+      "ticker": "G",
+      "asset_type": "Equity",
+      "weight": 0.0041,
+      "sedol": "B23DBK6",
+      "company": "name:genpact"
+    },
+    {
+      "name": "NOKIA CORP-SPON ADR",
+      "ticker": "NOK",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "2640891",
+      "company": "cusip:654902204"
+    },
+    {
+      "name": "DYNATRACE INC",
+      "ticker": "DT",
+      "asset_type": "Equity",
+      "weight": 0.004,
+      "sedol": "BJV2RD9",
+      "company": "cusip:268150109"
+    },
+    {
+      "name": "CCC INTELLIGENT SOLUTIONS HO",
+      "ticker": "CCC",
+      "asset_type": "Equity",
+      "weight": 0.0039,
+      "sedol": "BP4CXL8",
+      "company": "name:ccc intelligent solutions ho"
+    },
+    {
+      "name": "FUJITSU LIMITED",
+      "ticker": "6702 JP",
+      "asset_type": "Equity",
+      "weight": 0.0039,
+      "sedol": "6356945",
+      "company": "cusip:J15708159"
+    },
+    {
+      "name": "SNAP INC - A",
+      "ticker": "SNAP",
+      "asset_type": "Equity",
+      "weight": 0.0039,
+      "sedol": "BD8DJ71",
+      "company": "cusip:83304A106"
+    },
+    {
+      "name": "GLOBANT SA",
+      "ticker": "GLOB",
+      "asset_type": "Equity",
+      "weight": 0.0039,
+      "sedol": "BP40HF4",
+      "company": "name:globant"
+    },
+    {
+      "name": "WORKDAY INC-CLASS A",
+      "ticker": "WDAY",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "B8K6ZD1",
+      "company": "cusip:98138H101"
+    },
+    {
+      "name": "ADVANTECH CO LTD",
+      "ticker": "2395 TT",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "6202673",
+      "company": "cusip:Y0017P108"
+    },
+    {
+      "name": "THOMSON REUTERS CORP",
+      "ticker": "TRI",
+      "asset_type": "Equity",
+      "weight": 0.0038,
+      "sedol": "BVWN8M1",
+      "company": "name:thomson reuters"
+    },
+    {
+      "name": "GE HEALTHCARE TECHNOLOGY",
+      "ticker": "GEHC",
+      "asset_type": "Equity",
+      "weight": 0.0037,
+      "sedol": "BL6JPG8",
+      "company": "cusip:36266G107"
+    },
+    {
+      "name": "ZEBRA TECHNOLOGIES CORP-CL A",
+      "ticker": "ZBRA",
+      "asset_type": "Equity",
+      "weight": 0.0037,
+      "sedol": "2989356",
+      "company": "cusip:989207105"
+    },
+    {
+      "name": "TERADATA CORP",
+      "ticker": "TDC",
+      "asset_type": "Equity",
+      "weight": 0.0035,
+      "sedol": "B247H10",
+      "company": "cusip:88076W103"
+    },
+    {
+      "name": "EXPERIAN PLC",
+      "ticker": "EXPN LN",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "B19NLV4",
+      "company": "name:experian"
+    },
+    {
+      "name": "WIX.COM LTD",
+      "ticker": "WIX",
+      "asset_type": "Equity",
+      "weight": 0.0034,
+      "sedol": "BFZCHN7",
+      "company": "cusip:M98068105"
+    },
+    {
+      "name": "ERICSSON (LM) TEL-SP ADR",
+      "ticker": "ERIC",
+      "asset_type": "Equity",
+      "weight": 0.0033,
+      "sedol": "2031730",
+      "company": "name:ericsson lm tel"
+    },
+    {
+      "name": "AMPLIFON SPA",
+      "ticker": "AMP IM",
+      "asset_type": "Equity",
+      "weight": 0.0033,
+      "sedol": "B14NJ71",
+      "company": "name:amplifon"
+    },
+    {
+      "name": "TEMENOS AG - REG",
+      "ticker": "TEMN SW",
+      "asset_type": "Equity",
+      "weight": 0.0033,
+      "sedol": "7147892",
+      "company": "name:temenos ag reg"
+    },
+    {
+      "name": "FANUC CORP",
+      "ticker": "6954 JP",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "6356934",
+      "company": "cusip:J13440102"
+    },
+    {
+      "name": "PEGASYSTEMS INC",
+      "ticker": "PEGA",
+      "asset_type": "Equity",
+      "weight": 0.0032,
+      "sedol": "2675860",
+      "company": "cusip:705573103"
+    },
+    {
+      "name": "EQUIFAX INC",
+      "ticker": "EFX",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "sedol": "2319146",
+      "company": "name:equifax"
+    },
+    {
+      "name": "TIETO OYJ",
+      "ticker": "TIETO FH",
+      "asset_type": "Equity",
+      "weight": 0.003,
+      "sedol": "5479702",
+      "company": "name:tieto"
+    },
+    {
+      "name": "MINIMAX GROUP INC",
+      "ticker": "100 HK",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BWJFCD6",
+      "company": "cusip:G6181S109"
+    },
+    {
+      "name": "TWILIO INC - A",
+      "ticker": "TWLO",
+      "asset_type": "Equity",
+      "weight": 0.0028,
+      "sedol": "BD6P5Q0",
+      "company": "cusip:90138F102"
+    },
+    {
+      "name": "UIPATH INC - CLASS A",
+      "ticker": "PATH",
+      "asset_type": "Equity",
+      "weight": 0.0026,
+      "sedol": "BMD02L5",
+      "company": "cusip:90364P105"
+    },
+    {
+      "name": "SUPER MICRO COMPUTER INC",
+      "ticker": "SMCI",
+      "asset_type": "Equity",
+      "weight": 0.0024,
+      "sedol": "BRC3N73",
+      "company": "cusip:86800U302"
+    },
+    {
+      "name": "FUJIKURA LTD",
+      "ticker": "5803 JP",
+      "asset_type": "Equity",
+      "weight": 0.0024,
+      "sedol": "6356707",
+      "company": "cusip:J14784128"
+    },
+    {
+      "name": "RAKUTEN GROUP INC",
+      "ticker": "4755 JP",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "6229597",
+      "company": "name:rakuten group"
+    },
+    {
+      "name": "CELESTICA INC",
+      "ticker": "CLS",
+      "asset_type": "Equity",
+      "weight": 0.0022,
+      "sedol": "BMDLRD5",
+      "company": "cusip:15101Q207"
+    },
+    {
+      "name": "COREWEAVE INC-CL A",
+      "ticker": "CRWV",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "sedol": "BTTRKN7",
+      "company": "cusip:21873S108"
+    },
+    {
+      "name": "QUANTUM COMPUTING INC",
+      "ticker": "QUBT",
+      "asset_type": "Equity",
+      "weight": 0.002,
+      "sedol": "BFYDQ34",
+      "company": "cusip:74766W108"
+    },
+    {
+      "name": "C3.AI INC-A",
+      "ticker": "AI",
+      "asset_type": "Equity",
+      "weight": 0.0017,
+      "sedol": "BMGNBJ2",
+      "company": "cusip:12468P104"
     }
   ]
 }

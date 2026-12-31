@@ -1,15 +1,30 @@
 {
   "ticker": "DTCR",
-  "as_of": "2026-12-29",
-  "fetched_at": "2026-12-30T23:50:43.635976+00:00",
+  "as_of": "2026-12-30",
+  "fetched_at": "2026-12-31T03:02:29.027397+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_{date}.csv",
   "holdings": [
     {
+      "name": "WHITEFIBER INC",
+      "ticker": "WYFI",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "BQTYCT7",
+      "company": "cusip:G96115103"
+    },
+    {
+      "name": "TAIWAN DOLLAR",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0008,
+      "company": null
+    },
+    {
       "name": "AMERICAN TOWER CORP",
       "ticker": "AMT",
       "asset_type": "Equity",
-      "weight": 0.1734,
+      "weight": 0.1621,
       "sedol": "B7FBFL2",
       "company": "cusip:03027X100"
     },
@@ -17,7 +32,7 @@
       "name": "EQUINIX INC",
       "ticker": "EQIX",
       "asset_type": "Equity",
-      "weight": 0.1529,
+      "weight": 0.145,
       "sedol": "BVLZX12",
       "company": "cusip:29444U700"
     },
@@ -25,7 +40,7 @@
       "name": "DIGITAL REALTY TRUST INC",
       "ticker": "DLR",
       "asset_type": "Equity",
-      "weight": 0.1423,
+      "weight": 0.1345,
       "sedol": "B03GQS4",
       "company": "cusip:253868103"
     },
@@ -33,39 +48,46 @@
       "name": "CROWN CASTLE INC",
       "ticker": "CCI",
       "asset_type": "Equity",
-      "weight": 0.125,
+      "weight": 0.1169,
       "sedol": "BTGQCX1",
       "company": "cusip:22822V101"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.053,
+      "company": null
     },
     {
       "name": "SBA COMMUNICATIONS CORP",
       "ticker": "SBAC",
       "asset_type": "Equity",
-      "weight": 0.0551,
+      "weight": 0.0513,
       "sedol": "BZ6TS23",
       "company": "cusip:78410G104"
-    },
-    {
-      "name": "NEXTDC LTD",
-      "ticker": "NXT AU",
-      "asset_type": "Equity",
-      "weight": 0.0498,
-      "sedol": "B5LMKP4",
-      "company": "cusip:Q6750Y106"
     },
     {
       "name": "KEPPEL DC REIT",
       "ticker": "KDCREIT SP",
       "asset_type": "Equity",
-      "weight": 0.0485,
+      "weight": 0.0458,
       "sedol": "BT9Q186",
       "company": "cusip:Y47230100"
+    },
+    {
+      "name": "NEXTDC LTD",
+      "ticker": "NXT AU",
+      "asset_type": "Equity",
+      "weight": 0.0452,
+      "sedol": "B5LMKP4",
+      "company": "cusip:Q6750Y106"
     },
     {
       "name": "CHINA TOWER CORP LTD-H",
       "ticker": "788 HK",
       "asset_type": "Equity",
-      "weight": 0.0262,
+      "weight": 0.0253,
       "sedol": "BTVMCY5",
       "company": "cusip:Y15076121"
     },
@@ -73,7 +95,7 @@
       "name": "HEWLETT PACKARD ENTERPRISE",
       "ticker": "HPE",
       "asset_type": "Equity",
-      "weight": 0.0252,
+      "weight": 0.0242,
       "sedol": "BYVYWS0",
       "company": "cusip:42824C109"
     },
@@ -81,7 +103,7 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0246,
+      "weight": 0.0232,
       "sedol": "BDZ78H9",
       "company": "cusip:11135F101"
     },
@@ -89,23 +111,15 @@
       "name": "SUPER MICRO COMPUTER INC",
       "ticker": "SMCI",
       "asset_type": "Equity",
-      "weight": 0.0238,
+      "weight": 0.0225,
       "sedol": "BRC3N73",
       "company": "cusip:86800U302"
-    },
-    {
-      "name": "APPLIED DIGITAL CORP",
-      "ticker": "APLD",
-      "asset_type": "Equity",
-      "weight": 0.0221,
-      "sedol": "BMCNFN8",
-      "company": "cusip:038169207"
     },
     {
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0219,
+      "weight": 0.0207,
       "sedol": "2007849",
       "company": "cusip:007903107"
     },
@@ -113,7 +127,7 @@
       "name": "GDS HOLDINGS LTD - ADR",
       "ticker": "GDS",
       "asset_type": "Equity",
-      "weight": 0.0215,
+      "weight": 0.0201,
       "sedol": "BD6FLL7",
       "company": "cusip:36165L108"
     },
@@ -121,39 +135,47 @@
       "name": "TAIWAN SEMICONDUCTOR MANUFAC",
       "ticker": "2330 TT",
       "asset_type": "Equity",
-      "weight": 0.0206,
+      "weight": 0.0199,
       "sedol": "6889106",
       "company": "cusip:874039100"
+    },
+    {
+      "name": "APPLIED DIGITAL CORP",
+      "ticker": "APLD",
+      "asset_type": "Equity",
+      "weight": 0.0197,
+      "sedol": "BMCNFN8",
+      "company": "cusip:038169207"
     },
     {
       "name": "MICRON TECHNOLOGY INC",
       "ticker": "MU",
       "asset_type": "Equity",
-      "weight": 0.0193,
+      "weight": 0.018,
       "sedol": "2588184",
       "company": "cusip:595112103"
-    },
-    {
-      "name": "MICROCHIP TECHNOLOGY INC",
-      "ticker": "MCHP",
-      "asset_type": "Equity",
-      "weight": 0.019,
-      "sedol": "2592174",
-      "company": "cusip:595017104"
     },
     {
       "name": "MARVELL TECHNOLOGY INC",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0188,
+      "weight": 0.0178,
       "sedol": "BNKJSM5",
       "company": "cusip:573874104"
+    },
+    {
+      "name": "MICROCHIP TECHNOLOGY INC",
+      "ticker": "MCHP",
+      "asset_type": "Equity",
+      "weight": 0.0177,
+      "sedol": "2592174",
+      "company": "cusip:595017104"
     },
     {
       "name": "UNITI GROUP INC",
       "ticker": "UNIT",
       "asset_type": "Equity",
-      "weight": 0.0177,
+      "weight": 0.0159,
       "sedol": "BSNMCG8",
       "company": "name:uniti group"
     },
@@ -161,7 +183,7 @@
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.016,
+      "weight": 0.0149,
       "sedol": "2379504",
       "company": "cusip:67066G104"
     },
@@ -169,7 +191,7 @@
       "name": "SK HYNIX INC",
       "ticker": "000660 KS",
       "asset_type": "Equity",
-      "weight": 0.0151,
+      "weight": 0.014,
       "sedol": "6450267",
       "company": "cusip:78392B206"
     },
@@ -177,7 +199,7 @@
       "name": "INTEL CORP",
       "ticker": "INTC",
       "asset_type": "Equity",
-      "weight": 0.0136,
+      "weight": 0.0127,
       "sedol": "2463247",
       "company": "cusip:458140100"
     },
@@ -185,53 +207,31 @@
       "name": "VNET GROUP INCORPORATION",
       "ticker": "VNET",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0096,
       "sedol": "B3Q0VS9",
       "company": "cusip:90138A103"
-    },
-    {
-      "name": "SUNEVISION HOLDINGS",
-      "ticker": "1686 HK",
-      "asset_type": "Equity",
-      "weight": 0.0058,
-      "sedol": "6222217",
-      "company": "name:sunevision holdings"
-    },
-    {
-      "name": "WHITEFIBER INC",
-      "ticker": "WYFI",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BQTYCT7",
-      "company": "cusip:G96115103"
     },
     {
       "name": "KOREAN WON",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.0,
-      "company": null
-    },
-    {
-      "name": "TAIWAN DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0004,
-      "company": null
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0008,
+      "weight": 0.0002,
       "company": null
     },
     {
       "name": "OTHER PAYABLE & RECEIVABLES",
       "ticker": null,
       "asset_type": "Cash",
-      "weight": -0.068,
+      "weight": -0.0579,
       "company": null
+    },
+    {
+      "name": "SUNEVISION HOLDINGS",
+      "ticker": "1686 HK",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "sedol": "6222217",
+      "company": "name:sunevision holdings"
     }
   ]
 }
