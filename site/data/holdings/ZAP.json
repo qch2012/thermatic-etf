@@ -1,58 +1,10 @@
 {
   "ticker": "ZAP",
   "as_of": "2026-12-30",
-  "fetched_at": "2026-12-31T03:03:09.629310+00:00",
+  "fetched_at": "2026-12-31T22:34:47.320126+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/zap_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "NUSCALE POWER CORP",
-      "ticker": "SMR",
-      "asset_type": "Equity",
-      "weight": 0.0016,
-      "sedol": "BNXK803",
-      "company": "cusip:67079K100"
-    },
-    {
-      "name": "AMERICAN SUPERCONDUCTOR CORP",
-      "ticker": "AMSC",
-      "asset_type": "Equity",
-      "weight": 0.0015,
-      "sedol": "BWH64F7",
-      "company": "cusip:030111207"
-    },
-    {
-      "name": "HAWAIIAN ELECTRIC INDS",
-      "ticker": "HE",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "2415204",
-      "company": "name:hawaiian electric inds"
-    },
-    {
-      "name": "EOS ENERGY ENTERPRISES INC",
-      "ticker": "EOSE",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "BN7KCQ3",
-      "company": "cusip:29415C101"
-    },
-    {
-      "name": "AMERESCO INC-CL A",
-      "ticker": "AMRC",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "B3SWPT2",
-      "company": "cusip:02361E108"
-    },
-    {
-      "name": "FUELCELL ENERGY INC",
-      "ticker": "FCEL",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BSPS0J3",
-      "company": "cusip:35952H700"
-    },
     {
       "name": "QUANTA SERVICES INC",
       "ticker": "PWR",
@@ -294,35 +246,52 @@
       "company": "cusip:451107106"
     },
     {
-      "name": "CHARGEPOINT HOLDINGS INC",
-      "ticker": "CHPT",
+      "name": "NUSCALE POWER CORP",
+      "ticker": "SMR",
       "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BVN2B39",
-      "company": "cusip:15961R303"
+      "weight": 0.0016,
+      "sedol": "BNXK803",
+      "company": "cusip:67079K100"
     },
     {
-      "name": "EROCK INC-A",
-      "ticker": "EROC",
+      "name": "AMERICAN SUPERCONDUCTOR CORP",
+      "ticker": "AMSC",
       "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BM927N2",
-      "company": "cusip:296013105"
+      "weight": 0.0015,
+      "sedol": "BWH64F7",
+      "company": "cusip:030111207"
     },
     {
-      "name": "EVGO INC",
-      "ticker": "EVGO",
+      "name": "HAWAIIAN ELECTRIC INDS",
+      "ticker": "HE",
       "asset_type": "Equity",
-      "weight": 0.0003,
-      "sedol": "BP2Q7L0",
-      "company": "cusip:30052F100"
+      "weight": 0.0014,
+      "sedol": "2415204",
+      "company": "name:hawaiian electric inds"
     },
     {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0031,
-      "company": null
+      "name": "EOS ENERGY ENTERPRISES INC",
+      "ticker": "EOSE",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BN7KCQ3",
+      "company": "cusip:29415C101"
+    },
+    {
+      "name": "AMERESCO INC-CL A",
+      "ticker": "AMRC",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "B3SWPT2",
+      "company": "cusip:02361E108"
+    },
+    {
+      "name": "FUELCELL ENERGY INC",
+      "ticker": "FCEL",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BSPS0J3",
+      "company": "cusip:35952H700"
     },
     {
       "name": "TXNM ENERGY INC",
@@ -394,6 +363,37 @@
       "weight": 0.0019,
       "sedol": "2508386",
       "company": "cusip:72919P202"
+    },
+    {
+      "name": "CHARGEPOINT HOLDINGS INC",
+      "ticker": "CHPT",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BVN2B39",
+      "company": "cusip:15961R303"
+    },
+    {
+      "name": "EROCK INC-A",
+      "ticker": "EROC",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BM927N2",
+      "company": "cusip:296013105"
+    },
+    {
+      "name": "EVGO INC",
+      "ticker": "EVGO",
+      "asset_type": "Equity",
+      "weight": 0.0003,
+      "sedol": "BP2Q7L0",
+      "company": "cusip:30052F100"
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0031,
+      "company": null
     }
   ]
 }

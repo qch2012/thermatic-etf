@@ -1,18 +1,10 @@
 {
   "ticker": "BKCH",
   "as_of": "2026-12-30",
-  "fetched_at": "2026-12-31T03:02:18.699191+00:00",
+  "fetched_at": "2026-12-31T22:34:00.703757+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/bkch_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "AMBER INTERNATIONAL HOLDING",
-      "ticker": "AMBR",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BQ0KQT2",
-      "company": "name:amber international holding"
-    },
     {
       "name": "COINBASE GLOBAL INC -CLASS A",
       "ticker": "COIN",
@@ -158,20 +150,6 @@
       "company": "name:bgin blockchain"
     },
     {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0003,
-      "company": null
-    },
-    {
-      "name": "OTHER PAYABLE & RECEIVABLES",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": -0.0001,
-      "company": null
-    },
-    {
       "name": "BITGO HOLDINGS INC-CL A",
       "ticker": "BTGO",
       "asset_type": "Equity",
@@ -274,6 +252,28 @@
       "weight": 0.0019,
       "sedol": "BRBR235",
       "company": "name:soluna holdings"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0003,
+      "company": null
+    },
+    {
+      "name": "OTHER PAYABLE & RECEIVABLES",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": -0.0001,
+      "company": null
+    },
+    {
+      "name": "AMBER INTERNATIONAL HOLDING",
+      "ticker": "AMBR",
+      "asset_type": "Equity",
+      "weight": 0.0011,
+      "sedol": "BQ0KQT2",
+      "company": "name:amber international holding"
     }
   ]
 }

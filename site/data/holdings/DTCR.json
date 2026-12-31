@@ -1,25 +1,10 @@
 {
   "ticker": "DTCR",
   "as_of": "2026-12-30",
-  "fetched_at": "2026-12-31T03:02:29.027397+00:00",
+  "fetched_at": "2026-12-31T22:34:09.270713+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/dtcr_full-holdings_{date}.csv",
   "holdings": [
-    {
-      "name": "WHITEFIBER INC",
-      "ticker": "WYFI",
-      "asset_type": "Equity",
-      "weight": 0.0011,
-      "sedol": "BQTYCT7",
-      "company": "cusip:G96115103"
-    },
-    {
-      "name": "TAIWAN DOLLAR",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0008,
-      "company": null
-    },
     {
       "name": "AMERICAN TOWER CORP",
       "ticker": "AMT",
@@ -212,6 +197,14 @@
       "company": "cusip:90138A103"
     },
     {
+      "name": "SUNEVISION HOLDINGS",
+      "ticker": "1686 HK",
+      "asset_type": "Equity",
+      "weight": 0.0055,
+      "sedol": "6222217",
+      "company": "name:sunevision holdings"
+    },
+    {
       "name": "KOREAN WON",
       "ticker": null,
       "asset_type": "Cash",
@@ -226,12 +219,19 @@
       "company": null
     },
     {
-      "name": "SUNEVISION HOLDINGS",
-      "ticker": "1686 HK",
+      "name": "WHITEFIBER INC",
+      "ticker": "WYFI",
       "asset_type": "Equity",
-      "weight": 0.0055,
-      "sedol": "6222217",
-      "company": "name:sunevision holdings"
+      "weight": 0.0011,
+      "sedol": "BQTYCT7",
+      "company": "cusip:G96115103"
+    },
+    {
+      "name": "TAIWAN DOLLAR",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0008,
+      "company": null
     }
   ]
 }
