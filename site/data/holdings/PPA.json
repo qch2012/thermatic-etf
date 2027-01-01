@@ -1,23 +1,15 @@
 {
   "ticker": "PPA",
-  "as_of": "2026-12-30",
-  "fetched_at": "2027-01-01T03:09:42.451305+00:00",
+  "as_of": "2026-12-31",
+  "fetched_at": "2027-01-01T22:39:40.100397+00:00",
   "stale": false,
   "source": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/46137V100/holdings/fund?idType=cusip&productType=ETF",
   "holdings": [
     {
-      "name": "General Electric Co",
-      "ticker": "GE",
-      "asset_type": "Equity",
-      "weight": 0.09463103,
-      "cusip": "369604301",
-      "company": "cusip:369604301"
-    },
-    {
       "name": "RTX Corp",
       "ticker": "RTX",
       "asset_type": "Equity",
-      "weight": 0.0940735,
+      "weight": 0.08190456,
       "cusip": "75513E101",
       "company": "cusip:75513E101"
     },
@@ -25,15 +17,23 @@
       "name": "Lockheed Martin Corp",
       "ticker": "LMT",
       "asset_type": "Equity",
-      "weight": 0.09271243,
+      "weight": 0.08144811,
       "cusip": "539830109",
       "company": "cusip:539830109"
+    },
+    {
+      "name": "General Electric Co",
+      "ticker": "GE",
+      "asset_type": "Equity",
+      "weight": 0.08008118,
+      "cusip": "369604301",
+      "company": "cusip:369604301"
     },
     {
       "name": "Boeing Co/The",
       "ticker": "BA",
       "asset_type": "Equity",
-      "weight": 0.06972509,
+      "weight": 0.07061856,
       "cusip": "097023105",
       "company": "cusip:097023105"
     },
@@ -41,7 +41,7 @@
       "name": "General Dynamics Corp",
       "ticker": "GD",
       "asset_type": "Equity",
-      "weight": 0.0554923,
+      "weight": 0.04798824,
       "cusip": "369550108",
       "company": "cusip:369550108"
     },
@@ -49,7 +49,7 @@
       "name": "Northrop Grumman Corp",
       "ticker": "NOC",
       "asset_type": "Equity",
-      "weight": 0.05300451,
+      "weight": 0.04669021,
       "cusip": "666807102",
       "company": "cusip:666807102"
     },
@@ -57,7 +57,7 @@
       "name": "Howmet Aerospace Inc",
       "ticker": "HWM",
       "asset_type": "Equity",
-      "weight": 0.04159783,
+      "weight": 0.04449887,
       "cusip": "443201108",
       "company": "cusip:443201108"
     },
@@ -65,7 +65,7 @@
       "name": "L3Harris Technologies Inc",
       "ticker": "LHX",
       "asset_type": "Equity",
-      "weight": 0.04064575,
+      "weight": 0.04009917,
       "cusip": "502431109",
       "company": "cusip:502431109"
     },
@@ -73,7 +73,7 @@
       "name": "Honeywell Aerospace Inc",
       "ticker": "HONA",
       "asset_type": "Equity",
-      "weight": 0.03880644,
+      "weight": 0.03959887,
       "cusip": "43849R105",
       "company": "cusip:43849R105"
     },
@@ -81,39 +81,31 @@
       "name": "TransDigm Group Inc",
       "ticker": "TDG",
       "asset_type": "Equity",
-      "weight": 0.03726302,
+      "weight": 0.03867921,
       "cusip": "893641100",
       "company": "cusip:893641100"
-    },
-    {
-      "name": "Parker-Hannifin Corp",
-      "ticker": "PH",
-      "asset_type": "Equity",
-      "weight": 0.03387825,
-      "cusip": "701094104",
-      "company": "cusip:701094104"
     },
     {
       "name": "Elbit Systems Ltd",
       "ticker": "ESLT",
       "asset_type": "Equity",
-      "weight": 0.03097706,
+      "weight": 0.03347439,
       "cusip": "M3760D101",
       "company": "cusip:M3760D101"
     },
     {
-      "name": "Amphenol Corp",
-      "ticker": "APH",
+      "name": "Parker-Hannifin Corp",
+      "ticker": "PH",
       "asset_type": "Equity",
-      "weight": 0.02013897,
-      "cusip": "032095101",
-      "company": "cusip:032095101"
+      "weight": 0.03144505,
+      "cusip": "701094104",
+      "company": "cusip:701094104"
     },
     {
       "name": "Axon Enterprise Inc",
       "ticker": "AXON",
       "asset_type": "Equity",
-      "weight": 0.01982318,
+      "weight": 0.02927693,
       "cusip": "05464C101",
       "company": "cusip:05464C101"
     },
@@ -121,23 +113,39 @@
       "name": "Palantir Technologies Inc",
       "ticker": "PLTR",
       "asset_type": "Equity",
-      "weight": 0.01759659,
+      "weight": 0.02568742,
       "cusip": "69608A108",
       "company": "cusip:69608A108"
+    },
+    {
+      "name": "Amphenol Corp",
+      "ticker": "APH",
+      "asset_type": "Equity",
+      "weight": 0.01918636,
+      "cusip": "032095101",
+      "company": "cusip:032095101"
     },
     {
       "name": "ATI Inc",
       "ticker": "ATI",
       "asset_type": "Equity",
-      "weight": 0.01625763,
+      "weight": 0.01713601,
       "cusip": "01741R102",
       "company": "cusip:01741R102"
+    },
+    {
+      "name": "Space Exploration Technologies Corp",
+      "ticker": "SPCX",
+      "asset_type": "Equity",
+      "weight": 0.01683161,
+      "cusip": "84615Q103",
+      "company": "cusip:84615Q103"
     },
     {
       "name": "Eaton Corp PLC",
       "ticker": "ETN",
       "asset_type": "Equity",
-      "weight": 0.01459358,
+      "weight": 0.01433015,
       "cusip": "G29183103",
       "company": "cusip:G29183103"
     },
@@ -145,7 +153,7 @@
       "name": "HEICO Corp",
       "ticker": "HEI",
       "asset_type": "Equity",
-      "weight": 0.0130122,
+      "weight": 0.01422369,
       "cusip": "422806109",
       "company": "cusip:422806109"
     },
@@ -153,79 +161,71 @@
       "name": "Woodward Inc",
       "ticker": "WWD",
       "asset_type": "Equity",
-      "weight": 0.01069798,
+      "weight": 0.01147202,
       "cusip": "980745103",
       "company": "cusip:980745103"
-    },
-    {
-      "name": "Curtiss-Wright Corp",
-      "ticker": "CW",
-      "asset_type": "Equity",
-      "weight": 0.01023455,
-      "cusip": "231561101",
-      "company": "cusip:231561101"
-    },
-    {
-      "name": "Leidos Holdings Inc",
-      "ticker": "LDOS",
-      "asset_type": "Equity",
-      "weight": 0.01017269,
-      "cusip": "525327102",
-      "company": "cusip:525327102"
     },
     {
       "name": "CACI International Inc",
       "ticker": "CACI",
       "asset_type": "Equity",
-      "weight": 0.01012892,
+      "weight": 0.01135838,
       "cusip": "127190304",
       "company": "cusip:127190304"
+    },
+    {
+      "name": "Leidos Holdings Inc",
+      "ticker": "LDOS",
+      "asset_type": "Equity",
+      "weight": 0.01116671,
+      "cusip": "525327102",
+      "company": "cusip:525327102"
+    },
+    {
+      "name": "Curtiss-Wright Corp",
+      "ticker": "CW",
+      "asset_type": "Equity",
+      "weight": 0.01076741,
+      "cusip": "231561101",
+      "company": "cusip:231561101"
     },
     {
       "name": "Huntington Ingalls Industries Inc",
       "ticker": "HII",
       "asset_type": "Equity",
-      "weight": 0.00995947,
+      "weight": 0.01062543,
       "cusip": "446413106",
       "company": "cusip:446413106"
-    },
-    {
-      "name": "Rocket Lab Corp",
-      "ticker": "RKLB",
-      "asset_type": "Equity",
-      "weight": 0.00882167,
-      "cusip": "773121108",
-      "company": "cusip:773121108"
-    },
-    {
-      "name": "Space Exploration Technologies Corp",
-      "ticker": "SPCX",
-      "asset_type": "Equity",
-      "weight": 0.00872746,
-      "cusip": "84615Q103",
-      "company": "cusip:84615Q103"
-    },
-    {
-      "name": "Carpenter Technology Corp",
-      "ticker": "CRS",
-      "asset_type": "Equity",
-      "weight": 0.00853362,
-      "cusip": "144285103",
-      "company": "cusip:144285103"
     },
     {
       "name": "Textron Inc",
       "ticker": "TXT",
       "asset_type": "Equity",
-      "weight": 0.00849352,
+      "weight": 0.00909105,
       "cusip": "883203101",
       "company": "cusip:883203101"
+    },
+    {
+      "name": "Carpenter Technology Corp",
+      "ticker": "CRS",
+      "asset_type": "Equity",
+      "weight": 0.00898448,
+      "cusip": "144285103",
+      "company": "cusip:144285103"
+    },
+    {
+      "name": "Rocket Lab Corp",
+      "ticker": "RKLB",
+      "asset_type": "Equity",
+      "weight": 0.00881128,
+      "cusip": "773121108",
+      "company": "cusip:773121108"
     },
     {
       "name": "Booz Allen Hamilton Holding Corp",
       "ticker": "BAH",
       "asset_type": "Equity",
-      "weight": 0.00812844,
+      "weight": 0.00827553,
       "cusip": "099502106",
       "company": "cusip:099502106"
     },
@@ -233,7 +233,7 @@
       "name": "CAE Inc",
       "ticker": "CAE",
       "asset_type": "Equity",
-      "weight": 0.00734283,
+      "weight": 0.00795369,
       "cusip": "124765108",
       "company": "cusip:124765108"
     },
@@ -241,79 +241,79 @@
       "name": "Teledyne Technologies Inc",
       "ticker": "TDY",
       "asset_type": "Equity",
-      "weight": 0.0070538,
+      "weight": 0.00792417,
       "cusip": "879360105",
       "company": "cusip:879360105"
-    },
-    {
-      "name": "Leonardo DRS Inc",
-      "ticker": "DRS",
-      "asset_type": "Equity",
-      "weight": 0.00702357,
-      "cusip": "52661A108",
-      "company": "cusip:52661A108"
     },
     {
       "name": "StandardAero Inc",
       "ticker": "SARO",
       "asset_type": "Equity",
-      "weight": 0.00698758,
+      "weight": 0.00741173,
       "cusip": "85423L103",
       "company": "cusip:85423L103"
+    },
+    {
+      "name": "Leonardo DRS Inc",
+      "ticker": "DRS",
+      "asset_type": "Equity",
+      "weight": 0.00741092,
+      "cusip": "52661A108",
+      "company": "cusip:52661A108"
     },
     {
       "name": "BWX Technologies Inc",
       "ticker": "BWXT",
       "asset_type": "Equity",
-      "weight": 0.00655429,
+      "weight": 0.00718457,
       "cusip": "05605H100",
       "company": "cusip:05605H100"
-    },
-    {
-      "name": "Moog Inc",
-      "ticker": "MOG/A",
-      "asset_type": "Equity",
-      "weight": 0.00605043,
-      "cusip": "615394202",
-      "company": "cusip:615394202"
-    },
-    {
-      "name": "Viasat Inc",
-      "ticker": "VSAT",
-      "asset_type": "Equity",
-      "weight": 0.00574493,
-      "cusip": "92552V100",
-      "company": "cusip:92552V100"
     },
     {
       "name": "Keysight Technologies Inc",
       "ticker": "KEYS",
       "asset_type": "Equity",
-      "weight": 0.00567444,
+      "weight": 0.00627435,
       "cusip": "49338L103",
       "company": "cusip:49338L103"
     },
     {
-      "name": "AeroVironment Inc",
-      "ticker": "AVAV",
+      "name": "Viasat Inc",
+      "ticker": "VSAT",
       "asset_type": "Equity",
-      "weight": 0.00486498,
-      "cusip": "008073108",
-      "company": "cusip:008073108"
+      "weight": 0.00623383,
+      "cusip": "92552V100",
+      "company": "cusip:92552V100"
+    },
+    {
+      "name": "Moog Inc",
+      "ticker": "MOG/A",
+      "asset_type": "Equity",
+      "weight": 0.00613168,
+      "cusip": "615394202",
+      "company": "cusip:615394202"
     },
     {
       "name": "Hexcel Corp",
       "ticker": "HXL",
       "asset_type": "Equity",
-      "weight": 0.00484741,
+      "weight": 0.00519783,
       "cusip": "428291108",
       "company": "cusip:428291108"
+    },
+    {
+      "name": "AeroVironment Inc",
+      "ticker": "AVAV",
+      "asset_type": "Equity",
+      "weight": 0.00500934,
+      "cusip": "008073108",
+      "company": "cusip:008073108"
     },
     {
       "name": "Kratos Defense & Security Solutions Inc",
       "ticker": "KTOS",
       "asset_type": "Equity",
-      "weight": 0.00430277,
+      "weight": 0.00467912,
       "cusip": "50077B207",
       "company": "cusip:50077B207"
     },
@@ -321,31 +321,31 @@
       "name": "Mercury Systems Inc",
       "ticker": "MRCY",
       "asset_type": "Equity",
-      "weight": 0.00418997,
+      "weight": 0.00447298,
       "cusip": "589378108",
       "company": "cusip:589378108"
-    },
-    {
-      "name": "MDA Space Ltd",
-      "ticker": "MDA",
-      "asset_type": "Equity",
-      "weight": 0.0040731,
-      "cusip": "55293N109",
-      "company": "cusip:55293N109"
     },
     {
       "name": "Loar Holdings Inc",
       "ticker": "LOAR",
       "asset_type": "Equity",
-      "weight": 0.00402249,
+      "weight": 0.00443416,
       "cusip": "53947R105",
       "company": "cusip:53947R105"
+    },
+    {
+      "name": "MDA Space Ltd",
+      "ticker": "MDA",
+      "asset_type": "Equity",
+      "weight": 0.00433971,
+      "cusip": "55293N109",
+      "company": "cusip:55293N109"
     },
     {
       "name": "Science Applications International Corp",
       "ticker": "SAIC",
       "asset_type": "Equity",
-      "weight": 0.00389215,
+      "weight": 0.00408201,
       "cusip": "808625107",
       "company": "cusip:808625107"
     },
@@ -353,7 +353,7 @@
       "name": "Karman Holdings Inc",
       "ticker": "KRMN",
       "asset_type": "Equity",
-      "weight": 0.00388222,
+      "weight": 0.00394744,
       "cusip": "485924104",
       "company": "cusip:485924104"
     },
@@ -361,54 +361,15 @@
       "name": "AAR Corp",
       "ticker": "AIR",
       "asset_type": "Equity",
-      "weight": 0.00330021,
+      "weight": 0.00355159,
       "cusip": "000361105",
       "company": "cusip:000361105"
-    },
-    {
-      "name": "Amentum Holdings Inc",
-      "ticker": "AMTM",
-      "asset_type": "Equity",
-      "weight": 0.00248287,
-      "cusip": "023939101",
-      "company": "cusip:023939101"
-    },
-    {
-      "name": "KBR Inc",
-      "ticker": "KBR",
-      "asset_type": "Equity",
-      "weight": 0.00244209,
-      "cusip": "48242W106",
-      "company": "cusip:48242W106"
-    },
-    {
-      "name": "Oshkosh Corp",
-      "ticker": "OSK",
-      "asset_type": "Equity",
-      "weight": 0.00206615,
-      "cusip": "688239201",
-      "company": "cusip:688239201"
-    },
-    {
-      "name": "TTM Technologies Inc",
-      "ticker": "TTMI",
-      "asset_type": "Equity",
-      "weight": 0.00201181,
-      "cusip": "87305R109",
-      "company": "cusip:87305R109"
-    },
-    {
-      "name": "CME E Mini Industrial Select Sector Futures",
-      "ticker": "IXIH7",
-      "asset_type": "Index Future",
-      "weight": 0.00200577,
-      "company": null
     },
     {
       "name": "Planet Labs PBC",
       "ticker": "PL",
       "asset_type": "Equity",
-      "weight": 0.00198125,
+      "weight": 0.00333467,
       "cusip": "72703X106",
       "company": "cusip:72703X106"
     },
@@ -416,22 +377,85 @@
       "name": "Invesco Government & Agency Portfolio",
       "ticker": "AGPXX",
       "asset_type": "Money Market Fund, Taxable",
-      "weight": 0.00180515,
+      "weight": 0.00273144,
       "company": null
+    },
+    {
+      "name": "Amentum Holdings Inc",
+      "ticker": "AMTM",
+      "asset_type": "Equity",
+      "weight": 0.00253573,
+      "cusip": "023939101",
+      "company": "cusip:023939101"
+    },
+    {
+      "name": "KBR Inc",
+      "ticker": "KBR",
+      "asset_type": "Equity",
+      "weight": 0.00249231,
+      "cusip": "48242W106",
+      "company": "cusip:48242W106"
+    },
+    {
+      "name": "Ondas Inc",
+      "ticker": "ONDS",
+      "asset_type": "Equity",
+      "weight": 0.00242752,
+      "cusip": "68236H204",
+      "company": "cusip:68236H204"
+    },
+    {
+      "name": "CME E Mini Industrial Select Sector Futures",
+      "ticker": "IXIH7",
+      "asset_type": "Index Future",
+      "weight": 0.00211537,
+      "company": null
+    },
+    {
+      "name": "Oshkosh Corp",
+      "ticker": "OSK",
+      "asset_type": "Equity",
+      "weight": 0.00208064,
+      "cusip": "688239201",
+      "company": "cusip:688239201"
+    },
+    {
+      "name": "TTM Technologies Inc",
+      "ticker": "TTMI",
+      "asset_type": "Equity",
+      "weight": 0.0020492,
+      "cusip": "87305R109",
+      "company": "cusip:87305R109"
+    },
+    {
+      "name": "Parsons Corp",
+      "ticker": "PSN",
+      "asset_type": "Equity",
+      "weight": 0.00204379,
+      "cusip": "70202L102",
+      "company": "cusip:70202L102"
     },
     {
       "name": "V2X Inc",
       "ticker": "VVX",
       "asset_type": "Equity",
-      "weight": 0.00180179,
+      "weight": 0.00194124,
       "cusip": "92242T101",
       "company": "cusip:92242T101"
+    },
+    {
+      "name": "Firefly Aerospace Inc",
+      "ticker": "FLY",
+      "asset_type": "Equity",
+      "weight": 0.00186761,
+      "cusip": "31816X106",
+      "company": "cusip:31816X106"
     },
     {
       "name": "Hawkeye 360 Inc",
       "ticker": "HAWK",
       "asset_type": "Equity",
-      "weight": 0.00171298,
+      "weight": 0.00180358,
       "cusip": "420201105",
       "company": "cusip:420201105"
     },
@@ -439,7 +463,7 @@
       "name": "OSI Systems Inc",
       "ticker": "OSIS",
       "asset_type": "Equity",
-      "weight": 0.00165443,
+      "weight": 0.00179551,
       "cusip": "671044105",
       "company": "cusip:671044105"
     },
@@ -447,31 +471,23 @@
       "name": "Ducommun Inc",
       "ticker": "DCO",
       "asset_type": "Equity",
-      "weight": 0.00164554,
+      "weight": 0.00177226,
       "cusip": "264147109",
       "company": "cusip:264147109"
     },
     {
-      "name": "Firefly Aerospace Inc",
-      "ticker": "FLY",
+      "name": "Arxis Inc",
+      "ticker": "ARXS",
       "asset_type": "Equity",
-      "weight": 0.00163572,
-      "cusip": "31816X106",
-      "company": "cusip:31816X106"
-    },
-    {
-      "name": "Parsons Corp",
-      "ticker": "PSN",
-      "asset_type": "Equity",
-      "weight": 0.00158275,
-      "cusip": "70202L102",
-      "company": "cusip:70202L102"
+      "weight": 0.00168082,
+      "cusip": "04339D105",
+      "company": "cusip:04339D105"
     },
     {
       "name": "Lyntris Inc",
       "ticker": "LYNX",
       "asset_type": "Equity",
-      "weight": 0.00149033,
+      "weight": 0.00159914,
       "cusip": "55173P109",
       "company": "cusip:55173P109"
     },
@@ -479,23 +495,15 @@
       "name": "nLight Inc",
       "ticker": "LASR",
       "asset_type": "Equity",
-      "weight": 0.00121519,
+      "weight": 0.00137255,
       "cusip": "65487K100",
       "company": "cusip:65487K100"
-    },
-    {
-      "name": "Ondas Inc",
-      "ticker": "ONDS",
-      "asset_type": "Equity",
-      "weight": 0.00120789,
-      "cusip": "68236H204",
-      "company": "cusip:68236H204"
     },
     {
       "name": "Redwire Corp",
       "ticker": "RDW",
       "asset_type": "Equity",
-      "weight": 0.00115014,
+      "weight": 0.0012694,
       "cusip": "75776W103",
       "company": "cusip:75776W103"
     },
@@ -503,31 +511,31 @@
       "name": "Applied Aerospace & Defense Inc",
       "ticker": "AADX",
       "asset_type": "Equity",
-      "weight": 0.00112205,
+      "weight": 0.00117342,
       "cusip": "03815J107",
       "company": "cusip:03815J107"
-    },
-    {
-      "name": "Cadre Holdings Inc",
-      "ticker": "CDRE",
-      "asset_type": "Equity",
-      "weight": 0.00092912,
-      "cusip": "12763L105",
-      "company": "cusip:12763L105"
     },
     {
       "name": "Aevex Corp",
       "ticker": "AVEX",
       "asset_type": "Equity",
-      "weight": 0.00086427,
+      "weight": 0.00108549,
       "cusip": "00835T107",
       "company": "cusip:00835T107"
+    },
+    {
+      "name": "Cadre Holdings Inc",
+      "ticker": "CDRE",
+      "asset_type": "Equity",
+      "weight": 0.00103563,
+      "cusip": "12763L105",
+      "company": "cusip:12763L105"
     },
     {
       "name": "Voyager Technologies Inc",
       "ticker": "VOYG",
       "asset_type": "Equity",
-      "weight": 0.00070224,
+      "weight": 0.00101928,
       "cusip": "92892B103",
       "company": "cusip:92892B103"
     },
@@ -535,22 +543,30 @@
       "name": "BlackSky Technology Inc",
       "ticker": "BKSY",
       "asset_type": "Equity",
-      "weight": 0.00052973,
+      "weight": 0.00058468,
       "cusip": "09263B207",
       "company": "cusip:09263B207"
+    },
+    {
+      "name": "Elmet Group Co/The",
+      "ticker": "ELMT",
+      "asset_type": "Equity",
+      "weight": 0.00026497,
+      "cusip": "289395105",
+      "company": "cusip:289395105"
     },
     {
       "name": "CASH COLLATERAL",
       "ticker": null,
       "asset_type": "Currency Collateral",
-      "weight": 2.55e-05,
+      "weight": 3.396e-05,
       "company": null
     },
     {
       "name": "CASH & EQUIVALENTS",
       "ticker": "USD",
       "asset_type": "Currency",
-      "weight": 6.17e-06,
+      "weight": 1.516e-05,
       "company": null
     },
     {
@@ -564,7 +580,7 @@
       "name": "CONTRA FUTURE XAI EMINI INDUSTR MAR27IXIH7",
       "ticker": null,
       "asset_type": "Synthetic Cash",
-      "weight": -0.00200577,
+      "weight": -0.00211537,
       "company": null
     },
     {

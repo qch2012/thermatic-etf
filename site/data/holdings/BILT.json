@@ -1,7 +1,7 @@
 {
   "ticker": "BILT",
-  "as_of": "2026-12-30",
-  "fetched_at": "2027-01-01T03:09:02.630768+00:00",
+  "as_of": "2026-12-31",
+  "fetched_at": "2027-01-01T22:39:06.638889+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/345073/ishares-infrastructure-active-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "UNION PACIFIC",
       "ticker": "UNP",
       "asset_type": "Equity",
-      "weight": 0.0583,
+      "weight": 0.0584,
       "location": "United States",
       "company": "cusip:907818108"
     },
@@ -17,9 +17,17 @@
       "name": "AENA SME SA",
       "ticker": "AENA",
       "asset_type": "Equity",
-      "weight": 0.054,
+      "weight": 0.0537,
       "location": "Spain",
       "company": "cusip:ACI2XYWJ4"
+    },
+    {
+      "name": "XCEL ENERGY",
+      "ticker": "XEL",
+      "asset_type": "Equity",
+      "weight": 0.0418,
+      "location": "United States",
+      "company": "cusip:98389B100"
     },
     {
       "name": "AMERICAN ELECTRIC POWER INC",
@@ -30,18 +38,10 @@
       "company": "cusip:025537101"
     },
     {
-      "name": "XCEL ENERGY",
-      "ticker": "XEL",
-      "asset_type": "Equity",
-      "weight": 0.0415,
-      "location": "United States",
-      "company": "cusip:98389B100"
-    },
-    {
       "name": "TC ENERGY",
       "ticker": "TRP",
       "asset_type": "Equity",
-      "weight": 0.0415,
+      "weight": 0.0412,
       "location": "Canada",
       "company": "cusip:87807B107"
     },
@@ -73,7 +73,7 @@
       "name": "CANADIAN PACIFIC KANSAS CITY",
       "ticker": "CP",
       "asset_type": "Equity",
-      "weight": 0.03,
+      "weight": 0.0299,
       "location": "Canada",
       "company": "isin:CA13646K1084"
     },
@@ -89,23 +89,15 @@
       "name": "TRANSURBAN GROUP STAPLED UNITS",
       "ticker": "TCL",
       "asset_type": "Equity",
-      "weight": 0.0282,
+      "weight": 0.028,
       "location": "Australia",
       "company": "cusip:620088906"
-    },
-    {
-      "name": "WILLIAMS",
-      "ticker": "WMB",
-      "asset_type": "Equity",
-      "weight": 0.0281,
-      "location": "United States",
-      "company": "cusip:969457100"
     },
     {
       "name": "TARGA RESOURCES",
       "ticker": "TRGP",
       "asset_type": "Equity",
-      "weight": 0.0279,
+      "weight": 0.0275,
       "location": "United States",
       "company": "cusip:87612G101"
     },
@@ -113,9 +105,17 @@
       "name": "CROWN CASTLE",
       "ticker": "CCI",
       "asset_type": "Equity",
-      "weight": 0.0264,
+      "weight": 0.0265,
       "location": "United States",
       "company": "cusip:22822V101"
+    },
+    {
+      "name": "PG&E",
+      "ticker": "PCG",
+      "asset_type": "Equity",
+      "weight": 0.0256,
+      "location": "United States",
+      "company": "cusip:69331C108"
     },
     {
       "name": "OGE ENERGY CORP",
@@ -129,17 +129,17 @@
       "name": "BRIGHT HORIZON ENERGY CORP",
       "ticker": "HZN",
       "asset_type": "Equity",
-      "weight": 0.0242,
+      "weight": 0.0243,
       "location": "United States",
       "company": "cusip:092113109"
     },
     {
-      "name": "PG&E",
-      "ticker": "PCG",
+      "name": "WILLIAMS",
+      "ticker": "WMB",
       "asset_type": "Equity",
-      "weight": 0.0228,
+      "weight": 0.0229,
       "location": "United States",
-      "company": "cusip:69331C108"
+      "company": "cusip:969457100"
     },
     {
       "name": "PPL CORP",
@@ -150,34 +150,26 @@
       "company": "cusip:69351T106"
     },
     {
-      "name": "SEMPRA",
-      "ticker": "SRE",
+      "name": "DT MIDSTREAM",
+      "ticker": "DTM",
       "asset_type": "Equity",
-      "weight": 0.0206,
+      "weight": 0.0216,
       "location": "United States",
-      "company": "cusip:816851109"
+      "company": "cusip:23345M107"
     },
     {
       "name": "DOMINION ENERGY",
       "ticker": "D",
       "asset_type": "Equity",
-      "weight": 0.0203,
+      "weight": 0.0204,
       "location": "United States",
       "company": "cusip:25746U109"
-    },
-    {
-      "name": "DT MIDSTREAM",
-      "ticker": "DTM",
-      "asset_type": "Equity",
-      "weight": 0.0192,
-      "location": "United States",
-      "company": "cusip:23345M107"
     },
     {
       "name": "AEROPORTS DE PARIS SA",
       "ticker": "ADP",
       "asset_type": "Equity",
-      "weight": 0.0191,
+      "weight": 0.019,
       "location": "France",
       "company": "name:aeroports de paris@france"
     },
@@ -185,15 +177,23 @@
       "name": "NATIONAL GRID PLC",
       "ticker": "NG.",
       "asset_type": "Equity",
-      "weight": 0.0182,
+      "weight": 0.0183,
       "location": "United Kingdom",
       "company": "cusip:636274409"
+    },
+    {
+      "name": "SEMPRA",
+      "ticker": "SRE",
+      "asset_type": "Equity",
+      "weight": 0.0181,
+      "location": "United States",
+      "company": "cusip:816851109"
     },
     {
       "name": "ELIA GROUP SA",
       "ticker": "ELI",
       "asset_type": "Equity",
-      "weight": 0.0173,
+      "weight": 0.0174,
       "location": "Belgium",
       "company": "cusip:B35656105"
     },
@@ -201,7 +201,7 @@
       "name": "DUKE ENERGY CORP",
       "ticker": "DUK",
       "asset_type": "Equity",
-      "weight": 0.0158,
+      "weight": 0.0159,
       "location": "United States",
       "company": "cusip:26441C204"
     },
@@ -209,7 +209,7 @@
       "name": "BLK CSH FND TREASURY SL AGENCY",
       "ticker": "XTSLA",
       "asset_type": "Money Market",
-      "weight": 0.0152,
+      "weight": 0.0151,
       "location": "United States",
       "company": null
     },
@@ -225,7 +225,7 @@
       "name": "SSE PLC",
       "ticker": "SSE",
       "asset_type": "Equity",
-      "weight": 0.0147,
+      "weight": 0.0148,
       "location": "United Kingdom",
       "company": "cusip:079087003"
     },
@@ -249,7 +249,7 @@
       "name": "EAST JAPAN RAILWAY",
       "ticker": "9020",
       "asset_type": "Equity",
-      "weight": 0.0109,
+      "weight": 0.011,
       "location": "Japan",
       "company": "isin:JP3783600004"
     },
@@ -257,7 +257,7 @@
       "name": "CSX",
       "ticker": "CSX",
       "asset_type": "Equity",
-      "weight": 0.0108,
+      "weight": 0.0109,
       "location": "United States",
       "company": "cusip:126408103"
     },
@@ -265,7 +265,7 @@
       "name": "KANSAI ELECTRIC POWER",
       "ticker": "9503",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0107,
       "location": "Japan",
       "company": "name:kansai electric power@japan"
     },
@@ -273,7 +273,7 @@
       "name": "DALRYMPLE BAY INFRASTRUCTURE STAPL",
       "ticker": "DBI",
       "asset_type": "Equity",
-      "weight": 0.0103,
+      "weight": 0.0102,
       "location": "Australia",
       "company": "cusip:BNM6Z5903"
     },
@@ -281,7 +281,7 @@
       "name": "SBA COMMUNICATIONS REIT CORP CLASS",
       "ticker": "SBAC",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.0099,
       "location": "United States",
       "company": "cusip:78410G104"
     },
@@ -289,7 +289,7 @@
       "name": "TOKYO GAS LTD",
       "ticker": "9531",
       "asset_type": "Equity",
-      "weight": 0.0097,
+      "weight": 0.0098,
       "location": "Japan",
       "company": "name:tokyo gas@japan"
     },
@@ -321,7 +321,7 @@
       "name": "GUANGDONG INVESTMENT LTD",
       "ticker": "270",
       "asset_type": "Equity",
-      "weight": 0.0089,
+      "weight": 0.009,
       "location": "China",
       "company": "cusip:691316004"
     },
@@ -329,7 +329,7 @@
       "name": "ATLAS ARTERIA STAPLED UNITS",
       "ticker": "ALX",
       "asset_type": "Equity",
-      "weight": 0.0085,
+      "weight": 0.0084,
       "location": "Australia",
       "company": "cusip:ACI1308Z4"
     },
@@ -337,9 +337,17 @@
       "name": "HELIOS TOWERS PLC",
       "ticker": "HTWS",
       "asset_type": "Equity",
-      "weight": 0.0082,
+      "weight": 0.0083,
       "location": "United Kingdom",
       "company": "isin:GB00BJVQC708"
+    },
+    {
+      "name": "ENGIE SA",
+      "ticker": "ENGI",
+      "asset_type": "Equity",
+      "weight": 0.0077,
+      "location": "France",
+      "company": "cusip:B0C2CQ902"
     },
     {
       "name": "NRG ENERGY",
@@ -350,12 +358,12 @@
       "company": "cusip:629377508"
     },
     {
-      "name": "ENGIE SA",
-      "ticker": "ENGI",
+      "name": "SOLARIS ENERGY INFRASTRUCTURE INC",
+      "ticker": "SEI",
       "asset_type": "Equity",
-      "weight": 0.0077,
-      "location": "France",
-      "company": "cusip:B0C2CQ902"
+      "weight": 0.0076,
+      "location": "United States",
+      "company": "cusip:83418M103"
     },
     {
       "name": "CK HUTCHISON HOLDINGS",
@@ -393,7 +401,7 @@
       "name": "SKY PERFECT JSAT",
       "ticker": "9412",
       "asset_type": "Equity",
-      "weight": 0.005,
+      "weight": 0.0051,
       "location": "Japan",
       "company": "name:sky perfect jsat@japan"
     },
@@ -404,14 +412,6 @@
       "weight": 0.005,
       "location": "France",
       "company": "name:eiffage@france"
-    },
-    {
-      "name": "SOLARIS ENERGY INFRASTRUCTURE INC",
-      "ticker": "SEI",
-      "asset_type": "Equity",
-      "weight": 0.0049,
-      "location": "United States",
-      "company": "cusip:83418M103"
     },
     {
       "name": "RWE AG",
@@ -486,6 +486,22 @@
       "company": "name:korea electric power@south korea"
     },
     {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0005,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD CASH",
+      "ticker": "CAD",
+      "asset_type": "Cash",
+      "weight": 0.0004,
+      "location": "Canada",
+      "company": null
+    },
+    {
       "name": "GBP CASH",
       "ticker": "GBP",
       "asset_type": "Cash",
@@ -494,10 +510,10 @@
       "company": null
     },
     {
-      "name": "EUR/USD",
-      "ticker": "EUR",
+      "name": "NZD/USD",
+      "ticker": "NZD",
       "asset_type": "Forwards",
-      "weight": 0.0004,
+      "weight": 0.0002,
       "location": "United States",
       "company": null
     },
@@ -510,8 +526,8 @@
       "company": null
     },
     {
-      "name": "NZD/USD",
-      "ticker": "NZD",
+      "name": "EUR/USD",
+      "ticker": "EUR",
       "asset_type": "Forwards",
       "weight": 0.0002,
       "location": "United States",
@@ -550,14 +566,6 @@
       "company": null
     },
     {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0001,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "GBP/USD",
       "ticker": "GBP",
       "asset_type": "Forwards",
@@ -590,14 +598,6 @@
       "company": null
     },
     {
-      "name": "CAD CASH",
-      "ticker": "CAD",
-      "asset_type": "Cash",
-      "weight": 0.0001,
-      "location": "Canada",
-      "company": null
-    },
-    {
       "name": "EUR/USD",
       "ticker": "EUR",
       "asset_type": "Forwards",
@@ -609,6 +609,30 @@
       "name": "EUR/USD",
       "ticker": "EUR",
       "asset_type": "Forwards",
+      "weight": 0.0001,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0001,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "Forwards",
+      "weight": 0.0001,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
       "company": null
@@ -616,6 +640,38 @@
     {
       "name": "JPY/USD",
       "ticker": "JPY",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -638,14 +694,6 @@
       "company": null
     },
     {
-      "name": "JPY/USD",
-      "ticker": "JPY",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "CAD/USD",
       "ticker": "CAD",
       "asset_type": "Forwards",
@@ -654,24 +702,8 @@
       "company": null
     },
     {
-      "name": "JPY/USD",
-      "ticker": "JPY",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "JPY/USD",
-      "ticker": "JPY",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
+      "name": "EUR/USD",
+      "ticker": "EUR",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -686,38 +718,6 @@
       "company": null
     },
     {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "JPY/USD",
       "ticker": "JPY",
       "asset_type": "Forwards",
@@ -742,6 +742,14 @@
       "company": null
     },
     {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "CAD/USD",
       "ticker": "CAD",
       "asset_type": "Forwards",
@@ -760,6 +768,14 @@
     {
       "name": "CAD/USD",
       "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "KRW/USD",
+      "ticker": "KRW",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -771,14 +787,6 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "location": "Switzerland",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
       "company": null
     },
     {
@@ -806,6 +814,14 @@
       "company": null
     },
     {
+      "name": "GBP/USD",
+      "ticker": "GBP",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "EUR/USD",
       "ticker": "EUR",
       "asset_type": "Forwards",
@@ -816,6 +832,14 @@
     {
       "name": "AUD/USD",
       "ticker": "AUD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -830,8 +854,8 @@
       "company": null
     },
     {
-      "name": "EUR/USD",
-      "ticker": "EUR",
+      "name": "GBP/USD",
+      "ticker": "GBP",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -846,24 +870,24 @@
       "company": null
     },
     {
-      "name": "KRW/USD",
-      "ticker": "KRW",
-      "asset_type": "Forwards",
+      "name": "EUR CASH",
+      "ticker": "EUR",
+      "asset_type": "Cash",
       "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
+      "location": "European Union",
       "company": null
     },
     {
       "name": "AUD/USD",
       "ticker": "AUD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -910,8 +934,16 @@
       "company": null
     },
     {
-      "name": "GBP/USD",
-      "ticker": "GBP",
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -950,14 +982,6 @@
       "company": null
     },
     {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "KRW CASH",
       "ticker": "KRW",
       "asset_type": "Cash",
@@ -976,38 +1000,6 @@
     {
       "name": "GBP/USD",
       "ticker": "GBP",
-      "asset_type": "FX",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -1016,6 +1008,46 @@
     {
       "name": "HKD/USD",
       "ticker": "HKD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "GBP/USD",
+      "ticker": "GBP",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "GBP/USD",
+      "ticker": "GBP",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -1040,86 +1072,6 @@
     {
       "name": "GBP/USD",
       "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "JPY/USD",
-      "ticker": "JPY",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "HKD/USD",
-      "ticker": "HKD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "HKD/USD",
-      "ticker": "HKD",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -1134,6 +1086,78 @@
       "company": null
     },
     {
+      "name": "GBP/USD",
+      "ticker": "GBP",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "HKD/USD",
+      "ticker": "HKD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "HKD/USD",
+      "ticker": "HKD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "GBP/USD",
+      "ticker": "GBP",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "JPY/USD",
       "ticker": "JPY",
       "asset_type": "Forwards",
@@ -1166,14 +1190,6 @@
       "company": null
     },
     {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "GBP/USD",
       "ticker": "GBP",
       "asset_type": "Forwards",
@@ -1198,38 +1214,6 @@
       "company": null
     },
     {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "EUR/USD",
       "ticker": "EUR",
       "asset_type": "Forwards",
@@ -1246,24 +1230,8 @@
       "company": null
     },
     {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "GBP/USD",
       "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "JPY/USD",
-      "ticker": "JPY",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -1294,6 +1262,22 @@
       "company": null
     },
     {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "JPY/USD",
+      "ticker": "JPY",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "GBP/USD",
       "ticker": "GBP",
       "asset_type": "Forwards",
@@ -1326,6 +1310,14 @@
       "company": null
     },
     {
+      "name": "GBP/USD",
+      "ticker": "GBP",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
       "name": "EUR/USD",
       "ticker": "EUR",
       "asset_type": "Forwards",
@@ -1334,8 +1326,80 @@
       "company": null
     },
     {
-      "name": "GBP/USD",
-      "ticker": "GBP",
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "SGD/USD",
+      "ticker": "SGD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": 0.0,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "EUR/USD",
+      "ticker": "EUR",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -1358,86 +1422,6 @@
       "company": null
     },
     {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR/USD",
-      "ticker": "EUR",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CAD/USD",
-      "ticker": "CAD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "SGD/USD",
-      "ticker": "SGD",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "GBP/USD",
-      "ticker": "GBP",
-      "asset_type": "Forwards",
-      "weight": 0.0,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "AUD/USD",
       "ticker": "AUD",
       "asset_type": "Forwards",
@@ -1462,8 +1446,8 @@
       "company": null
     },
     {
-      "name": "CAD/USD",
-      "ticker": "CAD",
+      "name": "GBP/USD",
+      "ticker": "GBP",
       "asset_type": "Forwards",
       "weight": 0.0,
       "location": "United States",
@@ -1473,7 +1457,15 @@
       "name": "EUR/USD",
       "ticker": "EUR",
       "asset_type": "Forwards",
-      "weight": 0.0,
+      "weight": -0.0001,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CAD/USD",
+      "ticker": "CAD",
+      "asset_type": "Forwards",
+      "weight": -0.0001,
       "location": "United States",
       "company": null
     },
@@ -1518,14 +1510,6 @@
       "company": null
     },
     {
-      "name": "CHF/USD",
-      "ticker": "CHF",
-      "asset_type": "Forwards",
-      "weight": -0.0001,
-      "location": "United States",
-      "company": null
-    },
-    {
       "name": "AUD/USD",
       "ticker": "AUD",
       "asset_type": "Forwards",
@@ -1537,13 +1521,29 @@
       "name": "CHF/USD",
       "ticker": "CHF",
       "asset_type": "Forwards",
-      "weight": -0.0001,
+      "weight": -0.0002,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CHF/USD",
+      "ticker": "CHF",
+      "asset_type": "Forwards",
+      "weight": -0.0002,
       "location": "United States",
       "company": null
     },
     {
       "name": "EUR/USD",
       "ticker": "EUR",
+      "asset_type": "Forwards",
+      "weight": -0.0002,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "AUD/USD",
+      "ticker": "AUD",
       "asset_type": "Forwards",
       "weight": -0.0002,
       "location": "United States",
@@ -1561,14 +1561,6 @@
       "name": "AUD/USD",
       "ticker": "AUD",
       "asset_type": "Forwards",
-      "weight": -0.0002,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "AUD/USD",
-      "ticker": "AUD",
-      "asset_type": "Forwards",
       "weight": -0.0003,
       "location": "United States",
       "company": null
@@ -1576,24 +1568,16 @@
     {
       "name": "CHF/USD",
       "ticker": "CHF",
-      "asset_type": "Forwards",
-      "weight": -0.0003,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "EUR CASH",
-      "ticker": "EUR",
-      "asset_type": "Cash",
-      "weight": -0.0003,
-      "location": "European Union",
-      "company": null
-    },
-    {
-      "name": "NZD/USD",
-      "ticker": "NZD",
       "asset_type": "Forwards",
       "weight": -0.0004,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "NZD/USD",
+      "ticker": "NZD",
+      "asset_type": "Forwards",
+      "weight": -0.0005,
       "location": "United States",
       "company": null
     },
@@ -1601,7 +1585,7 @@
       "name": "USD CASH",
       "ticker": "USD",
       "asset_type": "Cash",
-      "weight": -0.0014,
+      "weight": -0.002,
       "location": "United States",
       "company": null
     }

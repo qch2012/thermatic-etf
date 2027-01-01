@@ -1,7 +1,7 @@
 {
   "ticker": "ZAP",
   "as_of": "2026-12-31",
-  "fetched_at": "2027-01-01T03:09:58.790416+00:00",
+  "fetched_at": "2027-01-01T22:39:57.016775+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/zap_full-holdings_{date}.csv",
   "holdings": [
@@ -35,14 +35,6 @@
       "asset_type": "Cash",
       "weight": -0.0039,
       "company": null
-    },
-    {
-      "name": "TXNM ENERGY INC",
-      "ticker": "TXNM",
-      "asset_type": "Equity",
-      "weight": 0.0072,
-      "sedol": "2707826",
-      "company": "cusip:69349H107"
     },
     {
       "name": "PORTLAND GENERAL ELECTRIC CO",
@@ -394,6 +386,14 @@
       "weight": 0.0086,
       "sedol": "2296937",
       "company": "cusip:451107106"
+    },
+    {
+      "name": "TXNM ENERGY INC",
+      "ticker": "TXNM",
+      "asset_type": "Equity",
+      "weight": 0.0072,
+      "sedol": "2707826",
+      "company": "cusip:69349H107"
     }
   ]
 }

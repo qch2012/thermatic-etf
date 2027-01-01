@@ -1,7 +1,7 @@
 {
   "ticker": "FINX",
   "as_of": "2026-12-31",
-  "fetched_at": "2027-01-01T03:09:19.111386+00:00",
+  "fetched_at": "2027-01-01T22:39:20.040862+00:00",
   "stale": false,
   "source": "https://assets.globalxetfs.com/funds/holdings/finx_full-holdings_{date}.csv",
   "holdings": [
@@ -83,117 +83,6 @@
       "asset_type": "Cash",
       "weight": 0.0,
       "company": null
-    },
-    {
-      "name": "PRIORITY TECHNOLOGY HOLDINGS",
-      "ticker": "PRTH",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "sedol": "BZ9NRB4",
-      "company": "name:priority technology holdings"
-    },
-    {
-      "name": "LUFAX HOLDING LTD-ADR",
-      "ticker": "LU",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "BN4KB14",
-      "company": "name:lufax holding"
-    },
-    {
-      "name": "HYPOPORT SE",
-      "ticker": "HYQ GR",
-      "asset_type": "Equity",
-      "weight": 0.0013,
-      "sedol": "B28XLF6",
-      "company": "name:hypoport"
-    },
-    {
-      "name": "LINKLOGIS INC-CLASS B",
-      "ticker": "9959 HK",
-      "asset_type": "Equity",
-      "weight": 0.0012,
-      "sedol": "BKSCMF6",
-      "company": "name:linklogis"
-    },
-    {
-      "name": "LENDINGTREE INC",
-      "ticker": "TREE",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BV8TD84",
-      "company": "name:lendingtree"
-    },
-    {
-      "name": "NHN KCP CORP",
-      "ticker": "060250 KS",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "6434562",
-      "company": "name:nhn kcp"
-    },
-    {
-      "name": "LINE PAY TAIWAN LTD",
-      "ticker": "7722 TT",
-      "asset_type": "Equity",
-      "weight": 0.001,
-      "sedol": "BQXRSH2",
-      "company": "name:line pay taiwan"
-    },
-    {
-      "name": "CASH",
-      "ticker": null,
-      "asset_type": "Cash",
-      "weight": 0.0009,
-      "company": null
-    },
-    {
-      "name": "COINSHARES PLC",
-      "ticker": "CSHR",
-      "asset_type": "Equity",
-      "weight": 0.0009,
-      "sedol": "BS6SC52",
-      "company": "name:coinshares"
-    },
-    {
-      "name": "BITGO HOLDINGS INC-CL A",
-      "ticker": "BTGO",
-      "asset_type": "Equity",
-      "weight": 0.0007,
-      "sedol": "BTY39L1",
-      "company": "cusip:091947101"
-    },
-    {
-      "name": "REPAY HOLDINGS CORP",
-      "ticker": "RPAY",
-      "asset_type": "Equity",
-      "weight": 0.0006,
-      "sedol": "BK5TLP3",
-      "company": "name:repay holdings"
-    },
-    {
-      "name": "GREEN WORLD FIN TECH SERVICE",
-      "ticker": "6763 TT",
-      "asset_type": "Equity",
-      "weight": 0.0004,
-      "sedol": "BK7KCS4",
-      "company": "name:green world fin tech service"
-    },
-    {
-      "name": "KAKAOPAY CORP",
-      "ticker": "377300 KS",
-      "asset_type": "Equity",
-      "weight": 0.0071,
-      "sedol": "BP8ZCS3",
-      "company": "name:kakaopay"
-    },
-    {
-      "name": "CORE SCIENTIFIC INC",
-      "ticker": "CORZ",
-      "asset_type": "Equity",
-      "weight": 0.007,
-      "sedol": "BN70TG2",
-      "company": "cusip:21874A106"
     },
     {
       "name": "SHIFT4 PAYMENTS INC-CLASS A",
@@ -402,6 +291,101 @@
       "weight": 0.0016,
       "sedol": "6297497",
       "company": "name:iress"
+    },
+    {
+      "name": "PRIORITY TECHNOLOGY HOLDINGS",
+      "ticker": "PRTH",
+      "asset_type": "Equity",
+      "weight": 0.0014,
+      "sedol": "BZ9NRB4",
+      "company": "name:priority technology holdings"
+    },
+    {
+      "name": "LUFAX HOLDING LTD-ADR",
+      "ticker": "LU",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "BN4KB14",
+      "company": "name:lufax holding"
+    },
+    {
+      "name": "HYPOPORT SE",
+      "ticker": "HYQ GR",
+      "asset_type": "Equity",
+      "weight": 0.0013,
+      "sedol": "B28XLF6",
+      "company": "name:hypoport"
+    },
+    {
+      "name": "LINKLOGIS INC-CLASS B",
+      "ticker": "9959 HK",
+      "asset_type": "Equity",
+      "weight": 0.0012,
+      "sedol": "BKSCMF6",
+      "company": "name:linklogis"
+    },
+    {
+      "name": "LENDINGTREE INC",
+      "ticker": "TREE",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BV8TD84",
+      "company": "name:lendingtree"
+    },
+    {
+      "name": "NHN KCP CORP",
+      "ticker": "060250 KS",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "6434562",
+      "company": "name:nhn kcp"
+    },
+    {
+      "name": "LINE PAY TAIWAN LTD",
+      "ticker": "7722 TT",
+      "asset_type": "Equity",
+      "weight": 0.001,
+      "sedol": "BQXRSH2",
+      "company": "name:line pay taiwan"
+    },
+    {
+      "name": "CASH",
+      "ticker": null,
+      "asset_type": "Cash",
+      "weight": 0.0009,
+      "company": null
+    },
+    {
+      "name": "COINSHARES PLC",
+      "ticker": "CSHR",
+      "asset_type": "Equity",
+      "weight": 0.0009,
+      "sedol": "BS6SC52",
+      "company": "name:coinshares"
+    },
+    {
+      "name": "BITGO HOLDINGS INC-CL A",
+      "ticker": "BTGO",
+      "asset_type": "Equity",
+      "weight": 0.0007,
+      "sedol": "BTY39L1",
+      "company": "cusip:091947101"
+    },
+    {
+      "name": "REPAY HOLDINGS CORP",
+      "ticker": "RPAY",
+      "asset_type": "Equity",
+      "weight": 0.0006,
+      "sedol": "BK5TLP3",
+      "company": "name:repay holdings"
+    },
+    {
+      "name": "GREEN WORLD FIN TECH SERVICE",
+      "ticker": "6763 TT",
+      "asset_type": "Equity",
+      "weight": 0.0004,
+      "sedol": "BK7KCS4",
+      "company": "name:green world fin tech service"
     },
     {
       "name": "PAYPAL HOLDINGS INC",
@@ -650,6 +634,22 @@
       "weight": 0.0076,
       "sedol": "BV6KVT6",
       "company": "cusip:G16910120"
+    },
+    {
+      "name": "KAKAOPAY CORP",
+      "ticker": "377300 KS",
+      "asset_type": "Equity",
+      "weight": 0.0071,
+      "sedol": "BP8ZCS3",
+      "company": "name:kakaopay"
+    },
+    {
+      "name": "CORE SCIENTIFIC INC",
+      "ticker": "CORZ",
+      "asset_type": "Equity",
+      "weight": 0.007,
+      "sedol": "BN70TG2",
+      "company": "cusip:21874A106"
     }
   ]
 }

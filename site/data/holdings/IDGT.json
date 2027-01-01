@@ -1,7 +1,7 @@
 {
   "ticker": "IDGT",
-  "as_of": "2026-12-30",
-  "fetched_at": "2027-01-01T03:09:24.825121+00:00",
+  "as_of": "2026-12-31",
+  "fetched_at": "2027-01-01T22:39:23.976864+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/239770/ishares-u-s-digital-infrastructure-and-real-estate-etf/latest-holdings.csv",
   "holdings": [
@@ -17,7 +17,7 @@
       "name": "AMERICAN TOWER REIT",
       "ticker": "AMT",
       "asset_type": "Equity",
-      "weight": 0.0992,
+      "weight": 0.1001,
       "location": "United States",
       "company": "cusip:03027X100"
     },
@@ -25,7 +25,7 @@
       "name": "CROWN CASTLE",
       "ticker": "CCI",
       "asset_type": "Equity",
-      "weight": 0.0959,
+      "weight": 0.0969,
       "location": "United States",
       "company": "cusip:22822V101"
     },
@@ -33,7 +33,7 @@
       "name": "DIGITAL REALTY TRUST REIT",
       "ticker": "DLR",
       "asset_type": "Equity",
-      "weight": 0.0957,
+      "weight": 0.0958,
       "location": "United States",
       "company": "cusip:253868103"
     },
@@ -41,25 +41,25 @@
       "name": "ARISTA NETWORKS",
       "ticker": "ANET",
       "asset_type": "Equity",
-      "weight": 0.0517,
+      "weight": 0.0513,
       "location": "United States",
       "company": "cusip:040413205"
-    },
-    {
-      "name": "CISCO SYSTEMS INC",
-      "ticker": "CSCO",
-      "asset_type": "Equity",
-      "weight": 0.0493,
-      "location": "United States",
-      "company": "cusip:17275R102"
     },
     {
       "name": "SBA COMMUNICATIONS REIT CORP CLASS",
       "ticker": "SBAC",
       "asset_type": "Equity",
-      "weight": 0.0487,
+      "weight": 0.0491,
       "location": "United States",
       "company": "cusip:78410G104"
+    },
+    {
+      "name": "CISCO SYSTEMS INC",
+      "ticker": "CSCO",
+      "asset_type": "Equity",
+      "weight": 0.0489,
+      "location": "United States",
+      "company": "cusip:17275R102"
     },
     {
       "name": "HEWLETT PACKARD ENTERPRISE",
@@ -81,7 +81,7 @@
       "name": "MARVELL TECHNOLOGY",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0444,
+      "weight": 0.0443,
       "location": "United States",
       "company": "cusip:573874104"
     },
@@ -97,7 +97,7 @@
       "name": "NOKIA ADR REPRESENTING ONE SER",
       "ticker": "NOK",
       "asset_type": "Equity",
-      "weight": 0.0391,
+      "weight": 0.0392,
       "location": "Finland",
       "company": "cusip:654902204"
     },
@@ -105,7 +105,7 @@
       "name": "NEBIUS NV CLASS A",
       "ticker": "NBIS",
       "asset_type": "Equity",
-      "weight": 0.0361,
+      "weight": 0.0357,
       "location": "Netherlands",
       "company": "cusip:N97284108"
     },
@@ -113,7 +113,7 @@
       "name": "NETAPP INC",
       "ticker": "NTAP",
       "asset_type": "Equity",
-      "weight": 0.0355,
+      "weight": 0.0354,
       "location": "United States",
       "company": "cusip:64110D104"
     },
@@ -121,7 +121,7 @@
       "name": "COREWEAVE CLASS A",
       "ticker": "CRWV",
       "asset_type": "Equity",
-      "weight": 0.0332,
+      "weight": 0.0323,
       "location": "United States",
       "company": "cusip:21873S108"
     },
@@ -129,7 +129,7 @@
       "name": "CIENA",
       "ticker": "CIEN",
       "asset_type": "Equity",
-      "weight": 0.0325,
+      "weight": 0.0321,
       "location": "United States",
       "company": "cusip:171779309"
     },
@@ -137,7 +137,7 @@
       "name": "ASTERA LABS",
       "ticker": "ALAB",
       "asset_type": "Equity",
-      "weight": 0.0269,
+      "weight": 0.027,
       "location": "United States",
       "company": "cusip:04626A103"
     },
@@ -153,7 +153,7 @@
       "name": "CREDO TECHNOLOGY GROUP HOLDING LTD",
       "ticker": "CRDO",
       "asset_type": "Equity",
-      "weight": 0.0132,
+      "weight": 0.0134,
       "location": "United States",
       "company": "cusip:G25457105"
     },
@@ -169,7 +169,7 @@
       "name": "FASTLY CLASS A",
       "ticker": "FSLY",
       "asset_type": "Equity",
-      "weight": 0.0052,
+      "weight": 0.0051,
       "location": "United States",
       "company": "cusip:31188V100"
     },
@@ -177,7 +177,7 @@
       "name": "EXTREME NETWORKS",
       "ticker": "EXTR",
       "asset_type": "Equity",
-      "weight": 0.0041,
+      "weight": 0.004,
       "location": "United States",
       "company": "cusip:30226D106"
     },
@@ -214,20 +214,20 @@
       "company": "cusip:13100M509"
     },
     {
-      "name": "ARRAY DIGITAL INFRASTRUCTURE INC",
-      "ticker": "AD",
-      "asset_type": "Equity",
-      "weight": 0.0014,
-      "location": "United States",
-      "company": "name:array digital infrastructure@united states"
-    },
-    {
       "name": "USD CASH",
       "ticker": "USD",
       "asset_type": "Cash",
-      "weight": 0.0014,
+      "weight": 0.0015,
       "location": "United States",
       "company": null
+    },
+    {
+      "name": "ARRAY DIGITAL INFRASTRUCTURE INC",
+      "ticker": "AD",
+      "asset_type": "Equity",
+      "weight": 0.0015,
+      "location": "United States",
+      "company": "name:array digital infrastructure@united states"
     },
     {
       "name": "VISTANCE NETWORKS INC",
@@ -273,6 +273,14 @@
       "ticker": "HWAH7",
       "asset_type": "Futures",
       "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "ETD USD BALANCE WITH R97871",
+      "ticker": "ETD_USD",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "United States",
       "company": null
     }
   ]
