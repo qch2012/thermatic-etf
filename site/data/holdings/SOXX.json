@@ -1,7 +1,7 @@
 {
   "ticker": "SOXX",
-  "as_of": "2026-12-30",
-  "fetched_at": "2027-01-01T22:39:46.636692+00:00",
+  "as_of": "2026-12-31",
+  "fetched_at": "2027-01-02T02:56:41.298819+00:00",
   "stale": false,
   "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv",
   "holdings": [
@@ -9,7 +9,7 @@
       "name": "BROADCOM INC",
       "ticker": "AVGO",
       "asset_type": "Equity",
-      "weight": 0.0972,
+      "weight": 0.098,
       "location": "United States",
       "company": "cusip:11135F101"
     },
@@ -17,23 +17,15 @@
       "name": "ADVANCED MICRO DEVICES",
       "ticker": "AMD",
       "asset_type": "Equity",
-      "weight": 0.0886,
+      "weight": 0.0895,
       "location": "United States",
       "company": "cusip:007903107"
-    },
-    {
-      "name": "MICRON TECHNOLOGY INC",
-      "ticker": "MU",
-      "asset_type": "Equity",
-      "weight": 0.081,
-      "location": "United States",
-      "company": "cusip:595112103"
     },
     {
       "name": "INTEL CORPORATION",
       "ticker": "INTC",
       "asset_type": "Equity",
-      "weight": 0.0765,
+      "weight": 0.077,
       "location": "United States",
       "company": "cusip:458140100"
     },
@@ -41,15 +33,23 @@
       "name": "NVIDIA CORP",
       "ticker": "NVDA",
       "asset_type": "Equity",
-      "weight": 0.0718,
+      "weight": 0.0726,
       "location": "United States",
       "company": "cusip:67066G104"
+    },
+    {
+      "name": "MICRON TECHNOLOGY INC",
+      "ticker": "MU",
+      "asset_type": "Equity",
+      "weight": 0.0716,
+      "location": "United States",
+      "company": "cusip:595112103"
     },
     {
       "name": "MARVELL TECHNOLOGY",
       "ticker": "MRVL",
       "asset_type": "Equity",
-      "weight": 0.0437,
+      "weight": 0.0441,
       "location": "United States",
       "company": "cusip:573874104"
     },
@@ -57,23 +57,15 @@
       "name": "MONOLITHIC POWER SYSTEMS",
       "ticker": "MPWR",
       "asset_type": "Equity",
-      "weight": 0.0428,
+      "weight": 0.0432,
       "location": "United States",
       "company": "cusip:609839105"
-    },
-    {
-      "name": "NXP SEMICONDUCTORS NV",
-      "ticker": "NXPI",
-      "asset_type": "Equity",
-      "weight": 0.0418,
-      "location": "United States",
-      "company": "cusip:N6596X109"
     },
     {
       "name": "ANALOG DEVICES",
       "ticker": "ADI",
       "asset_type": "Equity",
-      "weight": 0.0405,
+      "weight": 0.041,
       "location": "United States",
       "company": "cusip:032654105"
     },
@@ -81,31 +73,39 @@
       "name": "TEXAS INSTRUMENT",
       "ticker": "TXN",
       "asset_type": "Equity",
-      "weight": 0.0404,
+      "weight": 0.0409,
       "location": "United States",
       "company": "cusip:882508104"
     },
     {
-      "name": "KLA",
-      "ticker": "KLAC",
+      "name": "NXP SEMICONDUCTORS NV",
+      "ticker": "NXPI",
       "asset_type": "Equity",
-      "weight": 0.0377,
+      "weight": 0.0407,
       "location": "United States",
-      "company": "cusip:482480100"
+      "company": "cusip:N6596X109"
     },
     {
       "name": "QUALCOMM",
       "ticker": "QCOM",
       "asset_type": "Equity",
-      "weight": 0.0376,
+      "weight": 0.0381,
       "location": "United States",
       "company": "cusip:747525103"
+    },
+    {
+      "name": "KLA",
+      "ticker": "KLAC",
+      "asset_type": "Equity",
+      "weight": 0.0378,
+      "location": "United States",
+      "company": "cusip:482480100"
     },
     {
       "name": "LAM RESEARCH",
       "ticker": "LRCX",
       "asset_type": "Equity",
-      "weight": 0.0356,
+      "weight": 0.0357,
       "location": "United States",
       "company": "cusip:512807306"
     },
@@ -113,7 +113,7 @@
       "name": "APPLIED MATERIAL",
       "ticker": "AMAT",
       "asset_type": "Equity",
-      "weight": 0.0352,
+      "weight": 0.0354,
       "location": "United States",
       "company": "cusip:038222105"
     },
@@ -121,7 +121,7 @@
       "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
       "ticker": "TSM",
       "asset_type": "Equity",
-      "weight": 0.029,
+      "weight": 0.0295,
       "location": "Taiwan",
       "company": "cusip:874039100"
     },
@@ -129,7 +129,7 @@
       "name": "SK HYNIX AMERICAN DEPOSITARY SHARE",
       "ticker": "SKHY",
       "asset_type": "Equity",
-      "weight": 0.0283,
+      "weight": 0.0288,
       "location": "Korea (South)",
       "company": "cusip:78392B206"
     },
@@ -137,7 +137,7 @@
       "name": "MICROCHIP TECHNOLOGY INC",
       "ticker": "MCHP",
       "asset_type": "Equity",
-      "weight": 0.0231,
+      "weight": 0.0233,
       "location": "United States",
       "company": "cusip:595017104"
     },
@@ -145,7 +145,7 @@
       "name": "TERADYNE INC",
       "ticker": "TER",
       "asset_type": "Equity",
-      "weight": 0.0219,
+      "weight": 0.0223,
       "location": "United States",
       "company": "cusip:880770102"
     },
@@ -153,7 +153,7 @@
       "name": "ASTERA LABS",
       "ticker": "ALAB",
       "asset_type": "Equity",
-      "weight": 0.0183,
+      "weight": 0.0186,
       "location": "United States",
       "company": "cusip:04626A103"
     },
@@ -161,7 +161,7 @@
       "name": "ON SEMICONDUCTOR CORP",
       "ticker": "ON",
       "asset_type": "Equity",
-      "weight": 0.0168,
+      "weight": 0.017,
       "location": "United States",
       "company": "cusip:682189105"
     },
@@ -169,7 +169,7 @@
       "name": "ASML HOLDING ADR REPRESENTING",
       "ticker": "ASML",
       "asset_type": "Equity",
-      "weight": 0.0161,
+      "weight": 0.0164,
       "location": "Netherlands",
       "company": "cusip:N07059202"
     },
@@ -177,7 +177,7 @@
       "name": "ENTEGRIS INC",
       "ticker": "ENTG",
       "asset_type": "Equity",
-      "weight": 0.0141,
+      "weight": 0.0142,
       "location": "United States",
       "company": "cusip:29362U104"
     },
@@ -185,7 +185,7 @@
       "name": "MACOM TECHNOLOGY SOLUTIONS",
       "ticker": "MTSI",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0107,
       "location": "United States",
       "company": "cusip:55405Y100"
     },
@@ -193,7 +193,7 @@
       "name": "CEREBRAS SYSTEMS INC CLASS A",
       "ticker": "CBRS",
       "asset_type": "Equity",
-      "weight": 0.0106,
+      "weight": 0.0105,
       "location": "United States",
       "company": "cusip:15675D103"
     },
@@ -201,7 +201,7 @@
       "name": "CREDO TECHNOLOGY GROUP HOLDING LTD",
       "ticker": "CRDO",
       "asset_type": "Equity",
-      "weight": 0.0098,
+      "weight": 0.01,
       "location": "United States",
       "company": "cusip:G25457105"
     },
@@ -209,7 +209,7 @@
       "name": "TOWER SEMICONDUCTOR",
       "ticker": "TSEM",
       "asset_type": "Equity",
-      "weight": 0.0088,
+      "weight": 0.0089,
       "location": "Israel",
       "company": "cusip:M87915274"
     },
@@ -217,7 +217,7 @@
       "name": "ASE TECHNOLOGY HOLDING ADR REPRESE",
       "ticker": "ASX",
       "asset_type": "Equity",
-      "weight": 0.0083,
+      "weight": 0.0085,
       "location": "Taiwan",
       "company": "name:ase technology holding adr represe@taiwan"
     },
@@ -225,7 +225,7 @@
       "name": "STMICROELECTRONICS ADR",
       "ticker": "STM",
       "asset_type": "Equity",
-      "weight": 0.0047,
+      "weight": 0.0048,
       "location": "France",
       "company": "cusip:861012102"
     },
@@ -233,7 +233,7 @@
       "name": "UNITED MICRO ELECTRONICS ADR REP",
       "ticker": "UMC",
       "asset_type": "Equity",
-      "weight": 0.0046,
+      "weight": 0.0047,
       "location": "Taiwan",
       "company": "name:united micro electronics adr rep@taiwan"
     },
@@ -249,15 +249,7 @@
       "name": "BLK CSH FND TREASURY SL AGENCY",
       "ticker": "XTSLA",
       "asset_type": "Money Market",
-      "weight": 0.0003,
-      "location": "United States",
-      "company": null
-    },
-    {
-      "name": "CASH COLLATERAL USD WFFUT",
-      "ticker": "WFFUT",
-      "asset_type": "Cash Collateral and Margins",
-      "weight": 0.0002,
+      "weight": 0.0014,
       "location": "United States",
       "company": null
     },
@@ -265,6 +257,14 @@
       "name": "USD CASH",
       "ticker": "USD",
       "asset_type": "Cash",
+      "weight": 0.0006,
+      "location": "United States",
+      "company": null
+    },
+    {
+      "name": "CASH COLLATERAL USD WFFUT",
+      "ticker": "WFFUT",
+      "asset_type": "Cash Collateral and Margins",
       "weight": 0.0001,
       "location": "United States",
       "company": null
@@ -290,6 +290,14 @@
       "ticker": "IXTH7",
       "asset_type": "Futures",
       "weight": 0.0,
+      "company": null
+    },
+    {
+      "name": "ETD USD BALANCE WITH R97871",
+      "ticker": "ETD_USD",
+      "asset_type": "Cash",
+      "weight": 0.0,
+      "location": "United States",
       "company": null
     }
   ]
